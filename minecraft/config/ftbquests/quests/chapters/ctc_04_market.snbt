@@ -17,6 +17,7 @@
 		{ id: "47C10403F786A400", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: 4.62d, y: 4.05d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
 	]
 	quest_links: [
+		{ id: "47C104DFF9A82E00", linked_quest: "47C1010000100600", x: 12.30d, y: 0.00d }
 	]
 	quests: [
 		{
@@ -29,6 +30,19 @@
 			optional: true
 			tasks: [
 				{ id: "47C1044D0A9EC700", type: "checkmark" }
+			]
+		}
+		{
+			id: "47C101440DCD7000"
+			icon: { id: "ftbeconomy:shop" }
+			shape: "rsquare"
+			dependencies: ["47C1010000100600"]
+			x: 14.50d
+			y: 0.00d
+			rewards: [{ id: "47C1012FA7E7A700", type: "currency", amount: 2L }, { id: "47C101440DCD7092", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C101344D72C900", type: "item", item: { count: 1, id: "ftbeconomy:shop" }, consume_items: false }
 			]
 		}
 		{

@@ -8,5 +8,5 @@ if errorlevel 1 (
     exit /b 1
 )
 echo.
-echo [OK] Sync and packwiz refresh complete.
+echo [OK] Command completed. See the sync or preview details above.
 pause

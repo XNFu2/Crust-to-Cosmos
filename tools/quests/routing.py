@@ -38,6 +38,7 @@ ORDER = {
 # Keep parallel recipes beside each other at the two most important
 # hand-offs. Edit a row here only when all names belong to that section.
 GUIDED = {
+    "工厂补给与物资收购": ("guide_shop g_1006 shop_block",),
     "燧石与木工": (
         "g_0600 g_0601 g_0602 g_0604 g_0605 g_0606 g_0607 g_0609 g_0610 g_0611",
         ". g_0603"),
@@ -217,6 +218,9 @@ def _place(page, nodes):
         height = max(max(y for x,y in run.values()) for run in strip) * DY
         middle = top + height/2
         left = CENTER - (sum(widths[:len(strip)])+indent*len(strip)+GUTTER*(len(strip)-1))/2
+        if page["key"] == "market":
+            # Extend the first row to the right of the original reading buttons.
+            left = CENTER - indent/2
         for j,run in enumerate(strip):
             label, items = groups[i+j]
             mandatory = any(n in nodes and not nodes[n]["optional"] for n in items)

@@ -56,6 +56,41 @@ element {
   stay_on_screen = true
 }
 
+element {
+  element_type = text_v2
+  instance_identifier = ctc-pack-version
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-pack-version
+  [loading_requirement_container_meta:ctc-req-ctc-pack-version] = [groups:][instances:]
+  source = ^^^%n%CTC v0.1.0%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.0
+  base_color = #FFDA93FF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  advanced_posx = {"placeholder":"calc","values":{"expression":"{"placeholder":"guiwidth"} * 0.18 - 48 + 0","decimal":"false"}}
+  anchor_point = mid-left
+  sticky_anchor = false
+  x = 24
+  y = -44
+  width = 175
+  height = 12
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
 vanilla_button {
   element_type = vanilla_button
   instance_identifier = mc_titlescreen_singleplayer_button
@@ -266,6 +301,38 @@ vanilla_button {
   y = 53
   width = 70
   height = 21
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = 604282
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-604282
+  [loading_requirement_container_meta:ctc-req-604282] = [groups:][instances:]
+  button_element_executable_block_identifier = ctc-action-dungeonconfig
+  [executable_block:ctc-action-dungeonconfig][type:generic] = [executables:]
+  is_hidden = false
+  navigatable = true
+  automated_button_clicks = 0
+  transparent_background = false
+  nine_slice_custom_background = false
+  underline_label_on_hover = false
+  label_shadow = true
+  label_hover_color = #FFFFFFFF
+  anchor_point = top-right
+  sticky_anchor = false
+  x = -102
+  y = 10
+  width = 20
+  height = 20
   stretch_x = false
   stretch_y = false
   auto_sizing = false

@@ -1,7 +1,7 @@
 {
 	id: "47C103FFFF0001F0"
 	order_index: 6
-	icon: { id: "factory_blocks:pgcircuit" }
+	icon: { id: "cyclic:dice", count: 1, components: {"minecraft:custom_name": "{\"text\": \"深空日常补给（随机一份）\", \"italic\": false}", "minecraft:lore": ["{\"text\": \"骰子仅作标记，领奖时从四种补给中随机抽取一份。\", \"color\": \"gray\", \"italic\": false}"], "minecraft:hide_additional_tooltip": {}} }
 	use_title: true
 	loot_size: 1
 	rewards: [

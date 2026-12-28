@@ -18,7 +18,35 @@ if (process.argv.includes('--jar')) {
         let method = dump.split(' ' + name + '();')[1]?.split(/\r?\n\r?\n/)[0]
         assert.ok(method?.includes('RemapForJS(') && method.includes('value="' + alias + '"'), mixin + ' remap ' + name)
     }
-    console.log('KubeJS method mappings OK:', jars[0])
+    let dump = execFileSync('javap', ['-p', '-c', '-classpath', path.join(dir, jars[0]),
+        'dev.latvian.mods.kubejs.plugin.builtin.wrapper.TextWrapper', 'dev.latvian.mods.kubejs.core.ComponentKJS',
+        'dev.latvian.mods.kubejs.core.EntityKJS'], { encoding: 'utf8', windowsHide: true })
+    for (let method of [' literal(java.lang.String)', ' empty()', 'kjs$hover(net.minecraft.network.chat.Component)',
+        'kjs$clickRunCommand(java.lang.String)', 'kjs$tell(net.minecraft.network.chat.Component)',
+        'kjs$underlined()', 'kjs$green()', 'kjs$aqua()', 'kjs$gold()', 'kjs$gray()', 'kjs$yellow()',
+        'ClickEvent$Action.RUN_COMMAND', 'HoverEvent$Action.SHOW_TEXT']) assert.ok(dump.includes(method), method)
+    console.log('KubeJS method mappings and chat components OK:', jars[0])
+}
+// Preserve each component so tests can follow only the command the player actually clicked.
+function literal(text) {
+    assert.equal(typeof text, 'string')
+    let c = {
+        text, children: [],
+        append(part) { assert.ok(part.children); this.children.push(part); return this },
+        underlined() { this.underline = true; return this },
+        clickRunCommand(command) { this.command = command; return this },
+        hover(hint) { this.hint = hint.text; return this }
+    }
+    for (let style of ['green', 'aqua', 'gold', 'gray', 'yellow']) c[style] = () => { c.color = style; return c }
+    return c
+}
+function parts(c) { return [c, ...c.children.flatMap(parts)] }
+function button(message, label) {
+    let matches = message.filter(p => p.text === '[' + label + ']')
+    assert.equal(matches.length, 1, label)
+    let b = matches[0]
+    assert.ok(b.underline && b.hint && b.command, label)
+    return b
 }
 let hooks = {}
 let now = 0
@@ -42,6 +70,7 @@ function load(random = Math.random) {
         Java: { loadClass: () => ({ api: () => ({ getAccountManager: () => ({
             getOrCreatePlayerAccount: player => player.account
         }) }) }) },
+        Text: { literal, empty: () => literal('') },
         Item: { of: id => id },
         console: { error: () => { hooks.errors++ } }
     }
@@ -55,7 +84,7 @@ function load(random = Math.random) {
         }
     }
     hooks.registry({
-        arguments: { INTEGER: { create: () => ({}), getResult: ctx => ctx.issue } },
+        arguments: { INTEGER: { create: () => ({}), getResult: (ctx, name) => { assert.ok(name in ctx); return ctx[name] } } },
         commands: { argument: branch, literal: branch },
         register: root => { hooks[root.name] = root }
     })
@@ -64,7 +93,19 @@ function load(random = Math.random) {
 function user(key) {
     let player = {
         getServer: () => server, getStringUuid: () => key, messages: [],
-        tell(msg) { this.messages.push(msg) },
+        lines: [],
+        tell(msg) {
+            let line = parts(msg)
+            let visible = line.map(p => p.text).join('')
+            assert.doesNotMatch(visible, /\/ctcfield|§|[\w]+:[\w]+/)
+            for (let part of line.filter(p => p.command)) {
+                assert.match(part.text, /^\[(提交|查看委托|静音|恢复提醒)\]$/)
+                assert.equal(part.children.length, 0, 'a command must not leak to child components')
+                assert.match(part.command, /^\/ctcfield(?: (?:mute|unmute|send [1-9]\d* [1-3]))?$/)
+            }
+            this.lines.push(line)
+            this.messages.push(visible)
+        },
         mode: 'survival', isFake: () => !!player.fake, isAlive: () => !player.dead,
         gameMode: { getGameModeForPlayer: () => ({ getName: () => player.mode }) },
         getMainHandItem: () => player.hand,
@@ -89,8 +130,16 @@ function user(key) {
                 return true
             }
         },
-        use(command, issue) {
-            return command.run({ getSource: () => ({ getPlayerOrException: () => player }), issue })
+        use(command, issue, choice) {
+            return command.run({ getSource: () => ({ getPlayerOrException: () => player }), issue, choice })
+        },
+        click(b) {
+            let [name, action, issue, choice] = b.command.slice(1).split(' ')
+            let node = hooks[name]
+            if (action) node = node[action]
+            if (issue) node = node.issue
+            if (choice) node = node.choice
+            return this.use(node, Number(issue), Number(choice))
         },
         send(issue) { return this.use(hooks.ctcfield.send.issue, issue) }
     }
@@ -128,18 +177,32 @@ for (let [i, theme] of themes.entries()) {
             let p = user('worker' + j)
             hooks.login({ player: p })
             if (rush === j) assert.ok(p.messages[0].includes('付 ' + amount + ' 币'))
-            p.use(hooks.ctcfield)
+            assert.equal(p.click(button(p.lines[0], '查看委托')), 1)
             let shown = p.messages[3 + j]
+            let line = p.lines[3 + j]
+            let submit = button(line, '提交')
+            assert.equal(submit.command, '/ctcfield send 1 ' + (j + 1))
             assert.equal(shown.includes('[加急]'), j === rush)
-            assert.ok(shown.includes('§e' + amount + ' 币') && shown.includes(row[0]))
+            assert.ok(shown.includes(amount + ' 币') && shown.includes(row[1] + ' × ' + row[2]))
+            assert.ok(line.some(part => !part.command && part.hint === row[0]))
+            assert.ok(submit.hint.includes('\n' + row[0]) && submit.hint.includes(amount + ' 币'))
+            p.hold(theme[2][(j + 1) % 3])
+            let before = p.hand.count
+            assert.equal(p.click(submit), 0, 'clicking the wrong row must not submit the held alternative')
+            assert.equal(p.hand.count, before)
+            assert.equal(p.account.balance, 0)
             p.hold(row)
-            assert.equal(p.send(1), 1)
+            assert.equal(p.click(submit), 1)
             assert.ok(p.messages.at(-1).includes('到账 ' + amount + ' 币'))
             assert.equal(p.hand.count, 1)
             assert.equal(p.account.requested, amount)
             p.hold(theme[2][(j + 1) % 3])
+            assert.equal(p.click(button(p.lines[3 + (j + 1) % 3], '提交')), 0)
             assert.equal(p.send(1), 0)
             assert.equal(p.account.balance, amount)
+            assert.equal(p.click(button(p.lines.at(-1), '查看委托')), 1)
+            assert.ok(p.messages.at(-1).includes('本期已交货'))
+            assert.equal(p.lines.slice(-6).flat().filter(c => c.text === '[提交]').length, 0)
         }
     }
     premium.delete(theme[2][2][0])
@@ -184,7 +247,9 @@ assert.equal(records.ctc_radio_rush, 3)
 let p = user('one')
 let q = user('two')
 server.players = [p, q]
-q.use(hooks.ctcfield.mute)
+hooks.login({ player: q })
+q.click(button(q.lines[0], '静音'))
+assert.ok(records.ctc_radio_two_mute)
 hooks.login({ player: p })
 hooks.login({ player: p })
 hooks.tick({ server })
@@ -193,19 +258,24 @@ let last = records.ctc_radio_theme
 now = 72000
 hooks.tick({ server })
 hooks.tick({ server })
-assert.equal(q.messages.length, 1)
+assert.equal(q.messages.length, 2)
 assert.equal(p.messages.length, 2)
 assert.notEqual(records.ctc_radio_theme, last)
 assert.match(p.messages.at(-1), /加急.*48 币/)
 assert.equal(records.ctc_radio_used, 3)
-q.use(hooks.ctcfield.unmute)
-q.use(hooks.ctcfield)
-assert.match(q.messages.at(-1), /send 2/)
+assert.equal(q.click(button(q.lines.at(-1), '恢复提醒')), 1)
+assert.equal(records.ctc_radio_two_mute, false)
+q.click(button(q.lines.at(-1), '查看委托'))
+let issued = button(q.lines.at(-4), '提交')
+assert.equal(issued.command, '/ctcfield send 2 1')
 let row = themes[records.ctc_radio_theme - 1][2][0]
 p.hold(['minecraft:air', '', 0])
 assert.equal(p.send(2), 0)
 p.hold(row)
 assert.equal(p.send(1), 0)
+for (let choice of [-1, 0, 4, 2147483647]) assert.equal(p.use(hooks.ctcfield.send.issue.choice, 2, choice), 0)
+assert.equal(p.hand.count, row[2] + 1)
+assert.equal(p.account.balance, 0)
 p.hand.named = true
 assert.equal(p.send(2), 0)
 p.hand.named = false
@@ -251,5 +321,10 @@ assert.equal(q.account.balance, 48)
 now += 72000
 hooks.tick({ server })
 rejoined.hold(themes[records.ctc_radio_theme - 1][2][0])
+let nextCount = rejoined.hand.count
+assert.equal(rejoined.click(issued), 0)
+assert.equal(rejoined.hand.count, nextCount)
+assert.equal(rejoined.account.balance, 0)
+assert.match(rejoined.messages.at(-1), /过期/)
 assert.equal(rejoined.send(3), 1)
-console.log('Field events OK: 18 themes, 54 trades × 3 rush positions, rotation, legacy records, alerts, UUID limits, rejected deliveries, account failures')
+console.log('Field events OK: 18 themes, 54 trades × 3 rush positions, clickable rows, hover IDs, stale/repeated/wrong clicks, rotation, legacy records, alerts, UUID limits, rejected deliveries, account failures')

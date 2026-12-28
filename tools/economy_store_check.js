@@ -78,6 +78,11 @@ let scope = {
     global: {}, Java: { loadClass: key => classes[key.replace('dev.ftb.mods.ftbeconomy.', '')] },
     Text: { translate: title }, Item: { of: id => id, exists: () => true },
     FTBQuests: { getServerDataFromPlayer: player => player.team },
+    ItemEvents: { rightClicked(id, cb) {
+        assert.equal(id, 'ftbeconomy:shop')
+        assert(!hooks.portable)
+        hooks.portable = cb
+    } },
     PlayerEvents: { loggedIn: cb => hooks.login = cb },
     FTBTeamsEvents: { playerJoinedParty: cb => hooks.join = cb, playerLeftParty: cb => hooks.leave = cb },
     StartupEvents: { registry(kind, register) {
@@ -129,6 +134,11 @@ let station = read('data/crust_to_cosmos/recipe/economy/receiving_station.json')
 assert.equal(station.type, 'minecraft:crafting_shapeless')
 assert.deepEqual(station.result, { id: 'ftbeconomy:receiving_station', count: 1 })
 assert(read('assets/ftbeconomy/lang/zh_cn.json')['block.ftbeconomy.receiving_station'])
+let shopRecipe = read('data/crust_to_cosmos/recipe/economy/shop.json')
+assert.equal(shopRecipe.type, 'minecraft:crafting_shapeless')
+assert.deepEqual(shopRecipe.ingredients.map(i => i.item || '#' + i.tag).sort(),
+    ['#c:plates/iron', '#minecraft:signs', 'minecraft:chest', 'minecraft:paper'])
+assert.deepEqual(shopRecipe.result, { id: 'ftbeconomy:shop', count: 1 })
 let chapters = path.join(root, '../config/ftbquests/quests/chapters')
 let quests = new Map()
 for (let file of fs.readdirSync(chapters).filter(name => name.startsWith('ctc_') && name.endsWith('.snbt'))) {
@@ -223,24 +233,63 @@ let player = {
         assert.equal(buf.shop, this.synced)
     }
 }
-let open = (section, locked = false) => {
-    let command = section === 'supplies' ? hooks.shop : hooks.shop[section]
-    player.tip = player.synced = null
-    assert.equal(command.run({ getSource: () => ({ getPlayerOrException: () => player }) }), 1)
+let checkShop = (section, locked) => {
     let key = section === 'sell' ? 'decor' : section
     if (locked) {
         assert.equal(player.synced, null)
         assert.equal(player.tip, 'shop.crust_to_cosmos.' + key + '.locked')
-        for (let locale of ['zh_cn', 'en_us']) assert(read('assets/ftbeconomy/lang/' + locale + '.json')[player.tip])
-    } else assert.equal(player.synced, shops.get('ctc_' + key))
+        for (let locale of ['zh_cn', 'en_us']) {
+            let tip = read('assets/ftbeconomy/lang/' + locale + '.json')[player.tip]
+            assert.match(tip, /对空气右键|right-click the air/i)
+            assert.equal(tip.includes('Shift'), key === 'decor')
+        }
+    } else {
+        assert.equal(player.tip, null)
+        assert.equal(player.synced, shops.get('ctc_' + key))
+    }
+}
+let open = (section, locked = false) => {
+    let command = section === 'supplies' ? hooks.shop : hooks.shop[section]
+    player.tip = player.synced = null
+    assert.equal(command.run({ getSource: () => ({ getPlayerOrException: () => player }) }), 1)
+    checkShop(section, locked)
+}
+function portable(section, locked, override = {}) {
+    let canceled = 0, cooldown = 0
+    let item = Object.freeze({ getItem: () => 'ftbeconomy:shop', count: 1 })
+    player.tip = player.synced = null
+    player.isShiftKeyDown = () => section === 'decor'
+    player.getCooldowns = () => ({ addCooldown(id, ticks) {
+        assert.equal(id, item.getItem())
+        assert(ticks > 0)
+        cooldown++
+    } })
+    hooks.portable({
+        server: {}, player, item, getHand: () => ({ name: () => 'MAIN_HAND' }),
+        target: { block: null, entity: null }, cancel() { canceled++ }, ...override
+    })
+    assert.equal(item.count, 1)
+    assert.equal(canceled, section ? 1 : 0)
+    assert.equal(cooldown, canceled)
+    if (section) checkShop(section, locked)
+    else assert.deepEqual([player.tip, player.synced], [null, null])
 }
 hooks.login({ player })
+for (let ignored of [{ server: null }, { getHand: () => ({ name: () => 'OFF_HAND' }) },
+    { player: { isFake: () => true } }, { target: { block: {} } }, { target: { entity: {} } }]) {
+    portable(null, false, ignored)
+}
+portable('supplies', true)
+portable('decor', true)
 for (let command of ['supplies', 'sell', 'decor', 'cells']) open(command, command !== 'cells')
 assert.equal(syncs, 0)
 complete.add('47C1010000012100')
+portable('supplies')
+portable('decor', true)
 open('supplies')
 assert.deepEqual(tags, new Set(['another_stage', 'ctc_shop_47C1010000012100']))
 for (let key of gates) complete.add(key.slice(9))
+portable('decor')
 open('sell')
 open('decor')
 open('supplies')
@@ -258,6 +307,7 @@ for (let reset of [hooks.join, hooks.leave]) {
     assert.equal(tags.size, gates.size + 1)
 }
 complete.clear()
+portable('supplies', true)
 open('sell', true)
 assert.deepEqual(tags, new Set(['another_stage']))
 
@@ -318,5 +368,5 @@ let renamed = seed(orders, 'minecraft:candle', 8, 12)
 orders.getDisplayName = () => title('custom_store')
 load()
 for (let row of [...custom, duplicate, renamed]) assert(row.shop.offers.has(row))
-console.log('Offline catalog OK: 3 shops, 4 paths, 11 parts + 10 tools, 12 buybacks,', gates.size,
+console.log('Offline catalog OK: shop recipe, 2 handheld actions, 3 shops, 4 command paths, 11 parts + 10 tools, 12 buybacks,', gates.size,
     'quest gates, 12 cells for', total, 'coins + components. Migration, custom rows and repeat setup OK.')

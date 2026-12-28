@@ -1,4 +1,4 @@
 {
-  "shop.crust_to_cosmos.supplies.locked": "No factory supplies unlocked yet. Complete a matching item quest, such as the engineer's hammer and wire cutters, then reopen the shop.",
-  "shop.crust_to_cosmos.decor.locked": "No buyback offers unlocked yet. Complete a matching item quest, such as steel plates and mechanical components, then Shift-click the shop to sell surplus."
+  "shop.crust_to_cosmos.supplies.locked": "No factory supplies unlocked yet. Complete a matching item quest, such as the engineer's hammer and wire cutters, then right-click the air with a Shop in your main hand.",
+  "shop.crust_to_cosmos.decor.locked": "No buyback offers unlocked yet. Complete a matching item quest, such as steel plates and mechanical components, then Shift-right-click the air with a Shop in your main hand."
 }

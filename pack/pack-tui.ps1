@@ -10,13 +10,25 @@ $packRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $syncScript = Join-Path $packRoot "sync-and-export.ps1"
 $manifestPath = Join-Path $packRoot "sync-manifest.json"
 $packTomlPath = Join-Path $packRoot "pack.toml"
+$versionScript = Join-Path (Split-Path -Parent $packRoot) "tools\pack_version.py"
+
+function Invoke-PackVersion([string[]]$VersionArgs) {
+    & python -B -X utf8 $versionScript @VersionArgs
+    if ($LASTEXITCODE -ne 0) { throw "整合包版本检查或修改失败，退出码 $LASTEXITCODE" }
+}
+
+function Get-PackField([string]$text, [string]$field) {
+    $pattern = '(?m)^[ \t]*' + $field + '[ \t]*=[ \t]*(["''])([^\r\n]+?)\1[ \t]*(?:#.*)?\r?$'
+    if ($text -match $pattern) { return $Matches[2] }
+    throw "pack.toml 缺少有效的 $field 字段"
+}
 
 function Get-PackStatus {
     $packRaw = Get-Content -LiteralPath $packTomlPath -Raw -Encoding UTF8
-    $name = if ($packRaw -match '(?m)^name\s*=\s*"([^"]+)"') { $matches[1] } else { "Unknown" }
-    $ver = if ($packRaw -match '(?m)^version\s*=\s*"([^"]+)"') { $matches[1] } else { "0.0.0" }
-    $mc = if ($packRaw -match '(?m)^minecraft\s*=\s*"([^"]+)"') { $matches[1] } else { "?" }
-    $nf = if ($packRaw -match '(?m)^neoforge\s*=\s*"([^"]+)"') { $matches[1] } else { "?" }
+    $name = Get-PackField $packRaw "name"
+    $ver = Get-PackField $packRaw "version"
+    $mc = Get-PackField $packRaw "minecraft"
+    $nf = Get-PackField $packRaw "neoforge"
 
     $manifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
     $rawMcDir = $manifest.instanceMinecraftDir
@@ -57,6 +69,43 @@ function Pause-Return {
         [void][Console]::ReadKey($true)
     } catch {
         Read-Host "按 Enter 返回菜单" | Out-Null
+    }
+}
+
+function Request-PackVersionChange([string]$currentVersion, [switch]$Export) {
+    Write-Host "当前整合包版本 v$currentVersion" -ForegroundColor Cyan
+    if ($Export) {
+        $value = (Read-Host "输入新版本号，例如 0.2.0 或 0.2.0-rc.1，留空取消").Trim()
+        $prompt = "写入版本、同步并导出 CurseForge 包？[y/N]"
+    } else {
+        Write-Host "patch / minor / major 递增版本，sync 按 pack.toml 修复主菜单版本"
+        $value = (Read-Host "输入版本号或上述命令，留空取消").Trim()
+        $prompt = "确认写入版本？不会打包。[y/N]"
+    }
+    if (-not $value) { Write-Host "已取消。"; return }
+    $versionArgs = @("--set", $value)
+    if (-not $Export) {
+        if ($value -eq "sync") {
+            # Preview an explicit target so an out-of-date caption can be repaired.
+            $versionArgs = @("--set", $currentVersion)
+        } elseif ($value -in @("patch", "minor", "major")) {
+            $versionArgs = @("--bump", $value.ToLowerInvariant())
+        }
+    }
+    Invoke-PackVersion $versionArgs
+    if ((Read-Host $prompt).Trim() -notin @("y", "yes")) {
+        Write-Host "已取消。"
+        return
+    }
+    if ((Get-PackStatus).Version -cne $currentVersion) {
+        throw "预览后 pack.toml 版本已变化，请重新预览"
+    }
+    if ($Export) {
+        & $syncScript -Version $value -Export
+    } elseif ($value -eq "sync") {
+        Invoke-PackVersion @("--write")
+    } else {
+        Invoke-PackVersion ($versionArgs + "--write")
     }
 }
 
@@ -109,6 +158,7 @@ function Inspect-LatestZip([string]$distDir) {
         return
     }
 
+    Invoke-PackVersion @("--verify", $latest.FullName)
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $zip = [System.IO.Compression.ZipFile]::OpenRead($latest.FullName)
     try {
@@ -158,14 +208,15 @@ function Open-InEditor([string]$filePath) {
 
 $menuItems = @(
     @{ Key = "1"; Title = "一键同步 + 导出 CurseForge (.zip)";       Desc = "使用当前版本，输出到 pack\dist\" }
-    @{ Key = "2"; Title = "升级版本号并导出 CurseForge (.zip)";      Desc = "输入新版本号 -> 自动更新 pack.toml 并导出" }
-    @{ Key = "3"; Title = "一键同步 + 双端导出 (.zip + .mrpack)";    Desc = "同时导出 CurseForge 与 Modrinth 包" }
+    @{ Key = "2"; Title = "升级版本号并导出 CurseForge (.zip)";      Desc = "预览、确认并同步主菜单版本" }
+    @{ Key = "3"; Title = "一键同步 + 双格式导出 (.zip + .mrpack)";  Desc = "同时导出 CurseForge 与 Modrinth 包" }
     @{ Key = "4"; Title = "仅同步并刷新 Packwiz 索引";               Desc = "同步文件并运行 packwiz refresh，不打包" }
     @{ Key = "5"; Title = "预览白名单命中的 config 清单 (Dry Run)";  Desc = "只扫描预览，不改动任何文件" }
     @{ Key = "6"; Title = "检查 configureddefaults 同步差异";        Desc = "对比客户端预设与 minecraft/ 差异" }
     @{ Key = "7"; Title = "校验最新导出 ZIP 包内容";                 Desc = "检查 manifest.json 模组数与 overrides 明细" }
     @{ Key = "8"; Title = "编辑 sync-manifest.json (白名单)";        Desc = "增减强制导出的 config 与排除模组" }
     @{ Key = "9"; Title = "打开导出目录 (pack\dist)";                Desc = "在资源管理器中打开输出文件夹" }
+    @{ Key = "V"; Title = "仅修改整合包版本或修复主菜单";            Desc = "预览并确认，不同步文件或导出" }
     @{ Key = "0"; Title = "退出";                                    Desc = "也可按 Q 或 Esc 退出" }
 )
 
@@ -185,7 +236,7 @@ function Render-Menu([int]$selectedIdx, $status) {
         Write-Host "  最新导出 : (尚未生成)" -ForegroundColor DarkYellow
     }
     Write-Host ("-" * 68) -ForegroundColor DarkGray
-    Write-Host "  操作: [↑/↓] 移动  [Enter] 执行  [数字 1-9/0] 直达  [Q/Esc] 退出" -ForegroundColor DarkGray
+    Write-Host "  [↑/↓] 移动  [Enter] 执行  [1-9/V] 直达  [0/Q/Esc] 退出" -ForegroundColor DarkGray
     Write-Host ""
 
     for ($i = 0; $i -lt $menuItems.Count; $i++) {
@@ -211,13 +262,10 @@ function Invoke-MenuAction([string]$key, $status) {
                 & $syncScript -Export
             }
             "2" {
-                Write-Host ("当前 pack.toml 版本: v{0}" -f $status.Version) -ForegroundColor Cyan
-                $newVer = (Read-Host "请输入新版本号（例如 0.2.0，留空取消）").Trim()
-                if ([string]::IsNullOrWhiteSpace($newVer)) {
-                    Write-Host "已取消。" -ForegroundColor Yellow
-                } else {
-                    & $syncScript -Version $newVer -Export
-                }
+                Request-PackVersionChange $status.Version -Export
+            }
+            "V" {
+                Request-PackVersionChange $status.Version
             }
             "3" {
                 & $syncScript -Export -ExportModrinth
@@ -280,7 +328,7 @@ while ($true) {
         continue
     }
 
-    # Direct number shortcut 0-9
+    # Direct shortcuts 0-9 and V.
     $charStr = [string]$ch
     $matchIdx = -1
     for ($i = 0; $i -lt $menuItems.Count; $i++) {

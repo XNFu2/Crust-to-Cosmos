@@ -178,8 +178,7 @@ FTBTeamsEvents.playerJoinedParty(event => ctcRefreshShopStages(event.player, tru
 FTBTeamsEvents.playerLeftParty(event => ctcRefreshShopStages(event.player, true))
 
 // Match FTB Economy's own command menu, including its extra client data. No admin command access.
-function ctcOpenShop(context, section) {
-    let player = context.getSource().getPlayerOrException()
+function ctcOpenShop(player, section) {
     let shop = ctcStoreApi.api().getShopManager().getServerShopByName('ctc_' + section)
     if (!shop.isPresent()) {
         console.error('[CTC] Missing server shop ctc_' + section)
@@ -209,11 +208,23 @@ function ctcOpenShop(context, section) {
     return 1
 }
 
+// A placed shop belongs to its player. Only use the portable shortcut when aiming at air.
+ItemEvents.rightClicked('ftbeconomy:shop', event => {
+    if (!event.server || String(event.getHand().name()) !== 'MAIN_HAND') return
+    let player = event.player
+    if (player.isFake() || event.target.block || event.target.entity) return
+    // KubeJS skips items on cooldown. Avoid duplicate menus and repeated locked messages.
+    player.getCooldowns().addCooldown(event.item.getItem(), 6)
+    ctcOpenShop(player, player.isShiftKeyDown() ? 'decor' : 'supplies')
+    event.cancel()
+})
+
 ServerEvents.commandRegistry(event => {
     let commands = event.commands
+    let open = section => ctx => ctcOpenShop(ctx.getSource().getPlayerOrException(), section)
     event.register(commands.literal('shop')
-        .executes(ctx => ctcOpenShop(ctx, 'supplies'))
-        .then(commands.literal('sell').executes(ctx => ctcOpenShop(ctx, 'decor')))
-        .then(commands.literal('decor').executes(ctx => ctcOpenShop(ctx, 'decor')))
-        .then(commands.literal('cells').executes(ctx => ctcOpenShop(ctx, 'cells'))))
+        .executes(open('supplies'))
+        .then(commands.literal('sell').executes(open('decor')))
+        .then(commands.literal('decor').executes(open('decor')))
+        .then(commands.literal('cells').executes(open('cells'))))
 })

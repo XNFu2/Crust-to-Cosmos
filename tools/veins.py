@@ -1,6 +1,7 @@
 """Generate and audit the CTC vein data. Python 3.11+, no external modules.
 
-Run from the instance directory. --write regenerates owned JSON only.
+Run from the instance directory. --write regenerates legacy JSON only.
+Use ig_veins.py for companion 0.5.0 associated veins.
 --dump DIR checks a fresh '/ctc dump worldgen all true' after a world restart.
 """
 import argparse
@@ -236,7 +237,7 @@ def audit(files):
     print(f'Mixed veins: {len(VEINS)}. Checked blocks including host rocks: {len(targets)}.')
 
 
-def check_dump(directory):
+def check_dump(directory, associated=None):
     def read(filename):
         return json.loads((directory / filename).read_text(encoding='utf8'))
 
@@ -252,7 +253,8 @@ def check_dump(directory):
     }}
     for name, (where, _, _, _, size, _) in VEINS.items():
         dim = ('deeperdarker:' if where == 'otherside' else MC) + where
-        expected.setdefault(dim, {})[CTC + 'veins/' + name] = size
+        key = CTC + 'veins/' + name
+        expected.setdefault(dim, {})[key] = associated[key]['size'] if associated else size
 
     ig = tomllib.loads((ROOT / 'minecraft/config/immersivegeology-server.toml').read_text(encoding='utf8'))
     ig_keys = [name.lower() for name in ig['ores']] + [
@@ -270,6 +272,13 @@ def check_dump(directory):
         if data['dimension'] != dim or data['parse_error_count']:
             errors.append(f'{dim}: invalid report or parse errors')
         features = {f['placed_feature']: f for f in data['all_features']}
+        if associated:
+            for f in data['all_features']:
+                key = f['placed_feature']
+                if key in associated and (f['feature_type'] != CTC + 'ig_associated_vein'
+                                          or f['step'].lower() != 'underground_decoration'
+                                          or f['configured_feature'] != key):
+                    errors.append(f'{dim}: unexpected associated vein registration {key}')
         for name in sorted(banned.intersection(features)):
             errors.append(f'{dim}: retained {name}')
         for name, size in expected.pop(dim, {}).items():
@@ -292,11 +301,25 @@ def check_dump(directory):
     print('Worldgen feature checks passed.')
 
 
+def guard_legacy_write():
+    # Preflight the entire set before writing even the first unrelated modifier.
+    expected = {f'worldgen/configured_feature/veins/{name}': ('type', 'minecraft:ore')
+                for name in VEINS}
+    expected.update({f'neoforge/biome_modifier/veins/{where}_underground_ores':
+                     ('step', 'underground_ores') for where in BIOMES})
+    for name, (field, value) in expected.items():
+        path = PACK / (name + '.json')
+        if path.is_file() and json.loads(path.read_text('utf8')).get(field) != value:
+            raise SystemExit(f'Refusing legacy overwrite of {path}. Use tools/ig_veins.py.')
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--write', action='store_true')
     p.add_argument('--dump', type=Path)
     a = p.parse_args()
+    if a.write:
+        guard_legacy_write()
     files = build()
     audit(files)
     for name, data in files.items():

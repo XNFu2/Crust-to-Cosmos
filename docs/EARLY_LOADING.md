@@ -12,9 +12,11 @@
 
 ## 进度与布局
 
-`EarlyWindowLoadingStatus` 读取 FML 的进度计和启动通知。进度条及其下方的 `{progress}%` 使用 Drippy 平滑后的阶段进度。后期资源重载有独立进度，两段百分比可能重新计数。保留左下角最多六行原生启动消息，未触碰错误处理机制。
+`EarlyWindowLoadingStatus` 读取 FML 的进度计和启动通知。Drippy 的 `EarlyLoadingRenderer.renderBar` 绘制一条内置白色进度条。保持 `early_loading_hide_bar = false`，条宽和条高均为 `-1`，偏移归零，进度贴图和底图路径留空，关闭额外的百分比文字。后期资源重载由同一模组的 `DrippyOverlayScreen` 接手，进度可能重新计数。
 
-布局使用 Minecraft GUI 缩放后的宽高。以 1600×900 窗口、缩放 2 为例，逻辑尺寸为 800×450。标题 300×84，居中上移 22。进度条 244×8，水平居中，中心纵坐标为 `floor(0.8325 × 高度) − 43`。常规最小逻辑尺寸 320×240 下，标题下缘为 140，进度条从 152 开始，百分比下缘为 171，六行消息最早从 176 开始。强制 Unicode 字体、极小窗口及特别长的消息需另行确认。
+按本机 3.2.1 的 `EarlyLoadingLayout.computeBar` 和 `vanillaLogo`，内置条宽为 `2 × floor(min(0.75 × GUI 宽, GUI 高) / 2)`，高 10，水平居中，纵向中心为 `floor(0.8325 × GUI 高)`。这些公式只用于离线核对和预览。1600×900 窗口、缩放 2 时，逻辑尺寸为 800×450。标题 300×84，居中上移 22，进度条左上角为 (175,369)，宽 450。
+
+在 320×240 的逻辑尺寸下，标题下缘为 140，进度条占用纵坐标区间 [194,204)。左下角最多六行启动消息在缩放 1 时可能占用 [176,236)，长消息会压住进度条。因此启用 `early_loading_hide_logger` 隐藏屏幕消息，保留日志文件和原有错误处理。
 
 ## 静态复核
 
@@ -29,7 +31,7 @@ python -B tools/ctc_early_loading.py
 
 - `--write` 读取现有配置，仅生成 `outputs/early-v4/config/drippyloadingscreen/options.txt`。保留后期参数，要求早期布局版本为 2。
 - `--staged` 比对预制配置，检查 `outputs/brand-v4/` 的背景、透明标题、尺寸及常见逻辑尺寸下的排版。
-- `--preview` 执行预制检查并生成 `outputs/early-v4/early-preview.png`。静态示意使用示例进度和替代字体，实际的百分比、消息、滤镜及字体由游戏渲染。
+- `--preview` 执行预制检查并生成 `outputs/early-v4/early-preview.png`。图片用示例进度标示内置条位置，游戏运行时无需读取预览图。
 - 无参数时核对 `minecraft/` 内的配置和贴图。可用 `--game` 指定其他只读游戏目录。工具不启动游戏，不写入实例。
 
 Packwiz 的 `pack/sync-manifest.json` 已包含 `fml.toml`、Drippy 选项、FancyMenu 选项、布局及资产。分发时还需包含两个 Drippy JAR。升级后应重新核对提供者、布局版本、贴图路径、缩放与进度逻辑。

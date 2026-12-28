@@ -1,7 +1,8 @@
 """Generate the CTC FancyMenu skin and check it without launching Minecraft.
 
 --write stages only outputs/menu-v4/. --staged checks those files. No flag
-checks the installed files. See docs/MENU_V4.md for sources and limitations.
+checks the installed files. --preview-title writes two previews of the
+installed menu under outputs/pack-version/. See docs/MENU_V4.md.
 """
 import argparse
 import io
@@ -12,7 +13,12 @@ from zipfile import ZipFile
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-from ctc_early_loading import SETTINGS as EARLY
+if __package__:
+    from .ctc_early_loading import SETTINGS as EARLY, native_bar_bounds, preview_native_bar
+    from .pack_version import read_version, title_version
+else:
+    from ctc_early_loading import SETTINGS as EARLY, native_bar_bounds, preview_native_bar
+    from pack_version import read_version, title_version
 
 ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / "minecraft"
@@ -22,13 +28,13 @@ ASSETS = "assets/ctc"
 LOCAL = f"[source:local]/{FM.as_posix()}/{ASSETS}/"
 TITLE = "title_screen"
 LOADING = "drippy_loading_overlay"
-PROGRESS = '{"placeholder":"game_loading_progress"}'
 VERSION = "Minecraft 1.21.1   /   NeoForge"
+PACK_COLOR = "#FFDA93"
 EMPTY = "[groups:][instances:]"
 # Only used in previews. The layout keeps each original translated widget label.
 LABELS = {"singleplayer": "单人游戏", "multiplayer": "多人游戏", "mods": "模组",
           "options": "选项…", "realms": "Minecraft Realms", "quit": "退出游戏",
-          "language": "", "accessibility": "", "config": ""}
+          "language": "", "accessibility": "", "config": "", "dungeonconfig": ""}
 # Name, horizontal offset, y relative to center, width, height, button style
 ROWS = [
     ("singleplayer", 0, -31, 175, 25, "solo"),
@@ -38,11 +44,13 @@ ROWS = [
     ("realms", 0, 53, 100, 21, "online"),
     ("quit", 105, 53, 70, 21, "leave"),
 ]
-TOOLS = ("config", "language", "accessibility")
+# Both gear buttons paint their own icons and retain their original actions.
+GEARS = {"dungeonconfig": "604282", "config": "604354"}
+TOOLS = (*GEARS, "language", "accessibility")
 IDS = {k: f"mc_titlescreen_{k}_button" for k in LABELS}
-# In the 1000x1000 discovery pass the 200x20 NeoForge Mods button starts
-# at (400,354). Supplementaries places the gear 4 units to its right.
-IDS.update(mods="titlescreen_mods_button", config="604354")
+# At 1000x1000 DungeonConfig sits four units right of Singleplayer (400,282),
+# and Supplementaries sits four units right of the Mods button (400,354).
+IDS.update(mods="titlescreen_mods_button", **GEARS)
 HIDDEN = ("minecraft_logo_widget", "minecraft_splash_widget",
           "minecraft_realms_notification_icons_widget", "minecraft_branding_widget")
 STATES = {"backgroundnormal": "normal", "backgroundhovered": "hover",
@@ -122,19 +130,17 @@ def title_layout():
     layout = header(TITLE, "main.png")
     layout += element("image", "ctc-title", source=LOCAL+"title.png", advanced_posx=left(),
                       **geometry("mid-left", 24, -94, 175, 49))
+    layout += caption("ctc-pack-version", f"CTC v{read_version(ROOT)}", PACK_COLOR,
+                      advanced_posx=left(), **geometry("mid-left", 24, -44, 175, 12))
     for name, offset, y, w, h, skin in ROWS:
         layout += button(name, skin, advanced_posx=left(offset), **geometry("mid-left", 24+offset, y, w, h))
     for i, name in enumerate(TOOLS):
-        layout += button(name, None if name == "config" else "square",
-                         **geometry("top-right", i*24-78, 10, 20, 20))
+        x = -30 - 24 * (len(TOOLS) - 1 - i)
+        layout += button(name, None if name in GEARS else "square",
+                         **geometry("top-right", x, 10, 20, 20))
     layout += caption("ctc-version", VERSION, "#C2E2EC", advanced_posx=left(),
                       **geometry("mid-left", 24, 85, 175, 16))
     return layout + hide(*HIDDEN)
-
-
-def bar_y(dy):
-    off = int(EARLY["bar_position_offset_y"]) - int(EARLY["bar_height"])//2 + dy
-    return calc('{"placeholder":"guiheight"} * 0.8325 - ' + str(0.5-off))
 
 
 def loading_layout():
@@ -142,15 +148,8 @@ def loading_layout():
     layout = header(LOADING, "loading.png")
     layout += element("image", "ctc-loading-title", source=LOCAL+"title.png",
                       **geometry("mid-centered", -w//2, int(EARLY["logo_position_offset_y"])-h//2, w, h))
-    layout += element("image", "ctc-frame", source=LOCAL+"frame.png", advanced_posy=bar_y(0),
-                      **geometry("mid-centered", -122, 102, 244, 8))
-    layout += element("progress_bar", "ctc-resource-progress", progress_source=PROGRESS,
-                      direction="right", value_mode="percentage", smooth_filling_animation=False,
-                      background_color=EARLY["background_color"]+"FF", bar_color=EARLY["bar_fill_color"]+"FF",
-                      advanced_posy=bar_y(2), **geometry("mid-centered", -120, 104, 240, 4))
-    layout += caption("ctc-loading-caption", f"正在加载资源   {PROGRESS}%", EARLY["bar_text_color"],
-                      advanced_posy=bar_y(10), **geometry("mid-centered", -122, 112, 244, 16))
-    return layout + hide("mojang_logo", "progress_bar")
+    # Leave Drippy's progress_bar widget and its GUI scaling untouched.
+    return layout + hide("mojang_logo")
 
 
 def button_image(style, w, h, state):
@@ -236,9 +235,6 @@ def files(brand):
     for *_, w, h, style in ROWS + [(20, 20, "square")]:
         for state in STATES.values():
             result[f"{ASSETS}/{style}_{state}.png"] = png(button_image(style, w, h, state))
-    frame = Image.new("RGBA", (244, 8))
-    ImageDraw.Draw(frame).rectangle((0, 0, 243, 7), outline=EARLY["bar_frame_color"])
-    result[f"{ASSETS}/frame.png"] = png(frame)
     return result
 
 
@@ -250,16 +246,14 @@ def check_bindings():
     for pattern, checks in [
         ("fancymenu_neoforge_3.11.2_MC_1.21.1.jar", {
             fm+"customization/widget/identification/identificationcontext/contexts/TitleScreenWidgetIdentificationContext":
-                [v for k, v in IDS.items() if k != "config"],
+                [v for k, v in IDS.items() if k not in GEARS],
             fm+"mixin/mixins/common/client/MixinTitleScreen": HIDDEN,
             fm+"customization/background/backgrounds/image/ImageMenuBackground": ["image_path"],
             fm+"customization/element/elements/button/custombutton/ButtonElementBuilder": STATES,
-            fm+"customization/element/elements/progressbar/ProgressBarElementBuilder":
-                ["direction", "progress_source", "value_mode"],
         }),
         ("drippyloadingscreen_neoforge_3.2.1_MC_1.21.1.jar", {
-            drippy+"DrippyOverlayScreen": ["mojang_logo", "progress_bar"],
-            drippy+"placeholders/GameLoadingProgressPercentPlaceholder": ["game_loading_progress"],
+            drippy+"DrippyOverlayScreen": ["mojang_logo", "progress_bar", "buildProgressBarWidget",
+                                          "getCurrentProgressDrippy"],
         }),
     ]:
         with ZipFile(GAME/"mods"/pattern) as jar:
@@ -271,8 +265,12 @@ def check_bindings():
 
 
 def boxes(layout, w, h):
-    """Read generated element bounds. Only the two calc forms above are supported."""
+    """Check custom elements against each other and the native loading bar."""
     boxes_by_id = {}
+    if LOADING in layout:
+        if any(token in layout for token in ("progress_bar", "game_loading_progress", "frame.png")):
+            raise ValueError("Loading layout must leave the native progress bar untouched")
+        boxes_by_id["progress_bar"] = native_bar_bounds(w, h)
     for block_body in re.findall(r"^(?:element|vanilla_button) \{\n(.*?)^\}", layout, re.M|re.S):
         props = dict(row.strip().split(" = ", 1) for row in block_body.splitlines())
         if props.get("is_hidden") == "true":
@@ -284,15 +282,10 @@ def boxes(layout, w, h):
         if "advanced_posx" in props:
             off = next(n for n in (0,90,105) if left(n) == props["advanced_posx"])
             x = math.floor(w*0.18 - 48 + off + 0.5)
-        if "advanced_posy" in props:
-            off = next(n for n in (0,2,10) if bar_y(n) == props["advanced_posy"])
-            y = math.floor(h*0.8325) + int(EARLY["bar_position_offset_y"]) - 4 + off
         r, b = x + int(props["width"]), y + int(props["height"])
         if name in boxes_by_id or not (0 <= x < r <= w and 0 <= y < b <= h):
             raise ValueError(f"Duplicate or clipped element {name} at {w}x{h}")
         for other, (l2,t2,r2,b2) in boxes_by_id.items():
-            if {name, other} == {"ctc-resource-progress", "ctc-frame"}:
-                continue
             if max(x,l2) < min(r,r2) and max(y,t2) < min(b,b2):
                 raise ValueError(f"{name} overlaps {other} at {w}x{h}")
         boxes_by_id[name] = (x,y,r,b)
@@ -322,7 +315,7 @@ def preview(target, layout, w, h, scale, hover=False):
 
     def glyph(key, cx, cy):
         # Illustrative only. The mod draws the actual toolbar icons.
-        c = "#D5EFF4"
+        c = "#FFFFFF" if key == IDS["dungeonconfig"] else "#D5EFF4"
         def oval(rx, ry):
             draw.ellipse((cx-rx*scale, cy-ry*scale, cx+rx*scale, cy+ry*scale),
                          width=scale, outline=c)
@@ -355,15 +348,14 @@ def preview(target, layout, w, h, scale, hover=False):
                 text(cx, cy, labels[k])
             else:
                 glyph(k, cx, cy)
+        elif k == "ctc-pack-version":
+            text(cx, cy, f"CTC v{title_version(layout)}", PACK_COLOR)
         elif k == "ctc-version":
             text(cx, cy, VERSION, "#C2E2EC")
-        elif k == "ctc-resource-progress":
-            draw.rectangle((x, y, r-1, b-1), fill=EARLY["background_color"])
-            draw.rectangle((x, y, x+int((r-x)*0.73)-1, b-1), fill=EARLY["bar_fill_color"])
-        elif k == "ctc-loading-caption":
-            text(cx, cy, "正在加载资源   73%", EARLY["bar_text_color"])
+        elif k == "progress_bar":
+            preview_native_bar(draw, w, h, scale, 0.73)
         else:
-            place("frame.png" if k == "ctc-frame" else "title.png", box)
+            place("title.png", box)
     if not loading:
         text(w*scale-3*scale, (h-3)*scale, "Copyright Mojang AB", anchor="rb")
     return out.convert("RGB")
@@ -374,6 +366,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--write", action="store_true", help="stage files and previews in outputs/menu-v4")
     mode.add_argument("--staged", action="store_true", help="check staged configuration instead of installed")
+    mode.add_argument("--preview-title", action="store_true", help="check installed files and preview only the main menu")
     args = parser.parse_args()
     check_bindings()
     staged = args.write or args.staged
@@ -398,10 +391,13 @@ def main():
             actual = actual.replace(b"\r\n", b"\n")
         if actual != data:
             raise ValueError(f"Configuration drift in {dst}")
-    if args.write:
-        for name, layout in zip(("title", "loading"), layouts):
-            preview(target, layout, 800, 450, 2).save(STAGE/f"{name}-preview.png")
-            preview(target, layout, 320, 240, 3, hover=True).save(STAGE/f"{name}-small.png")
+    if args.write or args.preview_title:
+        dest = STAGE if args.write else ROOT / "outputs/pack-version"
+        dest.mkdir(parents=True, exist_ok=True)
+        names = ("title", "loading") if args.write else ("title",)
+        for name, layout in zip(names, layouts):
+            preview(target, layout, 800, 450, 2).save(dest/f"{name}-preview.png")
+            preview(target, layout, 320, 240, 3, hover=args.write).save(dest/f"{name}-small.png")
     print(f"OK {len(generated)} files, 2 layouts x {len(sizes)} GUI sizes, JAR identifiers, {target}")
 
 

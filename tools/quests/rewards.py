@@ -4,6 +4,7 @@ campaign.py owns writing the book. Run python -B tools/quests/rewards.py
 to audit the source objectives and print the budget without writing files.
 """
 from collections import Counter
+import json
 from pathlib import Path
 import re
 
@@ -28,8 +29,8 @@ TIERS = {
 
 
 def reward_stage(page, q):
-    """Welcome and shop guides are free reading. Tools retain their original stage."""
-    if page["key"] in ("welcome", "market"):
+    """Welcome and reading checkmarks are free. Equipment keeps its source stage."""
+    if page["key"] == "welcome" or q["items"] == [{"check": True}]:
         return None
     return q.get("reward_stage", page["stage"])
 
@@ -77,6 +78,19 @@ def quest_rewards(q, stage, legacy_id):
             f'{{ id: "{draw_id}", type: "random", table_id: {table_id}L }}]')
 
 
+def supply_icon(title: str) -> str:
+    # FTB XMod Compat copies the table icon stack into JEI's output slot.
+    # Name and lore use the 1.21.1 text component codec (JSON inside SNBT strings).
+    components = {
+        "minecraft:custom_name": json.dumps({"text": title, "italic": False}, ensure_ascii=False),
+        "minecraft:lore": [json.dumps({
+            "text": "骰子仅作标记，领奖时从四种补给中随机抽取一份。", "color": "gray", "italic": False,
+        }, ensure_ascii=False)],
+        "minecraft:hide_additional_tooltip": {},
+    }
+    return f'{{ id: "cyclic:dice", count: 1, components: {json.dumps(components, ensure_ascii=False)} }}'
+
+
 def reward_files(book: Path, text: dict) -> dict[Path, str]:
     """Build the external tables and add their Chinese titles to the book."""
     files = {}
@@ -85,10 +99,11 @@ def reward_files(book: Path, text: dict) -> dict[Path, str]:
             code = table_code(stage, tier)
             if len(set(supplies)) != 4 or len(supplies) != 4 or sum(weights) != 100:
                 raise ValueError(f"Invalid prize distribution in {code}")
-            text[f"reward_table.{code}.title"] = f"{place}{label}补给（随机一份）"
+            title = f"{place}{label}补给（随机一份）"
+            text[f"reward_table.{code}.title"] = title
             lines = [
                 "{", f'\tid: "{code}"', f"\torder_index: {len(files)}",
-                f'\ticon: {{ id: "{supplies[-1]}" }}',
+                f"\ticon: {supply_icon(title)}",
                 "\tuse_title: true", "\tloot_size: 1", "\trewards: [",
             ]
             entries = zip(supplies, weights, counts, strict=True)

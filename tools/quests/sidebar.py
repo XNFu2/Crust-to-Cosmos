@@ -9,9 +9,9 @@ import re
 from PIL import Image, ImageDraw, ImageFont
 
 if __package__:
-    from .atlas import PAGES, filename
+    from .atlas import GROUP_ORDER, PAGES, filename
 else:
-    from atlas import PAGES, filename
+    from atlas import GROUP_ORDER, PAGES, filename
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -171,7 +171,7 @@ def preview(images, destination, font):
         text(16, 9, "任务书", "#DDEFFF")
         chapter("welcome", PAGES[0][2], 18)
         y = 32
-        for group in range(1, 5):
+        for group in GROUP_ORDER:
             points = [(4, 7), (10, 7), (7, 10)] if group == active else [(5, 6), (8, 9), (5, 12)]
             d.polygon([(x*unit, (y+dy)*unit) for x, dy in points], fill="#AAAABB")
             text(15, y+9, GROUPS[group], COLORS[group][0])
@@ -189,6 +189,9 @@ def preview(images, destination, font):
 
 def check_book(root):
     book = root / "minecraft/config/ftbquests/quests"
+    groups = (book / "chapter_groups.snbt").read_text(encoding="utf-8")
+    if re.findall(r'id:\s*"([^"]+)"', groups) != [f"47C10{g}0000000000" for g in GROUP_ORDER]:
+        raise ValueError("Unexpected sidebar group order")
     locale = (book / "lang/zh_cn.snbt").read_text(encoding="utf-8")
     for group, label in enumerate(GROUPS[1:], 1):
         expected = f'chapter_group.47C10{group}0000000000.title: "&{COLORS[group][0]}{label}"'

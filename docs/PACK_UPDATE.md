@@ -1,0 +1,121 @@
+# Crust to Cosmos 版本更新与回滚
+
+作者从开发实例根目录运行 PowerShell 命令。服主直接看[专服安装和更新](#专服安装和更新)。以下以 `0.1.1` 为示例，按实际目标版本和路径替换。各步骤依次执行，任何命令报错或退出码非零就停止，先查原因。
+
+## 作者预览
+
+准备 Python 3.11+。客户端正式导出还需 Packwiz。公开仓库的专服构建脚本位于 `pack/server/`，分开维护时也可使用相邻的 `../CTC-Server-Distribution/` 工作树。下文用 `--instance .` 读取当前开发实例。构建前先按主 README 生成战利品表，准备好对应版本的 JAR 和 Prism 的 `minecraft/mods/.index/*.pw.toml` 索引，未收录的 JAR 需匹配 `pack/server/mods.json` 中唯一的本地规则。**整合包版本只取当前实例 [pack/pack.toml](../pack/pack.toml) 顶层 `version`**。配套模组 JAR、Minecraft 和 NeoForge 各有独立版本。
+
+以下命令只读，不生成发行包。在同一 PowerShell 会话保留变量。
+
+```powershell
+$v = '0.1.1'
+$server = if (Test-Path './pack/server/build.py') { (Resolve-Path '.').Path } else { (Resolve-Path '../CTC-Server-Distribution').Path }
+python -B tools/pack_version.py
+python -B tools/pack_version.py --set $v
+.\pack\sync-and-export.ps1 -Version $v -Export -ExportModrinth -DryRun
+python -B "$server/pack/server/build.py" --instance . --version $v
+python -B "$server/tools/server_dist/check_dependencies.py" --instance .
+```
+
+- 第一项核对源版本和主菜单 `CTC v…`。若只有菜单数字过期，确认源版本正确后运行 `python -B tools/pack_version.py --write` 修复，再重新检查。版本元素缺失或重复时先查[菜单布局](MENU_V4.md)。
+- 客户端预览核对计划文件名、模组数量及配置白名单。正式同步会重建 `pack/` 中的镜像，直接修改 `minecraft/` 下的源文件。强制配置列入 [sync-manifest.json](../pack/sync-manifest.json)，个人默认预设放入 `minecraft/configureddefaults/`。
+- 专服检查模组分类、文件摘要、配置与依赖。分类变化时检查独立工程的 `pack/server/mods.json`。静态通过不代表能启动。测试如需实际附件，可在专服构建命令后追加 `--write "$server/pack/dist/test-$v"`，仅写入全新测试目录。此处的 `--version` 只覆盖本次专服构建，不能当作主包升版。
+
+## 作者升版与发布
+
+先保存可恢复的开发实例和两个工程的当前快照，包括未跟踪的发行源文件、原版客户端归档及同版专服附件。确认目标版本没有已发布的同名成品。版本示例为 `1.2.3` 或 `1.2.3-rc.1`，最长 20 个 ASCII 字符，字母小写，纯数字段不加前导零，不输入 `v`。工具拒绝降版。
+
+**交互入口**为 [pack/pack-menu.bat](../pack/pack-menu.bat)。按 `5` 预览当前同步，按 `V` 输入版本或 `patch`、`minor`、`major`，确认预览后输入 `y` 才改版。输入 `sync` 可按源版本修复菜单。随后按 `1` 导出客户端 ZIP，或按 `3` 同时导出 ZIP 和 MRPACK。也可直接按 `2` 输入版本并确认导出 ZIP。按 `7` 检查最新 ZIP。菜单不生成独立专服附件。
+
+**命令行入口**与上述菜单二选一。只改版本可运行 `python -B tools/pack_version.py --set $v --write`。自动递增时先运行 `python -B tools/pack_version.py --bump patch`，确认后再加 `--write`。`patch` 会把 `1.2.3-rc.1` 转为 `1.2.3`。已经升版时，导出命令省略 `-Version $v`，将变量 `$v` 设为已确认的版本。
+
+```powershell
+.\pack\sync-and-export.ps1 -Version $v -Export -ExportModrinth
+```
+
+只发布 CurseForge 时去掉 `-ExportModrinth`。不传版本会严格检查菜单，一致才继续。脚本先生成并校验所选归档，再逐个替换同名文件。导出失败后已写入的版本与镜像可能保留，最后替换失败时两种格式可能不同步。逐个核对再重试，避免重复递增。详见[打包手册](../pack/README.md)。不要用 `-Side server` 生成专服发行附件，它与同版本客户端共用 ZIP 文件名。
+
+**正式专服构建**沿用已确认的主包版本，省略 `--version`。输出目录必须尚不存在。以下命令仅在本地生成附件。将 `v$v` 换成实际准备发布的 GitHub Release 标签，确保与附件中的整合包版本对应。首装会核对随包的标签和版本，已登记专服默认检查同仓库的最新正式版。仅本地测试时同时省略 `--repository` 和 `--release-tag`。
+
+```powershell
+$release = "$server/pack/dist/server-$v"
+python -B "$server/pack/server/build.py" --instance . --repository XNFu2/Crust-to-Cosmos --release-tag "v$v" --write $release
+```
+
+**发布前复核**只保留实际生成的 `--verify` 参数。客户端校验文件名、清单和包内菜单版本。专服清单校验包标识、版本、MC 和 NeoForge。另将四个附件的 SHA-256 与实际待发文件逐一比对，留存发布记录。
+
+```powershell
+python -B tools/pack_version.py --verify "pack/dist/Crust-to-Cosmos-$v.zip" --verify "pack/dist/Crust-to-Cosmos-$v.mrpack" --verify "$release/server-manifest.json"
+Get-ChildItem -LiteralPath $release -File | Get-FileHash -Algorithm SHA256
+```
+
+先在隔离环境核对候选版本。正式发布时，将同次构建的 `ctc-server.zip`、`server-manifest.json`、`server-overrides.zip`、`ctc-companion.jar` 按原名传齐同一个草稿 Release，复核后再发布，并注明匹配的客户端版本和摘要。引导包只含更新工具和说明。预发布版或未公开测试请明确指定本地附件目录或固定标签，避免误取最新正式版。导出和推送代码都不会直接更新玩家或专服。
+
+## 客户端更新与回滚
+
+关闭游戏，保留旧实例和完整备份。将同版本 ZIP 或 MRPACK 导入新的 Prism 实例，核对主菜单版本后再迁移需要的个人配置和存档副本。旧 `mods/`、整套 `config/` 与 `kubejs/` 不要覆盖新版。回滚时保留新版实例供排查，重新使用旧实例及更新前的存档，避免旧版本打开已经升级过的世界。
+
+## 专服安装和更新
+
+准备 Python 3.11+。自动安装 NeoForge 使用 64 位 Java 21。启动游戏时可尝试 **Java 25 和 ZGC**。本包 8 GiB 客户端以 Java 25 + ZGC 联机暂未发现相关问题，6 GiB 专服仅实测 Java 21。要试用 ZGC，先备份 `user_jvm_args.txt`，再单独加入一行 `-XX:+UseZGC`，不要同时启用其他垃圾收集器。脚本保留原 JVM 参数。参见 [NeoForge 专服指南](https://docs.neoforged.net/user/docs/server/)。
+
+分发包内的安装、更新、帮助信息和 README 统一使用英文。安装入口参考 [FTB 专服流程](https://docs.feed-the-beast.com/docs/support/Guides/Server/)。新服可把引导包完整解压到空的专服目录，双击 `install.bat` 或在终端运行 `sh install.sh`。无参数且有交互式终端时进入向导。核对目录、版本、加载器和待写入文件后输入 `y` 确认，直接回车取消。新服同时安装 NeoForge 和整合包，已有服按差异更新。安装后另行运行 `run.bat` 或 `sh run.sh`，首次启动生成 EULA 后请阅读并在同意时自行接受。
+
+下面演示把工具和专服分开维护。示例把可信的同版四个附件放在 `D:\CTC\releases\0.1.1`，先核对作者公布的 SHA-256。用 `--target` 指向实际专服，省略时默认写入引导脚本所在目录。每版解压新的引导包，包含任务书写回审核表 `quest-writebacks.json`。保留已有专服的 `.ctc/`。脚本不会自动停服、开服或同意 EULA。
+
+```powershell
+$v = '0.1.1'
+$source = "D:\CTC\releases\$v"
+$helper = "D:\CTC\updater\$v"
+$live = 'D:\CTC\live'
+Get-ChildItem -LiteralPath $source -File | Get-FileHash -Algorithm SHA256
+```
+
+确认摘要后执行。首次解压用新目录，已有同版工具时跳过解压。Linux 可在解压目录使用 `sh install.sh --target /srv/ctc --source /srv/releases/0.1.1`，其余选项相同。
+
+```powershell
+Expand-Archive -LiteralPath "$source/ctc-server.zip" -DestinationPath $helper
+& "$helper/install.bat" --target $live --source $source --expect-version $v
+```
+
+带参数默认只预览。追加 `--verbose` 查看完整差异，追加 `--interactive` 看完差异再确认，`--apply` 则直接执行。两种执行方式互斥。`--expect-version` 严格核对目标清单版本。核对旧版、目标版、NeoForge、补齐和移除项目。本地附件模式仍可能需要联网下载第三方 JAR。
+
+版本来源三选一。使用 `--source` 指定本地发行目录或固定版本 HTTPS 附件目录。带 GitHub 来源的引导包也可改用 `--tag "v$v" --expect-version $v` 或 `--latest`。后者忽略随包首装版本，直接检查最新正式版。跟随最新正式版时会拒绝可识别的版本降级。接管旧服时不使用首装固定标签，建议显式选定版本。
+
+- **新服**使用独立空目录。预览正确后执行 `& "$helper/install.bat" --target $live --source $source --expect-version $v --install-neoforge --apply`。已有相应加载器时省略 `--install-neoforge`。
+- **手工旧服首次接管**若没有 `.ctc/server-manifest.json`，在预览和应用命令中都追加 `--previous "D:\CTC\releases\旧版本\server-manifest.json"`，替换为实际旧清单。没有清单时先人工核对重复 JAR，`--adopt` 会保留未知 JAR。已登记专服不要指定 `--previous`。加载器版本变化时另建目录迁移。
+- **已登记旧服**先正常停服，等进程退出。备份整个专服目录，包括实际世界、玩家数据、配置、权限、启动脚本和隐藏的 `.ctc/`。外置世界或数据库需另行备份。以下示例使用普通本地目录，将备份存到专服之外。
+
+```powershell
+$backup = "$live-backup-$(Get-Date -Format yyyyMMdd-HHmmss)"
+if (Test-Path -LiteralPath $backup) { throw '备份路径已存在' }
+Copy-Item -LiteralPath $live -Destination $backup -Recurse -Force -ErrorAction Stop
+Get-ChildItem -LiteralPath $backup -Force
+& "$helper/install.bat" --target $live --source $source
+```
+
+**确认备份能恢复、停服后预览仍正确，再应用更新**。只管理清单列出的模组、配置和脚本。若提示冲突，先另存本地修改，逐项核对后移开冲突文件，重新预览，更新后按需手工合并。不要直接删掉不认识的文件。
+
+```powershell
+& "$helper/install.bat" --target $live --source $source --expect-version $v --apply
+if ($LASTEXITCODE -ne 0) { throw '更新失败，先核对日志和备份' }
+& "$helper/install.bat" --target $live --source $source
+Get-Content -Raw -Encoding UTF8 "$live/.ctc/server-manifest.json" | ConvertFrom-Json | Select-Object version,minecraft,neoforge
+```
+
+复核显示 `Already at the target version.` 及预期版本号后，再按原方式开服并检查日志。安装记录由脚本重新序列化，核对版本和文件计划即可。若中断后出现 `.ctc/updating` 锁，先排除仍在运行的更新进程，再检查备份与安装状态。加载器安装中断按分发工具的 `pack/server/README.md` 处理。
+
+### 专服回滚
+
+`.ctc/backup-*/` 只保存被替换或移除的受管文件及旧清单，**不含世界**。若新版本无法使用，停服后保留故障目录和日志。确认 `$backup` 是本次更新前的完整备份，使用以下命令恢复到原路径。外置数据也要恢复到同一时间点。
+
+```powershell
+Get-ChildItem -LiteralPath $backup -Force -ErrorAction Stop
+$failed = "$live-failed-$(Get-Date -Format yyyyMMdd-HHmmss)"
+if (Test-Path -LiteralPath $failed) { throw '故障目录已存在' }
+Move-Item -LiteralPath $live -Destination $failed -ErrorAction Stop
+Copy-Item -LiteralPath $backup -Destination $live -Recurse -Force -ErrorAction Stop
+```
+
+核对旧世界、旧清单和匹配的客户端后再开服。避免只替换模组、篡改版本号或让旧版读取新版写过的世界。作者撤回有问题的发行时，保留故障版本记录，恢复已核对的上版内容，再用更高版本发布修复。

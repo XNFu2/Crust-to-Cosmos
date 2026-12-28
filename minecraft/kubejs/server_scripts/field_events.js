@@ -130,6 +130,26 @@ function ctcRadioIssue(server) {
     return { issue, theme: ctcRadio[index], rush, minutes: Math.ceil((ctcRadioPeriod - time % ctcRadioPeriod) / 1200) }
 }
 
+// 只让独立的按钮组件响应点击，避免标题、物品名和相邻按钮继承交货事件。
+function ctcRadioButton(label, command, hint) {
+    let button = Text.literal('[' + label + ']').underlined().clickRunCommand(command).hover(Text.literal(hint))
+    return label === '提交' ? button.green() : button.aqua()
+}
+
+function ctcRadioView() {
+    return ctcRadioButton('查看委托', '/ctcfield', '查看本期的三份委托和报酬')
+}
+
+function ctcRadioSound(muted) {
+    return muted
+        ? ctcRadioButton('恢复提醒', '/ctcfield unmute', '每期提醒一次')
+        : ctcRadioButton('静音', '/ctcfield mute', '关闭新委托提醒，仍可查看和交货')
+}
+
+function ctcRadioMessage(message) {
+    return Text.empty().append(Text.literal('[野外电台] ').gold()).append(Text.literal(message))
+}
+
 function ctcRadioAlert(player) {
     if (player.isFake()) return
     let server = player.getServer()
@@ -138,9 +158,10 @@ function ctcRadioAlert(player) {
     if (data.getBoolean(key + '_mute')) return
     let radio = ctcRadioIssue(server)
     if (data.getInt(key + '_seen') >= radio.issue || data.getInt(key) >= radio.issue) return
-    data.putInt(key + '_seen', radio.issue)
     let row = radio.theme[2][radio.rush]
-    player.tell('§6[野外电台] §f' + radio.theme[0] + ' · 加急收' + row[1] + ' × ' + row[2] + '，付 ' + ctcRadioPrice(radio, radio.rush) + ' 币。/ctcfield 查看三选一，/ctcfield mute 静音')
+    player.tell(ctcRadioMessage(radio.theme[0] + ' · 加急收' + row[1] + ' × ' + row[2] + '，付 ' + ctcRadioPrice(radio, radio.rush) + ' 币。')
+        .append(ctcRadioView()).append(Text.literal(' ')).append(ctcRadioSound(false)))
+    data.putInt(key + '_seen', radio.issue)
 }
 
 PlayerEvents.loggedIn(event => ctcRadioAlert(event.player))
@@ -150,35 +171,61 @@ ServerEvents.tick(event => {
     for (let player of server.players) ctcRadioAlert(player)
 })
 
-function ctcRadioCommand(player, action, number) {
+function ctcRadioShow(player, radio, delivered, muted) {
+    player.tell(Text.empty().append(Text.literal('[野外电台 · 第' + radio.issue + '期] ').gold())
+        .append(Text.literal(radio.theme[0])).append(Text.literal('（约余 ' + radio.minutes + ' 分钟）').gray()))
+    player.tell(Text.literal(radio.theme[1]))
+    radio.theme[2].forEach((row, i) => {
+        let price = ctcRadioPrice(radio, i) + ' 币'
+        let cargo = row[1] + ' × ' + row[2]
+        let line = Text.empty()
+        if (!delivered) {
+            let hint = '从主手交出' + cargo + '，获得 ' + price + '。本期只能交一单。\n' + row[0]
+            line.append(ctcRadioButton('提交', '/ctcfield send ' + radio.issue + ' ' + (i + 1), hint))
+                .append(Text.literal(' '))
+        }
+        line.append(Text.literal(cargo).hover(Text.literal(row[0])))
+            .append(Text.literal('  ' + price).yellow())
+        if (i === radio.rush) line.append(Text.literal(' [加急]').gold())
+        player.tell(line)
+    })
+    let note = delivered ? '本期已交货。' : '三选一。生存模式下主手拿足普通货物，点对应行提交。'
+    player.tell(Text.empty().append(Text.literal(note + ' ').gray()).append(ctcRadioSound(muted)))
+}
+
+function ctcRadioCommand(player, action, number, choice) {
     let server = player.getServer()
     let data = server.persistentData
     let key = 'ctc_radio_' + player.getStringUuid()
-    let reject = message => { player.tell('§6[野外电台] §f' + message); return 0 }
+    let reject = message => {
+        player.tell(ctcRadioMessage(message + ' ').append(ctcRadioView()))
+        return 0
+    }
     if (action === 'mute' || action === 'unmute') {
-        data.putBoolean(key + '_mute', action === 'mute')
-        player.tell(action === 'mute' ? '已静音。用 /ctcfield unmute 恢复提醒。' : '已恢复提醒。用 /ctcfield 查看本期。')
+        let muted = action === 'mute'
+        data.putBoolean(key + '_mute', muted)
+        player.tell(ctcRadioMessage(muted ? '已静音。' : '已恢复提醒。')
+            .append(ctcRadioView()).append(Text.literal(' ')).append(ctcRadioSound(muted)))
         return 1
     }
     let radio = ctcRadioIssue(server)
     let rows = radio.theme[2]
     let last = data.getInt(key)
     if (action === 'show') {
+        ctcRadioShow(player, radio, last >= radio.issue, data.getBoolean(key + '_mute'))
         data.putInt(key + '_seen', radio.issue)
-        player.tell('§6[野外电台 · 第' + radio.issue + '期] §f' + radio.theme[0] + '（约余 ' + radio.minutes + ' 分钟）')
-        player.tell(radio.theme[1])
-        rows.forEach((row, i) => player.tell((i === radio.rush ? '§6[加急] ' : '') + '§e' + ctcRadioPrice(radio, i) + ' 币 §f' + row[1] + ' × ' + row[2] + ' §7' + row[0]))
-        player.tell(last >= radio.issue ? '本期已交货。' : '生存模式三选一。主手拿足普通货物，输入 /ctcfield send ' + radio.issue)
         return 1
     }
-    if (number !== radio.issue) return reject('期号已变，未扣货。用 /ctcfield 查看本期。')
+    if (number !== radio.issue) return reject('委托已过期，未扣货。')
     if (last >= radio.issue) return reject('本期已交货，下期再来。')
     if (player.isFake() || !player.isAlive() || String(player.gameMode.getGameModeForPlayer().getName()) !== 'survival')
         return reject('请在生存模式下交货。')
     let stack = player.getMainHandItem()
-    let slot = rows.findIndex(row => String(stack.id) === row[0])
-    if (slot < 0) return reject('主手货物不在本期清单上。用 /ctcfield 核对物品 ID。')
+    // 旧命令省略行号时按主手匹配。聊天按钮必须严格对应所点的那一行。
+    let slot = choice === undefined ? rows.findIndex(row => String(stack.id) === row[0]) : choice - 1
+    if (slot < 0 || slot >= rows.length) return reject('请核对本期委托和主手货物。')
     let row = rows[slot]
+    if (String(stack.id) !== row[0]) return reject('这单需要' + row[1] + ' × ' + row[2] + '。主手货物不符，未扣货。')
     if (stack.getCount() < row[2] || !stack.equalsIgnoringCount(Item.of(row[0])))
         return reject('请在主手放入至少 ' + row[2] + ' 个普通的' + row[1] + '，请勿改名或添加组件。')
 
@@ -204,18 +251,23 @@ function ctcRadioCommand(player, action, number) {
     }
     if (!paid) return reject('入账失败，未扣货，可重试。')
     stack.shrink(row[2])
-    player.tell('§6[野外电台] §f已收到' + row[1] + ' × ' + row[2] + '。个人账户到账 ' + amount + ' 币。')
+    player.tell(ctcRadioMessage('已收到' + row[1] + ' × ' + row[2] + '。个人账户到账 ' + amount + ' 币。'))
     return 1
 }
 
 ServerEvents.commandRegistry(event => {
     let commands = event.commands
     let integer = event.arguments.INTEGER
-    let run = (ctx, action, number) => ctcRadioCommand(ctx.getSource().getPlayerOrException(), action, number)
+    let run = (ctx, action, choice) => {
+        let issue = action === 'send' ? Number(integer.getResult(ctx, 'issue')) : 0
+        return ctcRadioCommand(ctx.getSource().getPlayerOrException(), action, issue, choice)
+    }
     event.register(commands.literal('ctcfield')
         .executes(ctx => run(ctx, 'show'))
         .then(commands.literal('mute').executes(ctx => run(ctx, 'mute')))
         .then(commands.literal('unmute').executes(ctx => run(ctx, 'unmute')))
         .then(commands.literal('send').then(commands.argument('issue', integer.create(event))
-            .executes(ctx => run(ctx, 'send', Number(integer.getResult(ctx, 'issue')))))))
+            .executes(ctx => run(ctx, 'send'))
+            .then(commands.argument('choice', integer.create(event))
+                .executes(ctx => run(ctx, 'send', Number(integer.getResult(ctx, 'choice'))))))))
 })

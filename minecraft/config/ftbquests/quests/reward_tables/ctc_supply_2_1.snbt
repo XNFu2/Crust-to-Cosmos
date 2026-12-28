@@ -1,7 +1,7 @@
 {
 	id: "47C102FFFF0001F0"
 	order_index: 3
-	icon: { id: "factory_blocks:vent" }
+	icon: { id: "cyclic:dice", count: 1, components: {"minecraft:custom_name": "{\"text\": \"发射场日常补给（随机一份）\", \"italic\": false}", "minecraft:lore": ["{\"text\": \"骰子仅作标记，领奖时从四种补给中随机抽取一份。\", \"color\": \"gray\", \"italic\": false}"], "minecraft:hide_additional_tooltip": {}} }
 	use_title: true
 	loot_size: 1
 	rewards: [

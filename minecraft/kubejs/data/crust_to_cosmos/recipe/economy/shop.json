@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "minecraft:chest" },
+    { "tag": "minecraft:signs" },
+    { "item": "minecraft:paper" },
+    { "tag": "c:plates/iron" }
+  ],
+  "result": { "id": "ftbeconomy:shop", "count": 1 }
+}

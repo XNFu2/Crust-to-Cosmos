@@ -6,7 +6,7 @@ import re
 import tomllib
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGE = ROOT / "outputs/early-v4"
@@ -22,15 +22,13 @@ SETTINGS = {
     "logo_width": "300", "logo_height": "84",
     "logo_position_offset_x": "0", "logo_position_offset_y": "-22",
     "hide_bar": "false",
-    "bar_width": "244", "bar_height": "8",
-    "bar_position_offset_x": "0", "bar_position_offset_y": "-43",
+    "bar_width": "-1", "bar_height": "-1",
+    "bar_position_offset_x": "0", "bar_position_offset_y": "0",
     "bar_background_texture_path": "", "bar_progress_texture_path": "",
-    "bar_frame_color": "#72E7EF", "bar_fill_color": "#FFB55D",
-    "bar_show_text": "true", "bar_text": "{progress}%",
-    "bar_text_color": "#DCF9FF", "bar_text_scale": "1.0",
-    "hide_logger": "false", "logger_text_color": "#BBD8E6",
-    "logger_text_scale": "0.5",
-    "logger_position_offset_x": "0", "logger_position_offset_y": "0",
+    "bar_frame_color": "#FFFFFF", "bar_fill_color": "#FFFFFF",
+    "bar_show_text": "false",
+    # Six startup lines can cover the native bar in a short window.
+    "hide_logger": "true",
 }
 
 
@@ -46,17 +44,27 @@ def themed(source):
     return source.rstrip() + "\n"
 
 
+def native_bar_bounds(width, height):
+    """Offline only. Drippy 3.2.1 computeBar and buildProgressBarWidget agree."""
+    half = int(min(width * 0.75, height) * 0.5)
+    y = int(height * 0.8325)
+    return width // 2 - half, y - 5, width // 2 + half, y + 5
+
+
+def preview_native_bar(draw, width, height, scale, progress):
+    """Illustrate native placement on a preview PNG only."""
+    x, y, r, b = native_bar_bounds(width, height)
+    draw.rectangle((x*scale, y*scale, r*scale-1, b*scale-1), outline="white", width=scale)
+    end = x + 2 + round((r - x - 4) * progress)
+    draw.rectangle(((x+2)*scale, (y+2)*scale, end*scale-1, (b-2)*scale-1), fill="white")
+
+
 def validate_layout():
-    # Drippy 3.2.1 EarlyLoadingLayout, EarlyLoadingRenderer and EarlyWindowCanvas.
-    # A 1x GUI yields the tallest logger (six lines, each 9 + 1 units high).
-    for width, height in ((320, 240), (427, 240), (534, 300), (800, 450), (960, 540)):
+    for width, height in ((320, 240), (427, 240), (534, 300), (800, 450), (960, 540), (997, 751)):
         logo_bottom = height // 2 + int(SETTINGS["logo_position_offset_y"]) + int(SETTINGS["logo_height"]) // 2
-        bar_center = int(height * 0.8325) + int(SETTINGS["bar_position_offset_y"])
-        bar_top = bar_center - int(SETTINGS["bar_height"]) // 2
-        text_bottom = bar_top + int(SETTINGS["bar_height"]) + 2 + 9
-        log_top = height - 4 - 6 * 10
-        if (max(int(SETTINGS["logo_width"]), int(SETTINGS["bar_width"])) > width
-                or logo_bottom >= bar_top or text_bottom >= log_top):
+        x, top, right, bottom = native_bar_bounds(width, height)
+        if (int(SETTINGS["logo_width"]) > width or not (0 <= x < right <= width)
+                or not (logo_bottom < top < bottom <= height)):
             raise ValueError(f"Overlapping early loading elements at {width}x{height}")
 
 
@@ -79,15 +87,7 @@ def preview(directory):
         logo = title.convert("RGBA").resize((2 * int(SETTINGS["logo_width"]), 2 * int(SETTINGS["logo_height"])))
         position = (800 - logo.width // 2, 450 + 2 * int(SETTINGS["logo_position_offset_y"]) - logo.height // 2)
         view.paste(logo, position, logo)
-    draw = ImageDraw.Draw(view)
-    w, h = int(SETTINGS["bar_width"]), int(SETTINGS["bar_height"])
-    x, y = 800 - w, 2 * (int(0.8325 * 450) + int(SETTINGS["bar_position_offset_y"])) - h
-    draw.rectangle((x, y, x + 2 * w - 1, y + 2 * h - 1), outline=SETTINGS["bar_frame_color"], width=2)
-    draw.rectangle((x + 4, y + 4, x + 3 + 2 * round((w - 4) * 0.58), y + 2 * h - 5), fill=SETTINGS["bar_fill_color"])
-    draw.text((800, y + 2 * h + 4), "58%", font=ImageFont.load_default(size=20),
-              anchor="mt", fill=SETTINGS["bar_text_color"])
-    draw.text((8, 892), "Startup messages / static preview", anchor="lb",
-              font=ImageFont.load_default(size=11), fill=SETTINGS["logger_text_color"])
+    preview_native_bar(ImageDraw.Draw(view), 800, 450, 2, 0.58)
     view.save(STAGE / "early-preview.png")
 
 

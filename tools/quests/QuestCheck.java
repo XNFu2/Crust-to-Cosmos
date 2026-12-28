@@ -1,5 +1,6 @@
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.google.gson.JsonPrimitive;
 import dev.ftb.mods.ftblibrary.snbt.SNBT;
 import net.minecraft.nbt.*;
 import java.io.IOException;
@@ -20,6 +21,8 @@ class QuestCheck {
     static final Map<String, String> GROUP_NAMES = Map.of(GROUND, "&#69DEFFⅠ  地面时代", LAUNCH, "&#FFD074Ⅱ  发射时代",
         SPACE, "&#C7A3FFⅢ  深空时代", GUIDES, "&#7DE7BC+  实用指南");
     static final Set<String> GUIDE_PAGES = Set.of("ctc_04_market", "ctc_04_tools", "ctc_02_energy_map");
+    static final Set<String> MARKET_READING = Set.of("47C104B58C77CE00", "47C104A45BD04700");
+    static final String SHOP_BLOCK = "47C101440DCD7000", IRON_PLATE = "47C1010000100600";
     static final String GROUND_EXIT = "47C1010000011400", FINAL_EXIT = "47C103FFFFFFFE00";
     // depart_luna is an internal prerequisite, not a quest objective.
     static final Set<String> LAUNCH_OBJECTIVES = Set.of("crust_to_cosmos:launch/return_sample", "crust_to_cosmos:launch/relaunch");
@@ -155,8 +158,26 @@ class QuestCheck {
             && table.contains("loot_size", Tag.TAG_INT) && table.getInt("loot_size") == 1
             && table.contains("use_title", Tag.TAG_BYTE) && table.getBoolean("use_title"),
             "Expected one visible draw with no empty weight in " + key);
-        title("reward_table." + key);
-        item(table.getCompound("icon"));
+        String name = title("reward_table." + key);
+        var icon = table.getCompound("icon");
+        item(icon);
+        var components = icon.getCompound("components");
+        var lore = components.getList("minecraft:lore", Tag.TAG_STRING);
+        // SINGLE_ITEM_CODEC can omit the default count when FTB Quests saves an icon.
+        require(!icon.contains("count") || (icon.contains("count", Tag.TAG_INT) && icon.getInt("count") == 1),
+            "Expected omitted count or integer 1 for the supply icon in " + key);
+        require(icon.getString("id").equals("cyclic:dice")
+            && components.getAllKeys().equals(Set.of("minecraft:custom_name", "minecraft:lore", "minecraft:hide_additional_tooltip"))
+            && components.contains("minecraft:hide_additional_tooltip", Tag.TAG_COMPOUND)
+            && lore.size() == 1, "Expected a named draw marker for JEI in " + key);
+        var marker = JsonParser.parseString(components.getString("minecraft:custom_name")).getAsJsonObject();
+        var description = JsonParser.parseString(lore.getString(0)).getAsJsonObject();
+        var plain = new JsonPrimitive(false);
+        require(plain.equals(marker.get("italic")) && plain.equals(description.get("italic"))
+            && new JsonPrimitive("gray").equals(description.get("color")), "Unexpected supply icon style in " + key);
+        var hint = description.get("text").getAsString();
+        require(name.endsWith("补给（随机一份）") && name.equals(marker.get("text").getAsString())
+            && hint.contains("骰子仅作标记") && hint.contains("随机抽取一份"), "Misleading supply icon in " + key);
         var entries = table.getList("rewards", Tag.TAG_COMPOUND);
         require(entries.size() == 4, "Expected four supplies in " + key);
         int total = 0;
@@ -187,11 +208,18 @@ class QuestCheck {
         tables.add(key);
     }
     static void questRewards(CompoundTag q, String n, String group, ListTag tasks, boolean market) {
-        if (group.isEmpty() || market) {
+        if (group.isEmpty() || market && MARKET_READING.contains(n)) {
             require(!q.contains("rewards"), "Reading guides must not issue rewards " + n);
             if (market) require(graph.get(n).isEmpty() && tasks.size() == 1
                 && tasks.getCompound(0).getString("type").equals("checkmark"), "Invalid shop guide " + n);
             return;
+        }
+        if (market) {
+            var task = tasks.getCompound(0);
+            require(n.equals(SHOP_BLOCK) && graph.get(n).equals(List.of(IRON_PLATE)) && tasks.size() == 1
+                && task.getString("type").equals("item") && task.getCompound("item").getString("id").equals("ftbeconomy:shop")
+                && !task.getBoolean("optional_task") && !task.getBoolean("consume_items")
+                && (!task.contains("count") || task.getLong("count") == 1), "Invalid shop objective " + n);
         }
         var list = q.getList("rewards", Tag.TAG_COMPOUND);
         require(list.size() == 2 && !q.getBoolean("can_repeat"), "Expected two non-repeatable rewards for " + n);
@@ -388,6 +416,8 @@ class QuestCheck {
             position(q, positions);
             local.add(q.getString("id"));
         }
+        if (filename.equals("ctc_04_market"))
+            require(local.containsAll(MARKET_READING) && local.contains(SHOP_BLOCK), "Missing shop quest or reading guide");
         var focus = ch.getString("autofocus_id");
         require(!local.isEmpty() && (focus.isEmpty() || local.contains(focus)), "Unknown focus " + focus);
         var external = new TreeSet<String>();
@@ -671,7 +701,7 @@ class QuestCheck {
             orders.put(key, new TreeSet<>());
             require(title("chapter_group." + key).equals(GROUP_NAMES.get(key)), "Unexpected group " + key);
         }
-        require(groups.equals(List.of(GROUND, LAUNCH, SPACE, GUIDES)), "Unexpected group order " + groups);
+        require(groups.equals(List.of(GUIDES, GROUND, LAUNCH, SPACE)), "Unexpected group order " + groups);
         try (var pages = Files.newDirectoryStream(dir.resolve("chapters"), "*.snbt")) {
             for (Path file : pages) chapter(game, file);
         }

@@ -147,8 +147,7 @@ def read_pages():
             if page["stage"] == atlas.GUIDES:
                 if not q["optional"]:
                     raise ValueError("Mandatory quest in practical guides: "+q["id"])
-                if key != "market":
-                    q.setdefault("reward_stage", q["_stage"])
+                q.setdefault("reward_stage", q["_stage"])
             if not q.get("title") and (len(q["items"])>1 or isinstance(q["items"][0],dict) and "blueprint" not in q["items"][0]):
                 raise ValueError("Missing title "+q["id"])
         icon = nodes[page["icon_key"]]
@@ -262,7 +261,7 @@ def render():
             rows.extend(observe_models.task_rows(q, uid, text))
             rows.extend(["\t\t\t]", "\t\t}"])
         output[BOOK / "chapters" / (filename + ".snbt")] = "\n".join(rows + ["\t]", "}", ""])
-    entries = [f'\t\t{{ id: "{p}0000000000" }}' for p in GROUPS]
+    entries = [f'\t\t{{ id: "47C10{group}0000000000" }}' for group in atlas.GROUP_ORDER]
     output[BOOK / "chapter_groups.snbt"] = "\n".join(["{", "\tchapter_groups: [", *entries, "\t]", "}", ""])
     output.update(rewards.reward_files(BOOK, text))
     output[BOOK / "lang/zh_cn.snbt"] = "\n".join(["{", *(f"\t{k}: {encode(v)}" for k,v in text.items()), "}", ""])

@@ -8,5 +8,5 @@ if errorlevel 1 (
     exit /b 1
 )
 echo.
-echo [OK] CurseForge modpack exported to pack\dist\
+echo [OK] Command completed. See the export or preview details above.
 pause

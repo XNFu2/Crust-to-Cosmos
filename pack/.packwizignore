@@ -6,6 +6,7 @@
 
 # Sync / export / TUI scripts & build outputs
 sync-manifest.json
+server/
 sync-and-export.ps1
 set-stage-profile.ps1
 pack-tui.ps1

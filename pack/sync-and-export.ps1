@@ -1,9 +1,11 @@
+#Requires -Version 5.1
 [CmdletBinding()]
 param(
     [switch]$Export,
     [switch]$ExportModrinth,
     [switch]$DryRun,
-    [string]$Version = "",
+    [ValidateNotNullOrEmpty()]
+    [string]$Version,
     [ValidateSet("client", "server", "both")]
     [string]$Side = "client"
 )
@@ -12,6 +14,12 @@ $ErrorActionPreference = "Stop"
 $packRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $manifestPath = Join-Path $packRoot "sync-manifest.json"
 $packTomlPath = Join-Path $packRoot "pack.toml"
+$versionScript = Join-Path (Split-Path -Parent $packRoot) "tools\pack_version.py"
+
+function Invoke-PackVersion([string[]]$VersionArgs) {
+    & python -B -X utf8 $versionScript @VersionArgs
+    if ($LASTEXITCODE -ne 0) { throw "pack_version.py failed with exit code $LASTEXITCODE" }
+}
 
 if (-not (Test-Path -LiteralPath $manifestPath)) {
     throw "Manifest not found: $manifestPath"
@@ -221,19 +229,34 @@ Write-Host "Source : $mcDir"
 Write-Host "Target : $packRoot"
 if ($DryRun) { Write-Host "[DRY RUN] No files will be modified." -ForegroundColor Yellow }
 
-# 1. Optional version update in pack.toml
-if (-not [string]::IsNullOrWhiteSpace($Version)) {
-    Write-Host "Updating pack.toml version -> $Version" -ForegroundColor Green
+# 1. Validate before touching the mirror. Only an explicit version may change the source.
+$changeVersion = $PSBoundParameters.ContainsKey("Version")
+$versionArgs = @()
+if ($changeVersion) {
+    $versionArgs += @("--set", $Version)
     if (-not $DryRun) {
-        $tomlText = Get-Content -LiteralPath $packTomlPath -Raw -Encoding UTF8
-        $tomlText = [regex]::Replace($tomlText, '(?m)^version\s*=\s*"[^"]*"', "version = `"$Version`"")
-        $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-        [System.IO.File]::WriteAllText($packTomlPath, $tomlText, $utf8NoBom)
+        $packwizExe = Find-PackwizExe
+        $versionArgs += "--write"
     }
 }
-
+Invoke-PackVersion $versionArgs
 $packTomlRaw = Get-Content -LiteralPath $packTomlPath -Raw -Encoding UTF8
-$packVersion = if ($packTomlRaw -match '(?m)^version\s*=\s*"([^"]+)"') { $matches[1] } else { "0.1.0" }
+if ($packTomlRaw -notmatch '(?m)^[ \t]*version[ \t]*=[ \t]*(["''])([^"''\r\n]+)\1[ \t]*(?:#.*)?\r?$') {
+    throw "Missing version in $packTomlPath"
+}
+$packVersion = $Matches[2]
+if ($DryRun -and $changeVersion) { $packVersion = $Version }
+$exportOutDir = Join-Path $packRoot $manifest.exportDir
+$baseName = "{0}-{1}" -f $manifest.exportFilePrefix, $packVersion
+if ([IO.Path]::GetFileName($baseName) -cne $baseName) { throw "Invalid export name: $baseName" }
+$archives = @()
+if ($Export) { $archives += "$baseName.zip" }
+if ($ExportModrinth) { $archives += "$baseName.mrpack" }
+if ($DryRun) {
+    foreach ($name in $archives) { Write-Host "[DRY RUN] Export -> $(Join-Path $exportOutDir $name)" }
+} elseif (-not $changeVersion) {
+    $packwizExe = Find-PackwizExe
+}
 
 # 2. Sync mods (Prism .index/*.pw.toml + unindexed local jars)
 $srcModsDir = Join-Path $mcDir "mods"
@@ -375,7 +398,8 @@ foreach ($pat in $configInclude) {
 }
 
 $cfgStat = Sync-FileSet $srcConfigDir $dstConfigDir $wantedConfigs
-Write-Host ("[config] {0} matched (out of {1} total), {2} copied, {3} unchanged, {4} stale removed" -f `
+$copyLabel = if ($DryRun) { "to copy" } else { "copied" }
+Write-Host ("[config] {0} matched (out of {1} total), {2} $copyLabel, {3} unchanged, {4} stale removed" -f `
     $cfgStat.Total, $allConfigFiles.Count, $cfgStat.Copied, $cfgStat.Unchanged, $cfgStat.Deleted)
 
 if ($DryRun) {
@@ -401,7 +425,7 @@ foreach ($dirSpec in $manifest.syncDirectories) {
         }
     }
     $stat = Sync-FileSet $srcDir $dstDir $wanted
-    Write-Host ("[{0}] {1} files ({2} copied, {3} unchanged, {4} stale removed)" -f `
+    Write-Host ("[{0}] {1} files ({2} $copyLabel, {3} unchanged, {4} stale removed)" -f `
         $dirName, $stat.Total, $stat.Copied, $stat.Unchanged, $stat.Deleted)
 }
 
@@ -411,14 +435,13 @@ if ($DryRun) {
 }
 
 # 5. Run packwiz refresh (and optional exports)
-$packwizExe = Find-PackwizExe
 Push-Location $packRoot
 try {
     # A fresh checkout has no generated index. Packwiz reads it before refreshing.
     $indexPath = Join-Path $packRoot 'index.toml'
     if (-not (Test-Path -LiteralPath $indexPath)) {
         $packText = Get-Content -LiteralPath $packTomlPath -Raw -Encoding UTF8
-        if ($packText -match '(?m)^file\s*=\s*"index\.toml"\s*$' -and $packText -match '(?m)^hash\s*=\s*""\s*$') {
+        if ($packText -match '(?m)^file\s*=\s*(["''])index\.toml\1\s*$' -and $packText -match '(?m)^hash\s*=\s*(["''])\1\s*$') {
             New-Item -Path $indexPath -ItemType File -Value 'hash-format = "sha256"' | Out-Null
         }
     }
@@ -426,33 +449,44 @@ try {
     & $packwizExe refresh
     if ($LASTEXITCODE -ne 0) { throw "packwiz refresh failed with exit code $LASTEXITCODE" }
 
-    $exportOutDir = Join-Path $packRoot $manifest.exportDir
-    if ($Export -or $ExportModrinth) {
-        if (-not (Test-Path -LiteralPath $exportOutDir)) {
-            New-Item -ItemType Directory -Path $exportOutDir -Force | Out-Null
+    if ($archives.Count -gt 0) {
+        # Keep both old archives until every requested format passes validation.
+        $stage = Join-Path $exportOutDir (".export-" + [guid]::NewGuid().ToString("N"))
+        [void][IO.Directory]::CreateDirectory($stage)
+        try {
+            $verifyArgs = @()
+            foreach ($name in $archives) {
+                $path = Join-Path $stage $name
+                if ($name.EndsWith(".zip")) {
+                    Write-Host "Exporting CurseForge ($Side) -> $name" -ForegroundColor Cyan
+                    & $packwizExe curseforge export --side $Side -o $path
+                } else {
+                    Write-Host "Exporting Modrinth -> $name" -ForegroundColor Cyan
+                    & $packwizExe modrinth export -o $path
+                }
+                if ($LASTEXITCODE -ne 0) { throw "packwiz export failed for $name (exit code $LASTEXITCODE)" }
+                $verifyArgs += @("--verify", $path)
+            }
+            Invoke-PackVersion $verifyArgs
+            foreach ($name in $archives) {
+                $path = Join-Path $stage $name
+                $dest = Join-Path $exportOutDir $name
+                if ([IO.File]::Exists($dest)) {
+                    [IO.File]::Replace($path, $dest, [System.Management.Automation.Language.NullString]::Value)
+                } else {
+                    [IO.File]::Move($path, $dest)
+                }
+                $size = [math]::Round((Get-Item -LiteralPath $dest).Length / 1MB, 2)
+                Write-Host "Verified export: $dest ($size MB)" -ForegroundColor Green
+            }
+        } finally {
+            # Only remove outputs from this operation. Never recurse over the export directory.
+            foreach ($name in $archives) {
+                $path = Join-Path $stage $name
+                if ([IO.File]::Exists($path)) { Remove-Item -LiteralPath $path -Force }
+            }
+            if (-not (Get-ChildItem -LiteralPath $stage -Force)) { [IO.Directory]::Delete($stage) }
         }
-    }
-
-    if ($Export) {
-        $zipName = "{0}-{1}.zip" -f $manifest.exportFilePrefix, $packVersion
-        $zipPath = Join-Path $exportOutDir $zipName
-        if (Test-Path -LiteralPath $zipPath) { Remove-Item -LiteralPath $zipPath -Force }
-        Write-Host "Exporting CurseForge pack ($Side) -> $zipPath" -ForegroundColor Cyan
-        & $packwizExe curseforge export --side $Side -o $zipPath
-        if ($LASTEXITCODE -ne 0) { throw "packwiz curseforge export failed with exit code $LASTEXITCODE" }
-        $zipSizeMB = [math]::Round((Get-Item -LiteralPath $zipPath).Length / 1MB, 2)
-        Write-Host "CurseForge export succeeded: $zipPath ($zipSizeMB MB)" -ForegroundColor Green
-    }
-
-    if ($ExportModrinth) {
-        $mrName = "{0}-{1}.mrpack" -f $manifest.exportFilePrefix, $packVersion
-        $mrPath = Join-Path $exportOutDir $mrName
-        if (Test-Path -LiteralPath $mrPath) { Remove-Item -LiteralPath $mrPath -Force }
-        Write-Host "Exporting Modrinth pack -> $mrPath" -ForegroundColor Cyan
-        & $packwizExe modrinth export -o $mrPath
-        if ($LASTEXITCODE -ne 0) { throw "packwiz modrinth export failed with exit code $LASTEXITCODE" }
-        $mrSizeMB = [math]::Round((Get-Item -LiteralPath $mrPath).Length / 1MB, 2)
-        Write-Host "Modrinth export succeeded: $mrPath ($mrSizeMB MB)" -ForegroundColor Green
     }
 }
 finally {

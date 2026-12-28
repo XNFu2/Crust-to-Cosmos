@@ -1,26 +1,28 @@
-# 从物品栏打开商城
+# 随身携带商店
 
-打开物品栏，在 FTB 侧栏找红白条纹雨棚的 ![商城图标](../minecraft/kubejs/assets/ctc_shop/textures/icons/shop.png) **商城**。侧栏默认在左上角。新装时商城排在任务书之后，已有布局以玩家的侧栏设置为准。金币图标打开的是「FTB 经济设置」。
+任务书章节列表顶部的 **实用指南 → 商店与野外电台** 收录了商店用法和「随身携带商店」任务。物品栏左上角的自定义「商城」按钮已撤下，FTB 经济的设置按钮仍保留。
 
-| 操作 | 用途 | 聊天栏命令 |
+## 合成与交验
+
+把 **箱子、普通告示牌、纸、铁板各 1 份** 放进合成栏，任意排列即可做出 1 个[商店](../minecraft/kubejs/data/crust_to_cosmos/recipe/economy/shop.json)。用工程师锤和 2 个铁锭可以敲出 1 块铁板。告示牌可选不同木材，悬挂式告示牌不适用。
+
+完成「铁板」后，把商店放进背包即可满足「随身携带商店」的物品目标。任务保留商店，奖励 2 币和一次地面日常抽奖。这个选修任务不影响主线，也不限制命令的使用。
+
+## 买卖与查询
+
+主手拿着商店，副手尽量留空，瞄准空气。打开商店不会消耗物品。也可以直接在聊天栏输入命令。
+
+| 用途 | 手持操作 | 命令 |
 | --- | --- | --- |
-| 左键点击商城 | 打开工厂补给 | `/shop` |
-| 按住 Shift 再左键点击商城 | 打开物资收购 | `/shop sell` |
-| 悬停查看命令 | 打开 ME 无限元件商店 | `/shop cells` |
-| 按住 Shift 悬停查看命令 | 查询余额 | `/ftbeconomy balance` |
+| 工厂补给 | 对空气右击 | `/shop` |
+| 物资收购 | 按住 Shift 潜行，对空气右击 | `/shop sell` 或 `/shop decor` |
+| ME 无限元件 | 用命令打开 | `/shop cells` |
+| 查询个人余额 | 用命令查询 | `/ftbeconomy balance` |
 
-前两项只打开商店。后两项需要在聊天栏输入命令。商品和交易方式见[商店说明](ECONOMY_STORE.md)。
-
-## 调整位置或找回按钮
-
-- 右键点击任意侧栏按钮进入编辑模式，把商城拖到想要的格子，再次右键退出。
-- 如果曾隐藏商城，进入编辑模式，点「+」，把「商城」拖回侧栏。
-- 要移动整组按钮，打开 FTB Library 客户端设置，调整侧栏位置。若整个侧栏都看不到，可用 `/ftblibrary clientconfig` 检查是否已启用侧栏。
+**对方块右击会尝试放置商店。** 放置时留出两格高度。放下后，玩家可以在这家个人商店交易。工厂补给和物资收购随队伍任务进度逐项开放，详见[报价与结账](ECONOMY_STORE.md)。
 
 ## 维护与静态检查
 
-FTB Library `2101.1.41` 从客户端资源读取[按钮定义](../minecraft/kubejs/assets/ctc_shop/sidebar_buttons/shop.json)。保留按钮 ID `ctc_shop:shop`，让 FTB 继续使用玩家保存的位置和启用状态。初始排序值为任务书 575、商城 580、区块地图 600。FTB 会按可见按钮整理网格，实际行列随个人布局和权限变化。
+[商店脚本](../minecraft/kubejs/server_scripts/economy_store.js)在服务端处理 `ftbeconomy:shop` 的主手使用事件，瞄准方块或实体时跳过。两种手持操作和对应命令共用报价检查与开店逻辑。手持使用后有 6 刻冷却。FTB Economy 21.1.1 原生方块在放置时绑定玩家，脚本保留该行为。
 
-图标与中英文文本在 [ctc_shop](../minecraft/kubejs/assets/ctc_shop/) 下，由 Packwiz 现有的 `kubejs/` 同步规则分发。无需分发或覆盖 `ftblibrary-client.snbt`。更新时需让客户端加载新资源，服务端也需载入对应的[商店命令](../minecraft/kubejs/server_scripts/economy_store.js)。
-
-在整合包根目录运行 `python -B tools/shop_entry.py`。脚本需要 Pillow 和本地 FTB Quests、FTB Chunks JAR，检查默认排序、点击命令、语言键和图标像素。加 `--write` 仅重新生成商城图标。退出码 0 表示静态检查通过，不代表游戏内已完成点击或交易验证。
+运行 `node tools/economy_store_check.js` 可离线核对配方、手持操作、命令、解锁和报价。检查不启动游戏，无法验证实际点击、放置或结账。
