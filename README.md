@@ -44,6 +44,11 @@ python -B tools/prepare_sources.py
 
 配方核对需要本地模组、Node.js 以及原版客户端 JAR。请将环境变量 `CTC_MINECRAFT_CLIENT_JAR` 设为本机 Minecraft 1.21.1 客户端 JAR 的完整路径。位于 PrismLauncher 标准实例目录时会自动查找对应版本。生成任务时使用 `python -B tools/quests/campaign.py --write`，避免直接修改生成的章节。美术工具另需 Pillow 和 NumPy。Packwiz 的配置白名单在 `pack/sync-manifest.json`。本地调试可选用 [MC Dev Bridge](https://github.com/XNFu2/MC-Dev-Bridge)，玩家无需安装。
 
+## 贡献者
+
+- [XNFu](https://github.com/XNFu2)
+- [gao918929](https://github.com/gao918929)
+
 ## 许可
 
 本项目自有的代码、任务内容和美术作品采用 [MIT 许可证](LICENSE)。Minecraft、第三方模组、翻译和其他上游素材归各自权利人所有，遵循各自的许可。公开源码省略了本机使用的第三方汉化和由上游文件派生的战利品表。
