@@ -62,7 +62,7 @@ class ServerTest(unittest.TestCase):
     def install(self, version, files, **kwargs):
         with patch.object(update, "download_mod", side_effect=lambda n, *_: files["mods/" + n]) as mod:
             self.invoke(version, **kwargs)
-            return [call.args[0] for call in mod.call_args_list]
+            return sorted(call.args[0] for call in mod.call_args_list)
 
     def test_incremental_and_preserve_owner_files(self):
         self.invoke(self.v1, apply=False)
@@ -199,7 +199,12 @@ class ServerTest(unittest.TestCase):
     def test_retry_reuses_verified_file_after_network_failure(self):
         self.install(self.v1, self.old)
         previous = self.state.read_bytes()
-        with patch.object(update, "download_mod", side_effect=[b"AA", update.Error("offline")]):
+        def fetch(name, *_):
+            if name == "c.jar":
+                raise update.Error("offline")
+            return b"AA"
+
+        with patch.object(update, "download_mod", side_effect=fetch):
             with self.assertRaisesRegex(update.Error, "offline"):
                 self.invoke(self.v2)
         self.assertEqual(previous, self.state.read_bytes())
@@ -344,6 +349,50 @@ class ServerTest(unittest.TestCase):
             execute.assert_not_called()
             self.assertFalse((self.root / update.LOADER_PENDING).exists())
 
+    def test_java_system_proxy_default_and_protocol_precedence(self):
+        system = ["-Djava.net.useSystemProxies=true"]
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(update.java_proxy_options(), system)
+        with patch.dict(os.environ, {"https_proxy": "http://proxy.example/", "ALL_PROXY": "127.0.0.1:7879"},
+                        clear=True):
+            self.assertEqual(update.java_proxy_options(), system + [
+                "-Dhttp.proxyHost=127.0.0.1", "-Dhttp.proxyPort=7879",
+                "-Dhttps.proxyHost=proxy.example", "-Dhttps.proxyPort=80"])
+
+    def test_java_proxy_exclusions(self):
+        with patch.dict(os.environ, {"HTTPS_PROXY": "http://[::1]:8080",
+                                    "NO_PROXY": "localhost,.example.org,127.0.0.1,::1"}, clear=True):
+            options = update.java_proxy_options()
+            self.assertIn("-Dhttps.proxyHost=::1", options)
+            self.assertIn("-Dhttp.nonProxyHosts=localhost|*.localhost|example.org|*.example.org|"
+                          "127.0.0.1|*.127.0.0.1|[::1]", options)
+            os.environ["NO_PROXY"] = "*"
+            self.assertIn("-Dhttp.nonProxyHosts=*", update.java_proxy_options())
+            os.environ["NO_PROXY"] = "example.org:8000"
+            with self.assertRaisesRegex(update.Error, "NO_PROXY"):
+                update.java_proxy_options()
+
+    def test_java_proxy_never_echoes_invalid_values_or_credentials(self):
+        fake_auth = "user:private"
+        for url in (f"http://{fake_auth}@proxy.example:8080", "https://private", "socks5://private:9000",
+                    "http://private:99999", "http://[private", "http://private/?query"):
+            with self.subTest(url=url), patch.dict(os.environ, {"HTTPS_PROXY": url}, clear=True), \
+                    contextlib.redirect_stdout(io.StringIO()) as log:
+                self.assertEqual(update.java_proxy_options(), ["-Djava.net.useSystemProxies=true"])
+                self.assertIn("Warning", log.getvalue())
+                self.assertNotIn("private", log.getvalue())
+
+    def test_interrupted_java_releases_lock_and_preserves_resume_marker(self):
+        body = b"installer"
+        self.http.side_effect = [update.digest(body).encode(), body]
+        with patch.object(update, "java21", return_value="java"), \
+                patch.object(update.subprocess, "run", side_effect=KeyboardInterrupt), \
+                self.assertRaisesRegex(update.Error, "interrupted.*retry"):
+            self.install(self.v1, self.old, install_neoforge=True)
+        self.assertFalse((self.root / ".ctc/updating").exists())
+        self.assertEqual(update.loader_status(self.root, "21.1.268"), "retry")
+        self.assertFalse(self.state.exists())
+
     def test_own_failed_loader_retries_reusing_downloads(self):
         marker = self.root / update.LOADER_PENDING
         libraries = self.root / "libraries"
@@ -354,10 +403,14 @@ class ServerTest(unittest.TestCase):
         def installer(cmd, cwd, check):
             self.assertEqual(cwd, self.root)
             self.assertTrue(check)
-            self.assertEqual(cmd[:3], ["java", "-Djava.net.useSystemProxies=true", "-jar"])
-            self.assertEqual(cmd[4:], ["--installServer"])
-            self.assertEqual(Path(cmd[3]).read_bytes(), body)
-            self.assertNotIn(b"proxy.example", marker.read_bytes())
+            expected = ["java", "-Djava.net.useSystemProxies=true"]
+            if calls:
+                expected.extend(["-Dhttp.proxyHost=127.0.0.1", "-Dhttp.proxyPort=7879",
+                                 "-Dhttps.proxyHost=127.0.0.1", "-Dhttps.proxyPort=7879"])
+            self.assertEqual(cmd[:-2], expected + ["-jar"])
+            self.assertEqual(cmd[-1], "--installServer")
+            self.assertEqual(Path(cmd[-2]).read_bytes(), body)
+            self.assertNotIn(b"127.0.0.1", marker.read_bytes())
             self.assertNotIn(str(self.root).encode(), marker.read_bytes())
             calls.append(cmd)
             if len(calls) == 1:
@@ -370,7 +423,7 @@ class ServerTest(unittest.TestCase):
 
         with patch.object(update, "java21", return_value="java"), \
                 patch.object(update.subprocess, "run", installer), \
-                patch.dict(os.environ, {"HTTPS_PROXY": "https://proxy.example"}):
+                patch.dict(os.environ, {}, clear=True):
             with self.assertRaisesRegex(update.Error, "retry"):
                 self.install(self.v1, self.old, install_neoforge=True)
             self.assertTrue(marker.exists())
@@ -379,6 +432,7 @@ class ServerTest(unittest.TestCase):
             self.assertFalse((self.root / ".ctc/updating").exists())
             with self.assertRaisesRegex(update.Error, "installation is incomplete"):
                 self.invoke(self.v1)
+            os.environ.update(dict.fromkeys(("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY"), "http://127.0.0.1:7879"))
             self.assertEqual(self.install(self.v1, self.old, install_neoforge=True), [])
         self.assertEqual(len(calls), 2)
         self.assertFalse(marker.exists())
@@ -600,7 +654,9 @@ class InstanceTests(unittest.TestCase):
                 if name.startswith("mods/") and not item.get("companion"):
                     shutil.copyfile(instance / "minecraft" / name, imports / Path(name).name)
             cmd = [sys.executable, "-B", str(dst / "update.py"), "--source", str(source), "--apply"]
-            subprocess.run(cmd, capture_output=True, check=True)
+            result = subprocess.run(cmd, capture_output=True, check=True)
+            count = sum(name.startswith("mods/") for name in files)
+            self.assertIn(f"Mods ready [{count}/{count}]  Downloaded 0  Local {count}", result.stdout.decode("utf-8"))
             for name, item in files.items():
                 self.assertEqual(update.local_hash(dst / name), item["sha256"], name)
             # A second run must not fetch either the config archive or companion.

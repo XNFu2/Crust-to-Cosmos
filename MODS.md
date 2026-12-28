@@ -2,7 +2,7 @@
 
 Minecraft 1.21.1 · NeoForge 21.1.268
 
-## 玩家端第三方模组 · 376
+## 玩家端第三方模组 · 377
 
 ```text
 1.21.1-neoforge-GatewaysJS-2.0.jar
@@ -20,16 +20,16 @@ AE2MEGAThings-1.21.1-2.0.4.jar
 AE2NetworkAnalyzer-1.21-2.1.6-neoforge.jar
 ae2wtlib-19.6.1.jar
 AI-Improvements-1.21-0.5.3.jar
-alltheleaks-1.1.16-1.21.1-neoforge.jar
+alltheleaks-2.0.0-1.21.1-neoforge.jar
 almanac-neoforge-1.21.1-1.26.11.1.jar
-almostunified-neoforge-1.21.1-1.5.0.jar
+almostunified-neoforge-1.21.1-1.5.1.jar
 almostunified_ie-neoforge-1.21.1-1.0.1.jar
 Apotheosis-1.21.1-8.9.1.jar
 ApothicAttributes-1.21.1-2.11.0.jar
 ApothicEnchanting-1.21.1-1.6.4.jar
 ApothicSpawners-1.21.1-1.4.0.jar
 appleskin-neoforge-mc1.21-3.0.9.jar
-applied-experienced-1.21.1-1.4.0-build-15.jar
+applied-experienced-1.21.1-1.4.1-build-17.jar
 Applied-Mekanistics-1.6.3.jar
 applied_extended_crafting-1.2.0.jar
 applied_oritech-1.0.9-1.21.1.jar
@@ -52,7 +52,7 @@ BetterAdvancements-NeoForge-1.21.1-0.4.3.21.jar
 betterp2p-1.6.0.jar
 biggerbetterendcities-1.21.1-1.0.0.jar
 blueprint-1.21.1-8.2.5.jar
-bmaddon1.21.1-beta2.jar
+bmaddon-1.21.1-1.0.5.jar
 bookshelf-neoforge-1.21.1-21.1.81.jar
 BrandonsCore-1.21.1-3.2.1.309.jar
 bucketlib-neoforge-1.21-4.1.7.2.jar
@@ -62,7 +62,7 @@ carryon-neoforge-1.21.1-2.2.8.jar
 ceramicbucket-neoforge-1.21-6.1.1.0.jar
 charginggadgets-1.14.1.jar
 ChickenChunks-1.21.1-2.12.0.103.jar
-chisel-neoforge-2.0.1+mc1.21.1.jar
+chisel-neoforge-2.0.2-mc1.21.1.jar
 chloride-NEOFORGE-mc1.21.1-v2.0.3.jar
 chunksending-1.21-4.1.jar
 Chunky-NeoForge-1.4.23.jar
@@ -73,9 +73,9 @@ cobblegengalore-1.21.1-0.2.9.jar
 CodeChickenLib-1.21.1-4.6.1.537.jar
 collapsible_groups-neoforge-1.21.1-2.1.1.jar
 collective-1.21.1-9.8.jar
-commoncapabilities-1.21.1-neoforge-2.12.1.jar
+commoncapabilities-1.21.1-neoforge-2.12.1-474.jar
 ConfiguredDefaults-v21.1.3-1.21.1-NeoForge.jar
-connectedglass-1.1.14-neoforge-mc1.21.jar
+connectedglass-1.1.15-neoforge-mc1.21.jar
 connectivity-1.21.1-7.7.jar
 ConstructionSticks-1.21.1-1.5.1.jar
 Controlling-neoforge-1.21.1-19.0.7.jar
@@ -83,12 +83,12 @@ cookingforblockheads-neoforge-1.21.1-21.1.26.jar
 cosmeticarmorreworked-1.21.1-v1-neoforge.jar
 crafting_on_a_stick-1.21.0.6.jar
 craftingtweaks-neoforge-1.21.1-21.1.11.jar
-cryonicconfig-neoforge-1.0.0+mc1.21.11.jar
+cryonicconfig-neoforge-1.0.1-mc1.21.11.jar
 Cucumber-1.21.1-8.0.16.jar
 cupboard-1.21.1-4.4.jar
 curios-neoforge-9.6.1-1.21.1.jar
 cyclic-1.21.1-1.14.2.jar
-cyclopscore-1.21.1-neoforge-1.30.6.jar
+cyclopscore-1.21.1-neoforge-1.31.1.jar
 darkutils-neoforge-1.21.1-21.1.1.jar
 deeperdarker-neoforge-1.21.1-1.4.1.jar
 derenderpatcher-1.21.1-2.1.0-neoforge.jar
@@ -112,7 +112,7 @@ endersdelight-1.3.1.jar
 endertanks-neoforge-1.21.1-1.0.jar
 ends_delight-2.6.1+neoforge.1.21.1.jar
 energymeter-neoforge-1.21.1-0.6.0.jar
-entangled-1.4.0-neoforge-mc1.21.jar
+entangled-1.4.1-neoforge-mc1.21.jar
 entityculling-neoforge-1.12.3-mc1.21.1.jar
 envirocore-neoforge-1.21.1-3.2.2.jar
 enviroenergy-neoforge-1.21.1-3.1.4.jar
@@ -125,7 +125,7 @@ ExplorersCompass-1.21.1-3.4.0-neoforge.jar
 ExtendedAE-1.21-2.2.44-neoforge.jar
 ExtendedCrafting-1.21.1-7.0.9.jar
 ExtremeSoundMuffler-4.07_NeoForge-1.21.1.jar
-factory_blocks-neoforge-1.4.0+mc1.21.1.jar
+factory_blocks-neoforge-1.4.3-mc1.21.1.jar
 fancymenu_neoforge_3.11.2_MC_1.21.1.jar
 FarmersDelight-1.21.1-1.3.4.jar
 farmingforblockheads-neoforge-1.21.1-21.1.14.jar
@@ -153,7 +153,7 @@ ftb-ultimine-neoforge-2101.1.17.jar
 ftb-xmod-compat-neoforge-21.1.15.jar
 ftbxaerocompat-neoforge-1.4.0-1.21.1.jar
 functionalstorage-1.21.1-1.5.8.jar
-fusion-1.3.18.1-neoforge-mc1.21.1.jar
+fusion-1.3.20-neoforge-mc1.21.1.jar
 gag-neoforge-1.21.1-5.2.0.jar
 GatewaysToEternity-1.21.1-5.1.0.jar
 geckolib-neoforge-1.21.1-4.9.6.jar
@@ -166,25 +166,25 @@ guideme-21.1.22.jar
 Highlighter-1.21-neoforge-1.1.11.jar
 horsepowered-2.7.13.jar
 HostileNeuralNetworks-1.21.1-6.6.0.jar
-hpslib-1.21.1-neoforge-1.10.0.jar
+hpslib-1.21.1-neoforge-1.12.0.jar
 hyperbox-1.21-6.0.0.1.jar
 Iceberg-1.21.1-neoforge-1.3.3.jar
 ifeu-1.21.1-3.3.008.jar
 ifwootaddon-21.1.2.2.jar
-ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar
+ImmediatelyFast-NeoForge-1.6.16-1.21.1.jar
 Immersive-Energistics-1.1.0-beta.jar
 immersive_mechanical-2101.0.0-pre6-fix3.jar
-ImmersiveConvergence-1.21.1-2.0.0-b125-release.jar
+ImmersiveConvergence-1.21.1-2.0.0-b126-release.jar
 ImmersiveEngineering-1.21.1-12.4.2-194.jar
 ImmersiveGeology-0.9.1-b5526.jar
 ImmersivePetroleum-1.21.1-4.5.0-39.jar
 Incendium_1.21.x_v5.4.4.jar
 industrialforegoing-1.21-3.6.40.jar
 integrated_api-neoforge-1.21.1-1.10.1.jar
-integrateddynamics-1.21.1-neoforge-1.40.3-2630.jar
+integrateddynamics-1.21.1-neoforge-1.40.5-2747.jar
 integratednbt-1.21.1-neoforge-1.6.3.jar
 integratedterminals-1.21.1-neoforge-1.11.5.jar
-integratedtunnels-1.21.1-neoforge-1.13.3.jar
+integratedtunnels-1.21.1-neoforge-1.13.4-951.jar
 inventoryessentials-neoforge-1.21.1-21.1.20.jar
 inventorytotem-1.21.1-3.7.jar
 inzhefopcore-1.0.0-neoforge-1.21.1.jar
@@ -201,7 +201,7 @@ jamlib-neoforge-1.3.6+1.21.1.jar
 jearchaeology-1.21.1-1.2.0.jar
 jeed-1.21-2.3.6-neoforge.jar
 jei-1.21.1-neoforge-19.76.1.484.jar
-jei_gateways-1.3-mc1.21.1.jar
+jei_gateways-1.4-mc1.21.1.jar
 jei_malum-1.0.jar
 jeimultiblocks-1.21.1-1.0.7.jar
 jeioptimizations-1.0.5-1.21.1-neoforge.jar
@@ -211,7 +211,7 @@ jumbofurnace-5.0.0.9.jar
 just-hammers-neoforge-21.1.4.jar
 justdirefuels-1.1.0.jar
 justdirethings-1.5.7.jar
-justdynathings-1.20.8.jar
+justdynathings-1.20.8-hotfix1.jar
 justenoughbreeding-neoforge-1.21.1-3.3.1.jar
 JustEnoughMekanismMultiblocks-1.21.1-7.23.jar
 JustEnoughProfessions-neoforge-1.21.1-4.0.5.jar
@@ -219,7 +219,7 @@ JustEnoughResources-NeoForge-1.21.1-1.6.0.66.jar
 justtieredgens-1.6.2-21.1.jar
 Kiwi-1.21.1-NeoForge-15.8.9.jar
 konkrete_neoforge_1.9.9_MC_1.21.jar
-kotlinforforge-5.13.0-all.jar
+kotlinforforge-5.14.0-all.jar
 KotlinLangForge-2.22.0-k2.5.0-3.0-neoforge.jar
 kubejs-neoforge-2101.7.2-build.381.jar
 kubejstweaks-1.0.7.jar
@@ -239,8 +239,8 @@ lootr-neoforge-1.21.1-1.11.38.128.jar
 Lychee-1.21.1-NeoForge-6.7.4.jar
 malum-1.21.1-1.8.2.jar
 matteroverdrive-1.21.1-0.9.3.jar
-mcjtylib-1.21-9.0.23.jar
-MCT-ImmersiveTechnology-1.21.1-3.0.0-b1527-alpha.jar
+mcjtylib-1.21-9.0.24.jar
+MCT-ImmersiveTechnology-1.21.1-3.0.0-b1528-alpha.jar
 Measurements-neoforge-1.21.1-3.0.3.jar
 medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar
 megacells-4.11.0.jar
@@ -261,7 +261,7 @@ merequester-neoforge-1.21.1-1.5.1.jar
 mezz_config-1.21.1-neoforge-0.7.6-standalone.jar
 mezz_config_gui-1.21.1-neoforge-mc1.21.1-0.7.1.jar
 mob_grinding_utils-1.1.10+mc1.21.1.jar
-modernfix-neoforge-5.29.1-mc1.21.1.jar
+modernfix-neoforge-5.29.2-mc1.21.1.jar
 modonomicon-1.21.1-neoforge-1.124.1.jar
 modular-routers-13.2.7+mc1.21.1.jar
 monolib-neoforge-1.21.1-4.1.2.jar
@@ -270,7 +270,7 @@ MoogsMissingVillages-universal-1.21-2.3.1.jar
 MoogsOceanStructures-universal-1.21-1.2.1.jar
 MoogsStructureLib-neoforge-1.21.1-4.1.1.jar
 MoogsTemplesReimagined-universal-1.21-2.1.1.jar
-moonlight-1.21.1-3.9.7-neoforge.jar
+moonlight-1.21.1-3.9.9-neoforge.jar
 more-enchantment-info-0.6.0.jar
 more-immersive-wires-1.21.1-1.1.9.jar
 more_functionalstorage_upgrade-1.4.0-mc1.21.1-neoforge.jar
@@ -280,6 +280,7 @@ morered-1.21.1-6.0.0.3.jar
 MouseTweaks-neoforge-mc1.21-2.26.1.jar
 NaturesCompass-1.21.1-3.4.0-neoforge.jar
 Neat-1.21-47-NEOFORGE.jar
+neiaddon-neoforge-1.21.1-1.4.7.jar
 NeoAuth-1.21.1-1.0.1.jar
 neovitae-1.21.1-1.1.61.jar
 nep-1.21.1-0.9.0.jar
@@ -289,9 +290,10 @@ Nullscape_1.21.x_v1.2.14.jar
 observable-5.4.4.jar
 OctoLib-NEOFORGE-0.6.3.3-1.21.jar
 oracle_index-neoforge-1.4.1.jar
-oritech-neoforge-1.21.1-1.2.14.jar
+oritech-neoforge-1.21.1-1.2.15.jar
 oritechthings-0.0.48.jar
 OverflowingBars-v21.1.1-1.21.1-NeoForge.jar
+papyrus-1.0.0-neoforge-mc1.21.jar
 particlerain-4.0.5-1.21.1-neoforge.jar
 Patchouli-1.21.1-93-NEOFORGE.jar
 pipez-neoforge-1.21.1-1.2.31.jar
@@ -308,7 +310,7 @@ prickle-neoforge-1.21.1-21.1.11.jar
 Prism-1.21.1-neoforge-1.0.11.jar
 ProbeJS-8.0.3.jar
 productivebees-1.21.1-13.14.0.jar
-Psi-neoforge-1.21.1-110.jar
+Psi-neoforge-1.21.1-111.jar
 puzzleslib-v21.1.66-mc1.21.1+neoforge.jar
 pylons-1.21.1-5.4.2.jar
 quest_enhance-1.21.1-neoforge-3.21.jar
@@ -318,10 +320,10 @@ reliquary-1.21.1-2.0.88.1619.jar
 reliquified_artifacts-1.21.1-1.0.13.jar
 resourcefulconfig-neoforge-1.21-3.0.11.jar
 resourcefullib-neoforge-1.21-3.0.12.jar
-rftoolsbase-1.21-6.0.14.jar
-rftoolscontrol-1.21-8.0.4.jar
-rftoolspower-1.21-7.0.9.jar
-rftoolsutility-1.21-7.0.16.jar
+rftoolsbase-1.21-6.0.15.jar
+rftoolscontrol-1.21-8.0.5.jar
+rftoolspower-1.21-7.0.10.jar
+rftoolsutility-1.21-7.0.17.jar
 rhino-2101.2.8-build.91.jar
 rightclickharvest-neoforge-4.7.2-1.21.1.jar
 sanguine_networks-1.21.1-2.0.1.jar
@@ -338,24 +340,23 @@ smoothchunk-1.21-4.4.jar
 sodium-neoforge-0.8.15-mc1.21.1.jar
 solcarrot-1.21.1-1.16.6.jar
 sophisticated_jei_index-1.2.5-1.21.1.jar
-sophisticatedbackpacks-1.21.1-3.26.27.2292.jar
-sophisticatedcore-1.21.1-1.5.52.2544.jar
+sophisticatedbackpacks-1.21.1-3.26.28.2310.jar
+sophisticatedcore-1.21.1-1.5.55.2561.jar
 sophisticatedinventoryinteractions-1.21.1-0.1.17.241.jar
 sophisticateditemactions-1.21.1-0.5.20.451.jar
-sophisticatedstorage-1.21.1-1.6.31.2284.jar
+sophisticatedstorage-1.21.1-1.6.32.2295.jar
 spark-1.10.124-neoforge.jar
 structure_layout_optimizer-neoforge-1.0.14.jar
 structureessentials-1.21.1-5.2.jar
 summoningrituals-neoforge-1.21.1-3.14.4.jar
 Super Factory Manager (SFM)-MC1.21.1-4.34.0.jar
-supermartijn642configlib-1.1.8-neoforge-mc1.21.jar
-supermartijn642corelib-1.1.29.1-neoforge-mc1.21.jar
-supplementaries-1.21.1-4.1.8-neoforge.jar
+supermartijn642corelib-1.1.30-neoforge-mc1.21.jar
+supplementaries-1.21.1-4.1.9-neoforge.jar
 survivalistessentials-1.21.1-neoforge-6.3.1.5-NEOFORGE.jar
 tectonic-3.0.28-neoforge-21.1.jar
 tempad-1.21.1-3.0.4-all.jar
 Terralith_1.21.x_v2.6.2.jar
-titanium-1.21-4.0.57.jar
+titanium-1.21-4.0.58.jar
 toms_storage-1.21-2.4.2.jar
 toofast-1.21.0-0.4.3.6.jar
 ToolBelt-1.21.1-2.2.10.jar
@@ -373,7 +374,7 @@ xaerominimap-neoforge-1.21.1-26.6.0.jar
 XaeroPlus-2.37.4-neoforge-1.21.1-WM1.47.0-MM26.6.0.jar
 xaeroworldmap-neoforge-1.21.1-1.47.0.jar
 xmmp-1.3.0-1.21.1-neoforge.jar
-xnet-1.21-7.0.10.jar
+xnet-1.21-7.0.11.jar
 xnetgases-1.21.1-6.0.2.jar
 yeetusexperimentus-neoforge-87.0.0.jar
 yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar
@@ -386,7 +387,7 @@ zfastnoise-1.0.13+1.21.1+neoforge.jar
 ## 整合包配套模组 · 1
 
 ```text
-crust_to_cosmos-0.5.0.jar
+crust_to_cosmos-0.5.1.jar
 ```
 
 ## 开发与本地工具（不随包分发） · 5
@@ -394,7 +395,7 @@ crust_to_cosmos-0.5.0.jar
 ```text
 craftingrecipeexporter-1.21.1-NeoForge-1.0.0.jar
 I18nUpdateMod-3.8.0-all.jar
-jecharacters-1.21.1-neoforge-5.1.0.jar
+jecharacters-1.21.1-neoforge-5.1.1.jar
 mc_dev_bridge-0.3.1.jar
 modpackassistant-1.21.1-1.0.9.jar
 ```

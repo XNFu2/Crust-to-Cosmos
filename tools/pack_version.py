@@ -16,6 +16,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 TOML = Path("pack/pack.toml")
+ICON = Path("branding/ctc-icon-1024.png")
 TITLE = Path("config/fancymenu/customization/ctc_title.txt")
 NUMBER = r"(?:0|[1-9][0-9]*)"
 VERSION = re.compile(rf"({NUMBER})\.({NUMBER})\.({NUMBER})(?:-([0-9a-z-]+(?:\.[0-9a-z-]+)*))?")
@@ -127,6 +128,23 @@ def sync(root, requested=None, bump=None, write=False):
     return target
 
 
+def add_icon(path, root):
+    """Add the Prism import icon to a staged CurseForge export only."""
+    icon = (root / ICON).read_bytes()
+    if not icon.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise ValueError("Expected a PNG for the Prism instance icon")
+    if path.suffix != ".zip" or not path.is_file():
+        raise ValueError("Expected an existing CurseForge ZIP")
+    with zipfile.ZipFile(path, "a") as archive:
+        if archive.namelist().count("manifest.json") != 1:
+            raise ValueError("Expected a single CurseForge manifest")
+        if "icon.png" in archive.namelist():
+            if archive.namelist().count("icon.png") != 1 or archive.read("icon.png") != icon:
+                raise ValueError("Unexpected existing instance icon")
+            return
+        archive.writestr("icon.png", icon)
+
+
 def verify(path, root, expected):
     pack = tomllib.loads((root / TOML).read_text("utf-8-sig"))
     if path.name == "server-manifest.json":
@@ -141,6 +159,9 @@ def verify(path, root, expected):
         if path.name != f"{prefix}-{expected}" + (".mrpack" if modrinth else ".zip"):
             raise ValueError(f"归档名与包版本不一致 {path.name}")
         with zipfile.ZipFile(path) as archive:
+            if not modrinth and (archive.namelist().count("icon.png") != 1 or
+                                 archive.read("icon.png") != (root / ICON).read_bytes()):
+                raise ValueError("Missing, duplicate or incorrect Prism icon.png")
             meta = "modrinth.index.json" if modrinth else "manifest.json"
             if archive.namelist().count(meta) != 1:
                 raise ValueError(f"缺少或重复的清单 {meta}")
@@ -161,11 +182,17 @@ def main():
     group.add_argument("--set", dest="requested", metavar="VERSION")
     group.add_argument("--bump", choices=("patch", "minor", "major"))
     group.add_argument("--verify", action="append", type=Path, help="check .zip, .mrpack or server-manifest.json")
+    group.add_argument("--add-icon", type=Path, help="add icon.png to a staged CurseForge ZIP")
     parser.add_argument("--write", action="store_true", help="apply the preview, or repair menu from pack.toml")
     args = parser.parse_args()
     if args.verify and args.write:
         parser.error("--verify is read-only")
     try:
+        if args.add_icon:
+            if args.write:
+                parser.error("--add-icon cannot change the pack version")
+            add_icon(args.add_icon, ROOT)
+            return 0
         expected = sync(ROOT, args.requested, args.bump, args.write)
         for path in args.verify or ():
             verify(path, ROOT, expected)

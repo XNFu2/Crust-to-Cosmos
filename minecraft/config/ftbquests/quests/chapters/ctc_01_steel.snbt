@@ -363,7 +363,7 @@
 		}
 		{
 			id: "47C1010000030600"
-			icon: { id: "immersivetechnology:formation_tool" }
+			icon: { id: "immersiveconvergence:formation_tool" }
 			shape: "rsquare"
 			dependencies: ["47C1010000011400"]
 			x: -12.00d
@@ -371,7 +371,7 @@
 			rewards: [{ id: "47C1010000030691", type: "currency", amount: 4L }, { id: "47C1010000030692", type: "random", table_id: 5170416046204519152L }]
 			optional: true
 			tasks: [
-				{ id: "47C1010000030610", type: "item", item: { count: 1, id: "immersivetechnology:formation_tool" }, consume_items: false }
+				{ id: "47C1010000030610", type: "item", item: { count: 1, id: "immersiveconvergence:formation_tool" }, consume_items: false }
 				{ id: "47C1010000030611", type: "item", item: { count: 1, id: "immersivetechnology:technology_engineering" }, consume_items: false }
 			]
 		}

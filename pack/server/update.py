@@ -1,5 +1,8 @@
 """CTC dedicated server file installer. Python 3.11+, no third-party packages."""
 import argparse
+from collections import deque
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from contextlib import contextmanager
 import hashlib
 import http.client
 import io
@@ -11,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -26,6 +30,7 @@ QUEST_PREFIX = "config/ftbquests/quests/"
 USER_AGENT = "XNFu2/CTC-Server/1.0"
 MAX_JSON = 8 * 1024 * 1024
 MAX_FILE = 512 * 1024 * 1024
+DEFAULT_THREADS = 8
 
 
 class Error(Exception):
@@ -38,32 +43,29 @@ class TransportError(Error):
         self.delay = delay
 
 
-def get(url, limit, key=None, *, head=False):
+def get(url, limit, key=None, *, head=False, transfer=None, stop=None):
+    if transfer is not None:
+        stop = transfer.stop
+    if stop is not None and stop.is_set():
+        raise InterruptedError("Download cancelled.")
     try:
-        return request(url, limit, key, head)
+        return request(url, limit, key, head, transfer)
     except TransportError as exc:
-        time.sleep(exc.delay)
-        return request(url, limit, key, head)
+        if stop is None:
+            time.sleep(exc.delay)
+        elif stop.wait(exc.delay):
+            raise InterruptedError("Download cancelled.")
+        return request(url, limit, key, head, transfer)
 
 
-def request(url, limit, key, head):
+def request(url, limit, key, head, transfer=None):
     if urllib.parse.urlsplit(url).scheme != "https":
         raise Error("Downloads require HTTPS.")
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT}, method="HEAD" if head else "GET")
     if key:
         req.add_unredirected_header("x-api-key", key)
     try:
-        with urllib.request.urlopen(req, timeout=45) as response:
-            if not response.url.startswith("https://"):
-                raise Error("Refusing a redirect to a non-HTTPS URL.")
-            if head:
-                if int(response.headers.get("Content-Length", -1)) != limit:
-                    raise Error("Could not verify the file size.")
-                return None
-            body = response.read(limit + 1)
-            if len(body) > limit:
-                raise Error("Download exceeds the expected size.")
-            return body
+        response = urllib.request.urlopen(req, timeout=45)
     except urllib.error.HTTPError as exc:
         exc.close()
         if exc.code in (429, 502, 503, 504):
@@ -71,6 +73,27 @@ def request(url, limit, key, head):
             if re.fullmatch(r"[0-9]{1,2}", retry) and int(retry) <= 15:
                 raise TransportError(f"HTTP {exc.code}", max(1, int(retry))) from None
         raise Error(f"HTTP {exc.code}") from None
+    except (OSError, ValueError, http.client.HTTPException) as exc:
+        raise TransportError(f"Connection failed ({type(exc).__name__}).") from None
+    with response:
+        if not response.url.startswith("https://"):
+            raise Error("Refusing a redirect to a non-HTTPS URL.")
+        if head:
+            if response.headers.get("Content-Length", "").strip() != str(limit):
+                raise Error("Could not verify the file size.")
+            return None
+        if transfer is not None:
+            return transfer.save(response)
+        body = read_response(response.read, limit + 1)
+        if len(body) > limit:
+            raise Error("Download exceeds the expected size.")
+        return body
+
+
+def read_response(read, size):
+    # Only network reads are retryable. Local staging errors must reach the summary.
+    try:
+        return read(size)
     except (OSError, ValueError, http.client.HTTPException) as exc:
         raise TransportError(f"Connection failed ({type(exc).__name__}).") from None
 
@@ -97,9 +120,9 @@ def verified(data, spec):
     return data
 
 
-def modrinth_url(spec):
+def modrinth_url(spec, stop=None):
     sha1 = spec["sha1"]
-    body = get(f"https://api.modrinth.com/v2/version_file/{sha1}?algorithm=sha1", MAX_JSON)
+    body = get(f"https://api.modrinth.com/v2/version_file/{sha1}?algorithm=sha1", MAX_JSON, stop=stop)
     try:
         for file in json.loads(body)["files"]:
             if file["hashes"]["sha1"] == sha1 and file["url"].startswith("https://cdn.modrinth.com/"):
@@ -114,20 +137,27 @@ def cdn_url(name, spec):
     return f"https://edge.forgecdn.net/files/{fid // 1000}/{fid % 1000}/" + urllib.parse.quote(name, safe="")
 
 
-def download_mod(name, spec, source):
+def download_mod(name, spec, source, transfer=None):
     size = spec["size"]
+
+    def fetch(url, key=None):
+        data = get(url, size, key, transfer=transfer)
+        return verified(data, spec) if transfer is None else None
+
     if spec.get("companion"):
+        if source.startswith("https://"):
+            return fetch(source.rstrip("/") + "/" + COMPANION)
         return verified(asset(source, COMPANION, size), spec)
     reason = ""
     if "curseforge" in spec:
         try:
-            data = get(cdn_url(name, spec), size, os.getenv("CURSEFORGE_API_KEY"))
-            return verified(data, spec)
+            return fetch(cdn_url(name, spec), os.getenv("CURSEFORGE_API_KEY"))
         except Error as exc:
             reason = f"CurseForge CDN failed ({exc}). "
-            print(f"  {reason}Trying Modrinth for {name}.")
+            if transfer is not None and transfer.stop.is_set():
+                raise InterruptedError("Download cancelled.")
     try:
-        return verified(get(modrinth_url(spec), size), spec)
+        return fetch(modrinth_url(spec, transfer.stop if transfer else None))
     except Error as exc:
         raise Error(f"Could not download {name}. {reason}Modrinth failed ({exc}). "
                     "Place the matching file in .ctc/imports/ and retry.") from None
@@ -247,7 +277,7 @@ def plan(root, old, new, snapshot=None, reviewed=frozenset(), verbose=False):
     return fetch, remove
 
 
-def prepare(root, stage, source, manifest, fetch, previous, verbose=False):
+def prepare(root, stage, source, manifest, fetch, previous, verbose=False, threads=DEFAULT_THREADS):
     known = {spec["sha256"]: name for name, spec in previous.items() if name.startswith("mods/")}
     overrides = [name for name in fetch if not name.startswith("mods/")]
     if overrides:
@@ -263,35 +293,193 @@ def prepare(root, stage, source, manifest, fetch, previous, verbose=False):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(verified(archive.read(name), item))
     mods = [name for name in fetch if name.startswith("mods/")]
-    interval = max(1, (len(mods) + 9) // 10)
-    for index, name in enumerate(mods, 1):
-        spec = manifest["files"][name]
-        filename = Path(name).name
-        if verbose or index in (1, len(mods)) or index % interval == 0:
-            print(f"Preparing mod [{index}/{len(mods)}]  {filename}", flush=True)
-        manual = safe_path(root, ".ctc/imports/" + filename)
-        cache = safe_path(root, ".ctc/downloads/" + spec["sha256"])
-        prior = known.get(spec["sha256"])
-        if prior and local_hash(safe_path(root, prior)) == spec["sha256"]:
-            data = verified((root / prior).read_bytes(), spec)
-        elif local_hash(cache) == spec["sha256"]:
-            data = verified(cache.read_bytes(), spec)
-        elif manual.is_file():
-            if local_hash(manual) != spec["sha256"]:
-                raise Error(f"Hash mismatch for the manually supplied file: {manual}")
-            data = verified(manual.read_bytes(), spec)
+    if mods:
+        prepare_mods(root, stage, source, manifest["files"], mods, known, verbose, threads)
+
+
+class Transfer:
+    """One worker owns a temporary file. A retry starts with an empty file."""
+    def __init__(self, path, spec, stop):
+        self.path = path
+        self.spec = spec
+        self.stop = stop
+        self.active = False
+        self.received = 0
+
+    def save(self, response):
+        expected = self.spec["size"]
+        digest = hashlib.sha256()
+        size = 0
+        with self.path.open("wb") as out:
+            while not self.stop.is_set():
+                chunk = read_response(response.read1, min(128 * 1024, expected + 1 - size))
+                if not chunk:
+                    break
+                size += len(chunk)
+                self.received += len(chunk)
+                if size > expected:
+                    raise Error("Download exceeds the expected size.")
+                out.write(chunk)
+                digest.update(chunk)
+            else:
+                raise InterruptedError("Download cancelled.")
+        if size < expected:
+            raise TransportError(f"Incomplete download ({size} of {expected} bytes).")
+        if digest.hexdigest() != self.spec["sha256"]:
+            raise Error("File size or SHA-256 mismatch.")
+
+
+def stage_mod(root, stage, source, name, prior, transfer):
+    spec = transfer.spec
+    filename = Path(name).name
+    manual = safe_path(root, ".ctc/imports/" + filename)
+    cache = safe_path(root, ".ctc/downloads/" + spec["sha256"])
+    downloaded = False
+    if prior and local_hash(safe_path(root, prior)) == spec["sha256"]:
+        candidate = root / prior
+    elif local_hash(cache) == spec["sha256"]:
+        candidate = cache
+    elif manual.is_file():
+        if local_hash(manual) != spec["sha256"]:
+            raise Error(f"Hash mismatch for the manually supplied file: {manual}")
+        candidate = manual
+    else:
+        downloaded = not spec.get("companion") or source.startswith("https://")
+        transfer.active = downloaded
+        try:
+            data = download_mod(filename, spec, source, transfer)
+            if data is not None:
+                transfer.path.write_bytes(verified(data, spec))
+        finally:
+            transfer.active = False
+        # The stage and cache share a volume. Only publish complete, verified files.
+        cache.parent.mkdir(exist_ok=True)
+        transfer.path.replace(cache)
+        candidate = cache
+    dest = stage / name
+    shutil.copyfile(candidate, dest)
+    if dest.stat().st_size != spec["size"] or local_hash(dest) != spec["sha256"]:
+        raise Error("File size or SHA-256 mismatch after staging.")
+    return downloaded
+
+
+def counted(number, noun):
+    return f"{number} {noun}" + ("" if number == 1 else "s")
+
+
+@contextmanager
+def progress_cursor(inline):
+    # Keep the original visibility on terminals without a reliable console API.
+    if not inline or os.name != "nt":
+        yield
+        return
+
+    import ctypes
+    from ctypes import wintypes
+    import msvcrt
+
+    class CursorInfo(ctypes.Structure):
+        _fields_ = [("size", wintypes.DWORD), ("visible", wintypes.BOOL)]
+
+    console = ctypes.windll.kernel32
+    saved = CursorInfo()
+    try:
+        handle = wintypes.HANDLE(msvcrt.get_osfhandle(sys.stdout.fileno()))
+    except (OSError, ValueError):
+        yield
+        return
+    if not console.GetConsoleCursorInfo(handle, ctypes.byref(saved)) or not saved.visible:
+        yield
+        return
+    try:
+        console.SetConsoleCursorInfo(handle, ctypes.byref(CursorInfo(saved.size, False)))
+        yield
+    finally:
+        console.SetConsoleCursorInfo(handle, ctypes.byref(saved))
+
+
+def prepare_mods(root, stage, source, files, mods, known, verbose, threads):
+    (stage / "mods").mkdir()
+    stop = threading.Event()
+    # Serialize aliases of the same content so only one worker writes a cache key.
+    groups = {}
+    for name in mods:
+        groups.setdefault(files[name]["sha256"], deque()).append(name)
+    queue = deque(groups)
+    pending = {}
+    failed = {}
+    ready = downloaded = received = width = 0
+    samples = deque([(time.monotonic(), 0)])
+    terminal = sys.stdout.isatty()
+    inline = terminal and not verbose
+
+    def progress(filename=""):
+        nonlocal width
+        now = time.monotonic()
+        total = received + sum(t.received for _, t in pending.values())
+        samples.append((now, total))
+        while len(samples) > 2 and samples[1][0] <= now - 2:
+            samples.popleft()
+        speed = (total - samples[0][1]) / max(0.1, now - samples[0][0]) / (1024 * 1024)
+        active = sum(t.active for _, t in pending.values())
+        done = ready + len(failed) == len(mods)
+        line = f"Mods ready [{ready}/{len(mods)}]  Downloaded {downloaded}  Local {ready - downloaded}"
+        status = f"Active {active}  Failed {len(failed)}  {speed:.2f} MiB/s"
+        if inline:
+            cols = max(1, shutil.get_terminal_size().columns - 1)
+            if len(line) + len(status) + 2 > cols:
+                line = f"[{ready}/{len(mods)}] Down {downloaded} Local {ready-downloaded}"
+            if len(line) + len(status) + 10 <= cols:
+                line += f"  {ready / len(mods):5.1%}"
+            if len(line) + len(status) + 19 <= cols:
+                filled = 12 * ready // len(mods)
+                line += "  [" + "#" * filled + "-" * (12 - filled) + "]"
+            line = (line + "  " + status)[:cols]
+            width = max(width, len(line))
+            print("\r" + line.ljust(width)[:cols], end="\n" if done else "", flush=True)
         else:
-            try:
-                data = download_mod(filename, spec, source)
-            except (Error, OSError) as exc:
-                if filename not in str(exc):
-                    print(f"Could not retrieve {filename}", flush=True)
-                raise
-            cache.parent.mkdir(exist_ok=True)
-            cache.write_bytes(data)
-        path = stage / name
-        path.parent.mkdir(exist_ok=True)
-        path.write_bytes(data)
+            label = "  " + filename if filename and (verbose or filename in failed) else ""
+            print(line + "  " + status + label, flush=True)
+
+    threads = min(threads, len(groups))
+    limit = "one download at a time" if threads == 1 else f"up to {threads} concurrent downloads"
+    print(f"Preparing {counted(len(mods), 'mod')} with {limit}.", flush=True)
+    with ThreadPoolExecutor(max_workers=threads) as pool, progress_cursor(inline):
+        progress()
+        try:
+            while queue or pending:
+                while queue and len(pending) < threads:
+                    key = queue.popleft()
+                    name = groups[key].popleft()
+                    transfer = Transfer(stage / (key + ".part"), files[name], stop)
+                    job = pool.submit(stage_mod, root, stage, source, name, known.get(key), transfer)
+                    pending[job] = (name, transfer)
+                finished, _ = wait(pending, timeout=0.25, return_when=FIRST_COMPLETED)
+                if not finished and terminal:
+                    progress()
+                for job in finished:
+                    name, transfer = pending.pop(job)
+                    received += transfer.received
+                    key = transfer.spec["sha256"]
+                    if groups[key]:
+                        queue.append(key)
+                    filename = Path(name).name
+                    try:
+                        downloaded += int(job.result())
+                        ready += 1
+                    except (Error, OSError) as exc:
+                        failed[filename] = str(exc)
+                    progress(filename)
+        except KeyboardInterrupt:
+            stop.set()
+            for job in pending:
+                job.cancel()
+            print("\nStopping downloads. Waiting for active requests to close...", flush=True)
+            raise Error("Downloads interrupted. Verified files are cached for the next run.") from None
+    if failed:
+        details = "\n".join(f"  {name}  {failed[name]}" for name in sorted(failed))
+        raise Error(f"{len(failed)} mod(s) failed. {ready}/{len(mods)} ready.\n{details}\n"
+                    "Verified downloads are cached. Retry to prepare the remaining files.")
 
 
 def apply_files(root, stage, fetch, remove, snapshot, staged_hashes):
@@ -381,7 +569,55 @@ def loader_recovery(root, version):
             "If needed, install in a new empty directory.")
 
 
+def java_proxy_options():
+    """Bridge shell HTTP proxies to the installer JVM only. Never echo raw URLs."""
+    proxies = urllib.request.getproxies_environment()
+    options = ["-Djava.net.useSystemProxies=true"]
+    configured = []
+    for scheme in ("http", "https"):
+        value = proxies.get(scheme) or proxies.get("all")
+        if not value:
+            continue
+        try:
+            endpoint = urllib.parse.urlsplit(value if "://" in value else "http://" + value)
+            host = endpoint.hostname
+            port = endpoint.port
+            if (endpoint.scheme != "http" or not host or endpoint.username is not None
+                    or endpoint.path not in ("", "/") or endpoint.query or endpoint.fragment
+                    or not re.fullmatch(r"[a-zA-Z0-9._:-]+", host) or port == 0 or endpoint.netloc.endswith(":")):
+                raise ValueError
+        except ValueError:
+            print(f"Warning: cannot forward the {scheme.upper()} proxy to Java. "
+                  "Use http://host:port without credentials. Falling back to system proxy discovery.")
+            continue
+        options.extend([f"-D{scheme}.proxyHost={host}", f"-D{scheme}.proxyPort={port or 80}"])
+        configured.append(scheme.upper())
+    if configured:
+        # Java uses the HTTP exclusion list for HTTPS too, with | instead of commas.
+        bypass = []
+        for entry in proxies.get("no", "").lower().split(","):
+            name = entry.strip()
+            if not name:
+                continue
+            if name == "*":
+                bypass = ["*"]
+                break
+            if re.fullmatch(r"(?:\*\.)?\.?[a-z0-9_-][a-z0-9_.-]*", name):
+                domain = name.removeprefix("*.").lstrip(".")
+                bypass.extend([domain, "*." + domain])
+            elif re.fullmatch(r"\[?[a-f0-9:]+\]?", name) and name.count(":") >= 2:
+                bypass.append("[" + name.strip("[]") + "]")
+            else:
+                raise Error("Cannot forward NO_PROXY to Java. Use host names or IP addresses without ports or CIDR.")
+        if bypass:
+            options.append("-Dhttp.nonProxyHosts=" + "|".join(dict.fromkeys(bypass)))
+        print("NeoForge      Forwarding environment proxy settings to Java for " + ", ".join(configured)
+              + (" with NO_PROXY exclusions." if bypass else "."), flush=True)
+    return options
+
+
 def install_loader(root, stage, version, java, expected_status):
+    options = java_proxy_options()
     installer = stage / "neoforge-installer.jar"
     url = f"https://maven.neoforged.net/releases/net/neoforged/neoforge/{version}/neoforge-{version}-installer.jar"
     checksum = get(url + ".sha256", 256).decode("ascii").strip()
@@ -396,8 +632,10 @@ def install_loader(root, stage, version, java, expected_status):
         with marker.open("xb") as out:
             out.write(loader_record(root, version))
     try:
-        subprocess.run([java, "-Djava.net.useSystemProxies=true", "-jar", str(installer), "--installServer"],
+        subprocess.run([java, *options, "-jar", str(installer), "--installServer"],
                        cwd=root, check=True)
+    except KeyboardInterrupt:
+        raise Error(f"NeoForge installation interrupted. {loader_recovery(root, version)}") from None
     except subprocess.CalledProcessError as exc:
         raise Error(f"NeoForge installer exit code {exc.returncode}. {loader_recovery(root, version)}") from None
     if not loader_installed(root, version):
@@ -422,8 +660,9 @@ def show_changes(previous, files, snapshot, reviewed, fetch, remove, verbose):
     if fetch:
         mods = sum(name.startswith("mods/") for name in fetch)
         size = sum(files[name]["size"] for name in fetch) / (1024 * 1024)
-        print(f"To write      {mods} mods and {len(fetch) - mods} config and script files ({size:,.2f} MiB total)")
-    if verbose:
+        other = counted(len(fetch) - mods, "config and script file")
+        print(f"To write      {counted(mods, 'mod')} and {other} ({size:,.2f} MiB total)")
+    if verbose or len(fetch) + len(remove) <= 6:
         for label, names in groups[:-1]:
             for name in names:
                 print(f"  {label}  {name}")
@@ -547,7 +786,8 @@ def run(args):
         java = java21() if install and fresh else None
         with tempfile.TemporaryDirectory(dir=state.parent, prefix="stage-") as temp:
             stage = Path(temp)
-            prepare(root, stage, args.source, manifest, fetch, previous_files, verbose)
+            prepare(root, stage, args.source, manifest, fetch, previous_files, verbose,
+                    getattr(args, "threads", DEFAULT_THREADS))
             if java:
                 print(f"Installing NeoForge {version}...", flush=True)
                 install_loader(root, stage, version, java, status)
@@ -677,13 +917,18 @@ def main():
     parser.add_argument("--adopt", action="store_true",
                         help="adopt matching files and keep unknown JARs without a previous manifest")
     parser.add_argument("--install-neoforge", action="store_true",
-                        help="install NeoForge in a new directory using local Java 21")
+                        help="install or resume NeoForge with Java 21 in the original directory "
+                             "(HTTP_PROXY and HTTPS_PROXY support http://host:port)")
     parser.add_argument("--verbose", action="store_true", help="show all file changes and details for each mod")
+    parser.add_argument("--threads", type=int, default=DEFAULT_THREADS, metavar="N",
+                        help="maximum concurrent mod downloads (1-32, default: 8)")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--interactive", action="store_true", help="preview changes and ask before writing")
     mode.add_argument("--apply", action="store_true",
                       help="write changes without prompting after you stop and back up the server")
     args = parser.parse_args()
+    if not 1 <= args.threads <= 32:
+        parser.error("--threads must be between 1 and 32.")
     args.interactive = args.interactive or (len(sys.argv) == 1 and sys.stdin.isatty())
     try:
         select_source(args, here)

@@ -23,7 +23,7 @@ Minecraft 1.21.1 · NeoForge 21.1.268 · 专家向科技整合包
 这是开发中的源码仓库。这里的游戏配置、脚本和素材可用于复现开发环境。仓库没有捆绑 Minecraft、第三方模组、启动器或存档。更新前请备份自己的存档和配置。
 
 1. 准备独立的 Minecraft 1.21.1 实例，安装 NeoForge 21.1.268。将仓库的 `minecraft/` 作为游戏目录，或完成以下准备后将其中的内容复制到游戏目录。
-2. 按 [MODS.md](MODS.md) 的文件版本，从各模组作者的分发渠道取得玩家端依赖，放到 `minecraft/mods/`。从配套仓库构建并放入一份 `crust_to_cosmos-0.5.0.jar`。列表末尾的开发工具可省略。
+2. 按 [MODS.md](MODS.md) 的文件版本，从各模组作者的分发渠道取得玩家端依赖，放到 `minecraft/mods/`。从配套仓库构建并放入一份 `crust_to_cosmos-0.5.1.jar`，搭配 Immersive Convergence b126 和 Immersive Technology b1528。列表末尾的开发工具可省略。
 3. 在仓库根目录使用 Python 3.11 或更新版本运行下列命令。脚本读取本地 Matter Overdrive 0.9.3 的原表，核对版本和摘要后替换六个掉落物 ID。请在启动前完成这一步，以免原表绕过进度限制。
 
 ```sh

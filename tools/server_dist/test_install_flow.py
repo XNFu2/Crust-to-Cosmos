@@ -133,17 +133,105 @@ class InstallFlowTest(unittest.TestCase):
             self.invoke(apply=True)
         self.assertEqual(edited.read_bytes(), b"owner")
 
-    def test_progress_is_bounded_and_failure_names_unsampled_mod(self):
+    def test_progress_only_counts_finished_mods_and_reuses_cache(self):
         files = {f"mods/m{i:02}.jar": str(i).encode() for i in range(40)}
         release(self.source, files)
-        with patch.object(update, "download_mod", side_effect=[b"0", update.Error("offline")]):
+        def first(name, *_):
+            if name != "m00.jar":
+                raise update.Error("offline")
+            return b"0"
+
+        with patch.object(update, "download_mod", side_effect=first):
             with self.assertRaisesRegex(update.Error, "offline"):
                 self.invoke(apply=True)
-        self.assertIn("Could not retrieve m01.jar", self.output.getvalue())
+        self.assertIn("m01.jar", self.output.getvalue())
+        self.assertIn("Mods ready [1/40]  Downloaded 1  Local 0", self.output.getvalue())
+        self.assertNotIn("[2/40]", self.output.getvalue())
         with patch.object(update, "download_mod", side_effect=lambda name, *_: files["mods/" + name]):
-            done = self.invoke(apply=True)
+            done = self.invoke(apply=True, threads=1)
             self.assertIn("Resume installation", done)
-            self.assertIn("[40/40]", done)
-            self.assertLessEqual(done.count("Preparing mod"), 12)
+            self.assertEqual([line.split("  Active")[0] for line in done.splitlines() if line.startswith("Mods ready")],
+                             ["Mods ready [0/40]  Downloaded 0  Local 0"] +
+                             [f"Mods ready [{i}/40]  Downloaded {i-1}  Local 1" for i in range(1, 41)])
             self.root = self.base / "verbose"
-            self.assertEqual(self.invoke(apply=True, verbose=True).count("Preparing mod"), 40)
+            done = self.invoke(apply=True, verbose=True)
+            self.assertIn("Mods ready [40/40]  Downloaded 40  Local 0", done)
+            self.assertIn("m39.jar", done)
+
+    def test_terminal_progress_in_place_and_before_next_request(self):
+        release(self.source, {"mods/a.jar": b"A", "mods/b.jar": b"B"})
+
+        def download(name, *_):
+            ready = 0 if name == "a.jar" else 1
+            self.assertIn(f"[{ready}/2]", self.output.getvalue())
+            self.assertFalse(self.output.getvalue().endswith("\r"))
+            return name[0].upper().encode()
+
+        with patch.object(self.output, "isatty", return_value=True), patch.object(self.output, "flush") as flush, \
+                patch.object(update, "download_mod", side_effect=download):
+            done = self.invoke(apply=True, threads=1)
+            self.assertGreaterEqual(flush.call_count, 3)
+        self.assertIn("[2/2]", done)
+        self.assertIn("Active 0  Failed 0", done)
+        self.assertGreaterEqual(done.count("\r"), 2)
+
+    def test_single_download_redirected(self):
+        release(self.source, {"mods/a.jar": b"A", "config/a.toml": b"a"})
+        with patch.object(update, "download_mod", return_value=b"A"):
+            done = self.invoke(apply=True)
+        self.assertIn("To write      1 mod and 1 config and script file (", done)
+        self.assertIn("Preparing 1 mod with one download at a time.", done)
+        self.assertNotIn("\r", done)
+        self.assertNotIn("\x1b", done)
+
+    @unittest.skipUnless(update.os.name == "nt", "Win32 console API")
+    def test_windows_cursor_restored_on_exit(self):
+        import ctypes
+        import msvcrt
+
+        for visible in (True, False):
+            for error in (None, update.Error, KeyboardInterrupt, RuntimeError):
+                changes = []
+
+                def read_cursor(handle, info):
+                    info._obj.size = 25
+                    info._obj.visible = visible
+                    return True
+
+                def write_cursor(handle, info):
+                    changes.append((info._obj.size, bool(info._obj.visible)))
+                    return True
+
+                console = ctypes.windll.kernel32
+                check = self.assertRaises(error) if error else contextlib.nullcontext()
+                with self.subTest(visible=visible, error=error), patch.object(self.output, "fileno", return_value=1), \
+                        patch.object(msvcrt, "get_osfhandle", return_value=5), \
+                        patch.object(console, "GetConsoleCursorInfo", side_effect=read_cursor), \
+                        patch.object(console, "SetConsoleCursorInfo", side_effect=write_cursor), check:
+                    with update.progress_cursor(True):
+                        self.assertEqual(changes, [(25, False)] if visible else [])
+                        if error:
+                            raise error("test")
+                self.assertEqual(changes, [(25, False), (25, True)] if visible else [])
+
+    def test_bad_import_does_not_advance_progress(self):
+        release(self.source, {"mods/a.jar": b"A"})
+        manual = self.root / ".ctc/imports/a.jar"
+        manual.parent.mkdir(parents=True)
+        manual.write_bytes(b"wrong")
+        with self.assertRaisesRegex(update.Error, "Hash mismatch"):
+            self.invoke(apply=True)
+        self.assertNotIn("[1/1]", self.output.getvalue())
+
+    def test_companion_counts_as_download_only_for_remote_source(self):
+        name = "mods/ctc.jar"
+        spec = {"size": 3, "sha256": update.digest(b"jar"), "companion": True}
+        for source, counts in ((str(self.source), "Downloaded 0  Local 1"),
+                               ("https://example.org/release", "Downloaded 1  Local 0")):
+            with self.subTest(source=source), tempfile.TemporaryDirectory() as temp, \
+                    patch.object(update, "download_mod", return_value=b"jar"):
+                root = Path(temp).resolve()
+                stage = root / ".ctc/stage"
+                stage.mkdir(parents=True)
+                update.prepare(root, stage, source, {"files": {name: spec}}, [name], {})
+                self.assertIn(f"Mods ready [1/1]  {counts}", self.output.getvalue())

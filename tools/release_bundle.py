@@ -35,7 +35,7 @@ def stage(dest, sync):
         shutil.copyfile(src, target)
 
     for item in ("pack/.packwizignore", "pack/sync-manifest.json", "pack/pack.toml",
-                 "pack/sync-and-export.ps1", "tools/pack_version.py"):
+                 "pack/sync-and-export.ps1", "tools/pack_version.py", "branding/ctc-icon-1024.png"):
         copy(item)
     # This fresh Packwiz mirror has no index.toml. Forget only the previous mirror's
     # index digest so sync-and-export can initialize its own matching index.
@@ -113,8 +113,9 @@ def main():
         cli.error("MODS.md is stale. Run tools/prepare_sources.py --mods --write and review the result.")
     if (ROOT / "minecraft/kubejs" / TABLE).read_text("utf-8") != loot_override(mods):
         cli.error("Check the generated loot table with tools/prepare_sources.py")
-    run(sys.executable, "-B", server / "tools/server_dist/check_dependencies.py", "--instance", ROOT)
+    check = server / "tools/server_dist/check_dependencies.py"
     if not args.write:
+        run(sys.executable, "-B", check, "--instance", ROOT)
         run(sys.executable, "-B", builder, "--instance", ROOT)
         run("pwsh", "-NoProfile", "-File", ROOT / "pack/sync-and-export.ps1", "-DryRun", "-Export")
         return
@@ -126,6 +127,7 @@ def main():
         tmp = Path(temp)
         instance = tmp / "src"
         stage(instance, sync)
+        run(sys.executable, "-B", check, "--instance", instance)
         result = tmp / "result"
         result.mkdir()
         client = result / (sync["exportFilePrefix"] + "-" + version + ".zip")

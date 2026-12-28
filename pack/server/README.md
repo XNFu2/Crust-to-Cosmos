@@ -74,9 +74,22 @@ FTB Quests may rewrite quest definitions at shutdown. Keep the trusted `quest-wr
 
 The updater checks file sizes and SHA-256 hashes. It can reuse renamed JARs and verified downloads in `.ctc/downloads/`. For a manual import, place an author-supplied JAR with the exact name and hash in `.ctc/imports/`. Configuration changes fetch the full overrides archive, then install only changed files. The updater rechecks staged files and destinations before writing. Avoid editing the directory or running another update at the same time.
 
-Automatic installation checks Java before downloading mods, then downloads and verifies the installer from the official NeoForge Maven repository. Java uses system proxy discovery. The scripts do not read or print proxy addresses.
+The installer downloads up to **8 mods at once** by default. Use `--threads` with an integer from 1 to 32 to change this limit. It applies only to mod downloads. NeoForge manages its own downloads. For example, run `.\install.bat --threads 4 --interactive` to review the changes and confirm before downloading up to four mods at once. With `--threads 4` alone, the installer only previews changes.
 
-Before starting the loader installer, the updater records the directory and NeoForge version in `.ctc/neoforge-installing.json`. If a timeout leaves only partial libraries, keep `libraries/` and `.ctc/` and retry in the original directory with `.\install.bat --install-neoforge --apply` or `sh install.sh --install-neoforge --apply`. Use the same source and version. The marker clears only after a successful exit and detection of the expected libraries and launch script.
+The terminal shows live progress. `Mods ready [120/333]  Downloaded 45  Local 75` means 120 JARs passed verification and were staged for this operation. Of these, 45 came from the network in this run and 75 came from the cache, imports, reused files or a local release. Unchanged mods are outside the total. The display also shows active downloads, failures and transfer speed in MiB/s. Redirected logs keep a separate entry for each file. Use `--verbose` for filenames.
+
+If any mod download fails, the updater lists the failures and stops before launching the NeoForge installer or changing managed server files. Keep `.ctc/downloads/` when retrying so the updater can reuse verified downloads.
+
+Automatic installation checks Java before downloading mods, then downloads and verifies the installer from the official NeoForge Maven repository. To use a local HTTP proxy, set both variables in the terminal that runs the installer. Replace the example port with your own.
+
+```powershell
+$env:HTTP_PROXY = $env:HTTPS_PROXY = "http://127.0.0.1:7879"
+.\install.bat
+```
+
+Python uses `HTTPS_PROXY` for HTTPS downloads. The NeoForge installer JVM uses `HTTP_PROXY` and `HTTPS_PROXY` by destination protocol, with `ALL_PROXY` as a fallback for each missing value. Use an HTTP proxy without credentials. An unsupported proxy triggers a warning and leaves Java on system proxy discovery for that protocol. The updater does not print proxy URLs or change server JVM settings. Java receives the proxy host and port as process arguments. For `NO_PROXY`, use comma-separated domains, IP addresses or `*`. Entries containing ports or CIDR ranges stop forwarding with an error.
+
+Before starting the loader installer, the updater records the directory and NeoForge version in `.ctc/neoforge-installing.json`. After a timeout or Ctrl+C, wait for the installer and Java to exit. If only partial libraries remain, keep `libraries/` and `.ctc/` and retry in the original directory with `.\install.bat` or `sh install.sh`. Use the same source and version. Confirm the resume prompt. The marker clears only after a successful exit and detection of the expected libraries and launch script.
 
 Automatic retry requires a matching marker and a safe installation directory. If the marker is missing, the path or version changed, or launch scripts, server settings or a world already exist in an incomplete install, preserve the directory for inspection or start over in an empty one. Never copy or fabricate a marker.
 

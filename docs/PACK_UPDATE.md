@@ -17,6 +17,10 @@
 python -B tools/release_bundle.py --write pack/dist/test-0.1.0
 ```
 
+第六批本地包起，CurseForge ZIP 根目录包含一份与 `branding/ctc-icon-1024.png` 相同的 `icon.png`，供 Prism 新导入时识别。已导入实例的图标不会自动改变。双端包保留 NEI Features for JEI，专服工程的 `pack/server/mods.json` 在 `server` 列表维护 `nei-features-for-jei`。客户端自动合成及按键预设在 ConfiguredDefaults 中维护。
+
+第八批起使用配套 0.5.1、Immersive Convergence b126 和 Immersive Technology b1528。技术扳手的物品 ID 更新为 `immersiveconvergence:formation_tool`。三份模组及任务书应成套更新。按上面的常规命令导出，重复生成需换新输出目录。
+
 输出根目录的两个 ZIP 用于本地手动验收。`server/` 中保存同批四份标准专服附件。正式发布如需 GitHub 自动选版，按下方步骤生成带固定标签的引导包；确认其余三份附件与已验收包摘要一致。手动验收包不绑定尚不存在的 GitHub Release。正式上传前需要单独确认。
 
 ## 作者预览
@@ -75,6 +79,10 @@ Get-ChildItem -LiteralPath $release -File | Get-FileHash -Algorithm SHA256
 
 ## 专服安装和更新
 
+本地验收包默认读取安装器旁边的 `server-manifest.json`。重复运行同一份安装器时，若本地清单与已安装内容一致，显示 `Already at the target version` 后正常结束。源码仓库更新不会改变本地清单。要测试下一批，请将新包解压到单独的目录，从新目录运行 `.\install.bat --target "原专服目录的完整路径" --interactive`。两批即使显示相同版本号，也会逐文件核对差异。
+
+第六包起，Windows 终端在单行下载进度刷新期间暂时隐藏光标，离开进度显示时恢复原状态。无法控制光标时，刷新后将光标留在行末。只有一个待准备文件时只启用一个下载任务。
+
 准备 Python 3.11+。自动安装 NeoForge 使用 64 位 Java 21。启动游戏时可尝试 **Java 25 和 ZGC**。本包 8 GiB 客户端以 Java 25 + ZGC 联机暂未发现相关问题，6 GiB 专服仅实测 Java 21。要试用 ZGC，先备份 `user_jvm_args.txt`，再单独加入一行 `-XX:+UseZGC`，不要同时启用其他垃圾收集器。脚本保留原 JVM 参数。参见 [NeoForge 专服指南](https://docs.neoforged.net/user/docs/server/)。
 
 分发包内的安装、更新、帮助信息和 README 统一使用英文。安装入口参考 [FTB 专服流程](https://docs.feed-the-beast.com/docs/support/Guides/Server/)。新服可把引导包完整解压到空的专服目录，双击 `install.bat` 或在终端运行 `sh install.sh`。无参数且有交互式终端时进入向导。核对目录、版本、加载器和待写入文件后输入 `y` 确认，直接回车取消。新服同时安装 NeoForge 和整合包，已有服按差异更新。安装后另行运行 `run.bat` 或 `sh run.sh`，首次启动生成 EULA 后请阅读并在同意时自行接受。
@@ -97,6 +105,16 @@ Expand-Archive -LiteralPath "$source/ctc-server.zip" -DestinationPath $helper
 ```
 
 带参数默认只预览。追加 `--verbose` 查看完整差异，追加 `--interactive` 看完差异再确认，`--apply` 则直接执行。两种执行方式互斥。`--expect-version` 严格核对目标清单版本。核对旧版、目标版、NeoForge、补齐和移除项目。本地附件模式仍可能需要联网下载第三方 JAR。
+
+**模组进度**　`Mods ready [120/333]  Downloaded 45  Local 75` 表示本次需要准备的 333 个 JAR 中，120 个已通过校验并写入暂存目录。45 个在本次联网下载，75 个来自缓存、导入、已有文件或本地附件。终端逐个刷新，重定向日志逐行保留计数。失败文件不计入。已有且无需变更的 JAR 不计入分母。此阶段完成后仍需安装或检查 NeoForge。
+
+第五包起默认最多并行下载 8 个模组，`.\install.bat --threads 4 --interactive` 可调整并发上限后交互确认。取值 1–32，1 为串行。NeoForge 自行下载的库不受此选项影响。进度包含活动数、失败数和近期实际接收速度，重试流量也计入速度。单项下载失败后继续处理其他文件，最终汇总并停止，不安装加载器或替换正式文件。保留缓存再试。
+
+**在已安装的本地测试服预备更新**　停服后，维护者可在主工作树运行 `python -B tools/stage_local_update.py --server <测试服> --bundle <新批次目录> --known <已安装批次目录>`。批次目录指含 SHA256SUMS.txt 的可信本地构建目录，曾单独更换脚本时可重复传入 `--known`。默认只预览，追加 `--write-backup <服外新目录>` 才备份和刷新根目录引导文件及发行附件。工具拒绝不匹配的本地文件，保留 `.ctc/server-manifest.json` 和已安装内容。随后从测试服目录执行 `.\install.bat --verbose` 预览真实更新计划，实际应用仍需单独确认。批次共用版本号时以文件计划为准。
+
+**代理与中断**　需要 HTTP 代理时，在运行安装器的同一 PowerShell 窗口设置 `$env:HTTP_PROXY = $env:HTTPS_PROXY = "http://127.0.0.1:7879"`，端口按本机调整。第四批验收包开始，安装器会为 NeoForge 的 Java 子进程设置对应代理，缺失的协议回退到 `ALL_PROXY`。Python 下载请显式设置 `HTTPS_PROXY`。仅转发无认证的 HTTP 代理，不修改开服参数。若中途停止，等安装器和 Java 退出，保留原目录的 `.ctc/`、`libraries/` 和同批清单。可从独立解压的新引导包运行 `& "$helper/install.bat" --target $live --source $source --interactive`，确认显示 `Resume installation` 及正确目录再继续。不要并行运行安装程序。
+
+维护者可在专服源码工作树运行 `python -B tools/server_dist/check_java_proxy.py`，使用 JDK 21 检查 Java 实际选择的代理类型。加 `--system-only` 对比旧参数，加 `--expect HTTP --head` 通过所选路线请求一个 NeoForge Maven 文件头。默认不请求文件，不启动安装器或游戏。类型不符或请求未返回 200 时退出码非零。
 
 版本来源三选一。使用 `--source` 指定本地发行目录或固定版本 HTTPS 附件目录。带 GitHub 来源的引导包也可改用 `--tag "v$v" --expect-version $v` 或 `--latest`。后者忽略随包首装版本，直接检查最新正式版。跟随最新正式版时会拒绝可识别的版本降级。接管旧服时不使用首装固定标签，建议显式选定版本。
 

@@ -149,8 +149,10 @@ def _verify(root, client, server):
     _check_data(overrides.read_bytes(), manifest["overrides"], overrides.name)
     with ZipFile(client) as cf, ZipFile(overrides) as srv:
         _same(_entries(srv), shared, "Server overrides")
-        _same(_entries(cf) - {"modlist.html"}, {"manifest.json"} | {"overrides/" + n for n in expected},
+        _same(_entries(cf) - {"modlist.html"}, {"manifest.json", "icon.png"} | {"overrides/" + n for n in expected},
               "CurseForge ZIP")
+        _require(cf.read("icon.png") == (root / "branding/ctc-icon-1024.png").read_bytes(),
+                 "Prism import icon differs from branding")
         meta = json.loads(cf.read("manifest.json"))
         _require(meta["overrides"] == "overrides" and meta["version"] == manifest["version"] == pack["version"]
                  and meta["minecraft"]["version"] == manifest["minecraft"] == pack["versions"]["minecraft"]

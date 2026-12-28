@@ -1,0 +1,36 @@
+# Production planning and crafting
+bookmarksVisible = true
+jeiBookmarksToPanel = true
+bookmarkItemsWithRecipe = true
+bookmarkRecipeWithCount = true
+bookmarksWorldSpecific = true
+favoritesDepth = 9
+generateSingleRecipeFavorites = false
+treeZoomWithoutCtrl = true
+highlightChainItems = true
+compactFluidAmounts = true
+autocrafting = true
+
+# Keep the existing inventory and FTB layout
+itemZoomEnabled = false
+hudEnabled = false
+craftablesEnabled = false
+collapsibleItems = false
+subsets = false
+showItemQuantityWidget = false
+recipeSearch = true
+recipeSortFavorites = true
+recipeTooltipInList = false
+recipeTooltipInRecipeScreen = false
+highlightPresentItems = false
+bookmarkAnimation = false
+bookmarkAppearAnimation = false
+releaseNote = false
+emiNote = false
+warnJeiPlusPlus = true
+ftbSidebarLeftOfInventory = false
+ftbCheatButtonsHidden = false
+cheatMode = 0
+
+# Preserve intentional unbound defaults in options.txt (KeyDefaults v1)
+keyDefaultsDone = 1

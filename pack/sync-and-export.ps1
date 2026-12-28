@@ -465,6 +465,9 @@ try {
                     & $packwizExe modrinth export -o $path
                 }
                 if ($LASTEXITCODE -ne 0) { throw "packwiz export failed for $name (exit code $LASTEXITCODE)" }
+                if ($name.EndsWith(".zip")) {
+                    Invoke-PackVersion @("--add-icon", $path)
+                }
                 $verifyArgs += @("--verify", $path)
             }
             Invoke-PackVersion $verifyArgs
