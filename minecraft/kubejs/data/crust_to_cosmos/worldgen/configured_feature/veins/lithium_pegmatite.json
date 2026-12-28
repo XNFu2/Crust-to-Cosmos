@@ -1,48 +1,32 @@
 {
-  "type": "minecraft:ore",
+  "type": "crust_to_cosmos:ig_associated_vein",
   "config": {
-    "size": 54,
-    "discard_chance_on_air_exposure": 0.0,
-    "targets": [
+    "dimension": "minecraft:overworld",
+    "pattern": "BANDED",
+    "size": 9,
+    "half_height": 6,
+    "density": 0.14,
+    "hosts": [
       {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "minecraft:stone",
-          "probability": 0.22
-        },
-        "state": {
-          "Name": "adv_rocketry:dilithium_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "minecraft:stone",
-          "probability": 0.0897436
-        },
-        "state": {
-          "Name": "adv_rocketry:iridium_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "minecraft:stone",
-          "probability": 0.2112676
-        },
-        "state": {
-          "Name": "matteroverdrive:dilithium_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "minecraft:stone",
-          "probability": 0.3928571
-        },
-        "state": {
-          "Name": "matteroverdrive:tritanium_ore"
-        }
+        "host": "minecraft:stone",
+        "ores": [
+          {
+            "block": "adv_rocketry:dilithium_ore",
+            "weight": 22
+          },
+          {
+            "block": "adv_rocketry:iridium_ore",
+            "weight": 7
+          },
+          {
+            "block": "matteroverdrive:dilithium_ore",
+            "weight": 15
+          },
+          {
+            "block": "matteroverdrive:tritanium_ore",
+            "weight": 22
+          }
+        ]
       }
     ]
   }

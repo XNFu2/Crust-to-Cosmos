@@ -1,18 +1,20 @@
 {
-  "type": "minecraft:ore",
+  "type": "crust_to_cosmos:ig_associated_vein",
   "config": {
-    "size": 58,
-    "discard_chance_on_air_exposure": 0.0,
-    "targets": [
+    "dimension": "minecraft:the_end",
+    "pattern": "TUBE",
+    "size": 20,
+    "half_height": 6,
+    "density": 0.19,
+    "hosts": [
       {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "minecraft:end_stone",
-          "probability": 0.21
-        },
-        "state": {
-          "Name": "rftoolsbase:dimensionalshard_end"
-        }
+        "host": "minecraft:end_stone",
+        "ores": [
+          {
+            "block": "rftoolsbase:dimensionalshard_end",
+            "weight": 21
+          }
+        ]
       }
     ]
   }

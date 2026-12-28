@@ -15,7 +15,13 @@
 | 主菜单 | `config/fancymenu/customization/ctc_title.txt` | `title_screen` 的背景、原生控件位置与样式 |
 | 窗口外观 | `config/fancymenu/options.txt` | 后期标题 Crust to Cosmos，Windows、Linux 使用 16 和 32 像素 PNG，macOS 使用 ICNS |
 
-早期与资源加载共用 `assets/ctc/loading.png` 和 `title.png`。标题宽高 300×84，居中上移 22。两个阶段各由 Drippy 绘制一条内置白色进度条，宽度随 GUI 尺寸变化。逻辑尺寸 800×450 时，两段的标题和进度条左上角分别为 (250,161) 和 (175,369)，进度条宽高 450×10。阶段切换可能重新计数。窗口图标只在 FancyMenu 接手后设置。
+早期与资源加载共用 `assets/ctc/loading.apng` 和 `title.png`。标题宽高 300×84，居中上移 22。两个阶段各由 Drippy 绘制一条内置白色进度条，宽度随 GUI 尺寸变化。逻辑尺寸 800×450 时，两段的标题和进度条左上角分别为 (250,161) 和 (175,369)，进度条宽高 450×10。阶段切换可能重新计数。窗口图标只在 FancyMenu 接手后设置。
+
+## 背景动效
+
+主菜单使用 `main.apng`，启动窗口与资源加载使用 `loading.apng`。两张背景沿用原画的 640×360 像素网格，每轮 34 帧、5.71 秒。星光、塔灯、流星和炉口火星依次出现，标题、版本行、按钮和原生进度条保持独立。早期窗口和资源加载接手时可能从首帧重新播放。
+
+FancyMenu 的 `fallback_path` 保留原有同名 PNG。早期 Drippy 只配置一条贴图路径。要改回静态背景，将早期选项和两份布局的背景路径改回对应 PNG。生成器也要同步改回静态配置，避免下次重生成覆盖选择。
 
 ## 整合包版本
 
@@ -46,6 +52,7 @@ python -B tools/menu_v4.py --preview-title
 
 ```powershell
 python -B tools/brand_art.py --write
+python -B tools/menu_motion.py --write
 python -B tools/ctc_early_loading.py --write
 python -B tools/ctc_early_loading.py --preview
 python -B tools/menu_v4.py --write
@@ -53,6 +60,7 @@ python -B tools/menu_v4.py --staged
 ```
 
 - [美术生成器](../tools/brand_art.py)产出 `outputs/brand-v4/`。 [早期窗口工具](../tools/ctc_early_loading.py)独立生成 Drippy 选项和示意图。
-- [菜单生成器](../tools/menu_v4.py)将 28 份配置或资产写到 `outputs/menu-v4/config/fancymenu/`。同级预览目录 `outputs/menu-v4/` 里的 `title-preview.png`、`loading-preview.png` 为 800×450 逻辑尺寸，`title-small.png`、`loading-small.png` 为 320×240，主菜单小图展示单人按钮悬停。
+- [动效工具](../tools/menu_motion.py)读取 `minecraft/config/fancymenu/assets/ctc/` 的两张正式 PNG，带 `--write` 只更新 `outputs/brand-v4/` 的两张 APNG，无参数逐帧核对已安装动效。如果更换了画稿，先确保静态图与暂存稿对应，再生成动画。
+- [菜单生成器](../tools/menu_v4.py)将 30 份配置或资产写到 `outputs/menu-v4/config/fancymenu/`。同级预览目录 `outputs/menu-v4/` 里的 `title-preview.png`、`loading-preview.png` 为 800×450 逻辑尺寸，`title-small.png`、`loading-small.png` 为 320×240，主菜单小图展示单人按钮悬停。
 - `--staged` 检查生成结果与预制文件、图片引用、JAR 标识和两份布局各 12 种尺寸的元素边界及相交情况。离线工具按内置条尺寸检查标题重叠，并拒绝加载布局再次覆盖进度条。无参数检查 `minecraft/config/fancymenu/` 中的配置和图片，以已安装的品牌素材为输入。返回 0 表示静态核对通过。
 - 工具不验证运行时资源加载顺序、菜单间转场、实际字宽、渲染器兼容或原生控件交互。极小窗口、强制 Unicode 和其他模组修改过的菜单可能与示意图有差异。

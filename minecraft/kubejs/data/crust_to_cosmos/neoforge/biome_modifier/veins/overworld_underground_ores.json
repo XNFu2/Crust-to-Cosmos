@@ -10,5 +10,5 @@
     "crust_to_cosmos:veins/lithium_pegmatite",
     "crust_to_cosmos:veins/weathered_contact"
   ],
-  "step": "underground_ores"
+  "step": "underground_decoration"
 }

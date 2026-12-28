@@ -14,10 +14,10 @@ from zipfile import ZipFile
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 if __package__:
-    from .ctc_early_loading import SETTINGS as EARLY, native_bar_bounds, preview_native_bar
+    from .ctc_early_loading import SETTINGS as EARLY, native_bar_bounds, preview_native_bar, read_motion
     from .pack_version import read_version, title_version
 else:
-    from ctc_early_loading import SETTINGS as EARLY, native_bar_bounds, preview_native_bar
+    from ctc_early_loading import SETTINGS as EARLY, native_bar_bounds, preview_native_bar, read_motion
     from pack_version import read_version, title_version
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -89,14 +89,15 @@ def element(kind, name, **kw):
                  **{f"[loading_requirement_container_meta:{req}]": EMPTY}, **kw)
 
 
-def header(screen, png):
+def header(screen, background):
     return ("type = fancymenu_layout\n\n" +
             block("layout-meta", identifier=screen, is_enabled=True, widget_identifier_revision=2,
                   render_custom_elements_behind_vanilla=False, randommode=False, layout_index=0,
                   last_edited_time=1798416000000,
                   **{f"[loading_requirement_container_meta:ctc-{screen}]": EMPTY}) +
             block("menu_background", instance_identifier=f"ctc-{screen}-sky",
-                  background_type="image", show_background=True, image_path=LOCAL+png,
+                  background_type="image", show_background=True,
+                  image_path=LOCAL+background+".apng", fallback_path=LOCAL+background+".png",
                   slide=False, repeat_texture=False, parallax=False, restart_animated_on_menu_load=False) +
             block("customization", action="backgroundoptions", keepaspectratio=True) +
             block("scroll_list_customization", show_screen_background_overlay_on_custom_background=False,
@@ -127,7 +128,7 @@ def caption(name, text, color, **pos):
 
 
 def title_layout():
-    layout = header(TITLE, "main.png")
+    layout = header(TITLE, "main")
     layout += element("image", "ctc-title", source=LOCAL+"title.png", advanced_posx=left(),
                       **geometry("mid-left", 24, -94, 175, 49))
     layout += caption("ctc-pack-version", f"CTC v{read_version(ROOT)}", PACK_COLOR,
@@ -145,7 +146,7 @@ def title_layout():
 
 def loading_layout():
     w, h = (int(EARLY["logo_"+k]) for k in ("width", "height"))
-    layout = header(LOADING, "loading.png")
+    layout = header(LOADING, "loading")
     layout += element("image", "ctc-loading-title", source=LOCAL+"title.png",
                       **geometry("mid-centered", -w//2, int(EARLY["logo_position_offset_y"])-h//2, w, h))
     # Leave Drippy's progress_bar widget and its GUI scaling untouched.
@@ -221,10 +222,12 @@ def files(brand):
               "customization/ctc_resources.txt": loading_layout().encode()}
     for name, dims in ART.items():
         with Image.open(brand / name) as im:
-            if im.format != "PNG" or im.size != dims:
+            if im.format != "PNG" or im.is_animated or im.size != dims:
                 raise ValueError(f"Expected {name} PNG {dims}, got {im.size}")
             im.verify()
         result[f"{ASSETS}/{name}"] = (brand / name).read_bytes()
+    for name in ("main.apng", "loading.apng"):
+        result[f"{ASSETS}/{name}"] = read_motion(brand, name, GAME/FM/ASSETS)
     source_icon = brand / ("icon.icns" if brand == GAME/FM/ASSETS else "icon_1024.png")
     with Image.open(source_icon) as icon:
         if icon.size != (1024, 1024):
@@ -248,12 +251,17 @@ def check_bindings():
             fm+"customization/widget/identification/identificationcontext/contexts/TitleScreenWidgetIdentificationContext":
                 [v for k, v in IDS.items() if k not in GEARS],
             fm+"mixin/mixins/common/client/MixinTitleScreen": HIDDEN,
-            fm+"customization/background/backgrounds/image/ImageMenuBackground": ["image_path"],
+            fm+"customization/background/backgrounds/image/ImageMenuBackground": ["image_path", "fallback_path"],
+            fm+"util/file/type/types/FileTypes": ["APNG_IMAGE", "image/apng"],
             fm+"customization/element/elements/button/custombutton/ButtonElementBuilder": STATES,
         }),
         ("drippyloadingscreen_neoforge_3.2.1_MC_1.21.1.jar", {
             drippy+"DrippyOverlayScreen": ["mojang_logo", "progress_bar", "buildProgressBarWidget",
                                           "getCurrentProgressDrippy"],
+        }),
+        ("drippyloadingscreen-earlywindow_neoforge_3.2.1_MC_1.21.1.jar", {
+            prefix+"drippyloadingscreen/earlywindow/window/texture/EarlyWindowTextureLoader":
+                ["isAnimatedPng", "decodeApng", "uploadAnimation"],
         }),
     ]:
         with ZipFile(GAME/"mods"/pattern) as jar:
@@ -296,7 +304,7 @@ def preview(target, layout, w, h, scale, hover=False):
     """Offline approximation. Use a local CJK font and stand-ins for game-owned icons."""
     loading = "drippy_loading_overlay" in layout
     assets = target / ASSETS
-    with Image.open(assets / ("loading.png" if loading else "main.png")) as bg:
+    with Image.open(assets / ("loading.apng" if loading else "main.apng")) as bg:
         out = ImageOps.fit(bg.convert("RGBA"), (w*scale, h*scale), method=Image.Resampling.NEAREST)
     labels = {v: LABELS[k] for k, v in IDS.items()}
     styles = {IDS[k]: skin for k, *_, skin in ROWS}
@@ -404,5 +412,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (ValueError, OSError, KeyError) as exc:
+    except (ValueError, OSError, KeyError, EOFError, SyntaxError) as exc:
         raise SystemExit(str(exc))

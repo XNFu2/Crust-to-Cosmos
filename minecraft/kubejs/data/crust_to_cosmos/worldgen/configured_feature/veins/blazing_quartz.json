@@ -1,38 +1,28 @@
 {
-  "type": "minecraft:ore",
+  "type": "crust_to_cosmos:ig_associated_vein",
   "config": {
-    "size": 56,
-    "discard_chance_on_air_exposure": 0.0,
-    "targets": [
+    "dimension": "minecraft:the_nether",
+    "pattern": "BANDED",
+    "size": 12,
+    "half_height": 6,
+    "density": 0.14,
+    "hosts": [
       {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "minecraft:netherrack",
-          "probability": 0.42
-        },
-        "state": {
-          "Name": "minecraft:nether_quartz_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "minecraft:netherrack",
-          "probability": 0.3275862
-        },
-        "state": {
-          "Name": "malum:blazing_quartz_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "minecraft:netherrack",
-          "probability": 0.1794872
-        },
-        "state": {
-          "Name": "rftoolsbase:dimensionalshard_nether"
-        }
+        "host": "minecraft:netherrack",
+        "ores": [
+          {
+            "block": "minecraft:nether_quartz_ore",
+            "weight": 42
+          },
+          {
+            "block": "malum:blazing_quartz_ore",
+            "weight": 19
+          },
+          {
+            "block": "rftoolsbase:dimensionalshard_nether",
+            "weight": 7
+          }
+        ]
       }
     ]
   }

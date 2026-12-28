@@ -4,5 +4,5 @@
   "features": [
     "crust_to_cosmos:veins/astral_seam"
   ],
-  "step": "underground_ores"
+  "step": "underground_decoration"
 }

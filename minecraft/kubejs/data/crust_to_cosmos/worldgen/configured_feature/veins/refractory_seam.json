@@ -1,38 +1,28 @@
 {
-  "type": "minecraft:ore",
+  "type": "crust_to_cosmos:ig_associated_vein",
   "config": {
-    "size": 54,
-    "discard_chance_on_air_exposure": 0.0,
-    "targets": [
+    "dimension": "minecraft:the_nether",
+    "pattern": "TUBE",
+    "size": 20,
+    "half_height": 3,
+    "density": 0.14,
+    "hosts": [
       {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "minecraft:netherrack",
-          "probability": 0.06
-        },
-        "state": {
-          "Name": "minecraft:ancient_debris"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "minecraft:netherrack",
-          "probability": 0.0851064
-        },
-        "state": {
-          "Name": "ultimatesolarpanels:iridium_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "minecraft:netherrack",
-          "probability": 0.3255814
-        },
-        "state": {
-          "Name": "minecraft:nether_quartz_ore"
-        }
+        "host": "minecraft:netherrack",
+        "ores": [
+          {
+            "block": "minecraft:ancient_debris",
+            "weight": 2
+          },
+          {
+            "block": "ultimatesolarpanels:iridium_ore",
+            "weight": 5
+          },
+          {
+            "block": "minecraft:nether_quartz_ore",
+            "weight": 28
+          }
+        ]
       }
     ]
   }

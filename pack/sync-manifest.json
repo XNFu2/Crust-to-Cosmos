@@ -11,6 +11,12 @@
         "probe/**",
         "exported/**",
         "config/web_server.json",
+        "config/probe-settings.json",
+        "README.txt",
+        "**/*.d.ts",
+        "**/*.md",
+        "**/*.bak",
+        "**/*.tmp",
         "jsconfig.json",
         "**/*.log"
       ]
@@ -18,6 +24,7 @@
     {
       "name": "configureddefaults",
       "exclude": [
+        "README.md",
         "**/.gitignore",
         "**/*.bak",
         "**/*.tmp"

@@ -1,108 +1,61 @@
 {
-  "type": "minecraft:ore",
+  "type": "crust_to_cosmos:ig_associated_vein",
   "config": {
-    "size": 56,
-    "discard_chance_on_air_exposure": 0.0,
-    "targets": [
+    "dimension": "deeperdarker:otherside",
+    "pattern": "TUBE",
+    "size": 20,
+    "half_height": 4,
+    "density": 0.12,
+    "hosts": [
       {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "deeperdarker:sculk_stone",
-          "probability": 0.27
-        },
-        "state": {
-          "Name": "deeperdarker:sculk_stone_redstone_ore"
-        }
+        "host": "deeperdarker:sculk_stone",
+        "ores": [
+          {
+            "block": "deeperdarker:sculk_stone_redstone_ore",
+            "weight": 27
+          },
+          {
+            "block": "deeperdarker:sculk_stone_lapis_ore",
+            "weight": 13
+          },
+          {
+            "block": "deeperdarker:sculk_stone_diamond_ore",
+            "weight": 2
+          },
+          {
+            "block": "deeperdarker:sculk_stone_emerald_ore",
+            "weight": 2
+          },
+          {
+            "block": "deeperdarker:sculk_stone_coal_ore",
+            "weight": 12
+          }
+        ]
       },
       {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "deeperdarker:sculk_stone",
-          "probability": 0.1780822
-        },
-        "state": {
-          "Name": "deeperdarker:sculk_stone_lapis_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "deeperdarker:sculk_stone",
-          "probability": 0.1333333
-        },
-        "state": {
-          "Name": "deeperdarker:sculk_stone_diamond_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "deeperdarker:sculk_stone",
-          "probability": 0.1346154
-        },
-        "state": {
-          "Name": "deeperdarker:sculk_stone_emerald_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "deeperdarker:sculk_stone",
-          "probability": 0.2666667
-        },
-        "state": {
-          "Name": "deeperdarker:sculk_stone_coal_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "deeperdarker:gloomslate",
-          "probability": 0.27
-        },
-        "state": {
-          "Name": "deeperdarker:gloomslate_redstone_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "deeperdarker:gloomslate",
-          "probability": 0.1780822
-        },
-        "state": {
-          "Name": "deeperdarker:gloomslate_lapis_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "deeperdarker:gloomslate",
-          "probability": 0.1333333
-        },
-        "state": {
-          "Name": "deeperdarker:gloomslate_diamond_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "deeperdarker:gloomslate",
-          "probability": 0.1346154
-        },
-        "state": {
-          "Name": "deeperdarker:gloomslate_emerald_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "deeperdarker:gloomslate",
-          "probability": 0.2666667
-        },
-        "state": {
-          "Name": "deeperdarker:gloomslate_coal_ore"
-        }
+        "host": "deeperdarker:gloomslate",
+        "ores": [
+          {
+            "block": "deeperdarker:gloomslate_redstone_ore",
+            "weight": 27
+          },
+          {
+            "block": "deeperdarker:gloomslate_lapis_ore",
+            "weight": 13
+          },
+          {
+            "block": "deeperdarker:gloomslate_diamond_ore",
+            "weight": 2
+          },
+          {
+            "block": "deeperdarker:gloomslate_emerald_ore",
+            "weight": 2
+          },
+          {
+            "block": "deeperdarker:gloomslate_coal_ore",
+            "weight": 12
+          }
+        ]
       }
     ]
   }

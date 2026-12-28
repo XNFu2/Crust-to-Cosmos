@@ -1,48 +1,24 @@
 {
-  "type": "minecraft:ore",
+  "type": "crust_to_cosmos:ig_associated_vein",
   "config": {
-    "size": 54,
-    "discard_chance_on_air_exposure": 0.0,
-    "targets": [
+    "dimension": "minecraft:overworld",
+    "pattern": "TUBE",
+    "size": 20,
+    "half_height": 3,
+    "density": 0.14,
+    "hosts": [
       {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "minecraft:deepslate",
-          "probability": 0.04
-        },
-        "state": {
-          "Name": "minecraft:deepslate_diamond_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "minecraft:deepslate",
-          "probability": 0.0416667
-        },
-        "state": {
-          "Name": "minecraft:deepslate_emerald_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "minecraft:deepslate",
-          "probability": 0.3043478
-        },
-        "state": {
-          "Name": "minecraft:deepslate_coal_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "minecraft:deepslate",
-          "probability": 0.09375
-        },
-        "state": {
-          "Name": "malum:cthonic_gold_ore"
-        }
+        "host": "minecraft:deepslate",
+        "ores": [
+          {
+            "block": "minecraft:deepslate_diamond_ore",
+            "weight": 2
+          },
+          {
+            "block": "minecraft:deepslate_coal_ore",
+            "weight": 20
+          }
+        ]
       }
     ]
   }

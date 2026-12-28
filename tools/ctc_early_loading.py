@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import io
 import re
 import tomllib
 from pathlib import Path
@@ -16,7 +17,7 @@ SETTINGS = {
     "window_title": "Crust to Cosmos",
     "background_color": "#081728",
     "background_preserve_aspect_ratio": "true",
-    "background_texture_path": f"/{ART.as_posix()}/loading.png",
+    "background_texture_path": f"/{ART.as_posix()}/loading.apng",
     "hide_logo": "false",
     "logo_texture_path": f"/{ART.as_posix()}/title.png",
     "logo_width": "300", "logo_height": "84",
@@ -41,7 +42,7 @@ def themed(source):
         source, count = re.subn(pattern, lambda m: m[1] + value + m[2], source)
         if count != 1:
             raise ValueError(f"Expected one early_loading_{key}, got {count}")
-    return source.rstrip() + "\n"
+    return source
 
 
 def native_bar_bounds(width, height):
@@ -68,21 +69,48 @@ def validate_layout():
             raise ValueError(f"Overlapping early loading elements at {width}x{height}")
 
 
-def validate_art(directory):
+def read_motion(directory, name, installed):
+    """Read an already generated background and validate all frames before staging."""
+    path = directory / name
+    if not path.exists():
+        path = installed / name
+    data = path.read_bytes()
+    with Image.open(io.BytesIO(data)) as image:
+        if (image.format != "PNG" or image.mode != "RGBA" or image.size != (640, 360)
+                or not image.is_animated or image.info.get("loop") != 0
+                or image.info.get("default_image") or image.info.get("bbox") != (0, 0, 640, 360)):
+            raise ValueError(f"Expected looping 640x360 RGBA APNG with a full first frame: {path}")
+        duration = 0
+        for index in range(image.n_frames):
+            image.seek(index)
+            image.load()
+            delay = image.info.get("duration", 0)
+            if delay <= 0 or image.getchannel("A").getextrema() != (255, 255):
+                raise ValueError(f"Invalid delay or transparent background in {path} frame {index}")
+            duration += delay
+        if not 4000 <= round(duration) <= 6000:
+            raise ValueError(f"Expected a 4-6 second loop in {path}, got {duration:g} ms")
+    return data
+
+
+def art_files(directory, installed):
+    files = {"loading.apng": read_motion(directory, "loading.apng", installed)}
     for name, size in (("loading.png", (1920, 1080)), ("title.png", (1200, 336))):
         path = directory / name
-        with Image.open(path) as image:
-            if image.format != "PNG" or image.size != size:
+        files[name] = path.read_bytes()
+        with Image.open(io.BytesIO(files[name])) as image:
+            if image.format != "PNG" or image.is_animated or image.size != size:
                 raise ValueError(f"Expected {size} PNG: {path}")
             image.load()
             if name == "title.png" and image.convert("RGBA").getchannel("A").getextrema() != (0, 255):
                 raise ValueError(f"Expected transparent title with opaque pixels: {path}")
+    return files
 
 
 def preview(directory):
     """Illustrative 800x450 GUI at scale 2; no game or mod code is executed."""
-    with Image.open(directory / "loading.png") as background:
-        view = ImageOps.fit(background.convert("RGB"), (1600, 900))
+    with Image.open(directory / "loading.apng") as background:
+        view = ImageOps.fit(background.convert("RGB"), (1600, 900), method=Image.Resampling.NEAREST)
     with Image.open(directory / "title.png") as title:
         logo = title.convert("RGBA").resize((2 * int(SETTINGS["logo_width"]), 2 * int(SETTINGS["logo_height"])))
         position = (800 - logo.width // 2, 450 + 2 * int(SETTINGS["logo_position_offset_y"]) - logo.height // 2)
@@ -95,8 +123,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game", type=Path, default=ROOT / "minecraft", help="read-only game directory")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--write", action="store_true", help="generate only outputs/early-v4 configuration")
-    mode.add_argument("--staged", action="store_true", help="check staged config and outputs/brand-v4 art")
+    mode.add_argument("--write", action="store_true", help="stage configuration and art in outputs/early-v4")
+    mode.add_argument("--staged", action="store_true", help="check staged config and art against their sources")
     mode.add_argument("--preview", action="store_true", help="check staged files and render an illustrative PNG")
     args = parser.parse_args()
     validate_layout()
@@ -105,23 +133,31 @@ def main():
         raise ValueError("Drippy early window not selected in fml.toml")
     original = (args.game / OPTIONS).read_text(encoding="utf-8-sig")
     result = themed(original)
-    staged = args.staged or args.preview
-    target = (STAGE if args.write or staged else args.game) / OPTIONS
+    staged = args.write or args.staged or args.preview
+    target = (STAGE if staged else args.game) / OPTIONS
+    installed = args.game / ART
+    art = art_files(ROOT / "outputs/brand-v4" if staged else installed, installed)
+    if staged:
+        for name, data in art.items():
+            asset = STAGE / ART / name
+            if args.write:
+                asset.parent.mkdir(parents=True, exist_ok=True)
+                asset.write_bytes(data)
+            if asset.read_bytes() != data:
+                raise ValueError(f"Staged asset differs: {asset}")
     if args.write:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(result, encoding="utf-8", newline="\n")
     else:
         if target.read_text(encoding="utf-8-sig").rstrip() != result.rstrip():
             raise ValueError(f"Early loading settings differ: {target}")
-        directory = ROOT / "outputs/brand-v4" if staged else args.game / ART
-        validate_art(directory)
         if args.preview:
-            preview(directory)
+            preview(STAGE / ART)
     print(f"{'Generated' if args.write else 'Checked'} {target} SHA-256 {hashlib.sha256(target.read_bytes()).hexdigest()}")
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, EOFError, SyntaxError) as error:
         raise SystemExit(str(error))

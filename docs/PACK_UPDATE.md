@@ -2,6 +2,23 @@
 
 作者从开发实例根目录运行 PowerShell 命令。服主直接看[专服安装和更新](#专服安装和更新)。以下以 `0.1.1` 为示例，按实际目标版本和路径替换。各步骤依次执行，任何命令报错或退出码非零就停止，先查原因。
 
+## 发布前手动校验
+
+首次打包或为新版本制作验收包时，统一按下面的流程执行。两个 ZIP 来自同一份隔离快照。先在源码仓库合入上游更改，检查贡献者名单和本版说明。按下节准备依赖，并核对 `pack/pack.toml`、标题版本和配套 JAR。如需更新版本，先按下文升版，确认更改后再冻结源码。
+
+1. 在实例根目录运行 `python -B tools/prepare_sources.py --write` 生成缺少的战利品表。运行 `python -B tools/prepare_sources.py --mods --write` 并比对 `outputs/source-v4/MODS.md` 与根目录的 `MODS.md`。核实变化后同步清单。更新依赖时一起检查 `pack/server/mods.json`，仅剔除明确的纯客户端模组和开发工具。
+2. 运行 `python -B tools/release_bundle.py` 只读预检。需要 Python 3.11+、PowerShell 7 的 `pwsh` 和 Packwiz。使用独立专服工作树时工具会自动定位相邻的 `CTC-Server-Distribution`，也可传入 `--server <专服源码根目录>`。任务书以作者源为准，游戏内编辑需要先回写作者源。
+3. 将整合包、配套源码和专服脚本的本次改动按公开范围提交推送，保留对应提交号。不得将开发实例、私有配置、下载缓存、第三方 JAR、日志、预览图和存档提交到公开仓库。
+4. 执行下方命令。输出目录须尚不存在。工具在临时目录复制构建输入、重建任务书，调用 Packwiz 客户端导出和独立专服构建，再校对双端模组、清单、共用数据、菜单版本和动画资源。专服 `config/fml.toml` 切回 FML 内置窗口。失败时不交付半成品，不改游戏实例，不上传附件。
+5. 手动在空目录试装两端。客户端在 Prism 里导入普通 ZIP。服务端解压 `-Server-local.zip`，双击 `install.bat` 或运行 `sh install.sh`，确认摘要和版本后按 `y`。安装器自动读取同目录的本地清单，仍需联网获取第三方模组和加载器。按下文完成 EULA 和启动流程。确认能进新世界，正常停服后再开服检查持久化。首次升级前另用副本检查差异预览、备份和回滚。
+6. 记录结论、提交号和 `SHA256SUMS.txt`。验收有问题则修正源文件，在新目录生成整套附件，勿混用旧文件。发布前单独核对直接嵌入的第三方 JAR 和美术资源的分发条件。已公开的版本号不覆盖旧内容。
+
+```powershell
+python -B tools/release_bundle.py --write pack/dist/test-0.1.0
+```
+
+输出根目录的两个 ZIP 用于本地手动验收。`server/` 中保存同批四份标准专服附件。正式发布如需 GitHub 自动选版，按下方步骤生成带固定标签的引导包；确认其余三份附件与已验收包摘要一致。手动验收包不绑定尚不存在的 GitHub Release。正式上传前需要单独确认。
+
 ## 作者预览
 
 准备 Python 3.11+。客户端正式导出还需 Packwiz。公开仓库的专服构建脚本位于 `pack/server/`，分开维护时也可使用相邻的 `../CTC-Server-Distribution/` 工作树。下文用 `--instance .` 读取当前开发实例。构建前先按主 README 生成战利品表，准备好对应版本的 JAR 和 Prism 的 `minecraft/mods/.index/*.pw.toml` 索引，未收录的 JAR 需匹配 `pack/server/mods.json` 中唯一的本地规则。**整合包版本只取当前实例 [pack/pack.toml](../pack/pack.toml) 顶层 `version`**。配套模组 JAR、Minecraft 和 NeoForge 各有独立版本。

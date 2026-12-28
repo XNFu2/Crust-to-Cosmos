@@ -1,38 +1,24 @@
 {
-  "type": "minecraft:ore",
+  "type": "crust_to_cosmos:ig_associated_vein",
   "config": {
-    "size": 50,
-    "discard_chance_on_air_exposure": 0.0,
-    "targets": [
+    "dimension": "minecraft:overworld",
+    "pattern": "TUBE",
+    "size": 18,
+    "half_height": 3,
+    "density": 0.14,
+    "hosts": [
       {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "minecraft:stone",
-          "probability": 0.12
-        },
-        "state": {
-          "Name": "minecraft:emerald_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "minecraft:stone",
-          "probability": 0.25
-        },
-        "state": {
-          "Name": "minecraft:lapis_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "minecraft:stone",
-          "probability": 0.1212121
-        },
-        "state": {
-          "Name": "malum:brilliant_stone"
-        }
+        "host": "minecraft:stone",
+        "ores": [
+          {
+            "block": "minecraft:emerald_ore",
+            "weight": 3
+          },
+          {
+            "block": "minecraft:lapis_ore",
+            "weight": 16
+          }
+        ]
       }
     ]
   }

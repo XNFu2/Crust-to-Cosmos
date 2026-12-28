@@ -1,38 +1,24 @@
 {
-  "type": "minecraft:ore",
+  "type": "crust_to_cosmos:ig_associated_vein",
   "config": {
-    "size": 56,
-    "discard_chance_on_air_exposure": 0.0,
-    "targets": [
+    "dimension": "minecraft:overworld",
+    "pattern": "BANDED",
+    "size": 12,
+    "half_height": 7,
+    "density": 0.18,
+    "hosts": [
       {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "minecraft:stone",
-          "probability": 0.43
-        },
-        "state": {
-          "Name": "minecraft:coal_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "minecraft:stone",
-          "probability": 0.2631579
-        },
-        "state": {
-          "Name": "actuallyadditions:black_quartz_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:random_block_match",
-          "block": "minecraft:stone",
-          "probability": 0.3095238
-        },
-        "state": {
-          "Name": "malum:natural_quartz_ore"
-        }
+        "host": "minecraft:stone",
+        "ores": [
+          {
+            "block": "minecraft:coal_ore",
+            "weight": 43
+          },
+          {
+            "block": "actuallyadditions:black_quartz_ore",
+            "weight": 15
+          }
+        ]
       }
     ]
   }

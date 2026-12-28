@@ -9,5 +9,5 @@
   "features": [
     "crust_to_cosmos:veins/echoing_seam"
   ],
-  "step": "underground_ores"
+  "step": "underground_decoration"
 }

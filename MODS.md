@@ -386,7 +386,7 @@ zfastnoise-1.0.13+1.21.1+neoforge.jar
 ## 整合包配套模组 · 1
 
 ```text
-crust_to_cosmos-0.4.0.jar
+crust_to_cosmos-0.5.0.jar
 ```
 
 ## 开发与本地工具（不随包分发） · 5

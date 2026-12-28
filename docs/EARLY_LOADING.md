@@ -5,10 +5,12 @@
 ## 窗口交接
 
 1. NeoForge 从 `config/fml.toml` 读取 `earlyWindowControl = true` 和 `earlyWindowProvider = "drippy_early_window"`。独立的 Drippy earlywindow JAR 通过 `GraphicsBootstrapper` 与 `ImmediateWindowProvider` 提供早期窗口。默认提供者为 `fmlearlywindow` 时，Drippy 引导器会选择自己的提供者，并保留其他显式选择。
-2. `DrippyEarlyWindowProvider` 创建窗口时读取 `config/drippyloadingscreen/options.txt` 中的标题、贴图等。传给窗口的标题为 `Crust to Cosmos`。早期贴图路径以游戏目录为根，使用 `/config/fancymenu/assets/ctc/loading.png` 和 `/config/fancymenu/assets/ctc/title.png`。背景等比铺满，超出窗口的部分居中裁切。
+2. `DrippyEarlyWindowProvider` 创建窗口时读取 `config/drippyloadingscreen/options.txt` 中的标题、贴图等。传给窗口的标题为 `Crust to Cosmos`。早期贴图路径以游戏目录为根，使用 `/config/fancymenu/assets/ctc/loading.apng` 和 `/config/fancymenu/assets/ctc/title.png`。背景等比铺满，超出窗口的部分居中裁切。
 3. Minecraft 接手窗口时可重新设置标题。早期渲染会延续到 Drippy 接手并注册 `drippy_loading_overlay`。后期布局由 `config/fancymenu/customization/` 提供，窗口标题及图标由 `config/fancymenu/options.txt` 控制。
 
 早期 Drippy 3.2.1 的窗口配置未提供图标键，早期 JAR 未发现 `glfwSetWindowIcon` 调用。FancyMenu 的 `WindowHandler` 在后期可为 GLFW 窗口设置 16×16、32×32 图标。启动器实例、Java 可执行文件和操作系统任务管理器的图标不在这组配置的控制范围内。交接期间可能短暂显示默认标题或图标。
+
+早期与后期共用[同一张动画背景](MENU_V4.md#背景动效)。首帧保留完整原图，动画不包含标题和进度条。早期窗口只有一个背景路径，后期由 FancyMenu 另行指定静态回退图。两个渲染器独立计时。
 
 ## 进度与布局
 
@@ -23,13 +25,14 @@
 在整合包根目录使用 Python 3.11+ 和 Pillow 10.1+。默认只读，返回 0 表示通过，非零表示配置、资产、布局或调用参数存在问题。
 
 ```powershell
+python -B tools/menu_motion.py --write
 python -B tools/ctc_early_loading.py --write
 python -B tools/ctc_early_loading.py --staged
 python -B tools/ctc_early_loading.py --preview
 python -B tools/ctc_early_loading.py
 ```
 
-- `--write` 读取现有配置，仅生成 `outputs/early-v4/config/drippyloadingscreen/options.txt`。保留后期参数，要求早期布局版本为 2。
+- `ctc_early_loading.py --write` 读取现有配置，将选项写入 `outputs/early-v4/config/drippyloadingscreen/options.txt`，并在同一暂存目录下准备背景、静态图和标题。保留后期参数，要求早期布局版本为 2。
 - `--staged` 比对预制配置，检查 `outputs/brand-v4/` 的背景、透明标题、尺寸及常见逻辑尺寸下的排版。
 - `--preview` 执行预制检查并生成 `outputs/early-v4/early-preview.png`。图片用示例进度标示内置条位置，游戏运行时无需读取预览图。
 - 无参数时核对 `minecraft/` 内的配置和贴图。可用 `--game` 指定其他只读游戏目录。工具不启动游戏，不写入实例。

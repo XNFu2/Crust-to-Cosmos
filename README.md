@@ -2,7 +2,7 @@
 
 <img align="right" src="branding/ctc-icon-1024.png" width="128" alt="Crust to Cosmos 标志">
 
-**本项目主要由 AI 完成。** XNFu 负责设计方向、需求、评审和游玩反馈。AI 参与流程推演、编程、任务编排、像素美术与测试。
+**本项目主要由 AI 完成。** XNFu 负责设计方向、需求、评审和反馈。[gao918929](https://github.com/gao918929) 提供 ChatGPT 6.3 Astra 的使用额度。AI 参与流程推演、编程、任务编排、像素美术与测试。
 
 Minecraft 1.21.1 · NeoForge 21.1.268 · 专家向科技整合包
 
@@ -16,14 +16,14 @@ Minecraft 1.21.1 · NeoForge 21.1.268 · 专家向科技整合包
 
 主手拿着[商店](docs/SHOP_ENTRY.md)对空气右击可补购已解锁的零件和工具，按住 Shift 右击可[出售余货](docs/ECONOMY_STORE.md)。对准方块右击仍会放置个人商店。[野外电台](docs/FIELD_EVENTS.md)按世界时间轮换订单。深空的两座独立多方块支持投影和装配工具，详见[配套模组](https://github.com/XNFu2/Crust-to-Cosmos-Companion)。
 
-版本号、客户端和专服的更新步骤见[版本更新与回滚](docs/PACK_UPDATE.md)。公开仓库的[专服安装工具与英文说明](pack/server/README.md)支持首次安装和增量更新。构建发行附件需要作者侧的 Prism 模组索引和完整模组列表。
+制作双端分发包见[发布前手动校验](docs/PACK_UPDATE.md#发布前手动校验)，升级与恢复见[版本更新与回滚](docs/PACK_UPDATE.md)。公开仓库的[专服安装工具与英文说明](pack/server/README.md)支持首次安装和增量更新。构建发行附件需要作者侧的 Prism 模组索引和完整模组列表。
 
 ## 从源码准备开发实例
 
 这是开发中的源码仓库。这里的游戏配置、脚本和素材可用于复现开发环境。仓库没有捆绑 Minecraft、第三方模组、启动器或存档。更新前请备份自己的存档和配置。
 
 1. 准备独立的 Minecraft 1.21.1 实例，安装 NeoForge 21.1.268。将仓库的 `minecraft/` 作为游戏目录，或完成以下准备后将其中的内容复制到游戏目录。
-2. 按 [MODS.md](MODS.md) 的文件版本，从各模组作者的分发渠道取得玩家端依赖，放到 `minecraft/mods/`。从配套仓库构建并放入一份 `crust_to_cosmos-0.4.0.jar`。列表末尾的开发工具可省略。
+2. 按 [MODS.md](MODS.md) 的文件版本，从各模组作者的分发渠道取得玩家端依赖，放到 `minecraft/mods/`。从配套仓库构建并放入一份 `crust_to_cosmos-0.5.0.jar`。列表末尾的开发工具可省略。
 3. 在仓库根目录使用 Python 3.11 或更新版本运行下列命令。脚本读取本地 Matter Overdrive 0.9.3 的原表，核对版本和摘要后替换六个掉落物 ID。请在启动前完成这一步，以免原表绕过进度限制。
 
 ```sh
@@ -46,8 +46,8 @@ python -B tools/prepare_sources.py
 
 ## 贡献者
 
-- [XNFu](https://github.com/XNFu2)
-- [gao918929](https://github.com/gao918929)
+- [XNFu](https://github.com/XNFu2) 负责项目设计、需求、评审和反馈。
+- [gao918929](https://github.com/gao918929) 提供 AI 使用额度。
 
 ## 许可
 
