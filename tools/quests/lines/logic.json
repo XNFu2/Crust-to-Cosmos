@@ -1,0 +1,94 @@
+[
+  {
+    "stage": 2,
+    "title": "时序与计量",
+    "subtitle": "从制导时序器分出计数、库存监测和可编程装配。",
+    "icon": "rftoolsutility:sequencer",
+    "quests": [
+      {"id": "logic_sequencer", "x": 0, "y": 0, "needs": ["ground_exit"], "items": ["rftoolsutility:sequencer"]},
+      {"id": "logic_counter", "x": 2, "y": -2, "needs": ["logic_sequencer"], "items": ["rftoolsutility:counter"]},
+      {"id": "logic_counter_module", "x": 4, "y": -2, "needs": ["logic_counter"], "items": ["rftoolsutility:counter_module"]},
+      {"id": "logic_blanks", "x": 2, "y": 0, "needs": ["logic_sequencer"], "items": ["rftoolscontrol:card_base"]},
+      {"id": "logic_memory", "x": 4, "y": 0, "needs": ["logic_blanks"], "items": ["rftoolscontrol:ram_chip"]},
+      {"id": "logic_cpu", "x": 6, "y": 0, "needs": ["logic_memory"], "items": ["rftoolscontrol:cpu_core_1000"]},
+      {"id": "logic_recipe", "x": 6, "y": 2, "needs": ["logic_memory"], "items": ["rftoolsbase:crafting_card"]},
+      {"id": "logic_assembler", "x": 8, "y": 0, "needs": ["logic_cpu", "logic_recipe"], "items": ["rftoolsutility:crafter3"]},
+      {"id": "logic_bench", "x": 8, "y": 2, "needs": ["logic_recipe"], "items": ["rftoolscontrol:workbench"]},
+      {"id": "logic_analog", "x": 2, "y": 2, "needs": ["logic_sequencer"], "items": ["rftoolsutility:analog"]},
+      {"id": "logic_inv", "x": 4, "y": 2, "needs": ["logic_analog"], "items": ["rftoolsutility:invchecker"]},
+      {"id": "logic_level", "x": 2, "y": 4, "needs": ["logic_analog"], "items": ["rftoolspower:power_level"]},
+      {"id": "logic_ender", "x": 4, "y": 4, "needs": ["logic_level"], "items": ["rftoolspower:ender_monitor"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "料仓分流",
+    "subtitle": "把散料和压缩成品分开，给每排抽屉留出装卸口。",
+    "icon": "functionalstorage:storage_controller",
+    "quests": [
+      {"id": "logic_filter", "x": 0, "y": 0, "needs": ["ground_exit"], "items": ["rftoolsbase:filter_module"]},
+      {"id": "logic_storage", "x": 2, "y": -2, "needs": ["logic_filter"], "items": ["sophisticatedstorage:upgrade_base"]},
+      {"id": "logic_filtering", "x": 4, "y": -2, "needs": ["logic_storage"], "items": ["sophisticatedstorage:filter_upgrade"]},
+      {"id": "logic_hopper", "x": 4, "y": -4, "needs": ["logic_storage"], "items": ["sophisticatedstorage:hopper_upgrade"]},
+      {"id": "logic_sorter", "x": 6, "y": -2, "needs": ["logic_filtering", "logic_hopper"], "items": ["sophisticatedstorage:advanced_hopper_upgrade"]},
+      {"id": "logic_compact", "x": 6, "y": -4, "needs": ["logic_hopper"], "items": ["sophisticatedstorage:compacting_upgrade"]},
+      {"id": "logic_dispatch", "x": 8, "y": -2, "needs": ["logic_sorter"], "items": ["sophisticatedstorage:storage_input", "sophisticatedstorage:storage_output"], "title": "分开进料和出料"},
+      {"id": "logic_destination", "x": 2, "y": 0, "needs": ["logic_filter"], "items": ["pipez:filter_destination_tool"]},
+      {"id": "logic_pipe", "x": 4, "y": 0, "needs": ["logic_destination"], "items": ["pipez:advanced_upgrade"]},
+      {"id": "logic_cabinet", "x": 2, "y": 2, "needs": ["logic_filter"], "items": ["functionalstorage:storage_controller"]},
+      {"id": "logic_link", "x": 4, "y": 2, "needs": ["logic_cabinet"], "items": ["functionalstorage:linking_tool", "functionalstorage:configuration_tool"], "title": "划分抽屉组", "text": ["合成工具时请用空白抽屉。带有存储数据的抽屉可能无法放进配方。"]},
+      {"id": "logic_drawer", "x": 6, "y": 2, "needs": ["logic_link"], "items": ["functionalstorage:compacting_drawer"]},
+      {"id": "logic_collector", "x": 4, "y": 4, "needs": ["logic_cabinet"], "items": ["functionalstorage:collector_upgrade"]},
+      {"id": "logic_transfer", "x": 6, "y": 4, "needs": ["logic_collector"], "items": ["functionalstorage:puller_upgrade", "functionalstorage:pusher_upgrade"], "title": "抽屉双向装卸"},
+      {"id": "logic_stock", "x": 8, "y": 2, "needs": ["logic_drawer", "logic_transfer"], "items": ["functionalstorage:redstone_upgrade"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "化工管廊",
+    "subtitle": "给流体和电力各留一条监测支路，再接入跨车间网络。",
+    "icon": "xnet:controller",
+    "quests": [
+      {"id": "logic_controller", "x": 0, "y": 0, "needs": ["l_seal"], "items": ["xnet:controller"]},
+      {"id": "logic_proxy", "x": 2, "y": -2, "needs": ["logic_controller"], "items": ["xnet:redstone_proxy"]},
+      {"id": "logic_flow", "x": 4, "y": -2, "needs": ["logic_proxy"], "items": ["rftoolsutility:fluid_module"]},
+      {"id": "logic_manifold", "x": 2, "y": 0, "needs": ["logic_controller"], "items": ["pipez:universal_pipe"]},
+      {"id": "logic_tank", "x": 4, "y": 0, "needs": ["logic_manifold"], "items": ["sophisticatedstorage:tank"]},
+      {"id": "logic_pump", "x": 6, "y": 0, "needs": ["logic_tank"], "items": ["sophisticatedstorage:pump_upgrade"]},
+      {"id": "logic_monitor", "x": 2, "y": -4, "needs": ["logic_proxy"], "items": ["rftoolspower:power_monitor"]},
+      {"id": "logic_energy", "x": 4, "y": -4, "needs": ["logic_monitor"], "items": ["rftoolsutility:energyplus_module"]},
+      {"id": "logic_router", "x": 2, "y": 2, "needs": ["logic_controller"], "items": ["xnet:router"]},
+      {"id": "logic_cable", "x": 4, "y": 2, "needs": ["logic_router"], "items": ["xnet:netcable_routing"]},
+      {"id": "logic_socket", "x": 6, "y": 2, "needs": ["logic_cable"], "items": ["xnet:connector_routing"]},
+      {"id": "logic_radio", "x": 4, "y": 4, "needs": ["logic_router"], "items": ["xnet:wireless_router"]},
+      {"id": "logic_tower", "x": 6, "y": 4, "needs": ["logic_radio"], "items": ["xnet:antenna_base", "xnet:antenna"], "title": "厂区天线"},
+      {"id": "logic_dish", "x": 8, "y": 4, "needs": ["logic_tower"], "items": ["xnet:antenna_dish"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "集成隧道",
+    "subtitle": "用一批结晶分别供应变量卡、线缆和接口。",
+    "icon": "integrateddynamics:variable",
+    "quests": [
+      {"id": "logic_manual", "x": 0, "y": 0, "needs": ["l_cap"], "items": ["integrateddynamics:squeezer", "integrateddynamics:drying_basin"], "title": "挤压机与烘干池"},
+      {"id": "logic_crystal", "x": 2, "y": 0, "needs": ["logic_manual"], "items": ["integrateddynamics:crystalized_menril_chunk"]},
+      {"id": "logic_battery", "x": 4, "y": -2, "needs": ["logic_crystal"], "items": ["integrateddynamics:energy_battery"]},
+      {"id": "logic_electro", "x": 6, "y": -2, "needs": ["logic_battery"], "items": ["integrateddynamics:mechanical_squeezer", "integrateddynamics:mechanical_drying_basin"], "title": "电动挤压机与电动烘干池"},
+      {"id": "logic_cards", "x": 4, "y": 0, "needs": ["logic_crystal"], "items": ["integrateddynamics:variable"]},
+      {"id": "logic_program", "x": 6, "y": 0, "needs": ["logic_cards"], "items": ["integrateddynamics:logic_programmer"]},
+      {"id": "logic_variables", "x": 8, "y": 0, "needs": ["logic_program"], "items": ["integrateddynamics:variablestore"]},
+      {"id": "logic_panel", "x": 10, "y": 0, "needs": ["logic_variables"], "items": ["integrateddynamics:part_display_panel"]},
+      {"id": "logic_terminal", "x": 12, "y": 0, "needs": ["logic_panel"], "items": ["integratedterminals:part_terminal_storage"]},
+      {"id": "logic_wire", "x": 4, "y": 2, "needs": ["logic_crystal"], "items": ["integrateddynamics:cable"]},
+      {"id": "logic_ports", "x": 6, "y": 2, "needs": ["logic_cards", "logic_wire"], "items": ["integrateddynamics:variable_transformer_input", "integrateddynamics:variable_transformer_output"], "title": "区分读写方向"},
+      {"id": "logic_item_port", "x": 8, "y": 2, "needs": ["logic_ports"], "items": ["integratedtunnels:part_interface_item"]},
+      {"id": "logic_item_reader", "x": 10, "y": 2, "needs": ["logic_item_port"], "items": ["integrateddynamics:part_inventory_reader"]},
+      {"id": "logic_receive", "x": 12, "y": 2, "needs": ["logic_item_reader"], "items": ["integratedtunnels:part_importer_item"]},
+      {"id": "logic_fluid_port", "x": 8, "y": 4, "needs": ["logic_ports"], "items": ["integratedtunnels:part_interface_fluid"]},
+      {"id": "logic_fluid_reader", "x": 10, "y": 4, "needs": ["logic_fluid_port"], "items": ["integrateddynamics:part_fluid_reader"]},
+      {"id": "logic_fluid_receive", "x": 12, "y": 4, "needs": ["logic_fluid_reader"], "items": ["integratedtunnels:part_importer_fluid"]},
+      {"id": "logic_fluid_send", "x": 14, "y": 4, "needs": ["logic_fluid_receive"], "items": ["integratedtunnels:part_exporter_fluid"], "text": ["试车时让输入端和输出端分别对着不同的储罐，检查液面变化，避免把液体送回原罐。"]}
+    ]
+  }
+]

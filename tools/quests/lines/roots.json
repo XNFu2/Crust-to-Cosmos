@@ -1,0 +1,66 @@
+[
+  {
+    "stage": 1,
+    "title": "磨坊与油坊",
+    "subtitle": "用草秆织粗布，用种子榨油，给收割机备好传送带。",
+    "icon": "horsepowered:press",
+    "quests": [
+      {"id": "roots_mill", "x": 0, "y": 0, "needs": ["ground_clay"], "items": ["horsepowered:hand_grindstone"]},
+      {"id": "roots_horse", "x": 0, "y": -6, "needs": ["roots_mill", "roots_rope"], "items": ["horsepowered:grindstone"], "text": ["给牲畜留出 7×7 的工作区。绕行的路上最多容许两个障碍物，箱子和漏斗也算。铺成土径比直接踩泥土快。"]},
+      {"id": "roots_generator", "x": 4, "y": -6, "needs": ["roots_horse"], "items": ["horsepowered:generator"]},
+      {"id": "roots_cell", "x": 6, "y": -6, "needs": ["ground_wire"], "items": ["cyclic:battery_clay"]},
+      {"id": "roots_accumulator", "x": 8, "y": -6, "needs": ["roots_cell"], "items": ["cyclic:battery"]},
+      {"id": "roots_heater", "x": 10, "y": -6, "needs": ["roots_accumulator"], "items": ["ironfurnaces:heater"]},
+      {"id": "roots_receiver", "x": 12, "y": -6, "needs": ["roots_heater"], "items": ["ironfurnaces:item_heater"], "text": ["先把接收器放进发射器里绑定，再取出放入铁炉或更高级熔炉的燃料槽。给发射器接电。"]},
+      {"id": "roots_straw", "x": 2, "y": 0, "needs": ["workshop_board"], "items": ["farmersdelight:straw"], "text": ["手磨小麦时草秆偶尔才掉落。急着编绳时，直接用厨刀切麦或甘蔗。"]},
+      {"id": "roots_rope", "x": 4, "y": -2, "needs": ["roots_straw"], "items": ["farmersdelight:rope"]},
+      {"id": "roots_net", "x": 6, "y": -4, "needs": ["roots_rope"], "items": ["farmersdelight:safety_net"]},
+      {"id": "roots_canvas", "x": 4, "y": 0, "needs": ["roots_straw"], "items": ["farmersdelight:canvas"]},
+      {"id": "roots_press", "x": 6, "y": 0, "needs": ["roots_rope", "roots_canvas"], "items": ["horsepowered:press"]},
+      {"id": "roots_oil", "x": 8, "y": 0, "needs": ["roots_press"], "items": ["horsepowered:seed_oil_bucket"], "text": ["只压小麦种子时，一桶要备 48 粒。先把下一茬要播的种子留出来。攒满 1000 mB 后，拿空桶右击马力压缩机取油。"]},
+      {"id": "roots_hide", "x": 10, "y": 0, "needs": ["roots_oil"], "items": ["immersiveengineering:ersatz_leather"], "text": ["同样做八张人造革，在工作台上要用一桶油。结晶器做四批只用半桶，多备四根线即可。"]},
+      {"id": "roots_belt", "x": 6, "y": 2, "needs": ["roots_canvas"], "items": ["cyclic:conveyor"], "text": ["有现成的皮革就可以先做传送带。第一批分一条给收割机，剩下的留给打包机和扩建。"]},
+      {"id": "roots_bio", "x": 4, "y": 4, "needs": ["roots_straw"], "items": ["cyclic:biomass"]},
+      {"id": "roots_compost", "x": 6, "y": 4, "needs": ["roots_bio"], "items": ["farmersdelight:organic_compost"]},
+      {"id": "roots_rich", "x": 8, "y": 4, "needs": ["roots_compost"], "items": ["farmersdelight:rich_soil"], "text": ["把有机肥料放成方块，等它腐熟后再挖。"]},
+      {"id": "roots_peat", "x": 6, "y": 6, "needs": ["roots_bio"], "items": ["cyclic:peat_unbaked"]},
+      {"id": "roots_fuel", "x": 8, "y": 6, "needs": ["roots_peat"], "items": ["cyclic:peat_fuel"], "text": ["把干燥泥炭田贴着水放，等它变成饱和泥炭田再采收。"]},
+      {"id": "roots_soil", "x": 10, "y": 4, "needs": ["roots_rich"], "items": ["cyclic:glass_terra"]},
+      {"id": "roots_irrigate", "x": 12, "y": 4, "needs": ["roots_soil", "roots_funnel"], "items": ["cyclic:sprinkler"]}
+    ]
+  },
+  {
+    "stage": 1,
+    "title": "结晶与自动打包",
+    "subtitle": "熔出液态生物质，富集泥炭。琥珀结晶还可以用来做自动合成器和树场。",
+    "icon": "cyclic:solidifier",
+    "quests": [
+      {"id": "roots_cask", "x": 0, "y": -4, "needs": ["workshop_barrel"], "items": ["cyclic:cask"]},
+      {"id": "roots_reservoir", "x": 2, "y": -4, "needs": ["roots_cask"], "items": ["cyclic:tank"]},
+      {"id": "roots_funnel", "x": 0, "y": 4, "needs": ["ground_hopper"], "items": ["cyclic:hopper_fluid"]},
+      {"id": "roots_melter", "x": 2, "y": 0, "needs": ["ground_wire"], "items": ["cyclic:melter"]},
+      {"id": "roots_cast", "x": 4, "y": 0, "needs": ["roots_melter"], "items": ["cyclic:solidifier"]},
+      {"id": "roots_enrich", "x": 6, "y": -2, "needs": ["roots_cast", "roots_fuel"], "items": ["cyclic:peat_fuel_enriched"]},
+      {"id": "roots_amber", "x": 6, "y": 0, "needs": ["roots_cast"], "items": ["cyclic:gem_amber"], "text": ["缺蜂蜜时也可以熔一块岩浆块，改用金板那份配方。"]},
+      {"id": "roots_forest", "x": 8, "y": -2, "needs": ["roots_amber"], "items": ["cyclic:forester"]},
+      {"id": "roots_auto", "x": 8, "y": 0, "needs": ["roots_amber", "ground_exit"], "items": ["cyclic:crafter"]},
+      {"id": "roots_drop", "x": 8, "y": 4, "needs": ["ground_wire"], "items": ["cyclic:dropper"]},
+      {"id": "roots_pack", "x": 10, "y": 2, "needs": ["roots_auto", "roots_drop", "roots_belt"], "items": ["cyclic:packager"], "text": ["打包机组装时会用掉自动合成器和精准投掷器。另做一套，免得拆掉正在运转的设备。"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "泥炭农场与无线红石",
+    "subtitle": "用机器核心扩建泥炭农场，用脉冲合金做远程拉杆。",
+    "icon": "cyclic:wireless_transmitter",
+    "quests": [
+      {"id": "roots_power", "x": 0, "y": 0, "needs": ["l_motor"], "items": ["cyclic:generator_item"]},
+      {"id": "roots_pump", "x": 0, "y": -2, "needs": ["l_motor"], "items": ["cyclic:collector_fluid"], "text": ["先在机内放入能填回原位的方块。没有替换方块，机器就不会抽取前方和下方的流体。"]},
+      {"id": "roots_farm", "x": 2, "y": 0, "needs": ["roots_power", "ground_harvest"], "items": ["cyclic:peat_farm"], "text": ["给农场单独备一台收割机，留原来的那台照看庄稼。预留 15×15 的地块，接入水并放入干燥泥炭田。机器会补种已收走的泥炭田。"]},
+      {"id": "roots_radio", "x": 0, "y": 6, "needs": ["ground_wire"], "items": ["cyclic:wireless_receiver"], "text": ["接收器可以提前备好。发信器需要远程拉杆，等合金炉炼出脉冲合金，才能把两端接起来。"]},
+      {"id": "roots_gps", "x": 2, "y": 6, "needs": ["roots_radio"], "items": ["cyclic:location_data"]},
+      {"id": "roots_remote", "x": 2, "y": 4, "needs": ["arc_pulsating"], "items": ["cyclic:lever_remote"]},
+      {"id": "roots_transmit", "x": 4, "y": 6, "needs": ["roots_gps", "roots_remote"], "items": ["cyclic:wireless_transmitter"], "text": ["先放下接收器，手持 GPS 数据卡右击它记下坐标。把卡插进发信器，再给发信器一个红石信号。"]}
+    ]
+  }
+]

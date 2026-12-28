@@ -1,0 +1,62 @@
+[
+  {
+    "stage": 3,
+    "title": "星海铸造转子",
+    "subtitle": "趁矿船飞往双生矿脉，给终极工作台备齐转子零件。",
+    "icon": "crust_to_cosmos:foundry_rotor",
+    "quests": [
+      {
+        "id": "finale_plates", "x": 0, "y": -3, "needs": ["d_probe2"],
+        "items": [["advanced_ae:quantum_alloy_plate", 2]],
+        "text": ["两枚远征核心已经装进探头。将磁选探头或分光探头放上飞龙级注入器，再做两块量子合金板。聚合后取回探头，补采时放回天文台。"]
+      },
+      {
+        "id": "finale_chamber", "x": 0, "y": -1, "needs": ["d_plate"],
+        "title": "再开一炉推进室",
+        "items": ["crust_to_cosmos:drive_chamber", ["crust_to_cosmos:field_coil", 4]],
+        "text": ["用陨铁复合板一炉出八个聚能线圈。先用两个做三个推进室，取一个推进室和四个线圈装转子。铸造核心另留一个线圈。"]
+      },
+      {
+        "id": "finale_arrays", "x": 0, "y": 1, "needs": ["astro_exit"],
+        "title": "给转子留一份轨道实验样本",
+        "items": [["crust_to_cosmos:guidance_array", 4], "crust_to_cosmos:orbital_sample"],
+        "text": ["双谱导航仪和转子各用一份样本。用星辉棱镜在 7×7 工作台做一批八个导航阵列，导航仪用一个，转子用四个。"]
+      },
+      {
+        "id": "finale_billets", "x": 0, "y": 3, "needs": ["d_probe2"],
+        "items": [["crust_to_cosmos:plasma_billet", 2]],
+        "text": ["首炉精炼坯已用在远征核心上。再分离四份磁选精矿，两份送塔炼成转子用的精炼坯，另两份留到批量做嵌片时再炼成坯。"]
+      },
+      {
+        "id": "finale_rotor", "x": 2, "y": 0, "needs": ["d_binary"],
+        "items": ["crust_to_cosmos:foundry_rotor"],
+        "text": ["矿船出发后就能装转子。等双生矿脉的矿样运回，把转子放进聚合核心，两块双相星岩分放在两个注入器上。"]
+      }
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "双相嵌片",
+    "subtitle": "在精密装配机上选做一枚或四枚，给创造设备的聚合工位供料。",
+    "icon": "crust_to_cosmos:phase_insert",
+    "quests": [
+      {
+        "id": "finale_single", "x": 0, "y": -2, "needs": ["deep_exit"],
+        "title": "给第一台设备配一枚嵌片",
+        "items": ["crust_to_cosmos:paired_sample", "crust_to_cosmos:orbital_sample", "crust_to_cosmos:meteoric_laminate", "crust_to_cosmos:spectral_prism"],
+        "text": ["首趟双相星岩做完移相器外壳、反质子核合成器和两批空晶体后，还剩一块，正好够装一枚嵌片。"]
+      },
+      {
+        "id": "finale_batch", "x": 0, "y": 2, "needs": ["deep_exit"],
+        "title": "一次备齐四枚嵌片",
+        "items": [["crust_to_cosmos:paired_sample", 4], "crust_to_cosmos:orbital_sample", ["crust_to_cosmos:plasma_billet", 2], "matteroverdrive:integration_matrix"],
+        "text": ["四枚合做只用一份轨道实验样本，还能省下四块陨铁复合板和四枚星辉棱镜。改用精炼坯和集成矩阵前先清空输入舱。"]
+      },
+      {
+        "id": "finale_insert", "x": 2, "y": 0, "needs": ["deep_exit"],
+        "items": ["crust_to_cosmos:phase_insert"],
+        "text": ["每聚合一台创造设备消耗一枚嵌片，星海铸造核心留在另一个注入器上。设备换型无需再做嵌片。"]
+      }
+    ]
+  }
+]

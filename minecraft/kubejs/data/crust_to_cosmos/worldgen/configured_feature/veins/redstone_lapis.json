@@ -1,0 +1,69 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 56,
+    "discard_chance_on_air_exposure": 0.0,
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:stone",
+          "probability": 0.39
+        },
+        "state": {
+          "Name": "minecraft:redstone_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:stone",
+          "probability": 0.1803279
+        },
+        "state": {
+          "Name": "minecraft:lapis_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:stone",
+          "probability": 0.12
+        },
+        "state": {
+          "Name": "rftoolsbase:dimensionalshard_overworld"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:deepslate",
+          "probability": 0.39
+        },
+        "state": {
+          "Name": "minecraft:deepslate_redstone_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:deepslate",
+          "probability": 0.1803279
+        },
+        "state": {
+          "Name": "minecraft:deepslate_lapis_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:deepslate",
+          "probability": 0.12
+        },
+        "state": {
+          "Name": "rftoolsbase:dimensionalshard_overworld"
+        }
+      }
+    ]
+  }
+}

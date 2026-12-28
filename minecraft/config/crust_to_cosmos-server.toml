@@ -1,0 +1,189 @@
+[veinmap]
+	#Share discovered veins and reservoirs across FTB Teams party members when FTB Teams is installed.
+	shareWithFtbTeam = true
+	#Automatically record a vein when mining an Immersive Geology ore or evaporate mineral block.
+	discoverOnMine = true
+	#Automatically record veins detected when using an Immersive Geology mineral testing/prospecting tool.
+	discoverOnProspectorTool = true
+	#Batch import verified deposits when interacting with or opening an Immersive Geology Metal Detector.
+	discoverOnMetalDetector = true
+	#Maximum number of discovered deposits (IG + IE + IP combined) stored per owner per dimension.
+	# Default: 2000
+	# Range: 64 ~ 10000
+	maxVeinsPerDimension = 1000
+	#Automatically record IE virtual mineral veins when using a Core Sample or reading a finished Core Sample Drill.
+	discoverOnCoreSample = true
+	#Automatically record IP underground fluid reservoirs when using a Seismic Survey Result item.
+	discoverOnSeismicSurvey = true
+	#Automatically sync detected IE virtual veins and IP fluid reservoirs to the map when interacting with a Geological Radar.
+	discoverOnGeologicalRadar = true
+
+[ore_processor]
+	#Maximum parallel batches executed simultaneously by the Integrated Ore Processing Plant.
+	# Default: 16
+	# Range: 1 ~ 64
+	max_parallel = 16
+	#Internal energy buffer capacity in FE (uses long precision).
+	# Default: 100000000
+	# Range: 100000 ~ 9223372036854775807
+	energy_capacity = 100000000
+	#Maximum FE/t accepted by each of the 3 HV energy input ports.
+	# Default: 1000000
+	# Range: > 1000
+	max_energy_input_per_port = 1000000
+	#Base yield multiplier applied to poor_ore_* inputs.
+	# Default: 1.5
+	# Range: 0.5 ~ 8.0
+	yield_multiplier_poor = 1.5
+	#Base yield multiplier applied to normal_ore_* inputs.
+	# Default: 2.0
+	# Range: 0.5 ~ 8.0
+	yield_multiplier_normal = 2.0
+	#Base yield multiplier applied to rich_ore_* inputs.
+	# Default: 2.5
+	# Range: 0.5 ~ 8.0
+	yield_multiplier_rich = 2.5
+	#Base yield multiplier applied to dirty_crushed_ore_* and crushed_ore_* inputs.
+	# Default: 1.25
+	# Range: 0.5 ~ 4.0
+	yield_multiplier_crushed = 1.0
+	#Multiplier applied to net fluid consumption (rounded up to 5 mB increments).
+	# Default: 0.75
+	# Range: 0.0 ~ 2.0
+	fluid_cost_multiplier = 0.75
+	#Multiplier applied to net solid additive consumption.
+	# Default: 0.75
+	# Range: 0.0 ~ 2.0
+	additive_cost_multiplier = 0.75
+	#Global multiplier applied to total converted FE cost per batch.
+	# Default: 0.85
+	# Range: 0.1 ~ 4.0
+	energy_multiplier = 0.85
+	#Global multiplier applied to total folded processing time.
+	# Default: 0.15
+	# Range: 0.05 ~ 2.0
+	time_multiplier = 0.15
+	#Minimum duration in ticks for a single folded batch.
+	# Default: 20
+	# Range: 1 ~ 200
+	min_process_ticks = 20
+	#Enable internal closed-loop water recycling (converts water usage into FE so water does not occupy a fluid input tank).
+	free_water_loop = true
+	#FE cost per 100 mB of water when free_water_loop is enabled.
+	# Default: 120
+	# Range: 0 ~ 5000
+	water_loop_fe_per_100mb = 120
+	#FE equivalent per 1.0 unit of Bulk Blast Furnace cokeRatio.
+	# Default: 25000
+	# Range: 0 ~ 500000
+	coke_ratio_to_fe = 25000
+	#FE equivalent per heat unit required by Bulk Blast Furnace recipes.
+	# Default: 400
+	# Range: 0 ~ 10000
+	blast_heat_to_fe = 400
+	#FE equivalent per heat unit required by Rotary Kiln recipes.
+	# Default: 350
+	# Range: 0 ~ 10000
+	kiln_heat_to_fe = 350
+	#FE/t equivalent for Reverberation Furnace roasting fuel.
+	# Default: 80
+	# Range: 0 ~ 2000
+	rev_furnace_fe_per_tick = 80
+	#FE equivalent for Pelletizer implicit binding_agent consumption.
+	# Default: 6400
+	# Range: 0 ~ 100000
+	pelletizer_binder_fe = 6400
+	#FE equivalent for Arc Furnace graphite electrode wear per smelting step.
+	# Default: 12800
+	# Range: 0 ~ 200000
+	arc_electrode_wear_fe = 12800
+	#Automatically void chemical waste and sulfur dioxide output fluids on newly formed Ore Processors.
+	default_void_waste_fluids = true
+	#Skip pure fuel coal ores (lignite, bituminous, anthracite) during automatic route compilation.
+	skip_coal_ores = true
+
+	[ie_extended.precision_assembler]
+		#Maximum parallel crafts for the Precision Blueprint Assembly Line.
+		# Default: 8
+		# Range: 1 ~ 32
+		max_parallel = 8
+		#Speed multiplier applied to Precision Blueprint Assembly recipes.
+		# Default: 4.0
+		# Range: 0.25 ~ 32.0
+		speed_multiplier = 4.0
+		#Energy multiplier applied to Precision Blueprint Assembly recipes.
+		# Default: 1.0
+		# Range: 0.1 ~ 10.0
+		energy_multiplier = 1.0
+		#Minimum duration in ticks per Precision Blueprint Assembly batch.
+		# Default: 10
+		# Range: 1 ~ 200
+		min_process_ticks = 10
+		#Internal FE buffer capacity of the Precision Blueprint Assembly Line.
+		# Default: 2000000
+		# Range: 100000 ~ 9223372036854775807
+		energy_capacity = 2000000
+		#Maximum FE/t accepted by the Precision Blueprint Assembly Line HV coil.
+		# Default: 64000
+		# Range: > 1000
+		max_energy_input = 64000
+
+	[ie_extended.heavy_metal_press]
+		#Maximum parallel stamps per batch for the Heavy Multi-Station Metal Press.
+		# Default: 16
+		# Range: 1 ~ 64
+		max_parallel = 16
+		#Speed multiplier applied to Heavy Metal Press recipes.
+		# Default: 4.0
+		# Range: 0.25 ~ 32.0
+		speed_multiplier = 4.0
+		#Energy multiplier applied to Heavy Metal Press recipes.
+		# Default: 1.0
+		# Range: 0.1 ~ 10.0
+		energy_multiplier = 1.0
+		#Minimum duration in ticks per Heavy Metal Press batch.
+		# Default: 15
+		# Range: 1 ~ 200
+		min_process_ticks = 15
+		#Internal FE buffer capacity of the Heavy Metal Press.
+		# Default: 2000000
+		# Range: 100000 ~ 9223372036854775807
+		energy_capacity = 2000000
+		#Maximum FE/t accepted by the Heavy Metal Press HV coil.
+		# Default: 64000
+		# Range: > 1000
+		max_energy_input = 64000
+
+	[ie_extended.universal_processor]
+		#Maximum parallel operations per batch for the Universal High-Pressure Processor.
+		# Default: 32
+		# Range: 1 ~ 64
+		max_parallel = 32
+		#Speed multiplier applied to Universal Processor recipes.
+		# Default: 2.0
+		# Range: 0.25 ~ 32.0
+		speed_multiplier = 2.0
+		#Energy multiplier applied to Universal Processor recipes.
+		# Default: 1.0
+		# Range: 0.1 ~ 10.0
+		energy_multiplier = 1.0
+		#Minimum duration in ticks per Universal Processor batch.
+		# Default: 10
+		# Range: 1 ~ 200
+		min_process_ticks = 10
+		#Internal FE buffer capacity of the Universal Processor.
+		# Default: 4000000
+		# Range: 100000 ~ 9223372036854775807
+		energy_capacity = 4000000
+		#Maximum FE/t accepted by the Universal Processor HV coil.
+		# Default: 128000
+		# Range: > 1000
+		max_energy_input = 128000
+		#Enabled processing modes for the Universal Processor (squeezer, fermenter, refinery, bottling, mixer).
+		enabled_modes = ["squeezer", "fermenter", "refinery", "bottling", "mixer"]
+
+	[ie_extended.hv_capacitor_bank]
+		#Total internal energy capacity in FE (uses 64-bit long). Default: 100 GFE.
+		# Default: 100000000000
+		# Range: 10000000 ~ 9223372036854775807
+		energy_capacity = 100000000000

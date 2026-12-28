@@ -1,0 +1,212 @@
+[machines]
+	#Whether machines drop their inventory when broken
+	machinesDropItems = true
+	#Whether Tritanium Crates drop their inventory when broken
+	crateDropItems = false
+	#Transporter cooldown in ticks
+	# Default: 100
+	# Range: > 0
+	transporterCooldown = 100
+	#Maximum radius in chunks of the Chunkloader
+	# Default: 5
+	# Range: 0 ~ 32
+	chunkloaderRange = 5
+
+[android]
+	#Should the player die after the Android transformation
+	transformationDeath = true
+	#Remove all potion effects while an Android
+	removePotionEffects = true
+	#Effect ids that are not removed from Androids. Example: minecraft:wither
+	potionRemovalBlacklist = []
+	#Android energy is topped up to this amount on respawn
+	# Default: 64000
+	# Range: > 0
+	rechargeOnRespawn = 64000
+	#Show the glitch effect when an Android is hurt
+	hurtGlitching = true
+
+[gravitational_anomaly]
+	#Should the blocks drop entities or be directly consumed when destroyed by the gravitational anomaly
+	blockEntities = true
+	#Should blocks be turned into falling blocks when broken
+	fallingBlocks = true
+	#Should vanilla fluid block such as water and lava be consumed by the anomaly
+	vanillaFluids = true
+	#Should other mod fluid blocks be consumed by the anomaly
+	modFluids = true
+	#Should the gravitational anomaly destroy blocks
+	blockDestruction = false
+	#Should the gravitational entity pull entities towards it
+	gravitationalPull = true
+	#How many blocks the anomaly checks per tick while sweeping its array.
+	#The anomaly divides its full sphere into a distance sorted array.
+	#For example, a sphere of radius 12 contains ~7200 positions;
+	#at 128 checks/tick that is ~56 ticks (~2.8s) per full sweep.
+	#Higher = faster sweeps but more block lookups aka more CPU usage.
+	# Default: 128
+	# Range: > 1
+	scanBatchSize = 128
+	#How many blocks the anomaly breaks each time the break batch runs.
+	# Default: 1
+	# Range: > 0
+	blocksPerBatch = 1
+	#How often (in ticks) the anomaly runs a break batch.
+	# Default: 4
+	# Range: > 1
+	batchTickRate = 4
+	#How many ticks the anomaly waits before re-scanning after a full sweep found nothing to break.
+	#Default 60 (~3 seconds). Reduces CPU when the anomaly has consumed all nearby blocks.
+	# Default: 60
+	# Range: > 0
+	idleScanTicks = 60
+	#How often (in ticks) the anomaly rescans for nearby entities. Force is still applied every tick.
+	#Higher values reduce CPU cost at the expense of slightly delayed pickup of newly entered entities.
+	# Default: 10
+	# Range: > 1
+	entityScanRate = 10
+	#How often (in ticks) an equipped Space-Time Equalizer loses 1 durability while resisting an anomaly. Set to 0 to disable durability drain.
+	# Default: 200
+	# Range: > 0
+	equalizerDamageRate = 200
+
+	[world_gen.gravitational_anomaly]
+		#Generate Gravitational Anomalies in the world
+		generate = true
+		#Spawn Chance of Gravity Anomaly per chunk
+		# Default: 0.005
+		# Range: 0.0 ~ 1.0
+		spawnChance = 0.005
+		#Spawn Y level of the Gravity Anomaly per dimension, as dimension=y
+		#(example: minecraft:the_nether=40). Without an entry the dimension's sea level is used.
+		#The anomaly spawns 4 to 63 blocks above that level.
+		spawnLevels = []
+		#Gravitational Anomaly dimension whitelist (empty = every dimension not blacklisted)
+		whitelist = ["minecraft:the_nether", "minecraft:overworld"]
+		#Gravitational Anomaly dimension blacklist
+		blacklist = []
+
+[spacetime_equalizer]
+	#When true, wearing the Space-Time Equalizer reduces the player's movement speed
+	dampenMovement = true
+
+[gravitational_stabilizer]
+	#Maximum FE stored by the gravitational stabilizer.
+	# Default: 250000
+	# Range: > 1
+	energyCapacity = 250000
+	#FE/t consumed at minimum anomaly stress (stress = 0%).
+	# Default: 200
+	# Range: > 0
+	baseEnergyPerTick = 200
+	#FE/t consumed at maximum anomaly stress (stress = 100%).
+	# Default: 2000
+	# Range: > 0
+	maxEnergyPerTick = 2000
+	#How often (in ticks) the stabilizer re-scans the beam length for obstructions. Default 40 (~2s). Lower = more responsive, higher = cheaper.
+	# Default: 40
+	# Range: > 1
+	rescanRate = 40
+
+[starmap]
+	#The chance of adding a prefix to a Star System's name
+	# Default: 1.0
+	# Range: 0.0 ~ 1.0
+	namePrefixChance = 1.0
+	#The chance of adding a suffix to a Star System's name
+	# Default: 0.8
+	# Range: 0.0 ~ 1.0
+	nameSuffixChance = 0.8
+	#The minimum amount of stars in a galaxy
+	# Default: 2048
+	# Range: 0 ~ 512000
+	minStarCount = 2048
+	#The maximum amount of stars in a galaxy
+	# Default: 2304
+	# Range: 0 ~ 512000
+	maxStarCount = 2304
+	#The minimum amount of planets per star system
+	# Default: 1
+	# Range: 0 ~ 8
+	minPlanetCount = 1
+	#The maximum amount of planets per star system
+	# Default: 4
+	# Range: 0 ~ 8
+	maxPlanetCount = 4
+	#The amount of quadrants the galaxy is divided into, cubed (3: 27).
+	# Default: 3
+	# Range: 1 ~ 6
+	quadrantCount = 3
+	#Can players attack other players' planets (NPC planets can always be attacked)?
+	pvp = true
+
+[village]
+	#Do villages get the Mad Scientist's house (1.12.2 MadScientistHouse)?
+	madScientistHouse = true
+	#How common the house is among a village's houses (vanilla houses mostly have 2; read when the server starts)
+	# Default: 2
+	# Range: 1 ~ 20
+	madScientistHouseWeight = 2
+
+[rogue_android]
+	#Chance (0-1) that a natural spawn attempt for a rogue android goes ahead.
+	#How often they spawn at all: biome modifier data/matteroverdrive/neoforge/biome_modifier/rogue_androids.json.
+	# Default: 0.1
+	# Range: 0.0 ~ 1.0
+	spawnChance = 0.1
+	#Chance (0-1) per android level that a rogue android is legendary.
+	# Default: 0.03
+	# Range: 0.0 ~ 1.0
+	legendarySpawnChance = 0.03
+	#Natural spawns stop when a chunk has more rogue androids than this.
+	# Default: 4
+	# Range: 0 ~ 64
+	maxPerChunk = 4
+	#Do rogue androids drop items (parts, energy packs, weapons)?
+	drops = true
+	#Do ranged rogue androids sometimes drop their weapon?
+	dropWeapons = true
+
+[fusion_reactor]
+	#How much energy (FE) the Fusion Reactor Controller can hold.
+	# Default: 100000000
+	# Range: > 1
+	energyCapacity = 100000000
+	#How much matter the Fusion Reactor Controller can hold.
+	# Default: 2048
+	# Range: > 1
+	matterCapacity = 2048
+	#The maximum distance of the anomaly from the centre of the reactor ring, along the ring's axis.
+	#Efficiency is 1 - distance / (maxAnomalyDistance + 1).
+	# Default: 3
+	# Range: 0 ~ 64
+	maxAnomalyDistance = 3
+	#The time delay (ticks) between each structure check.
+	# Default: 40
+	# Range: > 1
+	structureCheckDelay = 40
+	#The energy output (FE/t) at 100% efficiency, multiplied by the anomaly's strength (log of its mass x 10).
+	#1.12.2's config default; the controller's own constant (9048) was never used.
+	# Default: 2048
+	# Range: > 0
+	energyPerTick = 512
+	#Matter drained per tick, multiplied by the anomaly's strength like the output. Whole units are removed
+	#once enough has added up.
+	# Default: 0.0125
+	# Range: 0.0 ~ 1.7976931348623157E308
+	matterDrainPerTick = 0.0125
+
+[matter_values]
+	#Use the built-in matter value generators
+	useDefaultGenerators = false
+	useCraftingGenerator = true
+	useSmeltingGenerator = true
+	useSmithingGenerator = true
+	useDefaultGeneratorCorrections = true
+	useDefaultCraftingCorrections = true
+	useDefaultSmeltingCorrections = true
+	useDefaultSmithingCorrections = true
+	#Post the default generator registration event
+	postDefaultGeneratorEvent = false
+	#Post the special generator registration event
+	postSpecialGeneratorEvent = false

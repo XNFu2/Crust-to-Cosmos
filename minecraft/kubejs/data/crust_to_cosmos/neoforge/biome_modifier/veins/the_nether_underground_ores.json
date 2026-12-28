@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": [
+    "crust_to_cosmos:veins/blazing_quartz",
+    "crust_to_cosmos:veins/refractory_seam"
+  ],
+  "step": "underground_ores"
+}

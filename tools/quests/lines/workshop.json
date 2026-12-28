@@ -1,0 +1,28 @@
+[
+  {
+    "stage": 1,
+    "title": "作坊与货运",
+    "subtitle": "用木漏斗给作坊送料，等有了零件蓝图，再给几条产线一起备货。",
+    "icon": "cyclic:hopper",
+    "quests": [
+      {"id": "workshop_board", "title": "农夫乐事的燧石刀与砧板", "x": 0, "y": 0, "needs": ["ground_clay"], "items": ["farmersdelight:cutting_board", "farmersdelight:flint_knife"], "text": ["用农夫乐事的燧石刀在砧板上切小麦或甘蔗，能得到草秆。劈原木用的马力砧板不能代替它。"]},
+      {"id": "workshop_drying", "x": 2, "y": -2, "needs": ["workshop_board"], "items": ["horsepowered:drying_rack"], "text": ["急着做第一批传送带时，把腐肉挂到晾晒架上就能补充皮革。"]},
+      {"id": "workshop_shears", "title": "燧石剪刀或铁剪刀", "x": 0, "y": -4, "needs": ["workshop_board"], "items": [{"any": ["cyclic:shears_flint", "minecraft:shears"]}]},
+      {"id": "workshop_hive", "x": 2, "y": -4, "needs": ["workshop_shears"], "items": ["minecraft:beehive"], "text": ["在蜂巢下方放营火，等蜂巢滴蜜再用铁剪刀采蜜脾。下一次用玻璃瓶装蜂蜜，留给结晶器。"]},
+      {"id": "workshop_saddle", "x": 4, "y": -2, "needs": ["workshop_drying"], "items": ["minecraft:saddle"]},
+      {"id": "workshop_harness", "x": 6, "y": -2, "needs": ["workshop_saddle"], "items": ["horsepowered:work_saddle"]},
+      {"id": "workshop_barrel", "x": 2, "y": 0, "needs": ["roots_rope"], "items": ["minecraft:barrel"]},
+      {"id": "workshop_compost", "x": 2, "y": 4, "needs": ["roots_straw"], "items": ["minecraft:composter"]},
+      {"id": "workshop_worms", "x": 4, "y": 4, "needs": ["workshop_compost"], "items": ["aquaculture:worm_farm"]},
+      {"id": "workshop_rod", "x": 4, "y": 0, "needs": ["roots_rope"], "items": ["minecraft:fishing_rod"]},
+      {"id": "workshop_tackle", "title": "铁鱼钩与鱼线", "x": 6, "y": 0, "needs": ["workshop_rod"], "items": ["aquaculture:iron_hook", "aquaculture:fishing_line"], "text": ["一根铁鱼竿加一个钓具箱，共需三枚铁鱼钩和两卷鱼线。"]},
+      {"id": "workshop_iron_rod", "x": 8, "y": -2, "needs": ["workshop_tackle"], "items": ["aquaculture:iron_fishing_rod"]},
+      {"id": "workshop_tackle_box", "x": 8, "y": 2, "needs": ["workshop_tackle"], "items": ["aquaculture:tackle_box"]},
+      {"id": "workshop_hopper", "title": "木漏斗", "x": -2, "y": 2, "needs": ["ground_clay"], "items": [{"any": ["cyclic:hopper", "horsepowered:wooden_hopper"]}], "text": ["循环和马力的木漏斗都能升级成铁漏斗。"]},
+      {"id": "workshop_filter", "x": 2, "y": 8, "needs": ["ground_hopper"], "items": ["cyclic:hopper_gold"], "text": ["把金漏斗放在出料口正下方。它收到红石信号就会停下，排查堵料时记得看看旁边的拉杆。"]},
+      {"id": "workshop_cart", "x": 4, "y": 8, "needs": ["ground_hopper"], "items": ["minecraft:hopper_minecart"], "text": ["挪走收料点时，把漏斗矿车放在农夫乐事的砧板上，用锄头拆回矿车和漏斗。铁杆会损耗。"]},
+      {"id": "workshop_manifold", "x": 8, "y": 6, "needs": ["ground_components"], "items": [["minecraft:hopper", 4]], "text": ["两台物品收集器刚好用掉四个铁漏斗。用合成用零件蓝图批量做，能省四根铁杆和两个铜粒。"]},
+      {"id": "workshop_track", "x": 8, "y": 10, "needs": ["ground_components"], "items": [["minecraft:rail", 32]], "text": ["在工作台上做 64 条循环传送带，正好用完这批铁轨。若用防腐木板和零件蓝图做铁轨，可以少备两根铁杆。"]}
+    ]
+  }
+]

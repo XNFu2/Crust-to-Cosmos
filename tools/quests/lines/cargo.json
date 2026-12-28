@@ -1,0 +1,112 @@
+[
+  {
+    "stage": 2,
+    "title": "发射场备料",
+    "subtitle": "投影仪、地基和马达可以在航天车间投产前备齐。",
+    "icon": "adv_rocketry:block_motor_block",
+    "quests": [
+      {"id": "cargo_lens", "x": 0, "y": 0, "needs": ["ground_exit"], "items": ["adv_rocketry:basic_lens"]},
+      {"id": "cargo_sensor", "x": 2, "y": 0, "needs": ["cargo_lens"], "items": [["adv_rocketry:optical_sensor", 2]]},
+      {"id": "cargo_concrete", "x": 0, "y": -2, "needs": ["ground_exit"], "items": ["adv_rocketry:concrete"]},
+      {"id": "cargo_fan", "x": 0, "y": 2, "needs": ["ground_exit"], "items": ["adv_rocketry:steel_fan"]},
+      {"id": "cargo_coil", "x": 2, "y": 4, "needs": ["cargo_fan"], "items": ["adv_rocketry:copper_coil"]},
+      {"id": "cargo_motor", "x": 4, "y": 2, "needs": ["cargo_fan", "cargo_coil"], "items": ["adv_rocketry:block_motor_block"]},
+      {"id": "cargo_advanced_motor", "x": 6, "y": 2, "needs": ["cargo_motor"], "items": ["adv_rocketry:advanced_motor"]},
+      {"id": "cargo_linker", "x": 4, "y": 0, "needs": ["cargo_sensor"], "items": ["adv_rocketry:linker"]},
+      {"id": "cargo_monitor", "x": 6, "y": 0, "needs": ["cargo_linker"], "items": ["adv_rocketry:monitoring_station"], "text": ["先用连接器点选监控站，再点火箭或组装器。启用红石发射前，先检查输入信号，避免误发射。"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "四座机器的接口",
+    "subtitle": "精密装配机先用手工件。通电后，它能接手其余三座机器的补料单。",
+    "icon": "adv_rocketry:block_item_input_block",
+    "quests": [
+      {"id": "cargo_panel", "x": 0, "y": 0, "needs": ["press_board"], "items": ["adv_rocketry:user_interface"]},
+      {"id": "cargo_control", "x": 2, "y": 0, "needs": ["cargo_panel"], "items": ["adv_rocketry:control_circuit_board"]},
+      {"id": "cargo_cell", "x": 2, "y": -4, "needs": ["cargo_control"], "items": ["adv_rocketry:battery"], "text": ["六个能源输入口共要二十四节电池。先手做八节，给精密装配机和轧机各留四节。等轧机出了铁薄板，再用精密装配机做电池。", "同样用两个基础电容（中型），手工做四节，精密装配机能做十二节。各补一批就能凑齐余下的十六节。"]},
+      {"id": "cargo_cable", "x": 4, "y": -2, "needs": ["cargo_control"], "items": ["adv_rocketry:energy_cable"]},
+      {"id": "cargo_power", "x": 6, "y": -4, "needs": ["cargo_cell", "cargo_cable"], "items": ["adv_rocketry:block_energy_input_block"]},
+      {"id": "cargo_sort", "x": 4, "y": 0, "needs": ["cargo_control"], "items": ["adv_rocketry:item_io_circuit_board"], "text": ["用全新的过滤模块，别改名或设置筛选条件。每个模块手工做两块板，精密装配机能做四块。", "先手做两批，三块板用来装精密装配机的进出舱，余下一块留着补货。"]},
+      {"id": "cargo_items", "x": 6, "y": 0, "needs": ["cargo_sort"], "items": [["adv_rocketry:block_item_input_block", 2], "adv_rocketry:block_item_output_block"], "text": ["每个输入舱有四格。同一批原料要送到同一台精密装配机的输入舱。"], "title": "物品进出舱"},
+      {"id": "cargo_valve", "x": 4, "y": 2, "needs": ["cargo_control"], "items": ["adv_rocketry:fluid_io_circuit_board"], "text": ["流体板要用气动工艺的压力表。等精密装配机开工后再做，同样一只表能出四块板，手工只能做两块。"]},
+      {"id": "cargo_fluids", "x": 6, "y": 2, "needs": ["cargo_valve"], "items": ["adv_rocketry:block_fluid_input_block", "adv_rocketry:block_fluid_output_block"], "text": ["氢和氧分接两个输出舱，任一侧积满都会停产。"], "title": "流体进出舱"},
+      {"id": "cargo_lathe", "x": 8, "y": 0, "needs": ["cargo_items"], "items": ["adv_rocketry:lathe"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "晶棒与切片",
+    "subtitle": "走晶圆线时，把跟踪电路用的整板单独存放。",
+    "icon": "adv_rocketry:silicon_boule",
+    "quests": [
+      {"id": "cargo_thermite", "x": 0, "y": 0, "needs": ["l_precise"], "items": ["adv_rocketry:thermite"]},
+      {"id": "cargo_bricks", "x": 2, "y": 0, "needs": ["cargo_thermite"], "items": ["adv_rocketry:blast_brick"]},
+      {"id": "cargo_arc", "x": 4, "y": 0, "needs": ["cargo_bricks"], "items": ["adv_rocketry:electric_arc_furnace"]},
+      {"id": "cargo_crucible", "x": 6, "y": -2, "needs": ["cargo_arc"], "items": ["adv_rocketry:quartz_crucible"]},
+      {"id": "cargo_grow", "x": 8, "y": -2, "needs": ["cargo_crucible"], "items": ["adv_rocketry:crystallizer"], "text": ["石英坩埚除了装进控制器，还要在底层摆满两排，每排三个。"]},
+      {"id": "cargo_boule", "x": 10, "y": -2, "needs": ["cargo_grow"], "items": ["adv_rocketry:silicon_boule"]},
+      {"id": "cargo_saw", "x": 6, "y": 0, "needs": ["l_precise"], "items": ["adv_rocketry:iron_saw_blade"]},
+      {"id": "cargo_blade", "x": 8, "y": 0, "needs": ["cargo_saw"], "items": ["adv_rocketry:saw_blade_assembly"], "text": ["安装切割机时，机身里也要放一套锯片。"]},
+      {"id": "cargo_wafer", "x": 12, "y": 0, "needs": ["cargo_blade", "cargo_boule"], "items": ["adv_rocketry:silicon_wafer"]},
+      {"id": "cargo_advanced_plate", "x": 14, "y": 0, "needs": ["cargo_wafer"], "items": ["adv_rocketry:advanced_circuit_plate"]},
+      {"id": "cargo_chips", "x": 16, "y": 0, "needs": ["cargo_advanced_plate"], "items": ["adv_rocketry:advanced_circuit"]},
+      {"id": "cargo_lensblock", "x": 6, "y": 2, "needs": ["l_precise", "cargo_lens"], "items": ["adv_rocketry:lens_block"]},
+      {"id": "cargo_photocell", "x": 4, "y": 4, "needs": ["cargo_lens"], "items": ["adv_rocketry:basic_satellite_solar_panel"]},
+      {"id": "cargo_solar", "x": 6, "y": 4, "needs": ["cargo_photocell"], "items": ["adv_rocketry:solar_cell"]},
+      {"id": "cargo_sun", "x": 8, "y": 4, "needs": ["cargo_solar"], "items": ["adv_rocketry:solar_panel"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "货运与密封舱",
+    "subtitle": "把地面装卸设备接上火箭，再为货舱留出穿墙管线。",
+    "icon": "adv_rocketry:rocket_item_loader",
+    "quests": [
+      {"id": "cargo_access", "x": 0, "y": 0, "needs": ["l_track"], "items": ["adv_rocketry:guidance_access_hatch"], "text": ["火箭组装后仍可从这里换目的地。装入写好目标的行星芯片。"]},
+      {"id": "cargo_load", "x": 2, "y": -2, "needs": ["cargo_access"], "items": ["adv_rocketry:rocket_item_loader"], "text": ["在火箭上预留货舱。停靠后用物品导管连接地面的装卸设备。"]},
+      {"id": "cargo_liquid", "x": 2, "y": 0, "needs": ["cargo_access"], "items": ["adv_rocketry:rocket_fluid_loader"]},
+      {"id": "cargo_land", "x": 2, "y": 2, "needs": ["cargo_access"], "items": ["adv_rocketry:landing_pad"]},
+      {"id": "cargo_seal", "x": 4, "y": 0, "needs": ["cargo_liquid"], "items": ["adv_rocketry:pipe_sealer"], "text": ["在墙上留一格孔，孔的上、下、左、右各放一只密封件。管道穿过中间。"]},
+      {"id": "cargo_lock", "x": 6, "y": -2, "needs": ["cargo_seal"], "items": ["adv_rocketry:airlock_door"]},
+      {"id": "cargo_check", "x": 8, "y": -2, "needs": ["cargo_lock"], "items": ["adv_rocketry:seal_detector"]},
+      {"id": "cargo_carbon", "x": 6, "y": 2, "needs": ["cargo_seal"], "items": ["adv_rocketry:carbon_brick"]},
+      {"id": "cargo_filter", "x": 8, "y": 2, "needs": ["cargo_carbon"], "items": ["adv_rocketry:carbon_scrubber_cartridge"]},
+      {"id": "cargo_scrub", "x": 10, "y": 2, "needs": ["cargo_filter"], "items": ["adv_rocketry:carbon_scrubber"]},
+      {"id": "cargo_vent", "x": 10, "y": 0, "needs": ["cargo_check", "cargo_scrub"], "items": ["adv_rocketry:oxygen_vent"], "text": ["在室内给供氧口接氧气和电。把装了滤芯的洗涤器放在旁边，能节省氧气，但会多耗电。确认室内空气可呼吸后再脱宇航服。"]},
+      {"id": "cargo_probe", "x": 12, "y": 0, "needs": ["cargo_vent"], "items": ["adv_rocketry:atmosphere_detector"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "采晶设备与光伏",
+    "subtitle": "控制器和存储器分线备料，首批互连件也能用来发电。",
+    "icon": "envirocore:cpu",
+    "quests": [
+      {"id": "cargo_memory", "x": 0, "y": 0, "needs": ["c_litherite"], "items": ["envirocore:volatile_memory"]},
+      {"id": "cargo_cpu", "x": 2, "y": 0, "needs": ["cargo_memory"], "items": ["envirocore:cpu"]},
+      {"id": "cargo_diode", "x": 2, "y": 2, "needs": ["cargo_memory"], "items": ["envirocore:laser_diode"]},
+      {"id": "cargo_grind", "x": 4, "y": 0, "needs": ["cargo_cpu"], "items": ["envirocore:lens_grinder"]},
+      {"id": "cargo_raw_lens", "x": 6, "y": 0, "needs": ["cargo_grind"], "items": ["envirocore:lens"]},
+      {"id": "cargo_sun_cell", "x": 4, "y": 2, "needs": ["cargo_diode"], "items": ["enviroenergy:litherite_solar_cell"]},
+      {"id": "cargo_solar_controller", "x": 6, "y": 2, "needs": ["cargo_sun_cell"], "items": ["enviroenergy:litherite_solar_ccu"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "扩展合成的两条支线",
+    "subtitle": "末影与红石组件分别装进两套合成设备。",
+    "icon": "extendedcrafting:flux_crafter",
+    "quests": [
+      {"id": "cargo_slate", "x": 0, "y": 0, "needs": ["c_black_iron"], "items": ["extendedcrafting:black_iron_slate"]},
+      {"id": "cargo_basic", "x": 2, "y": 0, "needs": ["cargo_slate"], "items": ["extendedcrafting:basic_component"]},
+      {"id": "cargo_catalyst", "x": 4, "y": 0, "needs": ["cargo_basic"], "items": ["extendedcrafting:basic_catalyst"]},
+      {"id": "cargo_ender", "x": 2, "y": -2, "needs": ["cargo_slate"], "items": ["extendedcrafting:ender_ingot"]},
+      {"id": "cargo_endpart", "x": 4, "y": -2, "needs": ["cargo_ender"], "items": ["extendedcrafting:ender_component"]},
+      {"id": "cargo_enderline", "x": 6, "y": -2, "needs": ["cargo_endpart"], "items": ["extendedcrafting:ender_crafter", "extendedcrafting:ender_alternator"], "title": "末影合成工位"},
+      {"id": "cargo_red", "x": 2, "y": 2, "needs": ["cargo_slate"], "items": ["extendedcrafting:redstone_ingot"]},
+      {"id": "cargo_redpart", "x": 4, "y": 2, "needs": ["cargo_red"], "items": ["extendedcrafting:redstone_component"]},
+      {"id": "cargo_fluxline", "x": 6, "y": 2, "needs": ["cargo_redpart"], "items": ["extendedcrafting:flux_crafter", "extendedcrafting:flux_alternator"], "title": "通量合成工位"}
+    ]
+  }
+]

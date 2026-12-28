@@ -1,0 +1,13 @@
+{
+	id: "47C102FFFF0002F0"
+	order_index: 4
+	icon: { id: "factory_blocks:vent" }
+	use_title: true
+	loot_size: 1
+	rewards: [
+		{ id: "47C102FFFF0002F1", type: "item", item: { id: "minecraft:shroomlight", count: 1 }, count: 2, weight: 35 }
+		{ id: "47C102FFFF0002F2", type: "item", item: { id: "farmersdelight:chicken_sandwich", count: 1 }, count: 2, weight: 20 }
+		{ id: "47C102FFFF0002F3", type: "item", item: { id: "factory_blocks:hazardo", count: 1 }, count: 4, weight: 30 }
+		{ id: "47C102FFFF0002F4", type: "item", item: { id: "factory_blocks:vent", count: 1 }, count: 4, weight: 15 }
+	]
+}

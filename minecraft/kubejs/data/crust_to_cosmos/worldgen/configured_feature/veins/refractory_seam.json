@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 54,
+    "discard_chance_on_air_exposure": 0.0,
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:netherrack",
+          "probability": 0.06
+        },
+        "state": {
+          "Name": "minecraft:ancient_debris"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:netherrack",
+          "probability": 0.0851064
+        },
+        "state": {
+          "Name": "ultimatesolarpanels:iridium_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:netherrack",
+          "probability": 0.3255814
+        },
+        "state": {
+          "Name": "minecraft:nether_quartz_ore"
+        }
+      }
+    ]
+  }
+}

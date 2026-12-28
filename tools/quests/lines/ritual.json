@@ -1,0 +1,52 @@
+[
+  {
+    "stage": 1,
+    "title": "首批精魂",
+    "subtitle": "用镰刀收集精魂，或用精制灵魂石和奥术木炭碎块补齐。",
+    "icon": "malum:arcane_spirit",
+    "quests": [
+      {"id": "ritual_charcoal", "x": 0, "y": 0, "needs": ["g_0511", "g_0615"], "items": ["malum:arcane_charcoal"], "text": ["手工补齐首批四种精魂时，烧一根符文原木就够。奥术木炭要先拆成碎块。"]},
+      {"id": "ritual_sacred", "x": 2, "y": -2, "needs": ["g_0509"], "items": [["malum:sacred_spirit", 2]]},
+      {"id": "ritual_arcane", "x": 2, "y": 0, "needs": ["g_0509"], "items": [["malum:arcane_spirit", 2]], "text": ["天然石英也能用。首批两份精魂分别留给神圣金和魂染钢。"]},
+      {"id": "ritual_wicked", "x": 2, "y": 2, "needs": ["g_0509"], "items": [["malum:wicked_spirit", 3]]},
+      {"id": "ritual_earthen", "x": 2, "y": 4, "needs": ["g_0509"], "items": ["malum:earthen_spirit"], "text": ["魂染钢只用一份，余下的可以留给炼金矿尘。"]}
+    ]
+  },
+  {
+    "stage": 1,
+    "title": "两炉金属",
+    "subtitle": "神圣金供接点，魂染钢衬板保护再构机外壳。",
+    "icon": "malum:soul_stained_steel_plating",
+    "quests": [
+      {"id": "ritual_gold", "x": 2, "y": 0, "needs": ["g_0503"], "items": [["malum:hallowed_gold_nugget", 2]], "text": ["动能发电机和第一块封装电路各用一粒，余下七粒可以继续封装。"]},
+      {"id": "ritual_plate", "x": 2, "y": 2, "needs": ["g_0504"], "items": [["malum:soul_stained_steel_plating", 2]], "text": ["冲压机已接电时，装上板材模具，一锭魂染钢就能压出两块衬板。第二锭拆成九粒，留给封装电路。", "先做外壳也行。把第二锭拆成九粒，取四粒配第一锭和两块铁板，手工做出同样的两块衬板。"]},
+      {"id": "ritual_nugget", "x": 2, "y": 4, "needs": ["g_0504"], "items": ["malum:soul_stained_steel_nugget"]}
+    ]
+  },
+  {
+    "stage": 1,
+    "title": "扩产与补料",
+    "subtitle": "余下的矿渣用来批量配制精魂。再备几张物品台，接着做布料与坩埚。",
+    "icon": "malum:esoteric_spool",
+    "quests": [
+      {"id": "ritual_stock", "x": 0, "y": 0, "needs": ["ground_components", "ritual_charcoal", "g_1010"], "items": [["malum:arcane_spirit", 6]], "text": ["每轮各灌注一炉神圣金和魂染钢，要两份奥术精魂。给工程师装配台装上合成用零件蓝图，用矿渣增产，一批够做三轮。"]},
+      {"id": "ritual_water", "x": 2, "y": -2, "needs": ["g_0509"], "items": ["malum:aqueous_spirit"], "text": ["用镰刀捕鱼也能收集碧水精魂。"]},
+      {"id": "ritual_air", "x": 2, "y": 0, "needs": ["g_0509"], "items": ["malum:aerial_spirit"]},
+      {"id": "ritual_fire", "x": 2, "y": 2, "needs": ["g_0509", "g_1005"], "items": ["malum:infernal_spirit"], "text": ["做精魂坩埚时，狱火和碧水精魂各备八份。"]},
+      {"id": "ritual_rocks", "x": 0, "y": 2, "needs": ["g_0512", "ritual_sacred", "ritual_wicked", "ritual_arcane"], "items": [["malum:tainted_rock", 8], ["malum:twisted_rock", 8]], "title": "污秽石与扭曲石"}
+    ]
+  },
+  {
+    "stage": 1,
+    "title": "工地行装",
+    "subtitle": "把衬板装进钢制护甲，给法拉第套装和麻袋缝上魂织绸缎。",
+    "icon": "immersiveengineering:armor_steel_helmet",
+    "quests": [
+      {"id": "ritual_meter", "x": 0, "y": 0, "needs": ["ritual_gold"], "items": ["immersiveengineering:voltmeter"]},
+      {"id": "ritual_armor", "x": 2, "y": 0, "needs": ["ritual_plate", "g_0111"], "items": ["immersiveengineering:armor_steel_helmet"], "text": ["四件钢制护甲各用一块魂染钢衬板。做整套之前，留出装铁制外壳的两块。"]},
+      {"id": "ritual_faraday", "x": 2, "y": -2, "needs": ["spirit_silk"], "items": ["immersiveengineering:armor_faraday_helmet"], "text": ["一批魂织绸缎能给四件法拉第护甲各做一份内衬。铝板另备。"]},
+      {"id": "ritual_sack", "x": 2, "y": 2, "needs": ["spirit_silk", "solar_cold"], "items": ["actuallyadditions:travelers_sack"]},
+      {"id": "ritual_void", "x": 4, "y": 2, "needs": ["ritual_sack", "spirit_spool"], "items": ["actuallyadditions:void_sack"], "text": ["升级前先取出麻袋里的物品。"]}
+    ]
+  }
+]

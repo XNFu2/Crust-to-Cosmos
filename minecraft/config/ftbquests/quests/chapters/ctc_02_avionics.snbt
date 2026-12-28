@@ -1,0 +1,1016 @@
+{
+	id: "47C102A95D88DB00"
+	filename: "ctc_02_avionics"
+	group: "47C1020000000000"
+	order_index: 0
+	icon: { id: "crust_to_cosmos:avionics_board", count: 1, components: { "ftbquests:icon": "crust_to_cosmos:textures/quests/sidebar/avionics.png" } }
+	default_hide_dependency_lines: false
+	quest_enhance_chapter_background: "crust_to_cosmos:textures/quests/orbit/canvas.png"
+	default_min_width: 360
+	autofocus_id: "47C1025F78881D00"
+	images: [
+		{ id: "47C102C857B44400", image: "crust_to_cosmos:textures/quests/orbit/launch.png", position_locked: 1b, x: 5.5d, y: -5.45d, width: 34.4d, height: 4.3d }
+		{ id: "47C102515EE5FE00", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: -5d, y: -2.25d, width: 10.5d, height: 1.75d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1010000000600" }
+		{ id: "47C1022659D56800", image: "crust_to_cosmos:textures/quests/orbit/tab2.png", position_locked: 1b, x: 5.5d, y: -2.25d, width: 12d, height: 2d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C102B83D40CB00", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: 16d, y: -2.25d, width: 10.5d, height: 1.75d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1024D49A38F00" }
+		{ id: "47C102CF3A705D00", image: "crust_to_cosmos:textures/quests/orbit/tab2.png", position_locked: 1b, x: -17.48d, y: 2.1d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C102563321E700", image: "crust_to_cosmos:textures/quests/orbit/tab2.png", position_locked: 1b, x: 11.33d, y: 2.1d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C1022134117100", image: "crust_to_cosmos:textures/quests/orbit/tab2.png", position_locked: 1b, x: -17.48d, y: 9.3d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C102B18B0CE000", image: "crust_to_cosmos:textures/quests/orbit/tab2.png", position_locked: 1b, x: 11.33d, y: 9.3d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C102C68C3C7600", image: "crust_to_cosmos:textures/quests/orbit/tab2.png", position_locked: 1b, x: -17.48d, y: 16.5d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C10285A20D1C00", image: "crust_to_cosmos:textures/quests/orbit/tab2.png", position_locked: 1b, x: 11.33d, y: 16.5d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C102F2A53D8A00", image: "crust_to_cosmos:textures/quests/orbit/tab2.png", position_locked: 1b, x: -17.48d, y: 23.7d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C1026BAC6C3000", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: 11.33d, y: 23.7d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+	]
+	quest_enhance_hidden_dependency_lines: [
+		{ dependency: "q:47c102cf427f1800", source: "q:47c10295b7fa9e00", reveal_on_hover: 1b }
+		{ dependency: "q:47c1038547647e00", source: "q:47c1029bd6263200", reveal_on_hover: 1b }
+		{ dependency: "q:47c102bbc738b100", source: "q:47c1020c1ef93500", reveal_on_hover: 1b }
+		{ dependency: "q:47c1022f351bfe00", source: "q:47c1027891f04900", reveal_on_hover: 1b }
+		{ dependency: "q:47c102accbda6a00", source: "q:47c102cf93fbc600", reveal_on_hover: 1b }
+		{ dependency: "q:47c102bbc738b100", source: "q:47c102e326812100", reveal_on_hover: 1b }
+		{ dependency: "q:47c1027891f04900", source: "q:47c102649299e800", reveal_on_hover: 1b }
+		{ dependency: "q:47c102086927b200", source: "q:47c102bae1f38500", reveal_on_hover: 1b }
+		{ dependency: "q:47c1033011133200", source: "q:47c1029bd6263200", reveal_on_hover: 1b }
+		{ dependency: "q:47c1028fe4f55100", source: "q:47c102264e2b5500", reveal_on_hover: 1b }
+		{ dependency: "q:47c1025f78881d00", source: "q:47c102ac94b2cd00", reveal_on_hover: 1b }
+		{ dependency: "q:47c1025d42765c00", source: "q:47c1029bd6263200", reveal_on_hover: 1b }
+		{ dependency: "q:47c102115650ab00", source: "q:47c1025d42765c00", reveal_on_hover: 1b }
+		{ dependency: "q:47c102ac94b2cd00", source: "q:47c102310d4e4800", reveal_on_hover: 1b }
+		{ dependency: "q:47c102b2d69f9700", source: "q:47c102a426b26500", reveal_on_hover: 1b }
+		{ dependency: "q:47c102177ce84400", source: "q:47c1024b4a6e3800", reveal_on_hover: 1b }
+		{ dependency: "q:47c10221d3b09000", source: "q:47c1033011133200", reveal_on_hover: 1b }
+		{ dependency: "l:47c102f3d3d38500", source: "q:47c1022f351bfe00", reveal_on_hover: 1b }
+		{ dependency: "q:47c1027bc347b400", source: "q:47c102550f7d0800", reveal_on_hover: 1b }
+		{ dependency: "q:47c1020caef43800", source: "q:47c102b69f3a2800", reveal_on_hover: 1b }
+		{ dependency: "l:47c102f3d3d38500", source: "q:47c1024f74e33300", reveal_on_hover: 1b }
+		{ dependency: "q:47c102177ce84400", source: "q:47c102a680ee8f00", reveal_on_hover: 1b }
+		{ dependency: "q:47c102115650ab00", source: "q:47c102086927b200", reveal_on_hover: 1b }
+		{ dependency: "q:47c1025f78881d00", source: "q:47c10257f679e800", reveal_on_hover: 1b }
+		{ dependency: "q:47c102b2d69f9700", source: "q:47c1030bfb4ac500", reveal_on_hover: 1b }
+		{ dependency: "q:47c1025d42765c00", source: "q:47c102b285e5db00", reveal_on_hover: 1b }
+		{ dependency: "q:47c102115650ab00", source: "q:47c102ada2e97100", reveal_on_hover: 1b }
+		{ dependency: "q:47c102115650ab00", source: "q:47c102177ce84400", reveal_on_hover: 1b }
+		{ dependency: "q:47c102cf427f1800", source: "q:47c1020caef43800", reveal_on_hover: 1b }
+		{ dependency: "q:47c1025f78881d00", source: "q:47c10221d3b09000", reveal_on_hover: 1b }
+		{ dependency: "l:47c102ae5833c000", source: "q:47c1029bd6263200", reveal_on_hover: 1b }
+		{ dependency: "q:47c1020caef43800", source: "q:47c10248727e5900", reveal_on_hover: 1b }
+		{ dependency: "q:47c102ac94b2cd00", source: "q:47c10221d3b09000", reveal_on_hover: 1b }
+		{ dependency: "q:47c10245fc9d0100", source: "q:47c102b285e5db00", reveal_on_hover: 1b }
+		{ dependency: "q:47c1026ce9aebe00", source: "q:47c1026f5b595a00", reveal_on_hover: 1b }
+		{ dependency: "q:47c102b69f3a2800", source: "q:47c102cf93fbc600", reveal_on_hover: 1b }
+		{ dependency: "q:47c102bbc738b100", source: "q:47c102a680ee8f00", reveal_on_hover: 1b }
+		{ dependency: "q:47c1026f5b595a00", source: "q:47c102d27b522000", reveal_on_hover: 1b }
+		{ dependency: "q:47c1026ffc2c0600", source: "q:47c102accbda6a00", reveal_on_hover: 1b }
+		{ dependency: "q:47c102b69f3a2800", source: "q:47c102d27b522000", reveal_on_hover: 1b }
+		{ dependency: "q:47c1025d76c5fb00", source: "q:47c102a680ee8f00", reveal_on_hover: 1b }
+		{ dependency: "q:47c102bbc738b100", source: "q:47c102cfbaeebc00", reveal_on_hover: 1b }
+		{ dependency: "q:47c102e326812100", source: "q:47c1033011133200", reveal_on_hover: 1b }
+		{ dependency: "q:47c1026ce9aebe00", source: "q:47c102cf427f1800", reveal_on_hover: 1b }
+		{ dependency: "q:47c1025d76c5fb00", source: "q:47c1030bfb4ac500", reveal_on_hover: 1b }
+		{ dependency: "q:47c1026ffc2c0600", source: "q:47c1027891f04900", reveal_on_hover: 1b }
+		{ dependency: "q:47c10221d3b09000", source: "q:47c10261886b7500", reveal_on_hover: 1b }
+		{ dependency: "l:47c102832fbbcd00", source: "l:47c10288148f4500", reveal_on_hover: 1b }
+		{ dependency: "l:47c102ea96c3c100", source: "l:47c102e7fcc16200", reveal_on_hover: 1b }
+		{ dependency: "l:47c10247e1c6f100", source: "l:47c102f141863100", reveal_on_hover: 1b }
+		{ dependency: "l:47c10247136c5300", source: "l:47c10247e1c6f100", reveal_on_hover: 1b }
+	]
+	quest_links: [
+		{ id: "47C102F3D3D38500", linked_quest: "47C1010000011400", x: -12.00d, y: 2.10d }
+		{ id: "47C102ACEC66C700", linked_quest: "47C102F064DA8B00", x: -5.40d, y: 0.00d }
+		{ id: "47C1027106184100", linked_quest: "47C1019FE89F0B00", x: 1.20d, y: 18.60d }
+		{ id: "47C102AE5833C000", linked_quest: "47C1024EBE55C200", x: -9.80d, y: 14.40d }
+		{ id: "47C102832FBBCD00", linked_quest: "47C10251BC259300", x: 16.81d, y: 14.40d }
+		{ id: "47C10269388E2E00", linked_quest: "47C1015AB7922400", x: 23.41d, y: 14.40d }
+		{ id: "47C10288148F4500", linked_quest: "47C102F7220A4200", x: 23.41d, y: 18.60d }
+		{ id: "47C102E7FCC16200", linked_quest: "47C101071AA76000", x: 21.21d, y: 18.60d }
+		{ id: "47C1020B45586700", linked_quest: "47C102D9D6C63900", x: 19.01d, y: 14.40d }
+		{ id: "47C102EA96C3C100", linked_quest: "47C1017C7185C800", x: 21.21d, y: 14.40d }
+		{ id: "47C102F6DA8AFD00", linked_quest: "47C1027ADB659000", x: -12.00d, y: 24.75d }
+		{ id: "47C102F141863100", linked_quest: "47C101C2CE9A3B00", x: -5.40d, y: 22.65d }
+		{ id: "47C10247E1C6F100", linked_quest: "47C101A707A0F300", x: -3.20d, y: 24.75d }
+		{ id: "47C10247136C5300", linked_quest: "47C101A7F50A5100", x: -9.80d, y: 24.75d }
+		{ id: "47C1027EE6118300", linked_quest: "47C1019E00778100", x: 19.01d, y: 22.65d }
+	]
+	quests: [
+		{
+			id: "47C102A1B6E2B000"
+			icon: { id: "immersiveengineering:plate_steel" }
+			shape: "circle"
+			dependencies: ["47C1010000011400"]
+			x: -9.80d
+			y: 2.10d
+			rewards: [{ id: "47C102F0A7236B00", type: "currency", amount: 20L }, { id: "47C102A1B6E2B092", type: "random", table_id: 5170417145716146928L }]
+			tasks: [
+				{ id: "47C102881CD2AE00", type: "item", item: { count: 1, id: "immersiveengineering:plate_steel" }, consume_items: false, count: 4L }
+				{ id: "47C102FF1BE23800", type: "item", item: { count: 1, id: "immersiveengineering:plate_aluminum" }, consume_items: false, count: 4L }
+			]
+		}
+		{
+			id: "47C1025F78881D00"
+			icon: { id: "crust_to_cosmos:orbital_frame" }
+			shape: "circle"
+			dependencies: ["47C102A1B6E2B000"]
+			x: -9.80d
+			y: 0.00d
+			rewards: [{ id: "47C102C2C9813C00", type: "currency", amount: 12L }, { id: "47C1025F78881D92", type: "random", table_id: 5170417145716146672L }]
+			tasks: [
+				{ id: "47C10237937B1200", type: "item", item: { count: 1, id: "crust_to_cosmos:orbital_frame" }, consume_items: false, count: 4L }
+			]
+		}
+		{
+			id: "47C10257F679E800"
+			icon: { id: "enderio:grains_of_infinity" }
+			shape: "circle"
+			dependencies: ["47C1025F78881D00"]
+			x: 16.81d
+			y: 3.15d
+			rewards: [{ id: "47C10276614ED400", type: "currency", amount: 12L }, { id: "47C10257F679E892", type: "random", table_id: 5170417145716146672L }]
+			tasks: [
+				{ id: "47C102147982CC00", type: "item", item: { count: 1, id: "enderio:grains_of_infinity" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1026FFC2C0600"
+			icon: { id: "enderio:void_chassis" }
+			shape: "circle"
+			dependencies: ["47C10257F679E800"]
+			x: 16.81d
+			y: 1.05d
+			rewards: [{ id: "47C102F204F34900", type: "currency", amount: 20L }, { id: "47C1026FFC2C0692", type: "random", table_id: 5170417145716146928L }]
+			tasks: [
+				{ id: "47C102648A0E2D00", type: "item", item: { count: 1, id: "enderio:void_chassis" }, consume_items: false }
+				{ id: "47C102138D3EBB00", type: "item", item: { count: 1, id: "enderio:basic_capacitor" }, consume_items: false, count: 3L }
+			]
+		}
+		{
+			id: "47C1026CE9AEBE00"
+			icon: { id: "enderio:alloy_smelter" }
+			shape: "circle"
+			dependencies: ["47C1026FFC2C0600"]
+			x: 19.01d
+			y: 1.05d
+			rewards: [{ id: "47C1025D2142C000", type: "currency", amount: 12L }, { id: "47C1026CE9AEBE92", type: "random", table_id: 5170417145716146672L }]
+			tasks: [
+				{ id: "47C1029EDD0D2500", type: "item", item: { count: 1, id: "enderio:alloy_smelter" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102F0090AB100"
+			icon: { id: "enderio:sag_mill" }
+			shape: "rsquare"
+			dependencies: ["47C1026CE9AEBE00"]
+			x: 21.21d
+			y: 3.15d
+			rewards: [{ id: "47C1023C1C9EF400", type: "currency", amount: 4L }, { id: "47C102F0090AB192", type: "random", table_id: 5170417145716146672L }]
+			optional: true
+			tasks: [
+				{ id: "47C102355AB7F700", type: "item", item: { count: 1, id: "enderio:sag_mill" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1020CAEF43800"
+			icon: { id: "enderio:redstone_alloy_ingot" }
+			shape: "gear"
+			dependencies: ["47C1026CE9AEBE00", "47C102CF427F1800"]
+			x: 21.21d
+			y: 1.05d
+			rewards: [{ id: "47C1021075447F00", type: "currency", amount: 20L }, { id: "47C1020CAEF43892", type: "random", table_id: 5170417145716146928L }]
+			tasks: [
+				{ id: "47C10209FB8A2600", type: "item", item: { count: 1, id: "enderio:redstone_alloy_ingot" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10221D3B09000"
+			icon: { id: "oritech:motor" }
+			shape: "gear"
+			dependencies: ["47C1025F78881D00", "47C102AC94B2CD00"]
+			x: 25.61d
+			y: 1.05d
+			rewards: [{ id: "47C1027DBFCF0A00", type: "currency", amount: 20L }, { id: "47C10221D3B09092", type: "random", table_id: 5170417145716146928L }]
+			tasks: [
+				{ id: "47C102BA6C0CC800", type: "item", item: { count: 1, id: "oritech:motor" }, consume_items: false }
+				{ id: "47C102CD6B3C5E00", type: "item", item: { count: 1, id: "oritech:machine_core_1" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102115650AB00"
+			icon: { id: "oritech:assembler_block" }
+			shape: "circle"
+			dependencies: ["47C10221D3B09000"]
+			x: 27.81d
+			y: 1.05d
+			rewards: [{ id: "47C102962D410800", type: "currency", amount: 20L }, { id: "47C102115650AB92", type: "random", table_id: 5170417145716146928L }]
+			tasks: [
+				{ id: "47C1028F6121A100", type: "item", item: { count: 1, id: "oritech:assembler_block" }, consume_items: false }
+				{ id: "47C102F866113700", type: "item", item: { count: 1, id: "oritech:centrifuge_block" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102177CE84400"
+			icon: { id: "oritech:carbon_fibre_strands" }
+			shape: "circle"
+			dependencies: ["47C102115650AB00"]
+			x: -3.20d
+			y: 4.20d
+			rewards: [{ id: "47C102C3343BF500", type: "currency", amount: 12L }, { id: "47C102177CE84492", type: "random", table_id: 5170417145716146672L }]
+			tasks: [
+				{ id: "47C102220A0E3E00", type: "item", item: { count: 1, id: "oritech:carbon_fibre_strands" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102EBCABDEB00"
+			icon: { id: "immersiveengineering:plate_silver" }
+			shape: "rsquare"
+			dependencies: ["47C102A1B6E2B000"]
+			x: -9.80d
+			y: 4.20d
+			rewards: [{ id: "47C102F4DE9EFC00", type: "currency", amount: 4L }, { id: "47C102EBCABDEB92", type: "random", table_id: 5170417145716146672L }]
+			optional: true
+			tasks: [
+				{ id: "47C1029C9D605600", type: "item", item: { count: 1, id: "immersiveengineering:plate_silver" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102ADA2E97100"
+			icon: { id: "immersiveengineering:plate_duroplast" }
+			shape: "circle"
+			dependencies: ["47C102115650AB00"]
+			x: -3.20d
+			y: 0.00d
+			rewards: [{ id: "47C10299E4D2A600", type: "currency", amount: 12L }, { id: "47C102ADA2E97192", type: "random", table_id: 5170417145716146672L }]
+			tasks: [
+				{ id: "47C102570738A800", type: "item", item: { components: { "ftbfiltersystem:filter": "or(item(immersiveengineering:plate_duroplast)item(oritech:plastic_sheet))" }, count: 1, id: "ftbfiltersystem:smart_filter" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1027B7EA4A100"
+			icon: { id: "justdirethings:gooblock_tier1" }
+			shape: "circle"
+			dependencies: ["47C102A1B6E2B000"]
+			x: -7.60d
+			y: 2.10d
+			rewards: [{ id: "47C102DEDF48F700", type: "currency", amount: 12L }, { id: "47C1027B7EA4A192", type: "random", table_id: 5170417145716146672L }]
+			tasks: [
+				{ id: "47C1020038564200", type: "item", item: { count: 1, id: "justdirethings:gooblock_tier1" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1022DD21C8000"
+			icon: { id: "justdirethings:ferricore_ingot" }
+			shape: "circle"
+			dependencies: ["47C1027B7EA4A100"]
+			x: -5.40d
+			y: 2.10d
+			rewards: [{ id: "47C102142CAF0500", type: "currency", amount: 12L }, { id: "47C1022DD21C8092", type: "random", table_id: 5170417145716146672L }]
+			tasks: [
+				{ id: "47C102C4DAD79B00", type: "item", item: { count: 1, id: "justdirethings:ferricore_ingot" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10272B5463500"
+			icon: { id: "justdynathings:ferricore_solar_panel" }
+			shape: "rsquare"
+			dependencies: ["47C1022DD21C8000"]
+			x: -5.40d
+			y: 4.20d
+			rewards: [{ id: "47C102443BD28400", type: "currency", amount: 4L }, { id: "47C10272B5463592", type: "random", table_id: 5170417145716146672L }]
+			optional: true
+			tasks: [
+				{ id: "47C102A3FE28A400", type: "item", item: { count: 1, id: "justdynathings:ferricore_solar_panel" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102B69F3A2800"
+			icon: { id: "oritech:processing_unit" }
+			shape: "gear"
+			dependencies: ["47C102177CE84400", "47C1020CAEF43800", "47C102ADA2E97100"]
+			x: -1.00d
+			y: 0.00d
+			rewards: [{ id: "47C10208F41D4F00", type: "currency", amount: 20L }, { id: "47C102B69F3A2892", type: "random", table_id: 5170417145716146928L }]
+			tasks: [
+				{ id: "47C102AB4956E400", type: "item", item: { count: 1, id: "oritech:processing_unit" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102B2D69F9700"
+			icon: { id: "crust_to_cosmos:avionics_board" }
+			shape: "circle"
+			dependencies: ["47C102B69F3A2800"]
+			x: -1.00d
+			y: 2.10d
+			rewards: [{ id: "47C1021A8615FE00", type: "currency", amount: 12L }, { id: "47C102B2D69F9792", type: "random", table_id: 5170417145716146672L }]
+			tasks: [
+				{ id: "47C102EE24449F00", type: "item", item: { count: 1, id: "crust_to_cosmos:avionics_board" }, consume_items: false, count: 4L }
+			]
+		}
+		{
+			id: "47C1027BC347B400"
+			icon: { id: "crust_to_cosmos:pressure_seal" }
+			shape: "gear"
+			dependencies: ["47C1022DD21C8000", "47C102ADA2E97100", "47C102F064DA8B00"]
+			x: -3.20d
+			y: 2.10d
+			rewards: [{ id: "47C10204B1467200", type: "currency", amount: 20L }, { id: "47C1027BC347B492", type: "random", table_id: 5170417145716146928L }]
+			tasks: [
+				{ id: "47C1024D5940A200", type: "item", item: { count: 1, id: "crust_to_cosmos:pressure_seal" }, consume_items: false, count: 4L }
+			]
+		}
+		{
+			id: "47C10227A1D8BE00"
+			icon: { id: "fluxnetworks:flux_plug" }
+			shape: "rsquare"
+			dependencies: ["47C10257F679E800"]
+			x: 19.01d
+			y: 3.15d
+			rewards: [{ id: "47C1025C43555900", type: "currency", amount: 8L }, { id: "47C10227A1D8BE92", type: "random", table_id: 5170417145716146928L }]
+			optional: true
+			tasks: [
+				{ id: "47C10267302F4D00", type: "item", item: { count: 1, id: "fluxnetworks:flux_plug" }, consume_items: false }
+				{ id: "47C10210371FDB00", type: "item", item: { count: 1, id: "fluxnetworks:flux_point" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102AC94B2CD00"
+			icon: { id: "oritech:magnetic_coil" }
+			shape: "circle"
+			dependencies: ["47C1025F78881D00"]
+			x: -12.00d
+			y: 8.25d
+			rewards: [{ id: "47C102C355C4D500", type: "currency", amount: 12L }, { id: "47C102AC94B2CD92", type: "random", table_id: 5170417145716146672L }]
+			tasks: [
+				{ id: "47C1024046CF0B00", type: "item", item: { count: 1, id: "oritech:magnetic_coil" }, consume_items: false, count: 4L }
+			]
+		}
+		{
+			id: "47C102FCE1C56100"
+			icon: { id: "oritech:machine_frame_block" }
+			shape: "circle"
+			dependencies: ["47C102AC94B2CD00"]
+			x: -9.80d
+			y: 8.25d
+			rewards: [{ id: "47C10253260A0300", type: "currency", amount: 12L }, { id: "47C102FCE1C56192", type: "random", table_id: 5170417145716146672L }]
+			tasks: [
+				{ id: "47C1022C552B7500", type: "item", item: { count: 1, id: "oritech:machine_frame_block" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1025D76C5FB00"
+			icon: { id: "oritech:machine_plating_block" }
+			shape: "circle"
+			dependencies: ["47C102FCE1C56100"]
+			x: -7.60d
+			y: 8.25d
+			rewards: [{ id: "47C102CDC9316300", type: "currency", amount: 12L }, { id: "47C1025D76C5FB92", type: "random", table_id: 5170417145716146672L }]
+			tasks: [
+				{ id: "47C102F11C876700", type: "item", item: { count: 1, id: "oritech:machine_plating_block" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1022991E24100"
+			icon: { id: "oritech:item_pipe" }
+			shape: "rsquare"
+			dependencies: ["47C102FCE1C56100"]
+			x: -9.80d
+			y: 10.35d
+			rewards: [{ id: "47C102E1AB8F6F00", type: "currency", amount: 4L }, { id: "47C1022991E24192", type: "random", table_id: 5170417145716146672L }]
+			optional: true
+			tasks: [
+				{ id: "47C10211198E0300", type: "item", item: { count: 1, id: "oritech:item_pipe" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10261886B7500"
+			icon: { id: "oritech:foundry_block" }
+			shape: "rsquare"
+			dependencies: ["47C10221D3B09000"]
+			x: -12.00d
+			y: 10.35d
+			rewards: [{ id: "47C1024CE349A900", type: "currency", amount: 4L }, { id: "47C10261886B7592", type: "random", table_id: 5170417145716146672L }]
+			optional: true
+			tasks: [
+				{ id: "47C10247DACF7300", type: "item", item: { count: 1, id: "oritech:foundry_block" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1020E07F79000"
+			icon: { id: "oritech:pulverizer_block" }
+			shape: "rsquare"
+			dependencies: ["47C1025D76C5FB00"]
+			x: -5.40d
+			y: 8.25d
+			rewards: [{ id: "47C1024339002A00", type: "currency", amount: 4L }, { id: "47C1020E07F79092", type: "random", table_id: 5170417145716146672L }]
+			optional: true
+			tasks: [
+				{ id: "47C1022C1550ED00", type: "item", item: { count: 1, id: "oritech:pulverizer_block" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102CF427F1800"
+			icon: { id: "enderio:conductive_alloy_ingot" }
+			shape: "circle"
+			dependencies: ["47C1026CE9AEBE00"]
+			x: -7.60d
+			y: 14.40d
+			rewards: [{ id: "47C10259F3ED8F00", type: "currency", amount: 12L }, { id: "47C102CF427F1892", type: "random", table_id: 5170417145716146672L }]
+			tasks: [
+				{ id: "47C1023BED3C9700", type: "item", item: { count: 1, id: "enderio:conductive_alloy_ingot" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1026BBB053E00"
+			icon: { id: "enderio:conduit_binder" }
+			shape: "circle"
+			dependencies: ["47C102CF427F1800"]
+			x: -5.40d
+			y: 14.40d
+			rewards: [{ id: "47C10274820CBD00", type: "currency", amount: 12L }, { id: "47C1026BBB053E92", type: "random", table_id: 5170417145716146672L }]
+			tasks: [
+				{ id: "47C102BA14A2E800", type: "item", item: { count: 1, id: "enderio:conduit_binder" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102BBC738B100"
+			icon: { id: "enderio:industrial_insulation" }
+			shape: "circle"
+			dependencies: ["47C1026BBB053E00"]
+			x: -3.20d
+			y: 14.40d
+			rewards: [{ id: "47C102ADB0257900", type: "currency", amount: 12L }, { id: "47C102BBC738B192", type: "random", table_id: 5170417145716146672L }]
+			tasks: [
+				{ id: "47C10266D898D700", type: "item", item: { count: 1, id: "enderio:industrial_insulation" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102AED00A5F00"
+			icon: { id: "oritech:energy_pipe" }
+			shape: "rsquare"
+			dependencies: ["47C102BBC738B100"]
+			x: -1.00d
+			y: 14.40d
+			rewards: [{ id: "47C102606F097000", type: "currency", amount: 4L }, { id: "47C102AED00A5F92", type: "random", table_id: 5170417145716146672L }]
+			optional: true
+			tasks: [
+				{ id: "47C102C9F20F0400", type: "item", item: { count: 1, id: "oritech:energy_pipe" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102ACCBDA6A00"
+			icon: { id: "oritech:basic_battery" }
+			shape: "rsquare"
+			dependencies: ["47C1026FFC2C0600"]
+			x: -1.00d
+			y: 16.50d
+			rewards: [{ id: "47C102499222FA00", type: "currency", amount: 4L }, { id: "47C102ACCBDA6A92", type: "random", table_id: 5170417145716146672L }]
+			optional: true
+			tasks: [
+				{ id: "47C1029CAEF7C600", type: "item", item: { count: 1, id: "oritech:basic_battery" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10248727E5900"
+			icon: { id: "enderio:energetic_alloy_ingot" }
+			shape: "circle"
+			dependencies: ["47C1020CAEF43800"]
+			x: -12.00d
+			y: 18.60d
+			rewards: [{ id: "47C10217690B1200", type: "currency", amount: 12L }, { id: "47C10248727E5992", type: "random", table_id: 5170417145716146672L }]
+			tasks: [
+				{ id: "47C102C362A7FB00", type: "item", item: { count: 1, id: "enderio:energetic_alloy_ingot" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102E326812100"
+			icon: { id: "enderio:double_layer_capacitor" }
+			shape: "gear"
+			dependencies: ["47C10248727E5900", "47C102BBC738B100"]
+			x: -9.80d
+			y: 18.60d
+			rewards: [{ id: "47C102B2A95ACE00", type: "currency", amount: 20L }, { id: "47C102E326812192", type: "random", table_id: 5170417145716146928L }]
+			tasks: [
+				{ id: "47C102AFD8657400", type: "item", item: { count: 1, id: "enderio:double_layer_capacitor" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102CF93FBC600"
+			icon: { id: "enderio:advanced_capacitor_bank" }
+			shape: "rsquare"
+			dependencies: ["47C102E326812100", "47C102ACCBDA6A00", "47C102B69F3A2800"]
+			x: -7.60d
+			y: 18.60d
+			rewards: [{ id: "47C10270DF4AB800", type: "currency", amount: 8L }, { id: "47C102CF93FBC692", type: "random", table_id: 5170417145716146928L }]
+			optional: true
+			tasks: [
+				{ id: "47C102F1A544A800", type: "item", item: { count: 1, id: "enderio:advanced_capacitor_bank" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10275350FBB00"
+			icon: { id: "enderio_evolution:crude_steel_ingot" }
+			shape: "rsquare"
+			dependencies: ["47C102CF427F1800"]
+			x: -5.40d
+			y: 16.50d
+			rewards: [{ id: "47C1026393936500", type: "currency", amount: 4L }, { id: "47C10275350FBB92", type: "random", table_id: 5170417145716146672L }]
+			optional: true
+			tasks: [
+				{ id: "47C1027FB16A8400", type: "item", item: { count: 1, id: "enderio_evolution:crude_steel_ingot" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102AC4A50C900"
+			icon: { id: "enderio_evolution:construction_alloy_ingot" }
+			shape: "rsquare"
+			dependencies: ["47C10275350FBB00"]
+			x: -3.20d
+			y: 16.50d
+			rewards: [{ id: "47C102C97F02B400", type: "currency", amount: 4L }, { id: "47C102AC4A50C992", type: "random", table_id: 5170417145716146672L }]
+			optional: true
+			tasks: [
+				{ id: "47C102D94090A900", type: "item", item: { count: 1, id: "enderio_evolution:construction_alloy_ingot" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102176ED08400"
+			icon: { id: "enderio_evolution:basic_alloy_smelter" }
+			shape: "rsquare"
+			dependencies: ["47C102AC4A50C900"]
+			x: -3.20d
+			y: 18.60d
+			rewards: [{ id: "47C102B6BD600600", type: "currency", amount: 4L }, { id: "47C102176ED08492", type: "random", table_id: 5170417145716146672L }]
+			optional: true
+			tasks: [
+				{ id: "47C1021C1ED09700", type: "item", item: { count: 1, id: "enderio_evolution:basic_alloy_smelter" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1023ACB5E3700"
+			icon: { id: "enderio_evolution:basic_batch_upgrade" }
+			shape: "rsquare"
+			dependencies: ["47C102176ED08400"]
+			x: -1.00d
+			y: 18.60d
+			rewards: [{ id: "47C1027219C2C000", type: "currency", amount: 4L }, { id: "47C1023ACB5E3792", type: "random", table_id: 5170417145716146672L }]
+			optional: true
+			tasks: [
+				{ id: "47C102C3A6970700", type: "item", item: { count: 1, id: "enderio_evolution:basic_batch_upgrade" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102310D4E4800"
+			icon: { id: "oritech:charger_block" }
+			shape: "rsquare"
+			dependencies: ["47C102ACCBDA6A00", "47C102AED00A5F00", "47C102AC94B2CD00"]
+			x: 1.20d
+			y: 14.40d
+			rewards: [{ id: "47C1021571987200", type: "currency", amount: 8L }, { id: "47C102310D4E4892", type: "random", table_id: 5170417145716146928L }]
+			optional: true
+			tasks: [
+				{ id: "47C1026B04AF2400", type: "item", item: { count: 1, id: "oritech:charger_block" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1020C1EF93500"
+			icon: { id: "enderio:wired_charger" }
+			shape: "rsquare"
+			dependencies: ["47C102ACCBDA6A00", "47C102BBC738B100", "47C1019FE89F0B00"]
+			x: 1.20d
+			y: 16.50d
+			rewards: [{ id: "47C10266621AED00", type: "currency", amount: 8L }, { id: "47C1020C1EF93592", type: "random", table_id: 5170417145716146928L }]
+			optional: true
+			tasks: [
+				{ id: "47C102C475F02C00", type: "item", item: { count: 1, id: "enderio:wired_charger" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102A426B26500"
+			icon: { id: "enderio:wireless_charger" }
+			shape: "rsquare"
+			dependencies: ["47C1020C1EF93500", "47C102B2D69F9700"]
+			x: 3.40d
+			y: 16.50d
+			rewards: [{ id: "47C10231511AA500", type: "currency", amount: 8L }, { id: "47C102A426B26592", type: "random", table_id: 5170417145716146928L }]
+			optional: true
+			tasks: [
+				{ id: "47C1029BB1219900", type: "item", item: { count: 1, id: "enderio:wireless_charger" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1024B4A6E3800"
+			icon: { id: "enderio:photovoltaic_composite" }
+			shape: "rsquare"
+			dependencies: ["47C102177CE84400"]
+			x: -12.00d
+			y: 16.50d
+			rewards: [{ id: "47C1023CBC00C900", type: "currency", amount: 4L }, { id: "47C1024B4A6E3892", type: "random", table_id: 5170417145716146672L }]
+			optional: true
+			tasks: [
+				{ id: "47C1026E91BE9800", type: "item", item: { count: 1, id: "enderio:photovoltaic_composite" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10295B7FA9E00"
+			icon: { id: "enderio:photovoltaic_plate" }
+			shape: "rsquare"
+			dependencies: ["47C1024B4A6E3800", "47C102CF427F1800"]
+			x: -9.80d
+			y: 16.50d
+			rewards: [{ id: "47C1023768E07A00", type: "currency", amount: 8L }, { id: "47C10295B7FA9E92", type: "random", table_id: 5170417145716146928L }]
+			optional: true
+			tasks: [
+				{ id: "47C102BA3256DF00", type: "item", item: { count: 1, id: "enderio:photovoltaic_plate" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102B285E5DB00"
+			icon: { id: "enderio:octadic_capacitor" }
+			shape: "rsquare"
+			dependencies: ["47C102E326812100", "47C10245FC9D0100", "47C1024EBE55C200", "47C1025D42765C00"]
+			x: -7.60d
+			y: 16.50d
+			rewards: [{ id: "47C10244B4F06800", type: "currency", amount: 8L }, { id: "47C102B285E5DB92", type: "random", table_id: 5170417145716146928L }]
+			optional: true
+			tasks: [
+				{ id: "47C102B885C02E00", type: "item", item: { count: 1, id: "enderio:octadic_capacitor" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102086927B200"
+			icon: { id: "oritech:fluid_pipe" }
+			shape: "rsquare"
+			dependencies: ["47C102115650AB00"]
+			x: 16.81d
+			y: 24.75d
+			rewards: [{ id: "47C10253C21BE200", type: "currency", amount: 4L }, { id: "47C102086927B292", type: "random", table_id: 5170417145716146672L }]
+			optional: true
+			tasks: [
+				{ id: "47C1026560F28700", type: "item", item: { count: 1, id: "oritech:fluid_pipe" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10246052CD300"
+			icon: { id: "enderio:basic_fluid_filter" }
+			shape: "rsquare"
+			dependencies: ["47C102086927B200", "47C1019E00778100"]
+			x: 19.01d
+			y: 24.75d
+			rewards: [{ id: "47C102BD274E0300", type: "currency", amount: 8L }, { id: "47C10246052CD392", type: "random", table_id: 5170417145716146928L }]
+			optional: true
+			tasks: [
+				{ id: "47C102056FF05700", type: "item", item: { count: 1, id: "enderio:basic_fluid_filter" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102CFBAEEBC00"
+			icon: { id: "oritech:machine_fluid_addon" }
+			shape: "rsquare"
+			dependencies: ["47C10246052CD300", "47C102BBC738B100"]
+			x: 21.21d
+			y: 24.75d
+			rewards: [{ id: "47C1025CBED94600", type: "currency", amount: 8L }, { id: "47C102CFBAEEBC92", type: "random", table_id: 5170417145716146928L }]
+			optional: true
+			tasks: [
+				{ id: "47C1022677159000", type: "item", item: { count: 1, id: "oritech:machine_fluid_addon" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10299DA95E500"
+			icon: { id: "oritech:raw_biopolymer" }
+			shape: "rsquare"
+			dependencies: ["47C102CFBAEEBC00"]
+			x: 23.41d
+			y: 24.75d
+			rewards: [{ id: "47C102BEAA0D4A00", type: "currency", amount: 4L }, { id: "47C10299DA95E592", type: "random", table_id: 5170417145716146672L }]
+			optional: true
+			tasks: [
+				{ id: "47C102868B63C500", type: "item", item: { count: 1, id: "oritech:raw_biopolymer" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102C4A8391F00"
+			icon: { id: "oritech:biosteel_ingot" }
+			shape: "rsquare"
+			dependencies: ["47C10299DA95E500"]
+			x: 25.61d
+			y: 24.75d
+			rewards: [{ id: "47C102BA4018E400", type: "currency", amount: 4L }, { id: "47C102C4A8391F92", type: "random", table_id: 5170417145716146672L }]
+			optional: true
+			tasks: [
+				{ id: "47C102922EB31700", type: "item", item: { count: 1, id: "oritech:biosteel_ingot" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102BAE1F38500"
+			icon: { id: "oritech:small_tank_block" }
+			shape: "rsquare"
+			dependencies: ["47C102086927B200"]
+			x: 25.61d
+			y: 22.65d
+			rewards: [{ id: "47C10274D1E34C00", type: "currency", amount: 4L }, { id: "47C102BAE1F38592", type: "random", table_id: 5170417145716146672L }]
+			optional: true
+			tasks: [
+				{ id: "47C102B7E64A2000", type: "item", item: { count: 1, id: "oritech:small_tank_block" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10234FC6FEA00"
+			icon: { id: "oritech:refinery_module_block" }
+			shape: "rsquare"
+			dependencies: ["47C102BAE1F38500"]
+			x: 27.81d
+			y: 22.65d
+			rewards: [{ id: "47C10289A8C61000", type: "currency", amount: 4L }, { id: "47C10234FC6FEA92", type: "random", table_id: 5170417145716146672L }]
+			optional: true
+			tasks: [
+				{ id: "47C102354A322F00", type: "item", item: { count: 1, id: "oritech:refinery_module_block" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10225166B2D00"
+			icon: { id: "oritech:refinery_block" }
+			shape: "rsquare"
+			dependencies: ["47C10234FC6FEA00"]
+			x: 30.01d
+			y: 22.65d
+			rewards: [{ id: "47C10239FB88A600", type: "currency", amount: 4L }, { id: "47C10225166B2D92", type: "random", table_id: 5170417145716146672L }]
+			optional: true
+			tasks: [
+				{ id: "47C1022DA03EB800", type: "item", item: { count: 1, id: "oritech:refinery_block" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10245FC9D0100"
+			icon: { id: "oritech:reinforced_carbon_sheet" }
+			shape: "rsquare"
+			dependencies: ["47C10225166B2D00"]
+			x: 32.21d
+			y: 22.65d
+			rewards: [{ id: "47C1020A957A1F00", type: "currency", amount: 4L }, { id: "47C10245FC9D0192", type: "random", table_id: 5170417145716146672L }]
+			optional: true
+			tasks: [
+				{ id: "47C102BF34BF2900", type: "item", item: { count: 1, id: "oritech:reinforced_carbon_sheet" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1028FE4F55100"
+			icon: { id: "oritech:pump_block" }
+			shape: "rsquare"
+			dependencies: ["47C102086927B200"]
+			x: 16.81d
+			y: 22.65d
+			rewards: [{ id: "47C102D8612D9C00", type: "currency", amount: 4L }, { id: "47C1028FE4F55192", type: "random", table_id: 5170417145716146672L }]
+			optional: true
+			tasks: [
+				{ id: "47C1023126098800", type: "item", item: { count: 1, id: "oritech:pump_block" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102264E2B5500"
+			icon: { id: "oritech:fuel_generator_block" }
+			shape: "rsquare"
+			dependencies: ["47C1028FE4F55100", "47C10234FC6FEA00"]
+			x: 27.81d
+			y: 24.75d
+			rewards: [{ id: "47C102F6D0278E00", type: "currency", amount: 8L }, { id: "47C102264E2B5592", type: "random", table_id: 5170417145716146928L }]
+			optional: true
+			tasks: [
+				{ id: "47C102E7A9817C00", type: "item", item: { count: 1, id: "oritech:fuel_generator_block" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1026F5B595A00"
+			icon: { id: "enderio:pulsating_alloy_ingot" }
+			shape: "circle"
+			dependencies: ["47C1026CE9AEBE00"]
+			x: 16.81d
+			y: 10.35d
+			rewards: [{ id: "47C1028D589F6500", type: "currency", amount: 12L }, { id: "47C1026F5B595A92", type: "random", table_id: 5170417145716146672L }]
+			tasks: [
+				{ id: "47C1021917521A00", type: "item", item: { count: 1, id: "enderio:pulsating_alloy_ingot" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102DDAA792E00"
+			icon: { id: "enderio:pulsating_crystal" }
+			shape: "circle"
+			dependencies: ["47C1026F5B595A00"]
+			x: 19.01d
+			y: 10.35d
+			rewards: [{ id: "47C102819EB97300", type: "currency", amount: 12L }, { id: "47C102DDAA792E92", type: "random", table_id: 5170417145716146672L }]
+			tasks: [
+				{ id: "47C102C4B35CE800", type: "item", item: { count: 1, id: "enderio:pulsating_crystal" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1025D42765C00"
+			icon: { id: "oritech:enderic_compound" }
+			shape: "circle"
+			dependencies: ["47C102115650AB00"]
+			x: 21.21d
+			y: 8.25d
+			rewards: [{ id: "47C102FFA2734800", type: "currency", amount: 12L }, { id: "47C1025D42765C92", type: "random", table_id: 5170417145716146672L }]
+			tasks: [
+				{ id: "47C102BBEF151A00", type: "item", item: { count: 1, id: "oritech:enderic_compound" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102D730D89F00"
+			icon: { id: "oritech:adamant_ingot" }
+			shape: "circle"
+			dependencies: ["47C1026F5B595A00"]
+			x: 19.01d
+			y: 8.25d
+			rewards: [{ id: "47C102E2C4DAAC00", type: "currency", amount: 12L }, { id: "47C102D730D89F92", type: "random", table_id: 5170417145716146672L }]
+			tasks: [
+				{ id: "47C10264FA056200", type: "item", item: { count: 1, id: "oritech:adamant_ingot" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1023B29BC7F00"
+			icon: { id: "oritech:enderic_lens" }
+			shape: "gear"
+			dependencies: ["47C102DDAA792E00", "47C1025D42765C00", "47C102D730D89F00"]
+			x: 21.21d
+			y: 10.35d
+			rewards: [{ id: "47C1022EDC0C8300", type: "currency", amount: 20L }, { id: "47C1023B29BC7F92", type: "random", table_id: 5170417145716146928L }]
+			tasks: [
+				{ id: "47C1020566E54A00", type: "item", item: { count: 1, id: "oritech:enderic_lens" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102A680EE8F00"
+			icon: { id: "oritech:metal_girder_block" }
+			shape: "gear"
+			dependencies: ["47C1025D76C5FB00", "47C102177CE84400", "47C102BBC738B100"]
+			x: 16.81d
+			y: 16.50d
+			rewards: [{ id: "47C102BC9F5B5400", type: "currency", amount: 20L }, { id: "47C102A680EE8F92", type: "random", table_id: 5170417145716146928L }]
+			tasks: [
+				{ id: "47C1021243B2F100", type: "item", item: { count: 1, id: "oritech:metal_girder_block" }, consume_items: false, count: 6L }
+				{ id: "47C1026544826700", type: "item", item: { count: 1, id: "oritech:industrial_glass_block" }, consume_items: false, count: 8L }
+			]
+		}
+		{
+			id: "47C103982FB1CA00"
+			icon: { id: "oritech:accelerator_ring" }
+			shape: "gear"
+			dependencies: ["47C102A680EE8F00", "47C10251BC259300"]
+			x: 19.01d
+			y: 16.50d
+			rewards: [{ id: "47C103B184EBA300", type: "currency", amount: 20L }, { id: "47C103982FB1CA92", type: "random", table_id: 5170417145716146928L }]
+			tasks: [
+				{ id: "47C1031B2BD5D800", type: "item", item: { count: 1, id: "oritech:accelerator_ring" }, consume_items: false, count: 16L }
+			]
+		}
+		{
+			id: "47C1033011133200"
+			icon: { id: "oritech:accelerator_motor" }
+			shape: "gear"
+			dependencies: ["47C102A680EE8F00", "47C102E326812100", "47C10221D3B09000"]
+			x: 16.81d
+			y: 18.60d
+			rewards: [{ id: "47C10357030AA300", type: "currency", amount: 20L }, { id: "47C1033011133292", type: "random", table_id: 5170417145716146928L }]
+			tasks: [
+				{ id: "47C1038EA0268E00", type: "item", item: { count: 1, id: "oritech:accelerator_motor" }, consume_items: false, count: 4L }
+			]
+		}
+		{
+			id: "47C1030BFB4AC500"
+			icon: { id: "oritech:accelerator_controller" }
+			shape: "gear"
+			dependencies: ["47C102B2D69F9700", "47C1015AB7922400", "47C102F7220A4200", "47C1025D76C5FB00"]
+			x: 23.41d
+			y: 16.50d
+			rewards: [{ id: "47C103CC2E82B600", type: "currency", amount: 20L }, { id: "47C1030BFB4AC592", type: "random", table_id: 5170417145716146928L }]
+			tasks: [
+				{ id: "47C10341B6DB3800", type: "item", item: { count: 1, id: "oritech:accelerator_controller" }, consume_items: false, count: 2L }
+			]
+		}
+		{
+			id: "47C1038547647E00"
+			icon: { id: "oritech:accelerator_sensor" }
+			shape: "gear"
+			dependencies: ["47C103982FB1CA00", "47C101071AA76000", "47C102D9D6C63900", "47C1017C7185C800"]
+			x: 21.21d
+			y: 16.50d
+			rewards: [{ id: "47C103CCF5654200", type: "currency", amount: 20L }, { id: "47C1038547647E92", type: "random", table_id: 5170417145716146928L }]
+			tasks: [
+				{ id: "47C10386D3803900", type: "item", item: { count: 1, id: "oritech:accelerator_sensor" }, consume_items: false }
+				{ id: "47C103F1D4B0AF00", type: "item", item: { count: 1, id: "minecraft:comparator" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1029BD6263200"
+			icon: { id: "crust_to_cosmos:beam_crystal" }
+			shape: "gear"
+			dependencies: ["47C1038547647E00", "47C1033011133200", "47C1030BFB4AC500", "47C1025D42765C00", "47C1024EBE55C200"]
+			x: 25.61d
+			y: 16.50d
+			rewards: [{ id: "47C102F0329FAD00", type: "currency", amount: 20L }, { id: "47C1029BD6263292", type: "random", table_id: 5170417145716146928L }]
+			tasks: [
+				{ id: "47C1021B481A5F00", type: "item", item: { count: 1, id: "crust_to_cosmos:beam_crystal" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1029F1A658900"
+			icon: { id: "morered:latch" }
+			shape: "rsquare"
+			dependencies: ["47C1029BD6263200"]
+			x: 27.81d
+			y: 16.50d
+			rewards: [{ id: "47C10270BF1C0500", type: "currency", amount: 8L }, { id: "47C1029F1A658992", type: "random", table_id: 5170417145716146928L }]
+			optional: true
+			tasks: [
+				{ id: "47C1021371EB4A00", type: "item", item: { count: 1, id: "morered:latch" }, consume_items: false }
+				{ id: "47C1026476DBDC00", type: "item", item: { count: 1, id: "morered:pulse_gate" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1022F351BFE00"
+			icon: { id: "matteroverdrive:dilithium_crystal" }
+			shape: "circle"
+			dependencies: ["47C1010000011400"]
+			x: -12.00d
+			y: 22.65d
+			rewards: [{ id: "47C1023B6C0B4100", type: "currency", amount: 12L }, { id: "47C1022F351BFE92", type: "random", table_id: 5170417145716146672L }]
+			tasks: [
+				{ id: "47C10255759F1100", type: "item", item: { components: { "ftbfiltersystem:filter": "or(item(matteroverdrive:dilithium_crystal)item(adv_rocketry:dilithium_crystal))" }, count: 1, id: "ftbfiltersystem:smart_filter" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1024F681A4700"
+			icon: { id: "matteroverdrive:tritanium_ingot" }
+			shape: "rsquare"
+			dependencies: ["47C1027ADB659000", "47C1022F351BFE00"]
+			x: -9.80d
+			y: 22.65d
+			rewards: [{ id: "47C102FD22D2B600", type: "currency", amount: 8L }, { id: "47C1024F681A4792", type: "random", table_id: 5170417145716146928L }]
+			optional: true
+			tasks: [
+				{ id: "47C102D061BABE00", type: "item", item: { count: 1, id: "matteroverdrive:tritanium_ingot" }, consume_items: false, count: 3L }
+			]
+		}
+		{
+			id: "47C1024F74E33300"
+			icon: { id: "matteroverdrive:machine_hull" }
+			shape: "gear"
+			dependencies: ["47C101C2CE9A3B00", "47C1010000011400"]
+			x: -3.20d
+			y: 22.65d
+			rewards: [{ id: "47C1027FA5148100", type: "currency", amount: 20L }, { id: "47C1024F74E33392", type: "random", table_id: 5170417145716146928L }]
+			tasks: [
+				{ id: "47C1025FCB7CD400", type: "item", item: { count: 1, id: "matteroverdrive:machine_hull" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102550F7D0800"
+			icon: { id: "matteroverdrive:machine_casing" }
+			shape: "gear"
+			dependencies: ["47C1024F74E33300", "47C1027BC347B400"]
+			x: -1.00d
+			y: 22.65d
+			rewards: [{ id: "47C1027F8E11CA00", type: "currency", amount: 20L }, { id: "47C102550F7D0892", type: "random", table_id: 5170417145716146928L }]
+			tasks: [
+				{ id: "47C10263659C6A00", type: "item", item: { count: 1, id: "matteroverdrive:machine_casing" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102D27B522000"
+			icon: { id: "matteroverdrive:s_magnet" }
+			shape: "gear"
+			dependencies: ["47C101A707A0F300", "47C102B69F3A2800", "47C1026F5B595A00"]
+			x: -1.00d
+			y: 24.75d
+			rewards: [{ id: "47C1020CA48B5D00", type: "currency", amount: 20L }, { id: "47C102D27B522092", type: "random", table_id: 5170417145716146928L }]
+			tasks: [
+				{ id: "47C102151194FF00", type: "item", item: { count: 1, id: "matteroverdrive:s_magnet" }, consume_items: false, count: 4L }
+			]
+		}
+		{
+			id: "47C1027891F04900"
+			icon: { id: "matteroverdrive:battery_regular" }
+			shape: "rsquare"
+			dependencies: ["47C1022F351BFE00", "47C101A7F50A5100", "47C1026FFC2C0600"]
+			x: -7.60d
+			y: 24.75d
+			rewards: [{ id: "47C102974CAE5500", type: "currency", amount: 8L }, { id: "47C1027891F04992", type: "random", table_id: 5170417145716146928L }]
+			optional: true
+			tasks: [
+				{ id: "47C1021F590B3300", type: "item", item: { count: 1, id: "matteroverdrive:battery_regular" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102649299E800"
+			icon: { id: "matteroverdrive:battery_highcapacity" }
+			shape: "rsquare"
+			dependencies: ["47C1027891F04900", "47C102D27B522000"]
+			x: 1.20d
+			y: 24.75d
+			rewards: [{ id: "47C10262C0184A00", type: "currency", amount: 8L }, { id: "47C102649299E892", type: "random", table_id: 5170417145716146928L }]
+			optional: true
+			tasks: [
+				{ id: "47C1028C111F8C00", type: "item", item: { count: 1, id: "matteroverdrive:battery_highcapacity" }, consume_items: false }
+			]
+		}
+	]
+}

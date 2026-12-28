@@ -1,0 +1,9 @@
+{
+  "sidebar_button.ctc_shop.shop": "Shop",
+  "sidebar_button.ctc_shop.shop.buy": "Left-click for factory supplies  /shop",
+  "sidebar_button.ctc_shop.shop.sell": "Shift + left-click to sell materials",
+  "sidebar_button.ctc_shop.shop.cells": "ME Infinity Cells  /shop cells",
+  "sidebar_button.ctc_shop.shop.tooltip": "Left-click to sell materials  /shop sell",
+  "sidebar_button.ctc_shop.shop.balance": "Check balance  /ftbeconomy balance",
+  "sidebar_button.ctc_shop.shop.edit": "Right-click to edit the sidebar. Drag to reorder."
+}

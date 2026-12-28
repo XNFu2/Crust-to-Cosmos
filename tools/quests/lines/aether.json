@@ -1,0 +1,127 @@
+[
+  {
+    "stage": 2,
+    "title": "压印与晶体",
+    "subtitle": "先留一套模板，再把硅板分给不同的压印工位。",
+    "icon": "ae2:printed_logic_processor",
+    "quests": [
+      {"id": "aether_silicon", "x": 0, "y": 0, "needs": ["l_inscriber"], "items": ["ae2:printed_silicon"], "text": ["轮换模板前先清空压印器。批量生产时，给不同模板各留一台机器，调小输入缓存，免得第一台拿走全部材料。"]},
+      {"id": "aether_gold", "x": 2, "y": 0, "needs": ["aether_silicon"], "items": ["ae2:printed_logic_processor"], "text": ["压合处理器前取出模板，最上层放电路板，最下层放硅板。"]},
+      {"id": "aether_masks", "x": 2, "y": -2, "needs": ["aether_silicon"], "items": ["ae2:calculation_processor_press", "ae2:engineering_processor_press"], "title": "其余两张压印模板", "text": ["复制模板时把原件留在压印器里。先存一套原件，再把副本送去改制其他模板。"]},
+      {"id": "aether_printed_calc", "x": 4, "y": -4, "needs": ["aether_masks"], "items": ["ae2:printed_calculation_processor"]},
+      {"id": "aether_printed_eng", "x": 4, "y": -2, "needs": ["aether_masks"], "items": ["ae2:printed_engineering_processor"]},
+      {"id": "aether_glass", "x": 2, "y": 2, "needs": ["aether_silicon"], "items": ["ae2:quartz_glass"]},
+      {"id": "aether_fiber", "x": 4, "y": 2, "needs": ["aether_glass"], "items": ["ae2:quartz_fiber"]},
+      {"id": "aether_charger", "x": 4, "y": 0, "needs": ["aether_gold"], "items": ["ae2:charger"], "text": ["把手摇曲柄装在充能器上方，空手右击就能在远离电网的地方充能。"]},
+      {"id": "aether_charge", "x": 6, "y": 0, "needs": ["aether_charger"], "items": ["ae2:charged_certus_quartz_crystal"]},
+      {"id": "aether_fluix", "x": 8, "y": 0, "needs": ["aether_charge"], "items": ["ae2:fluix_crystal"], "text": ["把材料一起丢进同一格水里。若水下有吸取掉落物的设备，先关掉它。"]},
+      {"id": "aether_dust", "x": 10, "y": 0, "needs": ["aether_fluix"], "items": ["ae2:fluix_dust"]},
+      {"id": "aether_cable", "x": 8, "y": 2, "needs": ["aether_fiber", "aether_fluix"], "items": ["ae2:fluix_glass_cable"]},
+      {"id": "aether_growth", "x": 10, "y": 2, "needs": ["aether_cable"], "items": ["ae2:growth_accelerator"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "车间里的第一条总线",
+    "subtitle": "旧箱保留在原处，先接入网络，再决定哪些工位需要独立的输入和输出。",
+    "icon": "ae2:interface",
+    "quests": [
+      {"id": "aether_cores", "x": 0, "y": 0, "needs": ["l_logic"], "items": ["ae2:formation_core", "ae2:annihilation_core"], "title": "成型与破坏"},
+      {"id": "aether_interface", "x": 2, "y": 0, "needs": ["aether_cores"], "items": ["ae2:interface"]},
+      {"id": "aether_import", "x": 2, "y": -2, "needs": ["aether_cores"], "items": ["ae2:import_bus"], "text": ["输入总线把相邻容器里的物品送进网络。检查总线贴住的是机器的出料面。"]},
+      {"id": "aether_export", "x": 2, "y": 2, "needs": ["aether_cores"], "items": ["ae2:export_bus"], "text": ["输出总线把网络库存送到相邻容器，记得设置要输出的物品。"]},
+      {"id": "aether_emitter", "x": 4, "y": 2, "needs": ["aether_export"], "items": ["ae2:level_emitter"]},
+      {"id": "aether_threshold", "x": 6, "y": 2, "needs": ["aether_emitter"], "items": ["extendedae:threshold_export_bus"]},
+      {"id": "aether_monitor", "x": 6, "y": 4, "needs": ["aether_emitter"], "items": ["ae2:storage_monitor"]},
+      {"id": "aether_annihilate", "x": 2, "y": -4, "needs": ["aether_import"], "items": ["ae2:annihilation_plane"]},
+      {"id": "aether_smart", "x": 4, "y": -2, "needs": ["aether_import"], "items": ["ae2:fluix_smart_cable"], "text": ["沿线检查频道指示。支线已经占满时，只更换控制器旁边的一段线缆，远端设备仍可能离线。"]},
+      {"id": "aether_dense", "x": 6, "y": -2, "needs": ["aether_smart"], "items": ["ae2:fluix_smart_dense_cable"]},
+      {"id": "aether_p2p", "x": 8, "y": -2, "needs": ["aether_dense"], "items": ["ae2:me_p2p_tunnel"], "text": ["用内存卡保存输入端的设置，再把设置写入输出端。隧道所在的网络也要能分配频道。"]},
+      {"id": "aether_combo", "x": 4, "y": 0, "needs": ["aether_import", "aether_export", "aether_smart"], "items": ["advanced_ae:import_export_bus_part"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "从箱子到驱动器",
+    "subtitle": "先给物品和流体各留一个槽位，再安排迁移和扩容。",
+    "icon": "ae2:drive",
+    "quests": [
+      {"id": "aether_small", "x": 0, "y": 0, "needs": ["l_me"], "items": ["ae2:cell_component_1k"]},
+      {"id": "aether_housing", "x": 2, "y": -2, "needs": ["aether_small"], "items": ["ae2:item_cell_housing"]},
+      {"id": "aether_item", "x": 4, "y": -2, "needs": ["aether_housing"], "items": ["ae2:item_storage_cell_1k"]},
+      {"id": "aether_bench", "x": 6, "y": -4, "needs": ["aether_item"], "items": ["ae2:cell_workbench"], "text": ["专盘先在元件工作台里设好分区，再装进驱动器。多个盘争用同一种物品时，检查存储优先级。"]},
+      {"id": "aether_chest", "x": 6, "y": -2, "needs": ["aether_item"], "items": ["ae2:chest"]},
+      {"id": "aether_fluidcase", "x": 2, "y": 2, "needs": ["aether_small"], "items": ["ae2:fluid_cell_housing"]},
+      {"id": "aether_fluid", "x": 4, "y": 2, "needs": ["aether_fluidcase"], "items": ["ae2:fluid_storage_cell_1k"], "text": ["先用单一流体试装。网络能看见储罐却无法注入时，检查储罐的输入面和存储总线的访问模式。"]},
+      {"id": "aether_buffer", "x": 6, "y": 2, "needs": ["aether_fluid"], "items": ["extendedae:ingredient_buffer"]},
+      {"id": "aether_drive", "x": 6, "y": 0, "needs": ["aether_item", "aether_fluid"], "items": ["ae2:drive"]},
+      {"id": "aether_port", "x": 8, "y": 0, "needs": ["aether_drive"], "items": ["ae2:io_port"], "text": ["迁移前确认目标盘有剩余字节和类型槽，再确认端口箭头指向网络还是元件。"]},
+      {"id": "aether_array", "x": 2, "y": 0, "needs": ["aether_small"], "items": ["ae2:cell_component_16k"]},
+      {"id": "aether_void", "x": 4, "y": 0, "needs": ["aether_array"], "items": ["extendedae:void_cell"], "text": ["先设好过滤，并把正常仓库的优先级调高。投入虚空元件的物品无法取回。"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "样板与合成请求",
+    "subtitle": "先让网络完成一份合成订单，再把加工设备接进来。",
+    "icon": "ae2:pattern_provider",
+    "quests": [
+      {"id": "aether_blank", "x": 0, "y": 0, "needs": ["l_me"], "items": ["ae2:blank_pattern"]},
+      {"id": "aether_basic", "x": 2, "y": -2, "needs": ["aether_blank"], "items": ["ae2:basic_card"]},
+      {"id": "aether_craftcard", "x": 4, "y": -2, "needs": ["aether_basic"], "items": ["ae2:crafting_card"]},
+      {"id": "aether_craft", "x": 2, "y": 0, "needs": ["aether_blank"], "items": ["ae2:crafting_terminal"]},
+      {"id": "aether_encoder", "x": 4, "y": 0, "needs": ["aether_craft", "aether_basic"], "items": ["ae2:pattern_encoding_terminal"], "text": ["把合成样板放进紧贴分子装配室的样板供应器。机器加工改用处理样板，记录一次实际投料和回收量，别把留在机器里的模板算作消耗品。"]},
+      {"id": "aether_provider", "x": 6, "y": 0, "needs": ["aether_encoder"], "items": ["ae2:pattern_provider"]},
+      {"id": "aether_assembler", "x": 8, "y": 0, "needs": ["aether_provider"], "items": ["ae2:molecular_assembler"]},
+      {"id": "aether_access", "x": 8, "y": -2, "needs": ["aether_provider"], "items": ["ae2:pattern_access_terminal"]},
+      {"id": "aether_cpu", "x": 2, "y": 2, "needs": ["aether_blank"], "items": ["ae2:crafting_unit"]},
+      {"id": "aether_storage", "x": 4, "y": 2, "needs": ["aether_cpu"], "items": ["ae2:1k_crafting_storage"], "text": ["合成存储器单独放置即可承担小订单。扩建时保持整个合成 CPU 为实心长方体。"]},
+      {"id": "aether_accelerate", "x": 6, "y": 2, "needs": ["aether_storage"], "items": ["ae2:crafting_accelerator"]},
+      {"id": "aether_controller", "x": 4, "y": 4, "needs": ["aether_cpu"], "items": ["ae2:controller"]},
+      {"id": "aether_memory", "x": 0, "y": -2, "needs": ["aether_blank"], "items": ["ae2:memory_card"]},
+      {"id": "aether_tool", "x": 0, "y": -4, "needs": ["aether_memory"], "items": ["ae2:network_tool"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "电力、无线与反应仓",
+    "subtitle": "在主电网外测试移动终端，给晶体和能量元件分出独立工位。",
+    "icon": "appflux:energy_processor",
+    "quests": [
+      {"id": "aether_cell", "x": 0, "y": 0, "needs": ["l_me"], "items": ["ae2:energy_cell"]},
+      {"id": "aether_densecell", "x": 2, "y": -2, "needs": ["aether_cell"], "items": ["ae2:dense_energy_cell"]},
+      {"id": "aether_receiver", "x": 4, "y": -2, "needs": ["aether_densecell"], "items": ["ae2:wireless_receiver"]},
+      {"id": "aether_ap", "x": 6, "y": -2, "needs": ["aether_receiver"], "items": ["ae2:wireless_access_point"]},
+      {"id": "aether_wireless", "x": 8, "y": -2, "needs": ["aether_ap"], "items": ["ae2:wireless_crafting_terminal"], "text": ["先在目标网络的无线访问点绑定终端，再带到工地。失联时分别检查终端电量和访问点覆盖范围。"]},
+      {"id": "aether_hard", "x": 4, "y": 0, "needs": ["aether_cell"], "items": ["appflux:harden_insulating_resin"]},
+      {"id": "aether_red", "x": 2, "y": 2, "needs": ["aether_cell"], "items": ["appflux:redstone_crystal"]},
+      {"id": "aether_red_charge", "x": 4, "y": 2, "needs": ["aether_red"], "items": ["appflux:charged_redstone"]},
+      {"id": "aether_red_print", "x": 6, "y": 2, "needs": ["aether_red_charge"], "items": ["appflux:printed_energy_processor"]},
+      {"id": "aether_power", "x": 8, "y": 2, "needs": ["aether_red_print"], "items": ["appflux:energy_processor"]},
+      {"id": "aether_accessor", "x": 10, "y": 2, "needs": ["aether_power"], "items": ["appflux:flux_accessor"]},
+      {"id": "aether_fe", "x": 10, "y": 0, "needs": ["aether_hard", "aether_power"], "items": ["appflux:fe_1k_cell"]},
+      {"id": "aether_condenser", "x": 0, "y": 4, "needs": ["aether_cell"], "items": ["ae2:condenser"], "text": ["接通进料前先选好产物并放入存储组件。垃圾桶模式会直接销毁投入的物品和流体。"]},
+      {"id": "aether_reactor", "x": 4, "y": 4, "needs": ["aether_condenser"], "items": ["advanced_ae:reaction_chamber"]},
+      {"id": "aether_alloy", "x": 2, "y": 6, "needs": ["aether_condenser"], "items": ["extendedae:entro_ingot"], "text": ["用恩特罗种子右击放在地上的福鲁伊克斯块，等晶簇完全长成再采。"]},
+      {"id": "aether_frame", "x": 4, "y": 6, "needs": ["aether_alloy"], "items": ["extendedae:machine_frame"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "晶体装配与并行扩建",
+    "subtitle": "把压印、批量切片和样板处理分给不同工位。",
+    "icon": "extendedae:ex_inscriber",
+    "quests": [
+      {"id": "aether_concurrent_press", "x": 0, "y": 0, "needs": ["s_crystal"], "items": ["extendedae:concurrent_processor_press"]},
+      {"id": "aether_concurrent", "x": 2, "y": 0, "needs": ["aether_concurrent_press"], "items": ["extendedae:concurrent_processor"]},
+      {"id": "aether_inscribe", "x": 4, "y": -2, "needs": ["aether_concurrent"], "items": ["extendedae:ex_inscriber"]},
+      {"id": "aether_cutter", "x": 6, "y": -2, "needs": ["aether_inscribe"], "items": ["extendedae:circuit_cutter"], "text": ["备齐模板副本后再开工。切割器装配时会消耗模板，原件留给普通压印器。"]},
+      {"id": "aether_rack", "x": 4, "y": 0, "needs": ["aether_concurrent"], "items": ["extendedae:ex_drive"]},
+      {"id": "aether_io", "x": 6, "y": 0, "needs": ["aether_rack"], "items": ["extendedae:ex_io_port"]},
+      {"id": "aether_ex_provider", "x": 4, "y": 2, "needs": ["aether_concurrent"], "items": ["extendedae:ex_pattern_provider"]},
+      {"id": "aether_ex_molecular", "x": 6, "y": 2, "needs": ["aether_ex_provider"], "items": ["extendedae:ex_molecular_assembler"]},
+      {"id": "aether_matrix", "x": 8, "y": 2, "needs": ["aether_ex_molecular"], "items": ["extendedae:assembler_matrix_frame", "extendedae:assembler_matrix_wall"], "title": "装配矩阵外壳"},
+      {"id": "aether_modules", "x": 10, "y": 2, "needs": ["aether_matrix"], "items": ["extendedae:assembler_matrix_pattern", "extendedae:assembler_matrix_crafter"], "title": "装配矩阵的样板与合成模块"}
+    ]
+  }
+]

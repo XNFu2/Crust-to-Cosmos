@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "rime": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "from": "adv_rocketry:rime",
+        "to": "adv_rocketry:space",
+        "player": {
+          "slots": {
+            "container.*": {
+              "items": "minecraft:packed_ice"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sends_telemetry_event": false
+}

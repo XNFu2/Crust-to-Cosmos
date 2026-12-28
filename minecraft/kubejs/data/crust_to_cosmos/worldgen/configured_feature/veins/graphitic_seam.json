@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 56,
+    "discard_chance_on_air_exposure": 0.0,
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:stone",
+          "probability": 0.43
+        },
+        "state": {
+          "Name": "minecraft:coal_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:stone",
+          "probability": 0.2631579
+        },
+        "state": {
+          "Name": "actuallyadditions:black_quartz_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:stone",
+          "probability": 0.3095238
+        },
+        "state": {
+          "Name": "malum:natural_quartz_ore"
+        }
+      }
+    ]
+  }
+}

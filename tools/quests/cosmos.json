@@ -1,0 +1,472 @@
+[
+  {
+    "title": "虚空采矿与聚合",
+    "subtitle": "虚空矿机的调试与聚合注入器的布置",
+    "icon": "envirotech:litherite_void_miner_ccu",
+    "quests": [
+      {
+        "id": "c_litherite",
+        "x": 0,
+        "y": 0,
+        "needs": [
+          "s_contact"
+        ],
+        "items": [
+          "envirocore:litherite_crystal"
+        ]
+      },
+      {
+        "id": "c_assembler",
+        "x": 2,
+        "y": 0,
+        "needs": [
+          "c_flash",
+          "c_panels"
+        ],
+        "items": [
+          "envirocore:assembler"
+        ]
+      },
+      {
+        "id": "c_imbue",
+        "x": 4,
+        "y": 0,
+        "needs": [
+          "c_assembler"
+        ],
+        "items": [
+          "envirocore:redstone_imbued_obsidian_plate"
+        ]
+      },
+      {
+        "id": "c_link",
+        "x": 6,
+        "y": 0,
+        "needs": [
+          "c_imbue"
+        ],
+        "items": [
+          "envirocore:litherite_interconnect"
+        ]
+      },
+      {
+        "id": "c_frame",
+        "x": 8,
+        "y": 0,
+        "needs": [
+          "c_link"
+        ],
+        "items": [
+          "envirocore:litherite_frame"
+        ]
+      },
+      {
+        "id": "c_programmer",
+        "x": 4,
+        "y": -2,
+        "needs": [
+          "c_flash",
+          "c_panels",
+          "cargo_cpu"
+        ],
+        "items": [
+          "envirocore:memory_programmer"
+        ],
+        "text": [
+          "在编程器的 Multi Miners 分类中选 Crystal Miner。矿机显示 No Program 时，检查闪存上是否已写入程序。"
+        ]
+      },
+      {
+        "id": "c_flash",
+        "x": 2,
+        "y": -2,
+        "needs": [
+          "cargo_memory"
+        ],
+        "items": [
+          "envirocore:flash_memory"
+        ]
+      },
+      {
+        "id": "c_miner",
+        "x": 8,
+        "y": -2,
+        "text": [
+          "建议让激光朝上。若显示 Blocked，沿光束方向清除遮挡，直至能看见天空。"
+        ],
+        "needs": [
+          "c_programmer",
+          "c_laser"
+        ],
+        "items": [
+          "envirotech:litherite_void_miner_ccu"
+        ]
+      },
+      {
+        "id": "c_panels",
+        "x": 2,
+        "y": 2,
+        "title": "普通或透明结构面板",
+        "needs": [
+          "c_litherite"
+        ],
+        "items": [
+          {
+            "any": [
+              "envirocore:structure_panel",
+              "envirocore:clear_structure_panel"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c_laser",
+        "x": 4,
+        "y": 2,
+        "title": "激光核心与透镜架",
+        "needs": [
+          "c_panels"
+        ],
+        "items": [
+          "envirocore:laser_lens_holder",
+          "envirocore:laser_core"
+        ]
+      },
+      {
+        "id": "c_modifier",
+        "x": 6,
+        "y": 2,
+        "needs": [
+          "c_laser"
+        ],
+        "items": [
+          "envirocore:null_modifier"
+        ]
+      },
+      {
+        "id": "c_ports",
+        "x": 8,
+        "y": 2,
+        "title": "能量输入与物品输出",
+        "needs": [
+          "c_modifier",
+          "c_link"
+        ],
+        "items": [
+          "envirocore:fe_input",
+          "envirocore:item_output"
+        ]
+      },
+      {
+        "id": "c_erodium",
+        "x": 10,
+        "y": 0,
+        "needs": [
+          "c_frame",
+          "c_miner",
+          "c_ports"
+        ],
+        "items": [
+          "envirocore:erodium_crystal"
+        ],
+        "text": [
+          "取得二级晶体后，可以改写闪存。要采金属矿，选 Ore Miners 下的 Metallic Ore Miner。"
+        ]
+      },
+      {
+        "id": "c_lens",
+        "x": 10,
+        "y": 2,
+        "optional": true,
+        "needs": [
+          "c_erodium"
+        ],
+        "items": [
+          "envirocore:crystal_lens"
+        ]
+      },
+      {
+        "id": "c_dragon",
+        "x": 12,
+        "y": -2,
+        "text": [
+          "龙锭的原料来自龙矿礁带。末地残留的龙矿石只能收藏，不能炼成龙锭。"
+        ],
+        "needs": [
+          "c_erodium"
+        ],
+        "items": [
+          "draconicevolution:draconium_core"
+        ]
+      },
+      {
+        "id": "c_core",
+        "x": 12,
+        "y": 0,
+        "needs": [
+          "c_dragon",
+          "s_parallel"
+        ],
+        "items": [
+          "draconicevolution:crafting_core"
+        ]
+      },
+      {
+        "id": "c_injector",
+        "x": 12,
+        "y": 2,
+        "text": [
+          "让注入器正面朝向聚合核心，中间隔三格空气。电缆从背面接入，别挡住注入器正面。"
+        ],
+        "needs": [
+          "c_core"
+        ],
+        "items": [
+          "draconicevolution:basic_crafting_injector"
+        ]
+      },
+      {
+        "id": "c_coil",
+        "text": ["首批十二个聚能线圈，七个用来升级框架，两个给二阶矿机，两个给 5×5 工作台，余一个。", "从第一台矿机扩建到两枚远征核心，合计要三十一个。电磁分离阵列和等离子精炼塔的控制器各占两个。"],
+        "x": 14,
+        "y": 0,
+        "needs": [
+          "c_injector"
+        ],
+        "items": [
+          "crust_to_cosmos:field_coil"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "远征核心总装",
+    "subtitle": "高阶虚空矿机、飞龙聚合与终极工作台",
+    "icon": ["crust_to_cosmos:expedition_core", 2],
+    "quests": [
+      {
+        "id": "c_erodium_link",
+        "x": 0,
+        "y": 0,
+        "needs": [
+          "c_coil"
+        ],
+        "items": [
+          "envirocore:erodium_interconnect"
+        ]
+      },
+      {
+        "id": "c_erodium_frame",
+        "x": 2,
+        "y": 0,
+        "needs": [
+          "c_erodium_link"
+        ],
+        "items": [
+          "envirocore:erodium_frame"
+        ]
+      },
+      {
+        "id": "c_erodium_miner",
+        "x": 4,
+        "y": 0,
+        "needs": [
+          "c_erodium_frame"
+        ],
+        "items": [
+          "envirotech:erodium_void_miner_ccu"
+        ]
+      },
+      {
+        "id": "c_kyronite",
+        "x": 6,
+        "y": 0,
+        "needs": [
+          "c_erodium_miner"
+        ],
+        "items": [
+          "envirocore:kyronite_crystal"
+        ]
+      },
+      {
+        "id": "c_black_iron",
+        "x": 0,
+        "y": -2,
+        "title": "黑铁锭与流明精华",
+        "needs": [
+          "c_coil"
+        ],
+        "items": [
+          "extendedcrafting:black_iron_ingot",
+          "extendedcrafting:luminessence"
+        ]
+      },
+      {
+        "id": "c_basic_table",
+        "x": 3,
+        "y": -2,
+        "needs": [
+          "c_black_iron"
+        ],
+        "items": [
+          "extendedcrafting:basic_table"
+        ]
+      },
+      {
+        "id": "c_advanced_table",
+        "x": 6,
+        "y": -2,
+        "needs": [
+          "c_basic_table"
+        ],
+        "items": [
+          "extendedcrafting:advanced_table"
+        ]
+      },
+      {
+        "id": "c_array",
+        "x": 8,
+        "y": 0,
+        "needs": [
+          "c_kyronite",
+          "c_advanced_table"
+        ],
+        "items": [
+          "crust_to_cosmos:guidance_array"
+        ]
+      },
+      {
+        "id": "c_kyronite_frame",
+        "x": 10,
+        "y": 0,
+        "needs": [
+          "c_array"
+        ],
+        "items": [
+          "envirocore:kyronite_frame"
+        ]
+      },
+      {
+        "id": "c_kyronite_miner",
+        "x": 12,
+        "y": 0,
+        "needs": [
+          "c_kyronite_frame",
+          "stellar_exit"
+        ],
+        "items": [
+          "envirotech:kyronite_void_miner_ccu"
+        ]
+      },
+      {
+        "id": "c_pladium",
+        "x": 14,
+        "y": 0,
+        "needs": [
+          "c_kyronite_miner"
+        ],
+        "items": [
+          "envirocore:pladium_crystal"
+        ]
+      },
+      {
+        "id": "c_elite_table",
+        "x": 8,
+        "y": 2,
+        "needs": [
+          "c_array"
+        ],
+        "items": [
+          "extendedcrafting:elite_table"
+        ]
+      },
+      {
+        "id": "c_crystaltine",
+        "x": 8,
+        "y": 4,
+        "needs": [
+          "c_elite_table"
+        ],
+        "items": [
+          "extendedcrafting:crystaltine_ingot"
+        ]
+      },
+      {
+        "id": "c_wyvern_core",
+        "x": 12,
+        "y": 2,
+        "needs": [
+          "c_kyronite_miner"
+        ],
+        "items": [
+          "draconicevolution:wyvern_core"
+        ]
+      },
+      {
+        "id": "c_wyvern",
+        "x": 14,
+        "y": 2,
+        "text": [
+          "升级现有的八台注入器时，每次只拆两台，留六台继续聚合。装回升级后的两台再拆下一对。"
+        ],
+        "needs": [
+          "c_wyvern_core",
+          "c_pladium"
+        ],
+        "items": [
+          "draconicevolution:wyvern_crafting_injector"
+        ]
+      },
+      {
+        "id": "c_chamber",
+        "x": 14,
+        "y": 4,
+        "needs": [
+          "c_wyvern"
+        ],
+        "items": [
+          "crust_to_cosmos:drive_chamber"
+        ]
+      },
+      {
+        "id": "c_ultimate_table",
+        "x": 10,
+        "y": 4,
+        "needs": [
+          "c_crystaltine",
+          "c_chamber"
+        ],
+        "items": [
+          "extendedcrafting:ultimate_table"
+        ]
+      },
+      {
+        "id": "c_auto_table",
+        "x": 8,
+        "y": 6,
+        "optional": true,
+        "text": [
+          "把原料箱放在工作台正上方并给工作台供电。摆好配方后，按住 Shift 左击右上角的空槽保存，再单击选中。"
+        ],
+        "needs": [
+          "c_ultimate_table"
+        ],
+        "items": [
+          "extendedcrafting:ultimate_auto_table"
+        ]
+      },
+      {
+        "id": "cosmos_exit",
+        "text": ["先到「量子合金与远程装配」借一枚核心聚合两块板。取回核心，再给两种探头各分一枚。"],
+        "x": 10,
+        "y": 6,
+        "needs": [
+          "c_ultimate_table"
+        ],
+        "items": [
+          ["crust_to_cosmos:expedition_core", 2]
+        ]
+      }
+    ]
+  }
+]

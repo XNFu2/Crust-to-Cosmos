@@ -1,0 +1,59 @@
+[
+  {
+    "stage": 2,
+    "title": "重工车间投产",
+    "subtitle": "哪道工序来不及供货，就先扩建哪台机器。成型后将准星对准机身。",
+    "icon": "crust_to_cosmos:ore_processor",
+    "quests": [
+      {"id": "ref_ore", "x": 0, "y": 0, "needs": ["l_ore"], "icon": "crust_to_cosmos:ore_processor", "items": [{"observe": "crust_to_cosmos:ore_processor"}], "title": "联合选矿冶炼厂", "text": ["原矿按品级进主料口，辅料另接一路，最多并行 16 批。要单独提铬或提锇，提前分出赤铁矿粉或洗净的铂矿。"]},
+      {"id": "ref_vessel", "x": 0, "y": 2, "needs": ["l_vessel"], "icon": "crust_to_cosmos:universal_processor", "items": [{"observe": "crust_to_cosmos:universal_processor"}], "title": "通用高压加工设施", "text": ["精炼模式最多并行 32 批。回收母液时只接一个进液罐，另一个留空。"]},
+      {"id": "ref_press", "x": 0, "y": 4, "needs": ["l_press"], "icon": "crust_to_cosmos:heavy_metal_press", "items": [{"observe": "crust_to_cosmos:heavy_metal_press"}], "title": "重型多工位冲压中心", "text": ["十个工位合计最多并行 16 次。想让同一批锭按比例分给两种模具，从背面对应的入口分别供料。"]},
+      {"id": "ref_line", "x": 0, "y": 6, "needs": ["l_line"], "icon": "crust_to_cosmos:precision_assembler", "items": [{"observe": "crust_to_cosmos:precision_assembler"}], "title": "高速精密蓝图装配线", "text": ["最多并行 8 批。处理铂矿时给锇化合物粉单独留箱，两种产物都要及时取走。"]},
+      {"id": "ref_bank", "x": 0, "y": 8, "needs": ["l_bank"], "icon": "crust_to_cosmos:hv_capacitor_bank", "items": [{"observe": "crust_to_cosmos:hv_capacitor_bank"}], "title": "大型工业蓄电站", "text": ["高速线满载分选铂矿要用 48,000 FE/t。连续加工时若电量一直下降，先减少投料，再查发电量和线路。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "定量分选与母液回收",
+    "subtitle": "主产紧缺时走重选。急用伴生金属时，每八份原料拨出一份给副产。",
+    "icon": "adv_rocketry:crystallizer",
+    "quests": [
+      {"id": "ref_sort", "x": 0, "y": 0, "needs": ["s_manifold"], "icon": "crust_to_cosmos:cryogenic_manifold", "items": ["crust_to_cosmos:cryogenic_manifold", ["immersivegeology:powder_hematite", 8]], "title": "赤铁矿低温分选", "text": ["低温集流器留在高级火箭结晶器的物品输入舱，水接流体入口。想保留全部主产物，就改用重力选矿器。"]},
+      {"id": "ref_chrome", "x": 2, "y": 0, "needs": ["ref_sort"], "icon": "immersivegeology:metal_oxide_chromium", "items": [["immersivegeology:metal_oxide_iron", 7], "immersivegeology:metal_oxide_chromium"], "title": "赤铁矿分选出的铁与铬", "text": ["留两批分出的铬给不锈钢。缺镍时换磁铁矿粉。"]},
+      {"id": "ref_alloy", "x": 4, "y": 0, "needs": ["ref_chrome", "s_parallel"], "icon": "immersivegeology:ingot_stainless_steel", "items": [[{"any": ["immersivegeology:ingot_stainless_steel", "immersivetechnology:ingot_stainless_steel"]}, 8]], "title": "不锈钢锭", "text": ["并行处理器留在高级火箭电弧炉的物品输入舱。两批赤铁矿分出的氧化铁还有 8 份能送去造粒。"]},
+      {"id": "ref_tin", "x": 2, "y": -2, "needs": ["ref_sort"], "icon": "immersivegeology:metal_oxide_tungsten", "items": [["immersivegeology:metal_oxide_tin", 7], "immersivegeology:metal_oxide_tungsten"], "title": "锡石分选出的锡与钨", "text": ["伴生的钨适合补缺。连续生产钨钢仍要备足白钨矿或黑钨矿。"]},
+      {"id": "ref_lead", "x": 2, "y": 2, "needs": ["ref_sort"], "icon": "immersivegeology:metal_oxide_silver", "items": [["immersivegeology:metal_oxide_lead", 7], "immersivegeology:metal_oxide_silver"], "title": "方铅矿渣分选出的铅与银", "text": ["注意分流点在焙烧和磨粉之后。想多收银、少收铅，换螺硫银矿渣粉。"]},
+      {"id": "ref_liquor", "x": 0, "y": 4, "needs": ["s_manifold"], "icon": "immersivegeology:powdered_slag_molybdenite", "items": [["immersivegeology:powdered_slag_molybdenite", 3], "crust_to_cosmos:cryogenic_manifold"], "title": "辉钼矿渣粉与低温集流器", "text": ["锇化合物粉先留给触点。沉浸地质学的离心机另接一只罐收集母液，别混进其他废液。"]},
+      {"id": "ref_ammonia", "x": 2, "y": 4, "needs": ["ref_liquor"], "icon": "immersivegeology:compound_dust_molybdenum", "items": [["immersivegeology:compound_dust_molybdenum", 3], "immersivegeology:compound_dust_osmium"], "title": "母液中的钼与锇", "text": ["精炼厂或通用高压加工设施里留一个低温集流器，能回收三分之一的氨水。铝土矿母液也用它，独居石和晶质铀矿要换并行处理器。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "月壤与铂族金属",
+    "subtitle": "先收铂结晶，再从锇化合物粉里取回剩下的铂。",
+    "icon": "immersivegeology:crystal_platinum",
+    "quests": [
+      {"id": "ref_lunar", "x": 0, "y": 0, "needs": ["s_plan", "ref_line"], "icon": "crust_to_cosmos:lunar_concentrate", "items": [["immersivegeology:crushed_ore_platinum", 12], "crust_to_cosmos:lunar_concentrate"], "title": "月壤精矿与洗净的铂矿", "text": ["高速线插深空零件蓝图。小批量仍可用地质学的反应釜和结晶器，记得回收王水。"]},
+      {"id": "ref_split", "x": 2, "y": 0, "needs": ["ref_lunar"], "icon": "immersivegeology:compound_dust_osmium", "items": [["immersivegeology:crystal_platinum", 8], ["immersivegeology:compound_dust_osmium", 4]], "title": "铂结晶与锇化合物粉", "text": ["先给触点留一份锇化合物粉。余量不足一批时可在反应釜里逐份浸出。"]},
+      {"id": "ref_residue", "x": 4, "y": 2, "needs": ["ref_split"], "icon": "immersivegeology:compound_dust_platinum", "items": [["immersivegeology:grit_osmium", 4], ["immersivegeology:compound_dust_platinum", 4]], "title": "氨浸分离铂和锇", "text": ["高速线换氨水前先排净王水。锇粗粉留给电弧炉，铂化合物粉还要再提纯一次。"]},
+      {"id": "ref_grit", "x": 6, "y": 2, "needs": ["ref_residue"], "icon": "immersivegeology:grit_platinum", "items": [["immersivegeology:grit_platinum", 4], ["immersivegeology:grit_osmium", 4]], "title": "铂粗粉与锇粗粉", "text": ["两种粗粉不等量时可以分开走沉浸工程电弧炉。"]},
+      {"id": "ref_melt", "x": 4, "y": -2, "needs": ["ref_split"], "icon": "immersivegeology:ingot_platinum", "items": [[{"any": ["immersivegeology:ingot_platinum", "oritech:platinum_ingot"]}, 8]], "title": "铂锭", "text": ["沉浸工程电弧炉能逐枚熔炼。高级火箭电弧炉整批熔炼时，输入舱要留一个并行处理器。"]},
+      {"id": "ref_carbon", "x": 6, "y": -2, "needs": ["ref_melt"], "icon": "immersivegeology:plate_platinum", "items": [["immersivegeology:plate_platinum", 8], ["oritech:reinforced_carbon_sheet", 8]], "title": "铂板与强化碳纤维板"},
+      {"id": "ref_duratium", "x": 8, "y": -2, "needs": ["ref_carbon", "s_parallel"], "icon": "oritech:duratium_ingot", "items": [["oritech:duratium_ingot", 8]], "text": ["高速线会消耗并行处理器。另备一个，留住电弧炉里的处理器。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "远航余料与钛铱合金",
+    "subtitle": "留够导航和铸造用料。多带回来的陨铁复合板和星辉棱镜可以换一种分选结果。",
+    "icon": "adv_rocketry:titanium_iridium_gear",
+    "quests": [
+      {"id": "ref_meteor", "x": 0, "y": -2, "needs": ["d_plate", "ref_line"], "icon": "crust_to_cosmos:meteoric_laminate", "items": [["immersivegeology:crystal_platinum", 6], ["immersivegeology:compound_dust_osmium", 5]], "title": "陨铁复合板分选铂矿", "text": ["先给分光探头和双谱导航仪各留两块陨铁复合板，采样盒和铸造核心各留一块。用余料分选时，五份锇化合物粉够留一份做触点，另四份整批氨浸。"]},
+      {"id": "ref_iridium", "x": 0, "y": 2, "needs": ["d_prism", "ref_line"], "icon": "adv_rocketry:iridium_dust", "items": [["adv_rocketry:iridium_dust", 4], ["immersivegeology:crystal_platinum", 8]], "title": "星辉棱镜分选铱粉", "text": ["双谱导航仪要两枚星辉棱镜，采样盒和铸造核心各要一枚。用余下的棱镜选铱，这批铂矿就不再产锇化合物粉。"]},
+      {"id": "ref_ti", "x": 2, "y": 2, "needs": ["ref_iridium", "s_parallel"], "icon": "adv_rocketry:titanium_iridium_ingot", "items": [["adv_rocketry:titanium_iridium_ingot", 8]], "text": ["并行处理器留在高级火箭电弧炉的物品输入舱。合金拨 5 锭做齿轮、2 锭压板再轧成薄片，余下 1 锭留作备件。"]},
+      {"id": "ref_gear", "x": 4, "y": 0, "needs": ["ref_ti"], "icon": "adv_rocketry:titanium_iridium_gear", "items": ["adv_rocketry:titanium_iridium_gear"]},
+      {"id": "ref_sheet", "x": 4, "y": 4, "needs": ["ref_ti"], "icon": "adv_rocketry:titanium_iridium_sheet", "items": [["adv_rocketry:titanium_iridium_sheet", 2]]},
+      {"id": "ref_motor", "x": 6, "y": 2, "needs": ["ref_gear", "ref_sheet"], "icon": "adv_rocketry:elite_motor", "items": ["adv_rocketry:elite_motor"]}
+    ]
+  }
+]

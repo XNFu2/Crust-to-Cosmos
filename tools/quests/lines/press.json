@@ -1,0 +1,117 @@
+[
+  {
+    "stage": 2,
+    "title": "胶乳与压缩空气",
+    "subtitle": "给首批压力管道包上胶套，再把压缩机接进压力室。",
+    "icon": "pneumaticcraft:pressure_chamber_valve",
+    "quests": [
+      {"id": "press_frame", "x": 0, "y": 0, "needs": ["ground_exit"], "items": ["industrialforegoing:machine_frame_pity"]},
+      {"id": "press_extract", "x": 2, "y": -2, "needs": ["press_frame"], "items": ["industrialforegoing:fluid_extractor"], "text": ["让机器正面对准原木。几台机器可以共用同一根原木，通电能加快采集。"]},
+      {"id": "press_latex", "x": 4, "y": -2, "needs": ["press_extract"], "items": ["industrialforegoing:latex_processing_unit"]},
+      {"id": "press_rubber", "x": 6, "y": -2, "needs": ["press_latex"], "items": ["industrialforegoing:dryrubber"]},
+      {"id": "press_plastic", "x": 8, "y": -2, "needs": ["press_rubber"], "items": ["industrialforegoing:plastic"]},
+      {"id": "press_compressed", "x": 4, "y": 0, "needs": ["press_frame"], "items": ["pneumaticcraft:ingot_iron_compressed"], "text": ["用爆炸压制时，先把铁锭丢在爆点附近，再从安全距离引爆。首批会有损耗。"]},
+      {"id": "press_gear", "x": 6, "y": 2, "needs": ["press_compressed", "gearing_die"], "items": ["pneumaticcraft:compressed_iron_gear"], "text": ["第一只压缩铁齿轮给空气压缩机。冲压机忙着压板时，溶解成型机也能做齿轮。"]},
+      {"id": "press_gauge", "x": 8, "y": 2, "needs": ["press_gear"], "items": ["pneumaticcraft:pressure_gauge"]},
+      {"id": "press_tube", "x": 10, "y": 0, "needs": ["press_plastic", "press_compressed"], "items": ["pneumaticcraft:pressure_tube"]},
+      {"id": "press_can", "x": 12, "y": -2, "needs": ["press_tube"], "items": ["pneumaticcraft:air_canister"]},
+      {"id": "press_meter", "x": 14, "y": -2, "needs": ["press_can"], "items": ["pneumaticcraft:manometer"]},
+      {"id": "press_station", "x": 14, "y": -4, "needs": ["press_can"], "items": ["pneumaticcraft:charging_station"]},
+      {"id": "press_compressor", "x": 12, "y": 2, "needs": ["press_tube", "press_gauge"], "items": ["pneumaticcraft:air_compressor"], "text": ["停机后余燃仍可能继续加压。给管网装上安全阀，留意压力表的红区。"]},
+      {"id": "press_safety", "x": 14, "y": 2, "needs": ["press_compressor"], "items": ["pneumaticcraft:safety_tube_module"]},
+      {"id": "press_wall", "x": 10, "y": 4, "needs": ["press_gauge"], "items": [["pneumaticcraft:pressure_chamber_wall", 23]], "text": ["最小压力室是中空的 3×3×3。把气阀和接口留在面中央，棱角用墙壁或玻璃封好。"]},
+      {"id": "press_chamber", "x": 14, "y": 4, "needs": ["press_compressor", "press_wall"], "items": ["pneumaticcraft:pressure_chamber_valve", ["pneumaticcraft:pressure_chamber_interface", 2]], "text": ["两个接口分别朝内、朝外，气管接气阀。通气前先确认结构已经成形。"], "title": "压力室进出料"},
+      {"id": "press_tank", "x": 16, "y": 2, "needs": ["press_chamber"], "items": ["pneumaticcraft:small_tank"]},
+      {"id": "press_heat", "x": 16, "y": 4, "needs": ["press_chamber"], "items": ["pneumaticcraft:heat_pipe"]},
+      {"id": "press_plant", "x": 18, "y": 4, "needs": ["press_tank", "press_heat"], "items": ["pneumaticcraft:thermopneumatic_processing_plant"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "曝光与蚀刻",
+    "subtitle": "给首航仪表做一块板，留下多余的空板供下一批使用。",
+    "icon": "pneumaticcraft:printed_circuit_board",
+    "quests": [
+      {"id": "press_melt", "x": 0, "y": 0, "needs": ["press_plant"], "items": ["pneumaticcraft:plastic_bucket"], "text": ["熔融塑料要留一桶配酸。先把这桶单独取出，剩下的再制成片。"]},
+      {"id": "press_acid", "x": 2, "y": -2, "needs": ["press_melt"], "items": ["pneumaticcraft:etching_acid_bucket"]},
+      {"id": "press_etcher", "x": 6, "y": -2, "needs": ["press_acid"], "items": ["pneumaticcraft:etching_tank"], "text": ["蚀刻器可同时处理多块板。成品从侧面取出，失效的板从顶部或底部取出。"]},
+      {"id": "press_film", "x": 2, "y": 2, "needs": ["press_melt"], "items": ["pneumaticcraft:plastic"], "text": ["两种塑料片外观相近。看物品提示中的模组名，分开存放。"]},
+      {"id": "press_blank", "x": 4, "y": 2, "needs": ["press_film"], "items": ["pneumaticcraft:empty_pcb"]},
+      {"id": "press_mask", "x": 4, "y": 0, "needs": ["press_melt"], "items": ["pneumaticcraft:pcb_blueprint"]},
+      {"id": "press_uv", "x": 6, "y": 0, "needs": ["press_mask", "press_blank"], "items": ["pneumaticcraft:uv_light_box"], "text": ["首批把曝光阈值调到 100%。提前取出会让蚀刻有失败的可能。"]},
+      {"id": "press_etched", "x": 8, "y": 0, "needs": ["press_uv", "press_etcher"], "items": ["pneumaticcraft:unassembled_pcb"]},
+      {"id": "press_capacitor", "x": 4, "y": 4, "needs": ["press_film"], "items": [["pneumaticcraft:capacitor", 2]]},
+      {"id": "press_transistor", "x": 2, "y": 6, "needs": ["press_film"], "items": [["pneumaticcraft:transistor", 2]]},
+      {"id": "press_board", "x": 8, "y": 6, "needs": ["press_etched", "press_capacitor", "press_transistor"], "items": ["pneumaticcraft:printed_circuit_board"]},
+      {"id": "press_dissolve", "x": 10, "y": 6, "needs": ["press_board"], "items": ["industrialforegoing:dissolution_chamber"]},
+      {"id": "press_matrix", "x": 12, "y": 6, "needs": ["press_dissolve"], "items": ["pneumaticcraft:upgrade_matrix"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "气动装配线",
+    "subtitle": "从手工曝光转到激光制板，再接入高压管网。",
+    "icon": "pneumaticcraft:assembly_laser",
+    "quests": [
+      {"id": "press_cylinder", "x": 0, "y": 0, "needs": ["press_board"], "items": ["pneumaticcraft:pneumatic_cylinder"]},
+      {"id": "press_platform", "x": 2, "y": 2, "needs": ["press_cylinder"], "items": ["pneumaticcraft:assembly_platform"]},
+      {"id": "press_arms", "x": 4, "y": 2, "needs": ["press_platform"], "items": ["pneumaticcraft:assembly_io_unit_import", "pneumaticcraft:assembly_io_unit_export"], "text": ["两只机械臂各靠近自己的箱子，能斜着够到。进料、出料方向装反时可在工作台互换。"], "title": "进料臂与出料臂"},
+      {"id": "press_controller", "x": 2, "y": 0, "needs": ["press_cylinder"], "items": ["pneumaticcraft:assembly_controller"], "text": ["装配设备要在同一高度相邻摆放。给装配台供气即可，故障信息见装配台界面。"]},
+      {"id": "press_laser", "x": 4, "y": 0, "needs": ["press_controller"], "items": ["pneumaticcraft:assembly_laser"]},
+      {"id": "press_program", "x": 6, "y": 0, "needs": ["press_laser", "press_arms"], "items": ["pneumaticcraft:assembly_program_laser"]},
+      {"id": "press_drill", "x": 4, "y": -2, "needs": ["press_controller"], "items": ["pneumaticcraft:assembly_drill"]},
+      {"id": "press_drillcode", "x": 6, "y": -2, "needs": ["press_drill"], "items": ["pneumaticcraft:assembly_program_drill"]},
+      {"id": "press_advanced", "x": 8, "y": 0, "needs": ["press_program", "press_drillcode"], "items": ["pneumaticcraft:advanced_pressure_tube"], "text": ["升压前，把低压设备接到调节器下游。先检查方向和设定值，再给高压侧供气。"]},
+      {"id": "press_regulator", "x": 8, "y": 2, "needs": ["press_program"], "items": ["pneumaticcraft:regulator_tube_module"]},
+      {"id": "press_advancedair", "x": 10, "y": 0, "needs": ["press_advanced", "press_regulator"], "items": ["pneumaticcraft:advanced_air_compressor"]},
+      {"id": "press_flux", "x": 12, "y": 0, "needs": ["press_advancedair"], "items": ["pneumaticcraft:flux_compressor"]},
+      {"id": "press_wafer", "x": 8, "y": -2, "needs": ["press_drillcode"], "items": ["pneumaticcraft:solar_wafer"]},
+      {"id": "press_cell", "x": 10, "y": -2, "needs": ["press_wafer"], "items": ["pneumaticcraft:solar_cell"]},
+      {"id": "press_bit", "x": 10, "y": 2, "needs": ["press_advancedair"], "items": ["pneumaticcraft:drill_bit_diamond"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "农场与流体回收",
+    "subtitle": "把胶乳、农场废料和屠宰场副产物分开收集。",
+    "icon": "industrialforegoing:bioreactor",
+    "quests": [
+      {"id": "press_simple", "x": 0, "y": 0, "needs": ["press_dissolve"], "items": ["industrialforegoing:machine_frame_simple"]},
+      {"id": "press_sower", "x": 2, "y": -2, "needs": ["press_simple"], "items": ["industrialforegoing:plant_sower"]},
+      {"id": "press_harvester", "x": 4, "y": -2, "needs": ["press_sower"], "items": ["industrialforegoing:plant_gatherer"], "text": ["收获机还有污泥输出，给污泥留一个独立的储罐。"]},
+      {"id": "press_sludge", "x": 6, "y": -4, "needs": ["press_harvester"], "items": ["industrialforegoing:sludge_refiner"]},
+      {"id": "press_blade", "x": 2, "y": 0, "needs": ["press_simple"], "items": ["pneumaticcraft:turbine_blade"]},
+      {"id": "press_rotor", "x": 4, "y": 0, "needs": ["press_blade"], "items": ["pneumaticcraft:turbine_rotor"]},
+      {"id": "press_bio", "x": 6, "y": -2, "needs": ["press_harvester", "press_rotor"], "items": ["industrialforegoing:bioreactor"]},
+      {"id": "press_fuel", "x": 8, "y": -2, "needs": ["press_bio"], "items": ["industrialforegoing:biofuel_bucket"]},
+      {"id": "press_engine", "x": 10, "y": -2, "needs": ["press_fuel"], "items": ["industrialforegoing:biofuel_generator"]},
+      {"id": "press_feeder", "x": 2, "y": 2, "needs": ["press_simple"], "items": ["industrialforegoing:animal_feeder"]},
+      {"id": "press_sewer", "x": 4, "y": 4, "needs": ["press_feeder"], "items": ["industrialforegoing:sewer"]},
+      {"id": "press_compost", "x": 6, "y": 4, "needs": ["press_sewer"], "items": ["industrialforegoing:sewage_composter"]},
+      {"id": "press_fertilizer", "x": 8, "y": 4, "needs": ["press_compost"], "items": ["industrialforegoing:fertilizer"]},
+      {"id": "press_bed", "x": 10, "y": 4, "needs": ["press_fertilizer"], "items": ["industrialforegoing:hydroponic_bed"]},
+      {"id": "press_slaughter", "x": 6, "y": 2, "needs": ["press_feeder", "press_rotor"], "items": ["industrialforegoing:mob_slaughter_factory"], "text": ["液态肉和粉色史莱姆分开输出。两边都留出储存空间。"]},
+      {"id": "press_pink", "x": 8, "y": 0, "needs": ["press_slaughter"], "items": ["industrialforegoing:pink_slime_ingot"]},
+      {"id": "press_frame2", "x": 10, "y": 0, "needs": ["press_pink"], "items": ["industrialforegoing:machine_frame_advanced"]},
+      {"id": "press_precision", "x": 12, "y": 0, "needs": ["press_frame2"], "items": ["ifeu:precision_crafting_table"]},
+      {"id": "press_gear2", "x": 14, "y": 0, "needs": ["press_precision"], "items": ["ifeu:netherite_gear"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "镭射钻与以太气体",
+    "subtitle": "安置钻机，分别为矿物和流体准备基座。",
+    "icon": "industrialforegoing:fluid_laser_base",
+    "quests": [
+      {"id": "press_drillcore", "x": 0, "y": 0, "needs": ["press_frame2"], "items": ["industrialforegoing:laser_drill"], "text": ["通电的镭射钻会给工作范围内找到的第一个基座充能。两套钻机要检查各自的工作范围。"]},
+      {"id": "press_ore", "x": 2, "y": -2, "needs": ["press_drillcore"], "items": ["industrialforegoing:ore_laser_base"]},
+      {"id": "press_fluid", "x": 2, "y": 0, "needs": ["press_drillcore"], "items": ["industrialforegoing:fluid_laser_base"]},
+      {"id": "press_lens", "x": 4, "y": 0, "needs": ["press_fluid"], "items": ["industrialforegoing:purple_laser_lens"], "text": ["抽取以太气体时，基座下方必须有凋灵。先准备好隔离设施和备用供电。"]},
+      {"id": "press_stasis", "x": 4, "y": 2, "needs": ["press_fluid"], "items": ["industrialforegoing:stasis_chamber"], "text": ["先确认静滞室持续供电，再安置目标。断电后生物可能恢复行动，提前做好隔离。"]},
+      {"id": "press_ether", "x": 6, "y": 0, "needs": ["press_lens", "press_stasis"], "items": ["industrialforegoing:ether_gas_bucket"]},
+      {"id": "press_supreme", "x": 8, "y": 0, "needs": ["press_ether"], "items": ["industrialforegoing:machine_frame_supreme"]},
+      {"id": "press_wither", "x": 10, "y": 0, "needs": ["press_supreme"], "items": ["industrialforegoing:wither_builder"]},
+      {"id": "press_sculk", "x": 8, "y": 2, "needs": ["press_ether"], "items": ["ifeu:laser_lens_sculk"], "text": ["抽取液态幽匿物质时，基座下方的目标改为监守者。"]}
+    ]
+  }
+]

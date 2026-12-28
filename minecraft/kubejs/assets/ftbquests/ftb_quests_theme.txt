@@ -1,0 +1,4 @@
+[*]
+chapter_panel_background: crust_to_cosmos:textures/quests/sidebar/panel.png
+selected_chapter_highlight_1: #960C284E
+selected_chapter_highlight_2: #85142246

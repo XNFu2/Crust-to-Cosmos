@@ -1,0 +1,88 @@
+[
+  {
+    "stage": 3,
+    "title": "电磁分离阵列",
+    "subtitle": "先用分层图纸核对占地，再分批准备机壳、绕组和接口。",
+    "icon": "crust_to_cosmos:electromagnetic_separator",
+    "quests": [
+      {"id": "mill_casing", "x": 0, "y": 0, "needs": ["matter_matrix"], "items": [["crust_to_cosmos:advanced_casing", 4]], "text": ["高速精密蓝图装配线要插「深空零件」蓝图。机壳改用这条线可省一半转换矩阵。阵列先订二十批，塔再订二十批。"]},
+      {"id": "mill_aluminide", "x": 0, "y": -2, "needs": ["mill_casing"], "items": [["adv_rocketry:titanium_aluminide_ingot", 3]], "text": ["先用高级火箭电弧炉供铝化钛。选用板材工艺时，把并行处理器留在输入舱。两座机身合用 80 锭，首炉精炼坯另留两锭。"]},
+      {"id": "mill_frame", "x": 2, "y": -2, "needs": ["mill_aluminide"], "items": [["crust_to_cosmos:core_frame", 8], ["crust_to_cosmos:containment_glass", 8]], "title": "阵列骨架和观察窗", "text": ["整座阵列要 105 块承压框架和 60 块约束玻璃。多出的零件留给精炼塔。"]},
+      {"id": "mill_winding", "x": 4, "y": -2, "needs": ["mill_frame"], "items": [["crust_to_cosmos:field_winding", 6]], "text": ["阵列共用 78 块电磁绕组。聚合控制器还要另外留两枚聚能线圈。"]},
+      {"id": "mill_ports", "x": 6, "y": -2, "needs": ["mill_winding"], "items": [["crust_to_cosmos:flux_port", 4]], "text": ["同一种接口装在不同位置，成型后分别负责供电、进液、进料和出料。"]},
+      {"id": "mill_magnet", "x": 2, "y": 0, "needs": ["matter_exit", "stellar_exit", "c_coil"], "items": ["crust_to_cosmos:electromagnetic_controller"], "text": ["基础注入器就能聚合分离控制器。两台控制器合计要四个聚能线圈，另做一批正好。"]},
+      {"id": "mill_separator", "x": 4, "y": 0, "needs": ["mill_casing", "mill_magnet"], "icon": "crust_to_cosmos:electromagnetic_separator", "items": [{"observe": "crust_to_cosmos:electromagnetic_separator"}], "title": "电磁分离阵列", "text": ["留出 11×11 的地面和 7 格净高。手持控制器蹲下对空右击，滚轮查看各层，点击材料可高亮位置。", "按图搭满 407 格，空处不要走线。右击控制器正面成型，再看向机身。"]},
+      {"id": "mill_meter", "x": 6, "y": 0, "needs": ["mill_separator"], "items": ["minecraft:comparator", "immersiveengineering:item_batcher"], "title": "分批投料", "text": ["先用计量分配器按一批的用量送料，确认供电稳定后再加量。"]},
+      {"id": "mill_sort", "x": 8, "y": 0, "needs": ["mill_meter"], "items": ["immersiveengineering:sorter", ["minecraft:chest", 2]], "title": "主产物与伴生物分箱", "text": ["分别给两种产物留出空间。若机器停产，检查是否有一种伴生物积满了输出槽。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "四种氧化物与磁选精矿",
+    "subtitle": "用四批伴生回收配齐一批磁选精矿。多出的铁和锡留给精炼塔。",
+    "icon": "crust_to_cosmos:flux_concentrate",
+    "quests": [
+      {"id": "mill_feed", "x": 0, "y": 0, "needs": ["mill_separator"], "items": [["immersivegeology:powder_hematite", 8], ["immersivegeology:powder_magnetite", 8], ["immersivegeology:powder_cassiterite", 8], ["immersivegeology:powdered_slag_pyrite", 8]], "title": "分选用矿粉与矿渣粉", "text": ["赤铁矿、磁铁矿和锡石在重选前分流，直接取矿粉。黄铁矿要先焙烧，再把矿渣磨成粉。四种粉分批处理。"]},
+      {"id": "mill_primary", "x": 2, "y": -2, "needs": ["mill_separator"], "items": [["immersivegeology:metal_oxide_iron", 7], "immersivegeology:metal_oxide_chromium"], "title": "赤铁矿优先提铁", "text": ["缺铁时用「主产优先」。要给磁选精矿补铬，等这一批出完再切换。"]},
+      {"id": "mill_chrome", "x": 2, "y": 0, "needs": ["mill_feed"], "items": [["immersivegeology:metal_oxide_chromium", 4], ["immersivegeology:metal_oxide_iron", 4]], "title": "赤铁矿优先回收铬", "text": ["先停送料，等阵列空闲再切到「伴生回收」。同一批赤铁矿粉能多分出三份氧化铬。"]},
+      {"id": "mill_nickel", "x": 4, "y": 0, "needs": ["mill_feed"], "items": [["immersivegeology:metal_oxide_nickel", 4]], "text": ["同时缺铁和镍时选磁铁矿粉。若铜更紧缺，改用辉铜矿渣粉。"]},
+      {"id": "mill_tungsten", "x": 2, "y": 2, "needs": ["mill_feed"], "items": [["immersivegeology:metal_oxide_tungsten", 4], ["immersivegeology:metal_oxide_tin", 4]], "title": "从锡石回收钨", "text": ["伴生回收留下的氧化锡够炼两炉青铜。"]},
+      {"id": "mill_moly", "x": 4, "y": 2, "needs": ["mill_feed"], "items": [["immersivegeology:metal_oxide_molybdenum", 4]], "text": ["黄铁矿用焙烧后的矿渣粉。赤铁矿、磁铁矿和黄铁矿渣各做一批伴生回收，合计还能留下十二份氧化铁。"]},
+      {"id": "mill_flux", "x": 6, "y": 0, "needs": ["mill_separator"], "items": [["crust_to_cosmos:flux_concentrate", 4]], "text": ["把阵列切回「主产优先」。首批四份磁选精矿，两份给精炼塔控制器，另两份留着炼坯。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "等离子精炼塔与远征用坯",
+    "subtitle": "先完成飞龙注入器，再升起塔身。两块精炼坯够总装一次。",
+    "icon": "crust_to_cosmos:plasma_refining_tower",
+    "quests": [
+      {"id": "mill_plasma", "x": 0, "y": 0, "needs": ["mill_flux", "c_wyvern"], "items": ["crust_to_cosmos:plasma_controller"], "text": ["精炼塔控制器要用八个飞龙级注入器。升级时分批拆装，给聚合留下可用的注入器。"]},
+      {"id": "mill_tower_wall", "x": 0, "y": -2, "needs": ["mill_casing"], "items": [["crust_to_cosmos:advanced_casing", 8], ["crust_to_cosmos:core_frame", 8]], "title": "精炼塔外壳", "text": ["塔身需要 155 块机壳、157 块承压框架和 96 块约束玻璃。先清点建阵列时的余料。"]},
+      {"id": "mill_tower_ring", "x": 2, "y": -2, "needs": ["mill_tower_wall"], "items": [["crust_to_cosmos:torch_insulator", 8]], "text": ["塔内共用 106 块绝缘环。首批碳化钨可在地面电弧炉制备。"]},
+      {"id": "mill_tower_ports", "x": 4, "y": -2, "needs": ["mill_tower_ring"], "items": [["crust_to_cosmos:flux_port", 4]], "title": "精炼塔接口", "text": ["全塔共用一个进液罐。切换工艺前排空余液。"]},
+      {"id": "mill_tower", "x": 2, "y": 0, "needs": ["mill_plasma"], "icon": "crust_to_cosmos:plasma_refining_tower", "items": [{"observe": "crust_to_cosmos:plasma_refining_tower"}], "title": "等离子精炼塔", "text": ["占地 9×9，高 15 格，共 519 个方块。右击控制器正面成型，再看向机身。", "拆机前先排空。蹲下空手右击主控即可拆解，机内剩余的能量和流体不会返还。"]},
+      {"id": "mill_steel", "x": 4, "y": 2, "needs": ["mill_tower"], "items": [[{"any": ["immersivegeology:ingot_stainless_steel", "immersivetechnology:ingot_stainless_steel"]}, 8]], "title": "不锈钢锭", "text": ["若铬都用完了，用分离阵列的「伴生回收」再处理一批赤铁矿粉。"]},
+      {"id": "mill_charge", "x": 6, "y": 0, "needs": ["mill_tower"], "icon": "crust_to_cosmos:flux_concentrate", "items": [["crust_to_cosmos:flux_concentrate", 2], ["adv_rocketry:titanium_aluminide_ingot", 2], [{"any": ["immersivegeology:ingot_osmium", "mekanism:ingot_osmium"]}, 2], [{"any": ["immersivegeology:ingot_stainless_steel", "immersivetechnology:ingot_stainless_steel"]}, 2]], "title": "精炼坯的四种原料", "text": ["磁选精矿用造塔时留下的两份。其余三种金属可以用库存。缺锇时，先看本章的铂矿氨浸。"]},
+      {"id": "mill_billet", "x": 8, "y": 0, "needs": ["mill_tower"], "items": [["crust_to_cosmos:plasma_billet", 2]], "text": ["首炉两块精炼坯都留给终极工作台做远征核心。控制器只做一次，往后一批磁选精矿够炼两炉坯。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "常用金属与合金补货",
+    "subtitle": "单一金属用木炭，合金用焦煤粉。将同一种氧化物分给不同订单。",
+    "icon": "immersiveengineering:ingot_constantan",
+    "quests": [
+      {"id": "mill_iron", "x": 0, "y": 0, "needs": ["mill_tower"], "items": [["minecraft:iron_ingot", 8]], "text": ["在精炼塔里回收铁锭不产矿渣。需要矿渣时，留一部分原料给高炉。"]},
+      {"id": "mill_copper", "x": 2, "y": 0, "needs": ["mill_separator"], "items": [["immersivegeology:metal_oxide_copper", 7], "immersivegeology:metal_oxide_manganese"], "title": "赤铜矿分选铜与锰", "text": ["缺铜时选「主产优先」，缺锰时选「伴生回收」。软锰矿粉也能分出锰和铁。"]},
+      {"id": "mill_bronze", "x": 4, "y": 0, "needs": ["mill_tower", "mill_copper"], "items": [[{"any": ["immersivegeology:ingot_bronze", "mekanism:ingot_bronze"]}, 8]], "title": "青铜锭"},
+      {"id": "mill_chalcocite", "x": 2, "y": 2, "needs": ["mill_separator"], "items": [["immersivegeology:metal_oxide_copper", 4], ["immersivegeology:metal_oxide_nickel", 4]], "title": "辉铜矿渣分选铜与镍", "text": ["一批辉铜矿渣粉做伴生回收，正好凑齐一炉康铜的金属料。缺镍和铬时，改送针镍矿渣粉。"]},
+      {"id": "mill_constantan", "x": 4, "y": 2, "needs": ["mill_chalcocite", "mill_tower"], "items": [["immersiveengineering:ingot_constantan", 8]]},
+      {"id": "mill_precious", "x": 0, "y": 4, "needs": ["mill_separator"], "items": [["immersivegeology:metal_oxide_silver", 4], ["immersivegeology:metal_oxide_lead", 4]], "title": "银与铅的伴生回收", "text": ["用「主产优先」时，螺硫银矿多出银，方铅矿多出铅。要等量的银和铅，任选一种矿渣粉做伴生回收。"]},
+      {"id": "mill_lead", "x": 2, "y": 4, "needs": ["mill_precious", "mill_tower"], "items": [["immersiveengineering:ingot_silver", 8], ["immersiveengineering:ingot_lead", 8]], "title": "银锭与铅锭"},
+      {"id": "mill_zinc", "x": 4, "y": 4, "needs": ["mill_tower"], "items": [["immersivegeology:ingot_zinc", 8]]},
+      {"id": "mill_wolframite", "x": 6, "y": 0, "needs": ["mill_separator"], "items": [["immersivegeology:powder_wolframite", 4]], "text": ["从水洗换到黑钨矿时，先用完水再接盐酸。需要钨选「主产优先」，需要锰选「伴生回收」。"]},
+      {"id": "mill_refractory", "x": 8, "y": 0, "needs": ["mill_wolframite", "mill_tower"], "items": [["immersivegeology:ingot_tungsten", 8], ["immersivegeology:ingot_molybdenum", 8]], "title": "钨锭与钼锭"},
+      {"id": "mill_carbide", "x": 8, "y": 2, "needs": ["mill_wolframite", "mill_tower"], "items": [["immersivegeology:ingot_tungsten_carbide", 4]]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "铂族提纯与返航用料",
+    "subtitle": "月壤先补锇。首批远征回来，再用多带的复合板和棱镜调整产物。",
+    "icon": "immersivegeology:crystal_platinum",
+    "quests": [
+      {"id": "mill_lunar", "x": 0, "y": 0, "needs": ["mill_separator"], "items": [["immersivegeology:crushed_ore_platinum", 12], "crust_to_cosmos:lunar_concentrate"], "title": "铂矿与月壤精矿", "text": ["洗净的铂矿要在浸出前分流。缺锇就选「伴生回收」，多留铂结晶就选「主产优先」。"]},
+      {"id": "mill_crystal", "x": 2, "y": -2, "needs": ["mill_lunar"], "items": [["immersivegeology:crystal_platinum", 10], ["immersivegeology:compound_dust_osmium", 2]], "title": "铂矿优先收铂", "text": ["十枚铂结晶取八枚送塔，余下两枚存着。两份锇化合物粉可直接分给锇基触点。"]},
+      {"id": "mill_residue", "x": 2, "y": 0, "needs": ["mill_lunar"], "items": [["immersivegeology:crystal_platinum", 8], ["immersivegeology:compound_dust_osmium", 4]], "title": "铂矿优先回收锇", "text": ["四份锇化合物粉刚够整批氨浸。还要给触点供料时，另留一批铂矿。"]},
+      {"id": "mill_platinum", "x": 4, "y": -2, "needs": ["mill_tower", "mill_lunar"], "items": [[{"any": ["immersivegeology:ingot_platinum", "oritech:platinum_ingot"]}, 8]], "title": "铂锭", "text": ["反应釜、装配线和分离阵列产出的铂结晶可以凑成一批熔炼。"]},
+      {"id": "mill_ammonia", "x": 4, "y": 0, "needs": ["mill_tower", "mill_residue"], "items": [[{"any": ["immersivegeology:ingot_osmium", "mekanism:ingot_osmium"]}, 4], [{"any": ["immersivegeology:ingot_platinum", "oritech:platinum_ingot"]}, 4]], "title": "氨浸回收铂与锇", "text": ["整批氨浸能同时回收铂和锇。算上同批分选的八枚铂结晶，共能得到十二锭铂和四锭锇。"]},
+      {"id": "mill_old_dust", "x": 6, "y": 0, "needs": ["mill_tower"], "items": [["immersivegeology:compound_dust_platinum", 4]], "text": ["若已在反应釜里分出锇，剩下的铂化合物粉只能炼铂。"]},
+      {"id": "mill_old_grit", "x": 8, "y": 0, "needs": ["mill_tower"], "items": [["immersivegeology:grit_osmium", 4], ["immersivegeology:grit_platinum", 4]], "title": "铂粗粉与锇粗粉", "text": ["两种粗粉成对入塔，无需药剂。剩下不成对的粗粉可以分别送进沉浸工程电弧炉。"]},
+      {"id": "mill_duratium", "x": 6, "y": -2, "needs": ["mill_platinum"], "items": [["oritech:duratium_ingot", 8]], "text": ["用精炼塔替代高速装配线，每炉能省一个并行处理器。"]},
+      {"id": "mill_meteor", "x": 0, "y": 2, "needs": ["d_plate", "mill_lunar"], "items": [["immersivegeology:crystal_platinum", 6], ["immersivegeology:compound_dust_osmium", 5]], "title": "陨铁复合板分选铂矿", "text": ["做分光探头、轨道采样盒、双谱导航仪和铸造核心，合计要留六块陨铁复合板。多出的板再用来分选铂矿。"]},
+      {"id": "mill_spectrum", "x": 2, "y": 2, "needs": ["d_prism", "mill_lunar"], "items": [["adv_rocketry:iridium_dust", 4], ["immersivegeology:crystal_platinum", 8]], "title": "星辉棱镜分选铱粉", "text": ["先给采样盒和铸造核心各留一枚星辉棱镜，双谱导航仪再留两枚。用棱镜选铱时不产锇化合物粉。"]},
+      {"id": "mill_iridium", "x": 4, "y": 2, "needs": ["mill_spectrum", "mill_tower"], "items": [["adv_rocketry:titanium_iridium_ingot", 8]]}
+    ]
+  }
+]

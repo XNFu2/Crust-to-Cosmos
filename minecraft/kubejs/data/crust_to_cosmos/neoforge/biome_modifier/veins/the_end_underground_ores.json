@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_end",
+  "features": [
+    "crust_to_cosmos:veins/astral_seam"
+  ],
+  "step": "underground_ores"
+}

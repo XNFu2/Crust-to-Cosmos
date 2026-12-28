@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 56,
+    "discard_chance_on_air_exposure": 0.0,
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:netherrack",
+          "probability": 0.42
+        },
+        "state": {
+          "Name": "minecraft:nether_quartz_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:netherrack",
+          "probability": 0.3275862
+        },
+        "state": {
+          "Name": "malum:blazing_quartz_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:netherrack",
+          "probability": 0.1794872
+        },
+        "state": {
+          "Name": "rftoolsbase:dimensionalshard_nether"
+        }
+      }
+    ]
+  }
+}

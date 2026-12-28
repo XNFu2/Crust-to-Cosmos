@@ -1,0 +1,490 @@
+[
+  {
+    "title": "轨道测绘",
+    "subtitle": "光学卫星的部署与小行星测绘",
+    "icon": "adv_rocketry:satellite",
+    "quests": [
+      {
+        "id": "d_cut",
+        "x": 0,
+        "y": 0,
+        "needs": [
+          "launch_exit"
+        ],
+        "items": [
+          "adv_rocketry:cutting_machine"
+        ]
+      },
+      {
+        "id": "d_logic",
+        "x": 2,
+        "y": 0,
+        "needs": [
+          "d_cut"
+        ],
+        "items": [
+          [
+            "adv_rocketry:basic_circuit",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "d_data",
+        "x": 4,
+        "y": 0,
+        "needs": [
+          "d_logic"
+        ],
+        "items": [
+          "adv_rocketry:item_data_storage"
+        ]
+      },
+      {
+        "id": "d_shell",
+        "x": 2,
+        "y": -2,
+        "needs": [
+          "d_cut"
+        ],
+        "items": [
+          "adv_rocketry:satellite"
+        ]
+      },
+      {
+        "id": "d_panel",
+        "x": 5,
+        "y": -2,
+        "needs": [
+          "d_shell"
+        ],
+        "items": [
+          "adv_rocketry:large_satellite_solar_panel",
+          "adv_rocketry:optical_sensor"
+        ],
+        "title": "光学卫星载荷"
+      },
+      {
+        "id": "d_builder",
+        "x": 6,
+        "y": 0,
+        "text": [
+          "能源输入口放在卫星组装机正下方。"
+        ],
+        "needs": [
+          "d_data"
+        ],
+        "items": [
+          "adv_rocketry:satellite_builder"
+        ]
+      },
+      {
+        "id": "d_link",
+        "x": 8,
+        "y": 0,
+        "text": [
+          "用光学传感器采集距离数据。在卫星组装机中装好发电和存储模块，放入空白卫星 ID 芯片，点「建造」。核对卫星和芯片的编号，绑定好的芯片留在地面。"
+        ],
+        "needs": [
+          "d_builder",
+          "d_panel"
+        ],
+        "items": [
+          "adv_rocketry:satellite_id_chip"
+        ]
+      },
+      {
+        "id": "d_hatch",
+        "x": 10,
+        "y": 0,
+        "text": [
+          "组装火箭前，空手右击卫星舱放入卫星。卸下座椅，留空制导槽。插入已绑定的身份芯片会让火箭去回收卫星。"
+        ],
+        "needs": [
+          "d_link"
+        ],
+        "items": [
+          "adv_rocketry:satellite_hatch"
+        ]
+      },
+      {
+        "id": "d_terminal",
+        "x": 12,
+        "y": 0,
+        "text": [
+          "将绑定的卫星 ID 芯片和空数据单元放进卫星终端，点「下载」取得距离数据。"
+        ],
+        "needs": [
+          "d_hatch"
+        ],
+        "items": [
+          "adv_rocketry:satellite_terminal"
+        ]
+      },
+      {
+        "id": "d_observe",
+        "x": 14,
+        "y": 0,
+        "text": [
+          "天文台上方要能看见天空。晴夜等穹顶打开后再观测，每次扫描消耗 100 点距离数据。"
+        ],
+        "needs": [
+          "d_terminal"
+        ],
+        "items": [
+          "adv_rocketry:observatory"
+        ]
+      },
+      {
+        "id": "d_chip",
+        "x": 16,
+        "y": 0,
+        "needs": [
+          "d_observe"
+        ],
+        "items": [
+          "adv_rocketry:asteroid_chip"
+        ]
+      },
+      {
+        "id": "d_bus",
+        "x": 16,
+        "y": 2,
+        "needs": [
+          "d_observe"
+        ],
+        "items": [
+          [
+            "adv_rocketry:data_bus",
+            3
+          ]
+        ]
+      },
+      {
+        "id": "d_processor",
+        "x": 18,
+        "y": 0,
+        "text": [
+          "写好目标的小行星芯片放入控制器，距离数据单元放进中间的数据总线，开启「距离」通道。",
+          "距离研究不足 1,000 点时，矿船可能空返。只研究距离时，完成后需从控制器手动取出芯片。"
+        ],
+        "needs": [
+          "d_chip",
+          "d_bus"
+        ],
+        "items": [
+          "adv_rocketry:astrobody_data_processor"
+        ]
+      },
+      {
+        "id": "d_drill",
+        "x": 14,
+        "y": 4,
+        "text": [
+          "给矿船装上空木桶或箱子，留足空间接收返航的矿物。"
+        ],
+        "needs": [
+          "s_manifold",
+          "cargo_blade"
+        ],
+        "items": [
+          [
+            "adv_rocketry:mining_drill",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "d_ship",
+        "x": 18,
+        "y": 4,
+        "title": "观察火箭物品卸载器",
+        "icon": "adv_rocketry:rocket_item_unloader",
+        "optional": true,
+        "text": [
+          "用连接器先点地面的卸载器，再点火箭或火箭组装机。卸载器能取出普通货舱里的物品。矿船这次采到的矿物要等拆船时才会装箱。"
+        ],
+        "needs": [
+          "d_processor",
+          "d_drill"
+        ],
+        "items": [
+          {
+            "observe": "adv_rocketry:rocket_item_unloader"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "从地壳到星海",
+    "subtitle": "无人采矿、星海铸造与物品复制",
+    "icon": "crust_to_cosmos:stellar_foundry",
+    "quests": [
+      {
+        "id": "d_probe",
+        "x": 0,
+        "y": 0,
+        "text": [
+          "扫描和写入芯片时，探头都要留在天文台的文物槽内。"
+        ],
+        "needs": [
+          "cosmos_exit",
+          "d_processor",
+          "d_drill"
+        ],
+        "items": [
+          "crust_to_cosmos:ferrous_probe"
+        ]
+      },
+      {
+        "id": "d_iron",
+        "x": 2,
+        "y": 0,
+        "text": [
+          "在天文台点「观测」，用「下一目标」选中铁礁。放入空白小行星芯片，点「写入芯片」。",
+          "拆掉全部座椅，装上钻机。完成距离研究，把芯片装入矿船的制导计算机。返航停稳后点「拆解」，从复原的容器中取货。装不下的矿物会掉在地上。",
+          "下一趟出发前，重新写入目标并研究芯片。"
+        ],
+        "needs": [
+          "d_probe"
+        ],
+        "items": [
+          "crust_to_cosmos:meteoric_blank"
+        ]
+      },
+      {
+        "id": "d_plate",
+        "x": 4,
+        "y": 0,
+        "needs": [
+          "d_iron"
+        ],
+        "items": [
+          [
+            "crust_to_cosmos:meteoric_laminate",
+            5
+          ]
+        ],
+        "text": [
+          "分光探头和双谱导航仪各要两块，轨道采样盒和星海铸造核心各要一块。任务只检查五块，通关共用六块。用陨铁复合板增产聚能线圈时再备一块。"
+        ]
+      },
+      {
+        "id": "d_probe2",
+        "x": 6,
+        "y": 0,
+        "needs": [
+          "d_plate"
+        ],
+        "items": [
+          "crust_to_cosmos:spectral_probe"
+        ]
+      },
+      {
+        "id": "d_spectrum",
+        "x": 8,
+        "y": 0,
+        "needs": [
+          "d_probe2"
+        ],
+        "items": [
+          "crust_to_cosmos:spectral_geode"
+        ]
+      },
+      {
+        "id": "d_prism",
+        "x": 10,
+        "y": 0,
+        "needs": [
+          "d_spectrum"
+        ],
+        "items": [
+          [
+            "crust_to_cosmos:spectral_prism",
+            3
+          ]
+        ],
+        "text": [
+          "双谱导航仪要两枚，轨道采样盒和星海铸造核心各要一枚。任务只检查三枚，通关共用四枚。用棱镜增产导航阵列时再备一枚。"
+        ]
+      },
+      {
+        "id": "d_binary",
+        "text": ["跃迁观测记录可补领。亲自在站上参加过跃迁的玩家，携带原版望远镜从空间站直接回主世界，每趟可带回一份。"],
+        "x": 12,
+        "y": 0,
+        "needs": [
+          "d_prism"
+        ],
+        "items": [
+          "crust_to_cosmos:binary_telescope"
+        ]
+      },
+      {
+        "id": "d_paired",
+        "x": 14,
+        "y": 0,
+        "needs": [
+          "d_binary"
+        ],
+        "items": [
+          [
+            "crust_to_cosmos:paired_sample",
+            2
+          ]
+        ]
+      },
+      {
+        "id": "deep_exit",
+        "x": 16,
+        "y": 0,
+        "text": [
+          "做出星海铸造核心就通关了。保留核心，聚合创造设备时还能反复用它。",
+          "三次远征都按基础回货计算，若用复合板增产线圈、用棱镜增产导航阵列，通关后还剩一块陨铁坯、三块辉光晶洞和十块双相星岩。要继续用回货做移相器、反质子核合成器和两批空晶体，铁礁与棱光带各补采一次。"
+        ],
+        "needs": [
+          "d_paired"
+        ],
+        "items": [
+          "crust_to_cosmos:stellar_foundry"
+        ]
+      },
+      {
+        "id": "d_seed",
+        "x": 18,
+        "y": 0,
+        "needs": [
+          "deep_exit"
+        ],
+        "items": [
+          "draconicevolution:awakened_draconium_nugget"
+        ],
+        "optional": true
+      },
+      {
+        "id": "d_awaken",
+        "x": 20,
+        "y": 0,
+        "needs": [
+          "d_seed"
+        ],
+        "items": [
+          [
+            "draconicevolution:awakened_draconium_block",
+            4
+          ]
+        ],
+        "optional": true
+      },
+      {
+        "id": "d_recycle",
+        "x": 16,
+        "y": 2,
+        "needs": [
+          "deep_exit"
+        ],
+        "items": [
+          "mekmm:recycler"
+        ],
+        "optional": true
+      },
+      {
+        "id": "d_blanks",
+        "x": 18,
+        "y": 2,
+        "needs": [
+          "d_recycle"
+        ],
+        "items": [
+          [
+            "mekmm:empty_crystal",
+            64
+          ]
+        ],
+        "optional": true
+      },
+      {
+        "id": "d_sps",
+        "x": 16,
+        "y": 4,
+        "text": [
+          "预留 7×7×7 的空间。六个面各排七行，每行居中摆放，行宽依次为 3、5、7、7、7、5、3 格。用外壳围边，面内装结构玻璃和端口。"
+        ],
+        "needs": [
+          "d_recycle"
+        ],
+        "items": [
+          "mekanism:sps_casing"
+        ],
+        "optional": true
+      },
+      {
+        "id": "d_coil",
+        "x": 18,
+        "y": 4,
+        "title": "移相器端口与增压线圈",
+        "text": [
+          "将增压线圈紧贴供电端口的内侧放置。从另外两个端口分别输入钋、输出反物质。"
+        ],
+        "needs": [
+          "d_sps"
+        ],
+        "items": [
+          [
+            "mekanism:sps_port",
+            3
+          ],
+          "mekanism:supercharged_coil"
+        ],
+        "optional": true
+      },
+      {
+        "id": "d_nucleo",
+        "x": 20,
+        "y": 4,
+        "needs": [
+          "d_coil"
+        ],
+        "items": [
+          "mekanism:antiprotonic_nucleosynthesizer"
+        ],
+        "optional": true
+      },
+      {
+        "id": "d_uu",
+        "x": 20,
+        "y": 2,
+        "needs": [
+          "d_blanks",
+          "d_nucleo"
+        ],
+        "items": [
+          [
+            "mekmm:uu_matter",
+            2
+          ]
+        ],
+        "optional": true
+      },
+      {
+        "id": "d_replica",
+        "x": 22,
+        "y": 2,
+        "title": "物品复制机 · 留一件作样品",
+        "text": [
+          "两件固态 UU，一件用来造复制机，另一件送进化学氧化机，能得到 500 mB 化学 UU。",
+          "给复制机供电，放入一件做好的低温集流器，每补一件用 10 mB。换成并行处理器，每枚用 15 mB。各补 20 件刚好用完这批 UU。",
+          "自动取货时，只从输出槽抽取成品，样品留在机器里。"
+        ],
+        "needs": [
+          "d_uu"
+        ],
+        "items": [
+          "mekmm:replicator"
+        ],
+        "optional": true
+      }
+    ]
+  }
+]

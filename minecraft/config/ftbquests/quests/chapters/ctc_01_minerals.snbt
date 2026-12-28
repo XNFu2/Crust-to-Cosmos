@@ -1,0 +1,1099 @@
+{
+	id: "47C1010000000200"
+	filename: "ctc_01_minerals"
+	group: "47C1010000000000"
+	order_index: 2
+	icon: { id: "immersiveengineering:sample_drill", count: 1, components: { "ftbquests:icon": "crust_to_cosmos:textures/quests/sidebar/minerals.png" } }
+	default_hide_dependency_lines: false
+	quest_enhance_chapter_background: "crust_to_cosmos:textures/quests/orbit/canvas.png"
+	default_min_width: 360
+	autofocus_id: "47C1012340FCC900"
+	images: [
+		{ id: "47C10162D7ED0D00", image: "crust_to_cosmos:textures/quests/orbit/ground.png", position_locked: 1b, x: 5.5d, y: -5.45d, width: 34.4d, height: 4.3d }
+		{ id: "47C101FBDEBCB700", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: -5d, y: -2.25d, width: 10.5d, height: 1.75d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1010000000600" }
+		{ id: "47C1018CD98C2100", image: "crust_to_cosmos:textures/quests/orbit/tab1.png", position_locked: 1b, x: 5.5d, y: -2.25d, width: 12d, height: 2d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C10112BD198200", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: 16d, y: -2.25d, width: 10.5d, height: 1.75d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C102FA0971C000" }
+		{ id: "47C10165BA291400", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: -16.38d, y: 2.1d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C101FCB378AE00", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: 12.43d, y: 2.1d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C1018BB4483800", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: -16.38d, y: 10.35d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C1011B0B55A900", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: 12.43d, y: 10.35d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C1016C0C653F00", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: -16.38d, y: 18.6d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C1018A08747100", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: 12.43d, y: 18.6d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C101FD0F44E700", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: -16.38d, y: 25.8d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C1016406155D00", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: 12.43d, y: 25.8d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+	]
+	quest_enhance_hidden_dependency_lines: [
+		{ dependency: "q:47c1010000020500", source: "q:47c1010000020600", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000023100", source: "q:47c1010000023600", reveal_on_hover: 1b }
+		{ dependency: "l:47c101fba4a6db00", source: "q:47c1010000020400", reveal_on_hover: 1b }
+		{ dependency: "q:47c1012340fcc900", source: "q:47c1010000023200", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000022500", source: "q:47c1028d502d7600", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000022500", source: "q:47c102a108ff1a00", reveal_on_hover: 1b }
+		{ dependency: "q:47c102a356f54700", source: "q:47c1021a4ee97900", reveal_on_hover: 1b }
+		{ dependency: "l:47c101fb1a564e00", source: "q:47c10286b4a68c00", reveal_on_hover: 1b }
+		{ dependency: "q:47c102459695d200", source: "q:47c1028bdccff700", reveal_on_hover: 1b }
+		{ dependency: "l:47c101fb1a564e00", source: "q:47c102b473660900", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000023500", source: "q:47c102bf73600400", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000023500", source: "q:47c102a356f54700", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000021800", source: "q:47c102459695d200", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000021600", source: "q:47c1010000023600", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000021400", source: "q:47c1010000023600", reveal_on_hover: 1b }
+		{ dependency: "q:47c101cd4e9de500", source: "q:47c1010000021500", reveal_on_hover: 1b }
+		{ dependency: "q:47c101ba49ad7300", source: "q:47c1010000020800", reveal_on_hover: 1b }
+		{ dependency: "q:47c101cd4e9de500", source: "q:47c1010000021300", reveal_on_hover: 1b }
+		{ dependency: "q:47c101cd4e9de500", source: "q:47c1010000023000", reveal_on_hover: 1b }
+		{ dependency: "q:47c101cd4e9de500", source: "q:47c1010000023400", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000023500", source: "q:47c1023afe9f0700", reveal_on_hover: 1b }
+		{ dependency: "q:47c10251d6450900", source: "q:47c1028bdccff700", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000023600", source: "q:47c10251d6450900", reveal_on_hover: 1b }
+		{ dependency: "l:47c1018f651eb500", source: "l:47c101adfe015d00", reveal_on_hover: 1b }
+	]
+	quest_links: [
+		{ id: "47C101FBA4A6DB00", linked_quest: "47C1010000014900", x: -10.90d, y: 2.10d }
+		{ id: "47C1012337E99400", linked_quest: "47C1010000013200", x: -10.90d, y: 0.00d }
+		{ id: "47C1018F651EB500", linked_quest: "47C1010000011500", x: -10.90d, y: 9.30d }
+		{ id: "47C101ADFE015D00", linked_quest: "47C1010000012900", x: -4.30d, y: 11.40d }
+		{ id: "47C101FB1A564E00", linked_quest: "47C1010000011400", x: 17.91d, y: 10.35d }
+	]
+	quests: [
+		{
+			id: "47C1010000020200"
+			icon: { id: "immersiveengineering:sample_drill" }
+			shape: "rsquare"
+			dependencies: ["47C1010000014900"]
+			x: -10.90d
+			y: 4.20d
+			rewards: [{ id: "47C1010000020291", type: "currency", amount: 4L }, { id: "47C1010000020292", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000020210", type: "item", item: { count: 1, id: "immersiveengineering:sample_drill" }, consume_items: false }
+				{ id: "47C1010000020211", type: "item", item: { count: 1, id: "immersiveengineering:coresample" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000020300"
+			icon: { id: "crust_to_cosmos:geological_radar" }
+			shape: "rsquare"
+			dependencies: ["47C1010000020200"]
+			x: -8.70d
+			y: 4.20d
+			rewards: [{ id: "47C1010000020391", type: "currency", amount: 2L }, { id: "47C1010000020392", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000020310", type: "item", item: { count: 1, id: "crust_to_cosmos:geological_radar" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000020400"
+			icon: { id: "immersiveengineering:crusher" }
+			shape: "rsquare"
+			dependencies: ["47C1010000014900"]
+			x: -2.10d
+			y: 2.10d
+			rewards: [{ id: "47C1010000020491", type: "currency", amount: 4L }, { id: "47C1010000020492", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000020410", type: "observation", observation_type: "block_entity", observe_type: 3, timer: 20L, to_observe: "immersiveengineering:crusher{}" }
+				{ id: "47C10190507A3900", type: "item", optional_task: true, consume_items: false, item: { id: "immersiveengineering:crusher", count: 1 } }
+			]
+		}
+		{
+			id: "47C1010000021100"
+			icon: { id: "immersivegeology:grit_hematite" }
+			shape: "rsquare"
+			dependencies: ["47C1010000020400"]
+			x: 0.10d
+			y: 2.10d
+			rewards: [{ id: "47C1010000021191", type: "currency", amount: 2L }, { id: "47C1010000021192", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000021110", type: "item", item: { components: { "ftbfiltersystem:filter": "or(item(immersivegeology:grit_hematite)item(immersivegeology:grit_magnetite))" }, count: 1, id: "ftbfiltersystem:smart_filter" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1012340FCC900"
+			icon: { id: "immersivegeology:ballmill" }
+			shape: "rsquare"
+			dependencies: ["47C1010000014900", "47C1010000013200"]
+			x: -8.70d
+			y: 0.00d
+			rewards: [{ id: "47C1012B1818C000", type: "currency", amount: 4L }, { id: "47C1012340FCC992", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1014814FFF000", type: "observation", observation_type: "block_entity", observe_type: 3, timer: 20L, to_observe: "immersivegeology:ballmill{}" }
+				{ id: "47C1015A9D627F00", type: "item", optional_task: true, consume_items: false, item: { id: "immersivegeology:ballmill", count: 1 } }
+			]
+		}
+		{
+			id: "47C1010000020500"
+			icon: { id: "immersivegeology:powder_hematite" }
+			shape: "rsquare"
+			dependencies: ["47C1012340FCC900"]
+			x: -6.50d
+			y: 0.00d
+			rewards: [{ id: "47C1010000020591", type: "currency", amount: 2L }, { id: "47C1010000020592", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000020510", type: "item", item: { components: { "ftbfiltersystem:filter": "or(item(immersivegeology:powder_hematite)item(immersivegeology:powder_magnetite))" }, count: 1, id: "ftbfiltersystem:smart_filter" }, consume_items: false, count: 4L }
+			]
+		}
+		{
+			id: "47C101BA49AD7300"
+			icon: { id: "immersivegeology:gravity_separator" }
+			shape: "rsquare"
+			dependencies: ["47C1010000014900"]
+			x: -8.70d
+			y: 2.10d
+			rewards: [{ id: "47C10139ADB72E00", type: "currency", amount: 4L }, { id: "47C101BA49AD7392", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C101C69BF81300", type: "observation", observation_type: "block_entity", observe_type: 3, timer: 20L, to_observe: "immersivegeology:gravity_separator{}" }
+				{ id: "47C1014CB6F47900", type: "item", optional_task: true, consume_items: false, item: { id: "immersivegeology:gravity_separator", count: 1 } }
+			]
+		}
+		{
+			id: "47C1010000020700"
+			icon: { id: "immersivegeology:metal_oxide_iron" }
+			shape: "rsquare"
+			dependencies: ["47C1010000020500", "47C101BA49AD7300"]
+			x: -6.50d
+			y: 2.10d
+			rewards: [{ id: "47C1010000020791", type: "currency", amount: 4L }, { id: "47C1010000020792", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000020710", type: "item", item: { count: 1, id: "immersivegeology:metal_oxide_iron" }, consume_items: false, count: 4L }
+			]
+		}
+		{
+			id: "47C101CD4E9DE500"
+			icon: { id: "immersivegeology:pelletizer" }
+			shape: "rsquare"
+			dependencies: ["47C1010000014900"]
+			x: -6.50d
+			y: 4.20d
+			rewards: [{ id: "47C1018111D04B00", type: "currency", amount: 4L }, { id: "47C101CD4E9DE592", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010A31F88D00", type: "observation", observation_type: "block_entity", observe_type: 3, timer: 20L, to_observe: "immersivegeology:pelletizer{}" }
+				{ id: "47C1018DEF757B00", type: "item", optional_task: true, consume_items: false, item: { id: "immersivegeology:pelletizer", count: 1 } }
+			]
+		}
+		{
+			id: "47C1010000020600"
+			icon: { id: "immersivegeology:pellet_hematite" }
+			shape: "rsquare"
+			dependencies: ["47C1010000020500", "47C101CD4E9DE500"]
+			x: -4.30d
+			y: 4.20d
+			rewards: [{ id: "47C1010000020691", type: "currency", amount: 4L }, { id: "47C1010000020692", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000020610", type: "item", item: { components: { "ftbfiltersystem:filter": "or(item(immersivegeology:pellet_hematite)item(immersivegeology:pellet_magnetite))" }, count: 1, id: "ftbfiltersystem:smart_filter" }, consume_items: false, count: 4L }
+			]
+		}
+		{
+			id: "47C1010000021200"
+			icon: { id: "immersivegeology:oxide_pellet_iron" }
+			shape: "rsquare"
+			dependencies: ["47C1010000020700", "47C101CD4E9DE500"]
+			x: -4.30d
+			y: 2.10d
+			rewards: [{ id: "47C1010000021291", type: "currency", amount: 4L }, { id: "47C1010000021292", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000021210", type: "item", item: { count: 1, id: "immersivegeology:oxide_pellet_iron" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000020800"
+			icon: { id: "immersivegeology:metal_oxide_chromium" }
+			shape: "rsquare"
+			dependencies: ["47C101BA49AD7300"]
+			x: 17.91d
+			y: 1.05d
+			rewards: [{ id: "47C1010000020891", type: "currency", amount: 2L }, { id: "47C1010000020892", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			quest_enhance_minimum_tasks: 1
+			tasks: [
+				{ id: "47C1010000020810", type: "item", item: { count: 1, id: "immersivegeology:metal_oxide_chromium" }, consume_items: false }
+				{ id: "47C1010000020811", type: "item", item: { count: 1, id: "immersivegeology:metal_oxide_nickel" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000021300"
+			icon: { id: "immersivegeology:oxide_pellet_chromium" }
+			shape: "rsquare"
+			dependencies: ["47C101CD4E9DE500", "47C1010000020800"]
+			x: 20.11d
+			y: 1.05d
+			rewards: [{ id: "47C1010000021391", type: "currency", amount: 4L }, { id: "47C1010000021392", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000021310", type: "item", item: { count: 1, id: "immersivegeology:oxide_pellet_chromium" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000021400"
+			icon: { id: "immersivegeology:ingot_chromium" }
+			shape: "rsquare"
+			dependencies: ["47C1010000021300"]
+			x: 22.31d
+			y: 1.05d
+			rewards: [{ id: "47C1010000021491", type: "currency", amount: 2L }, { id: "47C1010000021492", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000021410", type: "item", item: { count: 1, id: "immersivegeology:ingot_chromium" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000021500"
+			icon: { id: "immersivegeology:oxide_pellet_nickel" }
+			shape: "rsquare"
+			dependencies: ["47C101CD4E9DE500", "47C1010000020800"]
+			x: 17.91d
+			y: 3.15d
+			rewards: [{ id: "47C1010000021591", type: "currency", amount: 4L }, { id: "47C1010000021592", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000021510", type: "item", item: { count: 1, id: "immersivegeology:oxide_pellet_nickel" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000021600"
+			icon: { id: "immersiveengineering:ingot_nickel" }
+			shape: "rsquare"
+			dependencies: ["47C1010000021500"]
+			x: 20.11d
+			y: 3.15d
+			rewards: [{ id: "47C1010000021691", type: "currency", amount: 2L }, { id: "47C1010000021692", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000021610", type: "item", consume_items: false, item: { id: "ftbfiltersystem:smart_filter", count: 1, components: { "ftbfiltersystem:filter": "item_tag(c:ingots/nickel)" } } }
+			]
+		}
+		{
+			id: "47C1010000021700"
+			icon: { id: "immersive_mechanical:ingot_nichrome" }
+			shape: "rsquare"
+			dependencies: ["47C1010000021400", "47C1010000021600"]
+			x: 22.31d
+			y: 3.15d
+			rewards: [{ id: "47C1010000021791", type: "currency", amount: 4L }, { id: "47C1010000021792", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000021710", type: "item", item: { count: 1, id: "immersive_mechanical:ingot_nichrome" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000021800"
+			icon: { id: "immersivegeology:ingot_stainless_steel" }
+			shape: "rsquare"
+			dependencies: ["47C1010000021400"]
+			x: 24.51d
+			y: 1.05d
+			rewards: [{ id: "47C1010000021891", type: "currency", amount: 2L }, { id: "47C1010000021892", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000021810", type: "item", item: { count: 1, id: "immersivegeology:ingot_stainless_steel" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000021900"
+			icon: { id: "immersivegeology:prospector_kit_steel" }
+			shape: "rsquare"
+			dependencies: ["47C1010000021800"]
+			x: 26.71d
+			y: 1.05d
+			rewards: [{ id: "47C1010000021991", type: "currency", amount: 2L }, { id: "47C1010000021992", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000021910", type: "item", item: { count: 1, id: "immersivegeology:prospector_kit_steel" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000022000"
+			icon: { id: "immersivegeology:hammer_stainless_steel" }
+			shape: "rsquare"
+			dependencies: ["47C1010000021800"]
+			x: 24.51d
+			y: 3.15d
+			rewards: [{ id: "47C1010000022091", type: "currency", amount: 2L }, { id: "47C1010000022092", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000022010", type: "item", item: { count: 1, id: "immersivegeology:hammer_stainless_steel" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000022100"
+			icon: { id: "immersivegeology:crushed_ore_cassiterite" }
+			shape: "rsquare"
+			dependencies: ["47C1010000011500"]
+			x: -8.70d
+			y: 9.30d
+			rewards: [{ id: "47C1010000022191", type: "currency", amount: 2L }, { id: "47C1010000022192", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000022110", type: "item", item: { count: 1, id: "immersivegeology:crushed_ore_cassiterite" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000022200"
+			icon: { id: "immersivegeology:ingot_tin" }
+			shape: "rsquare"
+			dependencies: ["47C1010000022100"]
+			x: -6.50d
+			y: 9.30d
+			rewards: [{ id: "47C1010000022291", type: "currency", amount: 2L }, { id: "47C1010000022292", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000022210", type: "item", consume_items: false, item: { id: "ftbfiltersystem:smart_filter", count: 1, components: { "ftbfiltersystem:filter": "item_tag(c:ingots/tin)" } } }
+			]
+		}
+		{
+			id: "47C1010000022300"
+			icon: { id: "immersivegeology:ingot_bronze" }
+			shape: "rsquare"
+			dependencies: ["47C1010000022200", "47C1010000012900"]
+			x: -4.30d
+			y: 9.30d
+			rewards: [{ id: "47C1010000022391", type: "currency", amount: 4L }, { id: "47C1010000022392", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000022310", type: "item", consume_items: false, item: { id: "ftbfiltersystem:smart_filter", count: 1, components: { "ftbfiltersystem:filter": "item_tag(c:ingots/bronze)" } } }
+			]
+		}
+		{
+			id: "47C1010000022400"
+			icon: { id: "immersivegeology:hammer_bronze" }
+			shape: "rsquare"
+			dependencies: ["47C1010000022300"]
+			x: -2.10d
+			y: 9.30d
+			rewards: [{ id: "47C1010000022491", type: "currency", amount: 2L }, { id: "47C1010000022492", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000022410", type: "item", item: { count: 1, id: "immersivegeology:hammer_bronze" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000022500"
+			icon: { id: "immersivegeology:reverberation_furnace" }
+			shape: "rsquare"
+			dependencies: ["47C1010000022400"]
+			x: 0.10d
+			y: 9.30d
+			rewards: [{ id: "47C1010000022591", type: "currency", amount: 4L }, { id: "47C1010000022592", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000022510", type: "observation", observation_type: "block_entity", observe_type: 3, timer: 20L, to_observe: "immersivegeology:reverberation_furnace{}" }
+				{ id: "47C101CC4484A900", type: "item", optional_task: true, consume_items: false, item: { id: "immersivegeology:reverberation_furnace", count: 1 } }
+			]
+		}
+		{
+			id: "47C1010000022600"
+			icon: { id: "immersivegeology:slag_acanthite" }
+			shape: "rsquare"
+			dependencies: ["47C1010000022500"]
+			x: 2.30d
+			y: 9.30d
+			rewards: [{ id: "47C1010000022691", type: "currency", amount: 2L }, { id: "47C1010000022692", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000022610", type: "item", item: { count: 1, id: "immersivegeology:slag_acanthite" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000020900"
+			icon: { id: "immersivegeology:powdered_slag_acanthite" }
+			shape: "rsquare"
+			dependencies: ["47C1010000022600"]
+			x: 4.50d
+			y: 9.30d
+			rewards: [{ id: "47C1010000020991", type: "currency", amount: 2L }, { id: "47C1010000020992", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000020910", type: "item", item: { count: 1, id: "immersivegeology:powdered_slag_acanthite" }, consume_items: false, count: 3L }
+			]
+		}
+		{
+			id: "47C1010000022700"
+			icon: { id: "immersivegeology:slag_pyrite" }
+			shape: "rsquare"
+			dependencies: ["47C1010000022500"]
+			x: 0.10d
+			y: 11.40d
+			rewards: [{ id: "47C1010000022791", type: "currency", amount: 2L }, { id: "47C1010000022792", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000022710", type: "item", item: { count: 1, id: "immersivegeology:slag_pyrite" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000022800"
+			icon: { id: "immersivegeology:powdered_slag_pyrite" }
+			shape: "rsquare"
+			dependencies: ["47C1010000022700"]
+			x: 2.30d
+			y: 11.40d
+			rewards: [{ id: "47C1010000022891", type: "currency", amount: 2L }, { id: "47C1010000022892", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000022810", type: "item", item: { count: 1, id: "immersivegeology:powdered_slag_pyrite" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000023200"
+			icon: { id: "immersivegeology:powder_cassiterite" }
+			shape: "rsquare"
+			dependencies: ["47C1010000022100", "47C1012340FCC900"]
+			x: -8.70d
+			y: 11.40d
+			rewards: [{ id: "47C1010000023291", type: "currency", amount: 4L }, { id: "47C1010000023292", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000023210", type: "item", item: { count: 1, id: "immersivegeology:powder_cassiterite" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000023800"
+			icon: { id: "immersiveengineering:graphite_electrode" }
+			shape: "rsquare"
+			dependencies: ["47C1010000011400"]
+			x: 20.11d
+			y: 8.25d
+			rewards: [{ id: "47C1010000023891", type: "currency", amount: 2L }, { id: "47C1010000023892", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000023810", type: "item", item: { count: 1, id: "immersiveengineering:graphite_electrode" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000023900"
+			icon: { id: "immersiveengineering:arc_furnace" }
+			shape: "rsquare"
+			dependencies: ["47C1010000023800"]
+			x: 22.31d
+			y: 8.25d
+			rewards: [{ id: "47C1010000023991", type: "currency", amount: 4L }, { id: "47C1010000023992", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000023910", type: "observation", observation_type: "block_entity", observe_type: 3, timer: 20L, to_observe: "immersiveengineering:arc_furnace{}" }
+				{ id: "47C101C228AC1500", type: "item", optional_task: true, consume_items: false, item: { id: "immersiveengineering:arc_furnace", count: 1 } }
+			]
+		}
+		{
+			id: "47C1010000022900"
+			icon: { id: "immersivegeology:metal_oxide_molybdenum" }
+			shape: "rsquare"
+			dependencies: ["47C1010000011400"]
+			x: 17.91d
+			y: 12.45d
+			rewards: [{ id: "47C1010000022991", type: "currency", amount: 2L }, { id: "47C1010000022992", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000022910", type: "item", item: { count: 1, id: "immersivegeology:metal_oxide_molybdenum" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000023000"
+			icon: { id: "immersivegeology:oxide_pellet_molybdenum" }
+			shape: "rsquare"
+			dependencies: ["47C1010000022900", "47C101CD4E9DE500"]
+			x: 20.11d
+			y: 12.45d
+			rewards: [{ id: "47C1010000023091", type: "currency", amount: 4L }, { id: "47C1010000023092", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000023010", type: "item", item: { count: 1, id: "immersivegeology:oxide_pellet_molybdenum" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000023100"
+			icon: { id: "immersivegeology:ingot_molybdenum" }
+			shape: "rsquare"
+			dependencies: ["47C1010000023000"]
+			x: 22.31d
+			y: 12.45d
+			rewards: [{ id: "47C1010000023191", type: "currency", amount: 2L }, { id: "47C1010000023192", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000023110", type: "item", item: { count: 1, id: "immersivegeology:ingot_molybdenum" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000023300"
+			icon: { id: "immersivegeology:metal_oxide_tungsten" }
+			shape: "rsquare"
+			dependencies: ["47C1010000011400"]
+			x: 20.11d
+			y: 10.35d
+			rewards: [{ id: "47C1010000023391", type: "currency", amount: 2L }, { id: "47C1010000023392", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000023310", type: "item", item: { count: 1, id: "immersivegeology:metal_oxide_tungsten" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000023400"
+			icon: { id: "immersivegeology:oxide_pellet_tungsten" }
+			shape: "rsquare"
+			dependencies: ["47C1010000023300", "47C101CD4E9DE500"]
+			x: 22.31d
+			y: 10.35d
+			rewards: [{ id: "47C1010000023491", type: "currency", amount: 4L }, { id: "47C1010000023492", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000023410", type: "item", item: { count: 1, id: "immersivegeology:oxide_pellet_tungsten" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000023500"
+			icon: { id: "immersivegeology:ingot_tungsten" }
+			shape: "rsquare"
+			dependencies: ["47C1010000023400"]
+			x: 24.51d
+			y: 10.35d
+			rewards: [{ id: "47C1010000023591", type: "currency", amount: 2L }, { id: "47C1010000023592", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000023510", type: "item", item: { count: 1, id: "immersivegeology:ingot_tungsten" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000024000"
+			icon: { id: "immersivegeology:engineering_block_tungsten" }
+			shape: "rsquare"
+			dependencies: ["47C1010000023500"]
+			x: 24.51d
+			y: 12.45d
+			rewards: [{ id: "47C1010000024091", type: "currency", amount: 2L }, { id: "47C1010000024092", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000024010", type: "item", item: { count: 1, id: "immersivegeology:engineering_block_tungsten" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000023600"
+			icon: { id: "immersivegeology:ingot_hastelloy" }
+			shape: "rsquare"
+			dependencies: ["47C1010000023500", "47C1010000023100", "47C1010000021400", "47C1010000021600"]
+			x: 26.71d
+			y: 10.35d
+			rewards: [{ id: "47C1010000023691", type: "currency", amount: 4L }, { id: "47C1010000023692", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000023610", type: "item", item: { count: 1, id: "immersivegeology:ingot_hastelloy" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000023700"
+			icon: { id: "immersivegeology:small_chemical_reactor" }
+			shape: "rsquare"
+			dependencies: ["47C1010000023600", "47C1010000022000"]
+			x: 28.91d
+			y: 10.35d
+			rewards: [{ id: "47C1010000023791", type: "currency", amount: 4L }, { id: "47C1010000023792", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000023710", type: "observation", observation_type: "block_entity", observe_type: 3, timer: 20L, to_observe: "immersivegeology:small_chemical_reactor{}" }
+				{ id: "47C101A9FADEB100", type: "item", optional_task: true, consume_items: false, item: { id: "immersivegeology:small_chemical_reactor", count: 1 } }
+			]
+		}
+		{
+			id: "47C1010000021000"
+			icon: { id: "immersivegeology:compound_dust_osmium" }
+			shape: "rsquare"
+			dependencies: ["47C1010000011400"]
+			x: 17.91d
+			y: 8.25d
+			rewards: [{ id: "47C1010000021091", type: "currency", amount: 2L }, { id: "47C1010000021092", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000021010", type: "item", item: { count: 1, id: "immersivegeology:compound_dust_osmium" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102B473660900"
+			icon: { id: "immersivegeology:crushed_ore_scheelite" }
+			shape: "rsquare"
+			dependencies: ["47C1010000011400"]
+			x: -10.90d
+			y: 19.65d
+			rewards: [{ id: "47C1028EC98D9100", type: "currency", amount: 2L }, { id: "47C102B473660992", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C102FEE24E1500", type: "item", item: { components: { "ftbfiltersystem:filter": "or(item(immersivegeology:crushed_ore_scheelite)item(immersivegeology:crushed_ore_wolframite))" }, count: 1, id: "ftbfiltersystem:smart_filter" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102F764306900"
+			icon: { id: "immersivegeology:powder_scheelite" }
+			shape: "rsquare"
+			dependencies: ["47C102B473660900"]
+			x: -8.70d
+			y: 19.65d
+			rewards: [{ id: "47C102A92C39E700", type: "currency", amount: 2L }, { id: "47C102F764306992", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C102F4E2555B00", type: "item", item: { components: { "ftbfiltersystem:filter": "or(item(immersivegeology:powder_scheelite)item(immersivegeology:powder_wolframite))" }, count: 1, id: "ftbfiltersystem:smart_filter" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102BF73600400"
+			icon: { id: "immersivegeology:sheetmetal_block_tungsten" }
+			shape: "rsquare"
+			dependencies: ["47C102F764306900", "47C1010000023500"]
+			x: -6.50d
+			y: 19.65d
+			rewards: [{ id: "47C102D04BB94F00", type: "currency", amount: 4L }, { id: "47C102BF73600492", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1029E6D4BC900", type: "item", item: { count: 1, id: "immersivegeology:sheetmetal_block_tungsten" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102A356F54700"
+			icon: { id: "immersivegeology:mechanical_component_tungsten" }
+			shape: "rsquare"
+			dependencies: ["47C102F764306900", "47C1010000023500"]
+			x: -8.70d
+			y: 17.55d
+			rewards: [{ id: "47C102E5A520D200", type: "currency", amount: 4L }, { id: "47C102A356F54792", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C102B5CBEB8E00", type: "item", item: { count: 1, id: "immersivegeology:mechanical_component_tungsten" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1023AFE9F0700"
+			icon: { id: "immersivegeology:ingot_tungsten_carbide" }
+			shape: "rsquare"
+			dependencies: ["47C1010000023500"]
+			x: -4.30d
+			y: 17.55d
+			rewards: [{ id: "47C102D220057C00", type: "currency", amount: 2L }, { id: "47C1023AFE9F0792", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C102D8B0C8B200", type: "item", item: { count: 1, id: "immersivegeology:ingot_tungsten_carbide" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102B45C163500"
+			icon: { id: "immersivegeology:wire_tungsten_carbide" }
+			shape: "rsquare"
+			dependencies: ["47C1023AFE9F0700"]
+			x: -2.10d
+			y: 17.55d
+			rewards: [{ id: "47C1022756D5CA00", type: "currency", amount: 2L }, { id: "47C102B45C163592", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C102D992342700", type: "item", item: { count: 1, id: "immersivegeology:wire_tungsten_carbide" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102C53230D200"
+			icon: { id: "immersivegeology:drill_head_tungsten_carbide" }
+			shape: "rsquare"
+			dependencies: ["47C1023AFE9F0700"]
+			x: -4.30d
+			y: 19.65d
+			rewards: [{ id: "47C102E22FDCE500", type: "currency", amount: 2L }, { id: "47C102C53230D292", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1023BE1444000", type: "item", item: { count: 1, id: "immersivegeology:drill_head_tungsten_carbide" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1021A4EE97900"
+			icon: { id: "immersivegeology:storage_block_srconcrete" }
+			shape: "rsquare"
+			dependencies: ["47C102A356F54700"]
+			x: 17.91d
+			y: 18.60d
+			rewards: [{ id: "47C1023E4B2DFA00", type: "currency", amount: 2L }, { id: "47C1021A4EE97992", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C10209692A3200", type: "item", item: { count: 1, id: "immersivegeology:storage_block_srconcrete" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102867FC26800"
+			icon: { id: "immersivegeology:grit_bauxite" }
+			shape: "rsquare"
+			dependencies: ["47C1021A4EE97900"]
+			x: 20.11d
+			y: 18.60d
+			rewards: [{ id: "47C1020401197200", type: "currency", amount: 2L }, { id: "47C102867FC26892", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C102CE7C879700", type: "item", item: { count: 1, id: "immersivegeology:grit_bauxite" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102287B7E7300"
+			icon: { id: "immersivegeology:compound_dust_aluminum" }
+			shape: "rsquare"
+			dependencies: ["47C102867FC26800"]
+			x: 22.31d
+			y: 18.60d
+			rewards: [{ id: "47C1025B6F70E000", type: "currency", amount: 2L }, { id: "47C102287B7E7392", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1029E99545B00", type: "item", item: { count: 1, id: "immersivegeology:compound_dust_aluminum" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102E8B2376A00"
+			icon: { id: "immersivegeology:metal_oxide_aluminum" }
+			shape: "rsquare"
+			dependencies: ["47C102287B7E7300"]
+			x: 24.51d
+			y: 18.60d
+			rewards: [{ id: "47C1028B9B668700", type: "currency", amount: 2L }, { id: "47C102E8B2376A92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C102D6C0B24E00", type: "item", item: { count: 1, id: "immersivegeology:metal_oxide_aluminum" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10201D4B3BB00"
+			icon: { id: "immersivegeology:sediment_carnallite" }
+			shape: "rsquare"
+			dependencies: ["47C1021A4EE97900"]
+			x: 17.91d
+			y: 16.50d
+			rewards: [{ id: "47C102FCEEA04B00", type: "currency", amount: 2L }, { id: "47C10201D4B3BB92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C102E350602E00", type: "item", item: { components: { "ftbfiltersystem:filter": "or(item(immersivegeology:sediment_carnallite)item(immersivegeology:crystal_carnallite))" }, count: 1, id: "ftbfiltersystem:smart_filter" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102EC773AFA00"
+			icon: { id: "immersivegeology:compound_dust_magnesium" }
+			shape: "rsquare"
+			dependencies: ["47C10201D4B3BB00"]
+			x: 20.11d
+			y: 16.50d
+			rewards: [{ id: "47C1022828960100", type: "currency", amount: 2L }, { id: "47C102EC773AFA92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1022B01275000", type: "item", item: { count: 1, id: "immersivegeology:compound_dust_magnesium" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1028B34930C00"
+			icon: { id: "immersivegeology:metal_oxide_magnesium" }
+			shape: "rsquare"
+			dependencies: ["47C102EC773AFA00"]
+			x: 22.31d
+			y: 16.50d
+			rewards: [{ id: "47C10209718E8E00", type: "currency", amount: 2L }, { id: "47C1028B34930C92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C102AB1E85B600", type: "item", item: { count: 1, id: "immersivegeology:metal_oxide_magnesium" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102E740851F00"
+			icon: { id: "immersivegeology:powder_zircon" }
+			shape: "rsquare"
+			dependencies: ["47C1021A4EE97900"]
+			x: 20.11d
+			y: 20.70d
+			rewards: [{ id: "47C1025CE1933900", type: "currency", amount: 2L }, { id: "47C102E740851F92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1025505ECD700", type: "item", item: { count: 1, id: "immersivegeology:powder_zircon" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10208ED75D700"
+			icon: { id: "immersivegeology:compound_dust_zirconium" }
+			shape: "rsquare"
+			dependencies: ["47C102E740851F00"]
+			x: 22.31d
+			y: 20.70d
+			rewards: [{ id: "47C1027F866AC600", type: "currency", amount: 2L }, { id: "47C10208ED75D792", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C102B9CE2E6B00", type: "item", item: { count: 1, id: "immersivegeology:compound_dust_zirconium" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102511CC40F00"
+			icon: { id: "immersivegeology:metal_oxide_zirconium" }
+			shape: "rsquare"
+			dependencies: ["47C10208ED75D700"]
+			x: 24.51d
+			y: 20.70d
+			rewards: [{ id: "47C102CB78536400", type: "currency", amount: 2L }, { id: "47C102511CC40F92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C10233259A5C00", type: "item", item: { count: 1, id: "immersivegeology:metal_oxide_zirconium" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1024550808D00"
+			icon: { id: "immersivegeology:storage_block_industrial_refractory_brick" }
+			shape: "rsquare"
+			dependencies: ["47C102E8B2376A00", "47C1028B34930C00", "47C102511CC40F00"]
+			x: 26.71d
+			y: 18.60d
+			rewards: [{ id: "47C102C2B61B2400", type: "currency", amount: 4L }, { id: "47C1024550808D92", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C102FA1D5C7D00", type: "item", item: { count: 1, id: "immersivegeology:storage_block_industrial_refractory_brick" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10276751E3A00"
+			icon: { id: "immersivegeology:metal_oxide_calcium" }
+			shape: "rsquare"
+			dependencies: ["47C1024550808D00"]
+			x: 26.71d
+			y: 20.70d
+			rewards: [{ id: "47C102A661805100", type: "currency", amount: 2L }, { id: "47C10276751E3A92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C102D31CAD5B00", type: "item", item: { count: 1, id: "immersivegeology:metal_oxide_calcium" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1022C33D23500"
+			icon: { id: "immersivegeology:mold_blank_graphite" }
+			shape: "rsquare"
+			dependencies: ["47C1024550808D00"]
+			x: 28.91d
+			y: 18.60d
+			rewards: [{ id: "47C10255CDBBD100", type: "currency", amount: 2L }, { id: "47C1022C33D23592", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C102307D415200", type: "item", item: { count: 1, id: "immersivegeology:mold_blank_graphite" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102C571EA5100"
+			icon: { id: "immersivegeology:mold_plate_graphite" }
+			shape: "rsquare"
+			dependencies: ["47C1022C33D23500"]
+			x: 31.11d
+			y: 18.60d
+			rewards: [{ id: "47C102955E448300", type: "currency", amount: 2L }, { id: "47C102C571EA5192", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1022EE9A9FF00", type: "item", item: { count: 1, id: "immersivegeology:mold_plate_graphite" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102FEBA9D4A00"
+			icon: { id: "immersivegeology:crushed_ore_ilmenite" }
+			shape: "rsquare"
+			dependencies: ["47C10276751E3A00"]
+			x: 28.91d
+			y: 20.70d
+			rewards: [{ id: "47C102E9E5FC2000", type: "currency", amount: 2L }, { id: "47C102FEBA9D4A92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C102E4F8FAD800", type: "item", item: { count: 1, id: "immersivegeology:crushed_ore_ilmenite" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10286B4A68C00"
+			icon: { id: "immersivegeology:grit_chromite" }
+			shape: "rsquare"
+			dependencies: ["47C1010000011400"]
+			x: -6.50d
+			y: 24.75d
+			rewards: [{ id: "47C102A7CDD49500", type: "currency", amount: 2L }, { id: "47C10286B4A68C92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1023433911500", type: "item", item: { count: 1, id: "immersivegeology:grit_chromite" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102459695D200"
+			icon: { id: "immersivegeology:sheetmetal_block_stainless_steel" }
+			shape: "rsquare"
+			dependencies: ["47C10286B4A68C00", "47C1010000021800"]
+			x: -4.30d
+			y: 24.75d
+			rewards: [{ id: "47C102E0E4F33800", type: "currency", amount: 4L }, { id: "47C102459695D292", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1021ACE4B7000", type: "item", item: { count: 1, id: "immersivegeology:sheetmetal_block_stainless_steel" }, consume_items: false }
+				{ id: "47C1026DC97BE600", type: "item", item: { count: 1, id: "immersivegeology:scaffolding_stainless_steel_standard" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1028D502D7600"
+			icon: { id: "immersivegeology:slag_millerite" }
+			shape: "rsquare"
+			dependencies: ["47C1010000022500"]
+			x: -8.70d
+			y: 24.75d
+			rewards: [{ id: "47C102608E457900", type: "currency", amount: 2L }, { id: "47C1028D502D7692", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1028A1FF68700", type: "item", item: { count: 1, id: "immersivegeology:slag_millerite" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102A108FF1A00"
+			icon: { id: "immersivegeology:slag_molybdenite" }
+			shape: "rsquare"
+			dependencies: ["47C1010000022500"]
+			x: -10.90d
+			y: 26.85d
+			rewards: [{ id: "47C102F7FD094A00", type: "currency", amount: 2L }, { id: "47C102A108FF1A92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1027B78F9BE00", type: "item", item: { count: 1, id: "immersivegeology:slag_molybdenite" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10251D6450900"
+			icon: { id: "immersivegeology:mechanical_component_hastelloy" }
+			shape: "rsquare"
+			dependencies: ["47C1028D502D7600", "47C102A108FF1A00", "47C1010000023600"]
+			x: -8.70d
+			y: 26.85d
+			rewards: [{ id: "47C10296DCAD7200", type: "currency", amount: 4L }, { id: "47C10251D6450992", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C10226BC986100", type: "item", item: { count: 1, id: "immersivegeology:mechanical_component_hastelloy" }, consume_items: false }
+				{ id: "47C10251BBA8F700", type: "item", item: { count: 1, id: "immersivegeology:sheetmetal_block_hastelloy" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1028BDCCFF700"
+			icon: { id: "immersivegeology:crystal_rocksalt" }
+			shape: "rsquare"
+			dependencies: ["47C102459695D200", "47C10251D6450900"]
+			x: 24.51d
+			y: 24.75d
+			rewards: [{ id: "47C102083F6AAD00", type: "currency", amount: 4L }, { id: "47C1028BDCCFF792", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C102AE8FAF0700", type: "item", item: { components: { "ftbfiltersystem:filter": "or(item(immersivegeology:crystal_rocksalt)item(immersivegeology:sediment_rocksalt))" }, count: 1, id: "ftbfiltersystem:smart_filter" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1021ECE078300"
+			icon: { id: "immersivegeology:compound_dust_sodium" }
+			shape: "rsquare"
+			dependencies: ["47C1028BDCCFF700"]
+			x: 26.71d
+			y: 24.75d
+			rewards: [{ id: "47C102AB5D86BA00", type: "currency", amount: 2L }, { id: "47C1021ECE078392", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C102DBAD129200", type: "item", item: { count: 1, id: "immersivegeology:compound_dust_sodium" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102CE50793800"
+			icon: { id: "immersivegeology:compound_dust_tungsten" }
+			shape: "rsquare"
+			dependencies: ["47C1021ECE078300"]
+			x: 26.71d
+			y: 26.85d
+			rewards: [{ id: "47C102C45D7DA000", type: "currency", amount: 2L }, { id: "47C102CE50793892", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1028095459100", type: "item", item: { count: 1, id: "immersivegeology:compound_dust_tungsten" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102D5F7763F00"
+			icon: { id: "immersivegeology:grit_sodium" }
+			shape: "rsquare"
+			dependencies: ["47C1021ECE078300"]
+			x: 28.91d
+			y: 24.75d
+			rewards: [{ id: "47C1020E3841BA00", type: "currency", amount: 2L }, { id: "47C102D5F7763F92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C102F17B5AD200", type: "item", item: { components: { "ftbfiltersystem:filter": "or(item(immersivegeology:grit_sodium)item(immersivegeology:grit_magnesium))" }, count: 1, id: "ftbfiltersystem:smart_filter" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102B536B68300"
+			icon: { id: "immersivegeology:grit_titanium" }
+			shape: "rsquare"
+			dependencies: ["47C102D5F7763F00"]
+			x: 31.11d
+			y: 24.75d
+			rewards: [{ id: "47C102E5E563C600", type: "currency", amount: 2L }, { id: "47C102B536B68392", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C102E81557DA00", type: "item", item: { count: 1, id: "immersivegeology:grit_titanium" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1022CD048FA00"
+			icon: { id: "immersivegeology:powdered_slag_galena" }
+			shape: "rsquare"
+			dependencies: ["47C1028BDCCFF700"]
+			x: 24.51d
+			y: 26.85d
+			rewards: [{ id: "47C1027D93BBFE00", type: "currency", amount: 2L }, { id: "47C1022CD048FA92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C102D9A1261A00", type: "item", item: { count: 1, id: "immersivegeology:powdered_slag_galena" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1025843B28700"
+			icon: { id: "immersivegeology:crystal_silver" }
+			shape: "rsquare"
+			dependencies: ["47C1022CD048FA00"]
+			x: 22.31d
+			y: 24.75d
+			rewards: [{ id: "47C102A6EF8B4000", type: "currency", amount: 2L }, { id: "47C1025843B28792", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C10292ECC78500", type: "item", item: { count: 1, id: "immersivegeology:crystal_silver" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1022CB64ECB00"
+			icon: { id: "immersivegeology:crystal_lead" }
+			shape: "rsquare"
+			dependencies: ["47C1025843B28700"]
+			x: 22.31d
+			y: 26.85d
+			rewards: [{ id: "47C102AAB157B200", type: "currency", amount: 2L }, { id: "47C1022CB64ECB92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C102179EE90C00", type: "item", item: { count: 1, id: "immersivegeology:crystal_lead" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102C8C047F400"
+			icon: { id: "immersivegeology:crystal_vanadium" }
+			shape: "rsquare"
+			dependencies: ["47C1021ECE078300"]
+			x: 28.91d
+			y: 26.85d
+			rewards: [{ id: "47C102ED229ABB00", type: "currency", amount: 2L }, { id: "47C102C8C047F492", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1024135AE7F00", type: "item", item: { count: 1, id: "immersivegeology:crystal_vanadium" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102EFA62D0900"
+			icon: { id: "immersivegeology:plate_vanadium" }
+			shape: "rsquare"
+			dependencies: ["47C102C8C047F400"]
+			x: 31.11d
+			y: 26.85d
+			rewards: [{ id: "47C1026BFD3D5F00", type: "currency", amount: 2L }, { id: "47C102EFA62D0992", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C102C664CC3000", type: "item", item: { count: 1, id: "immersivegeology:plate_vanadium" }, consume_items: false }
+			]
+		}
+	]
+}

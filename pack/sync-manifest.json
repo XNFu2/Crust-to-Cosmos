@@ -1,0 +1,100 @@
+{
+  "instanceMinecraftDir": "..\\minecraft",
+  "exportDir": "dist",
+  "exportFilePrefix": "Crust-to-Cosmos",
+  "syncDirectories": [
+    {
+      "name": "kubejs",
+      "exclude": [
+        "logs/**",
+        "local/**",
+        "probe/**",
+        "exported/**",
+        "config/web_server.json",
+        "jsconfig.json",
+        "**/*.log"
+      ]
+    },
+    {
+      "name": "configureddefaults",
+      "exclude": [
+        "**/.gitignore",
+        "**/*.bak",
+        "**/*.tmp"
+      ]
+    }
+  ],
+  "configInclude": [
+    "fml.toml",
+    "carryon-common.toml",
+    "ftbchunks-world.snbt",
+    "immersiveengineering-startup.toml",
+    "toms_storage-server.toml",
+    "flint_tools_reworked-common.toml",
+    "cyclic-loot.toml",
+    "oritech-common.toml",
+    "immersivegeology-server.toml",
+    "mekanism_unleashed-startup.toml",
+    "matteroverdrive/matteroverdrive.common.toml",
+    "crust_to_cosmos-server.toml",
+    "adv_rocketry-server.toml",
+    "almostunified/**",
+    "drippyloadingscreen/options.txt",
+    "fancymenu/assets/**",
+    "fancymenu/customizablemenus.txt",
+    "fancymenu/customization/**",
+    "fancymenu/options.txt",
+    "Mekanism/additions.toml",
+    "Mekanism/tools.toml",
+    "ftbquests/quests/**"
+  ],
+  "configExclude": [
+    "**/.gitignore",
+    "**/*.bak",
+    "**/*.tmp",
+    "**/*.log"
+  ],
+  "disabledContent": [
+    "botanypots-*.jar",
+    "botanypotsmystical-*.jar",
+    "botanypotstiers-*.jar",
+    "botanytrees-*.jar",
+    "matc-*.jar",
+    "MysticalAgradditions-*.jar",
+    "MysticalAgriculture-*.jar",
+    "MysticalAutomation-*.jar",
+    "productivefarming-*.jar",
+    "ExtendedCraftingExpandedPlus-*.jar",
+    "agritechevolved-*.jar",
+    "alchemistry-*.jar",
+    "alchemylib-*.jar",
+    "brickfurnace-*.jar",
+    "chemlib-*.jar",
+    "ExtremeReactors2-*.jar",
+    "L_Ender's Cataclysm *.jar",
+    "laserio-*.jar",
+    "lionfishapi-*.jar",
+    "lootintegrations_cataclysm-*.jar",
+    "lootintegrations_integrated-*.jar",
+    "NaturesAura-*.jar",
+    "occultism-*.jar",
+    "polymorphic_occultism-*.jar",
+    "rftoolsbuilder-*.jar",
+    "SmartBrainLib-neoforge-*.jar",
+    "ZeroCore2-*.jar",
+    "IceAndFireCE-*.jar",
+    "jupiter-*.jar",
+    "uranus-*.jar",
+    "cmpreviewfixer-*.jar",
+    "compactcrafting-*.jar",
+    "compactmachines-neoforge-*.jar"
+  ],
+  "excludeMods": [
+    "mc_dev_bridge*",
+    "modpackassistant*",
+    "craftingrecipeexporter*",
+    "jecharacters*",
+    "I18nUpdateMod*"
+  ],
+  "modSideOverrides": {}
+}

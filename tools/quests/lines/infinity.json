@@ -1,0 +1,29 @@
+[
+  {
+    "stage": 3,
+    "title": "创造级生产",
+    "subtitle": "用星海铸造核心为电网、管道和气动设备持续供货",
+    "icon": "enderio:creative_power",
+    "quests": [
+      {"id": "infinity_injectors", "x": 0, "y": -2, "needs": ["deep_exit"], "items": ["draconicevolution:awakened_crafting_injector"]},
+      {"id": "infinity_core", "x": 0, "y": 0, "needs": ["infinity_injectors", "d_uu"], "items": ["draconicevolution:awakened_core"], "text": ["四种创造设备都要用八个神龙级注入器。星海铸造核心放在注入器上，聚合后可以取回。双相嵌片每次都要新备一枚。", "设备和存储元件都用新做的。查看星海铸造核心的用途，能找到四种聚合配方。"]},
+
+      {"id": "infinity_grid", "x": 4, "y": -6, "needs": ["infinity_core"], "items": ["mekanism:ultimate_induction_provider"]},
+      {"id": "infinity_bank", "title": "振动电容库与能量单元（下界）", "x": 4, "y": -4, "needs": ["infinity_core"], "items": ["enderio:vibrant_capacitor_bank", "powah:energy_cell_nitro"]},
+      {"id": "infinity_power", "x": 6, "y": -5, "needs": ["infinity_grid", "infinity_bank"], "items": ["enderio:creative_power"], "text": ["首台创造能源要用神龙级聚合。合成栏里的四种配方只能把其他创造电源换回来。"]},
+      {"id": "infinity_power_exchange", "x": 8, "y": -5, "needs": ["infinity_power"], "items": [{"any": ["immersiveengineering:capacitor_creative", "powah:energy_cell_creative", "draconicevolution:creative_op_capacitor", "enderio_evolution:eternal_creative_power"]}], "title": "创造电源换型", "text": ["把 Ender IO 的创造能源放进切石机，任选一种电源。想换回来，把未配置的电源单独放入合成栏。"]},
+
+      {"id": "infinity_fluid_cell", "x": 4, "y": -2, "needs": ["infinity_core"], "items": ["ae2:fluid_storage_cell_256k"]},
+      {"id": "infinity_fluid", "x": 6, "y": -2, "needs": ["infinity_fluid_cell"], "items": ["mekanism:creative_fluid_tank"], "text": ["新罐单独放入合成栏就能来回换。通用机械的储罐要先在输入槽放入样品容器，直接向空罐泵入流体会损失样品。Oritech 的储罐用装满流体的桶右击设定。"]},
+      {"id": "infinity_fluid_exchange", "x": 8, "y": -2, "needs": ["infinity_fluid"], "items": ["oritech:creative_tank_block"]},
+
+      {"id": "infinity_compressors", "title": "两种高级压缩机", "x": 4, "y": 0, "needs": ["infinity_core"], "items": ["pneumaticcraft:advanced_air_compressor", "pneumaticcraft:advanced_liquid_compressor"]},
+      {"id": "infinity_flux", "x": 4, "y": 2, "needs": ["infinity_core"], "items": ["pneumaticcraft:flux_compressor"]},
+      {"id": "infinity_pressure", "x": 6, "y": 1, "needs": ["infinity_compressors", "infinity_flux"], "items": ["pneumaticcraft:creative_compressor"], "text": ["先按管网中耐压最低的部件设定气压，再接入管道。"]},
+
+      {"id": "infinity_chemical_cell", "x": 4, "y": 4, "needs": ["infinity_core"], "items": ["appmek:chemical_storage_cell_256k"]},
+      {"id": "infinity_antimatter", "x": 4, "y": 6, "needs": ["infinity_core"], "items": ["mekanism:pellet_antimatter"]},
+      {"id": "infinity_chemical", "x": 6, "y": 5, "needs": ["infinity_chemical_cell", "infinity_antimatter"], "items": ["mekanism:creative_chemical_tank"], "text": ["先把装有样品的化学品罐放进输入槽。空罐直接接收管道输送的化学品会吞掉样品。"]}
+    ]
+  }
+]

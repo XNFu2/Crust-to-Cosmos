@@ -1,0 +1,104 @@
+[
+  {
+    "stage": 2,
+    "title": "管路预制",
+    "subtitle": "先分清流体、化学品和热量的去向",
+    "icon": "mekanism:basic_pressurized_tube",
+    "quests": [
+      {"id": "atom_air", "x": 0, "y": 0, "needs": ["l_seal"], "items": ["mekanism:basic_pressurized_tube"], "text": ["火箭车间的氧走流体管。通用机械电解分离机产出的氧气走加压管道。"]},
+      {"id": "atom_dropper", "x": 2, "y": -2, "needs": ["atom_air"], "items": ["mekanism:gauge_dropper"], "text": ["清理残液前先看槽内物质。含放射性物质的槽要接入专用处理线。"]},
+      {"id": "atom_tank", "x": 4, "y": -2, "needs": ["atom_air"], "items": ["mekanism:basic_fluid_tank"]},
+      {"id": "atom_dynamic", "x": 6, "y": -2, "needs": ["atom_tank"], "items": ["mekanism:dynamic_tank"]},
+      {"id": "atom_heat", "x": 2, "y": 2, "needs": ["atom_air"], "items": ["mekanism:basic_thermodynamic_conductor"]},
+      {"id": "atom_tower", "x": 4, "y": 2, "needs": ["atom_heat"], "items": ["mekanism:thermal_evaporation_block"]},
+      {"id": "atom_boiler", "x": 4, "y": 4, "needs": ["atom_heat"], "items": ["mekanism:boiler_casing"]},
+      {"id": "atom_driver", "x": 2, "y": 0, "needs": ["atom_air"], "items": ["mekanism:configurator"]},
+      {"id": "atom_paxel", "x": 4, "y": 0, "needs": ["atom_driver"], "items": [{"any": ["mekanismtools:steel_paxel", "mekanismtools:bronze_paxel"]}], "icon": "mekanismtools:steel_paxel", "title": "钢镐尖斧或青铜镐尖斧", "text": ["旧工具可以装进新工具，合成后的耐久会随原件的磨损降低。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "电解与灌注",
+    "subtitle": "分出红石、金粉和灌注合金，备齐气液两侧的设备",
+    "icon": "mekanism:electrolytic_core",
+    "quests": [
+      {"id": "atom_red", "x": 0, "y": 0, "needs": ["s_enrich"], "items": ["mekanism:enriched_redstone"]},
+      {"id": "atom_tablet", "x": 2, "y": 0, "needs": ["atom_red"], "items": ["mekanism:energy_tablet"]},
+      {"id": "atom_cube", "x": 4, "y": 0, "needs": ["atom_tablet"], "items": ["mekanism:basic_energy_cube"]},
+      {"id": "atom_gold", "x": 2, "y": -2, "needs": ["atom_red"], "items": ["mekanism:enriched_gold"]},
+      {"id": "atom_electrolytic_core", "x": 4, "y": -2, "needs": ["atom_gold"], "items": ["mekanism:electrolytic_core"]},
+      {"id": "atom_solar", "x": 2, "y": 2, "needs": ["atom_red"], "items": ["mekanismgenerators:solar_panel"]},
+      {"id": "atom_disperser", "x": 0, "y": 2, "needs": ["atom_red"], "items": ["mekanism:pressure_disperser"]},
+      {"id": "atom_personal", "x": 0, "y": -2, "needs": ["atom_red"], "items": [{"any": ["mekanism:personal_barrel", "mekanism:personal_chest"]}], "icon": "mekanism:personal_barrel", "title": "氧化机的进料仓"},
+      {"id": "atom_crusher", "x": 0, "y": -4, "needs": ["atom_personal"], "items": ["mekanism:crusher"]},
+      {"id": "atom_fuel", "x": 2, "y": -4, "needs": ["atom_crusher"], "items": ["mekanism:bio_fuel"]},
+      {"id": "atom_hdpe", "x": 4, "y": -4, "needs": ["s_substrate", "s_rotary"], "items": ["mekanism:hdpe_pellet"]},
+      {"id": "atom_stamp", "x": 2, "y": 4, "needs": ["atom_disperser"], "items": ["mekmm:cnc_stamper"]},
+      {"id": "atom_press", "x": 4, "y": 4, "needs": ["atom_stamp"], "items": ["mekmm:presser"], "text": ["三路材料分别送入对应的输入槽。"]},
+      {"id": "atom_pump", "x": 4, "y": 2, "needs": ["atom_solar"], "items": ["mekanism:electric_pump"]},
+      {"id": "atom_filter", "x": 6, "y": 2, "needs": ["atom_pump"], "items": ["mekanism:upgrade_filter"], "text": ["把过滤升级装进电动泵后，再检查输出储槽。重水要和供锅炉的普通水分开。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "蒸汽回路",
+    "subtitle": "换热、发电和冷凝水回流",
+    "icon": "mekanismgenerators:turbine_rotor",
+    "quests": [
+      {"id": "atom_hot", "x": 0, "y": 0, "needs": ["s_advanced"], "items": ["mekanism:resistive_heater"]},
+      {"id": "atom_tower_ctrl", "x": 2, "y": -2, "needs": ["atom_hot"], "items": ["mekanism:thermal_evaporation_controller", "mekanism:thermal_evaporation_valve"], "title": "热力蒸馏控制器与阀门"},
+      {"id": "atom_lithium", "x": 4, "y": -2, "needs": ["atom_tower_ctrl"], "items": ["mekanism:dust_lithium"]},
+      {"id": "atom_induction", "x": 6, "y": -2, "needs": ["atom_lithium"], "items": ["mekanism:induction_casing", "mekanism:induction_port"], "title": "感应矩阵外壳与端口"},
+      {"id": "atom_cell", "x": 8, "y": -4, "needs": ["atom_induction"], "items": ["mekanism:basic_induction_cell"]},
+      {"id": "atom_provider", "x": 8, "y": -2, "needs": ["atom_induction"], "items": ["mekanism:basic_induction_provider"]},
+      {"id": "atom_steam", "x": 2, "y": 0, "needs": ["atom_hot"], "items": ["mekanism:superheating_element", "mekanism:boiler_valve"], "title": "锅炉换热层"},
+      {"id": "atom_casing", "x": 2, "y": 2, "needs": ["atom_hot"], "items": ["mekanismgenerators:turbine_casing"]},
+      {"id": "atom_blade", "x": 4, "y": 4, "needs": ["atom_casing"], "items": [["mekanismgenerators:turbine_blade", 2]]},
+      {"id": "atom_rotor", "x": 6, "y": 4, "needs": ["atom_blade"], "items": ["mekanismgenerators:turbine_rotor"], "text": ["转子上还能再装一片扇叶。封顶前检查转轴是否连续。"]},
+      {"id": "atom_joint", "x": 8, "y": 4, "needs": ["atom_rotor"], "items": ["mekanismgenerators:rotational_complex"]},
+      {"id": "atom_coil", "x": 10, "y": 4, "needs": ["atom_joint"], "items": ["mekanismgenerators:electromagnetic_coil"]},
+      {"id": "atom_valve", "x": 4, "y": 0, "needs": ["atom_steam", "atom_casing"], "items": ["mekanismgenerators:turbine_valve"]},
+      {"id": "atom_vent", "x": 6, "y": 0, "needs": ["atom_valve"], "items": ["mekanismgenerators:turbine_vent"]},
+      {"id": "atom_condenser", "x": 8, "y": 0, "needs": ["atom_vent"], "items": ["mekanismgenerators:saturating_condenser"], "text": ["回水管先预留补水口。开堆前要单独备好第一批冷却水，等蒸汽进入涡轮后才有冷凝水。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "远程作业",
+    "subtitle": "分拣、加工、监测和跨区供货",
+    "icon": "mekanism:logistical_sorter",
+    "quests": [
+      {"id": "atom_belt", "x": 0, "y": 0, "needs": ["s_basic"], "items": ["mekanism:basic_logistical_transporter"]},
+      {"id": "atom_sorter", "x": 2, "y": 0, "needs": ["atom_belt"], "items": ["mekanism:logistical_sorter"]},
+      {"id": "atom_branch", "x": 4, "y": -2, "needs": ["atom_sorter"], "items": ["mekanism:diversion_transporter", "mekanism:restrictive_transporter"], "title": "转运管道与限流管道"},
+      {"id": "atom_formula", "x": 4, "y": 0, "needs": ["atom_sorter"], "items": ["mekanism:crafting_formula"]},
+      {"id": "atom_auto", "x": 6, "y": 0, "needs": ["atom_formula"], "items": ["mekanism:formulaic_assemblicator"]},
+      {"id": "atom_card", "x": 2, "y": 2, "needs": ["atom_belt"], "items": ["mekanism:configuration_card"]},
+      {"id": "atom_robot", "x": 2, "y": -2, "needs": ["atom_sorter"], "items": ["mekanism:robit"]},
+      {"id": "atom_miner", "x": 6, "y": -6, "needs": ["atom_transport"], "items": ["mekanism:digital_miner"]},
+      {"id": "atom_transport", "x": 4, "y": -4, "needs": ["atom_robot"], "items": ["mekanism:teleportation_core"]},
+      {"id": "atom_quantum", "x": 6, "y": -4, "needs": ["atom_transport"], "items": ["mekanism:quantum_entangloporter"]},
+      {"id": "atom_array", "x": 6, "y": -2, "needs": ["atom_transport"], "items": ["mekanism:qio_drive_array"]},
+      {"id": "atom_qio", "x": 8, "y": -2, "needs": ["atom_array"], "items": ["mekanism:qio_dashboard", "mekanism:qio_drive_base"], "title": "QIO 仪表板与驱动器"}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "核能之后",
+    "subtitle": "聚变点火与现场装备",
+    "icon": "mekanismgenerators:fusion_reactor_frame",
+    "quests": [
+      {"id": "atom_fusion", "x": 0, "y": 0, "needs": ["stellar_exit"], "items": ["mekanismgenerators:fusion_reactor_frame"]},
+      {"id": "atom_reactor", "x": 2, "y": 0, "needs": ["atom_fusion"], "items": ["mekanismgenerators:fusion_reactor_controller"]},
+      {"id": "atom_ports", "x": 4, "y": 0, "needs": ["atom_reactor"], "items": ["mekanismgenerators:fusion_reactor_port", "mekanismgenerators:fusion_reactor_logic_adapter"], "title": "聚变堆的供料与控制"},
+      {"id": "atom_window", "x": 2, "y": -2, "needs": ["atom_fusion"], "items": [["mekanismgenerators:reactor_glass", 4], ["mekmm:reflector", 2]], "title": "聚变堆的光窗与反射镜"},
+      {"id": "atom_focus", "x": 4, "y": -2, "needs": ["atom_window"], "items": ["mekanismgenerators:laser_focus_matrix"]},
+      {"id": "atom_laser", "x": 0, "y": -2, "needs": ["atom_fusion"], "items": ["mekanism:laser"]},
+      {"id": "atom_amplifier", "x": 2, "y": -4, "needs": ["atom_laser"], "items": ["mekanism:laser_amplifier"], "text": ["先检查光路。放大器蓄能时保持输出关闭，清空射线经过的通道再触发。"]},
+      {"id": "atom_modify", "x": 2, "y": 2, "needs": ["atom_fusion"], "items": ["mekanism:modification_station"]},
+      {"id": "atom_tool", "x": 4, "y": 4, "needs": ["atom_modify"], "items": ["mekanism:meka_tool"]},
+      {"id": "atom_suit", "x": 4, "y": 2, "needs": ["atom_modify"], "items": ["mekanism:mekasuit_bodyarmor"]},
+      {"id": "atom_shield", "x": 6, "y": 2, "needs": ["atom_suit"], "items": ["mekanism:module_radiation_shielding_unit"], "text": ["单件装备装上模块后仍有防护缺口。进入污染区前要逐件检查全套装备。"]}
+    ]
+  }
+]

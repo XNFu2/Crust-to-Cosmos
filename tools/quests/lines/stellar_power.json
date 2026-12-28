@@ -1,0 +1,134 @@
+[
+  {
+    "stage": 3,
+    "title": "第一座龙能储电站",
+    "subtitle": "两只稳定器装进核心，另四只留在外面。把发电和耗电接到不同的塔上。",
+    "icon": "draconicevolution:energy_core",
+    "quests": [
+      {"id":"power_particle","x":0,"y":0,"needs":["c_dragon","cargo_coil"],"items":["draconicevolution:particle_generator"]},
+      {"id":"power_stabilizer","x":2,"y":0,"needs":["power_particle","cargo_cable"],"items":[["draconicevolution:energy_core_stabilizer",2]],"text":["核心里要装两个，四周再放四个。精密装配线一批能做齐，省下六颗钻石。"]},
+      {"id":"power_wyvern","x":0,"y":2,"needs":["c_dragon","cargo_cell"],"items":[["draconicevolution:wyvern_energy_core",2]],"text":["储电站要两个，中继水晶再用一个。精密装配线一批能做齐。"]},
+      {"id":"power_core","x":4,"y":0,"needs":["power_stabilizer","power_wyvern","c_wyvern_core"],"items":["draconicevolution:energy_core"],"text":["一级核心无需外壳。给四周的稳定器留出位置。"]},
+      {"id":"power_relay","x":2,"y":2,"needs":["power_wyvern"],"items":[["draconicevolution:basic_relay_crystal",4]],"text":["四颗中继水晶里，两颗做能量塔，一颗作中继，余下一颗能拆成两个端口。"]},
+      {"id":"power_pylon","x":4,"y":2,"needs":["power_relay","cargo_sensor"],"items":[["draconicevolution:energy_pylon",2]]},
+      {"id":"power_station","x":6,"y":0,"needs":["power_core","power_pylon"],"title":"储电站的稳定器与能量塔","items":[["draconicevolution:energy_core_stabilizer",4],["draconicevolution:energy_pylon",2],["minecraft:glass",2]],"text":["在核心同一高度的东、西、南、北等距各放一个稳定器，检查结构并激活。两座塔放在旁边，塔顶各加一块玻璃。","右击塔上的玻璃球切换收发。让一座收电，一座供电。附近有多个核心时，潜行空手右击塔身选择核心，普通右击塔身查看连线。"]},
+      {"id":"power_two","x":8,"y":0,"needs":["power_station"],"items":[["draconicevolution:draconium_block",6]],"text":["升到二级时，在核心六面各加一个龙块，容量从 4550 万升到 2.73 亿。升级前先停机。"]},
+      {"id":"power_three","x":10,"y":0,"needs":["power_two"],"items":[["draconicevolution:draconium_block",20]],"text":["在二级的六块外再补二十块，填满 3×3×3 的外壳，中央仍是核心。三级容量 16.4 亿，增加负载前先核对线路的输电上限。"]},
+      {"id":"power_backup","x":6,"y":2,"needs":["power_station","astro_reserve"],"items":["draconicevolution:generator"]}
+    ]
+  },
+  {
+    "stage":3,
+    "title":"晴昼发射与夜班用电",
+    "subtitle":"先发梁，后发帆。给一炉精炼坯留 12000 FE/t，剩下的电存入核心。",
+    "icon":"dysoncubeproject:ray_receiver_controller",
+    "quests":[
+      {"id":"power_beam","x":0,"y":0,"needs":["s_contact","l_titanium"],"items":[["dysoncubeproject:beam",4]],"text":["弹射器用两根，接收站用一根，余下一根留给首发。"]},
+      {"id":"power_sail","x":0,"y":2,"needs":["power_beam","cargo_wafer","cargo_solar"],"items":[["dysoncubeproject:solar_sail",8]],"text":["八面帆里三面给接收站，五面留给首发。"]},
+      {"id":"power_ejector","x":2,"y":0,"needs":["power_beam","s_engine"],"items":["dysoncubeproject:em_railejector_controller"],"text":["在主世界选露天平地，给弹射器留出三格见方的底座和上方净空。晴天白昼再装料。弹射器可以不接电，接电能逐步加快发射。"]},
+      {"id":"power_receiver","x":2,"y":2,"needs":["power_sail","power_ejector"],"items":["dysoncubeproject:ray_receiver_controller"],"text":["由同一名玩家在同一戴森球订阅下放置两台控制器。组队时先绑定到同一个球，再放设备。接收站正下方紧贴能从顶面收电的电缆或储能块。","晴天白昼、上方能见天时才会从球上取电。夜里下方仍可能收到站内余电。"]},
+      {"id":"power_firstlight","x":4,"y":0,"needs":["power_receiver"],"title":"首次发射的梁与太阳帆","items":["dysoncubeproject:beam",["dysoncubeproject:solar_sail",5]],"text":["先单独发射一根梁，等界面显示能挂六面帆，再投入五面帆。晴天白昼的理论功率为 100 FE/t。", "这里只检查发射用料，实际部署量看控制器。若收不到电，给储能腾出空间，再核对天气、遮挡和戴森球订阅。"]},
+      {"id":"power_pack","x":6,"y":0,"needs":["power_firstlight"],"title":"一包梁与三包帆","items":["dysoncubeproject:beam_package",["dysoncubeproject:solar_sail_package",3]],"text":["每根梁能挂六面帆，一包梁正好配三包帆，晴天白昼可多发 480 FE/t。", "帆位不够整包时会停发。先发完梁，别让帆包堵住入口。"]},
+      {"id":"power_crate","x":8,"y":0,"needs":["power_pack","ref_line"],"title":"成批发射的梁包与帆包","items":[["dysoncubeproject:beam_package",4],["dysoncubeproject:solar_sail_package",12]]},
+      {"id":"power_hot_beam","x":6,"y":2,"needs":["power_pack","mill_billet"],"title":"精炼塔制梁用料","items":[["adv_rocketry:titanium_aluminide_ingot",2],"crust_to_cosmos:plasma_billet","immersiveengineering:plate_copper"],"text":["另备八块不锈钢板，制梁无需进液。多批同时开工会增加用电，先核对供电能力。"]},
+      {"id":"power_hot_sail","x":8,"y":2,"needs":["power_hot_beam","astro_cells"],"title":"精炼塔制帆用料","items":[["adv_rocketry:silicon_wafer",8],"adv_rocketry:solar_cell",["immersiveengineering:insulating_glass",2]],"text":["另备四块铜板。一炉制出的十二包帆，正好挂满上一炉的四包梁。制梁、制帆和炼坯分批投料。"]},
+      {"id":"power_shift","x":10,"y":2,"needs":["power_hot_sail","power_two"],"items":[["dysoncubeproject:beam_package",64]],"text":["先发一组梁包，再分批发三组帆包。共增加 256 根梁和 1536 面帆，晴天白昼可多发 30,720 FE/t。", "若一个昼夜有 10,000 刻能收电，这批帆能提供约 3.07 亿 FE。阴雨天还得靠备用电源。"]},
+      {"id":"power_meter","x":12,"y":2,"needs":["power_shift","arc_meter"],"items":[["energymeter:meter",2]],"text":["一只电表接在接收站下方的线路上，另一只接在精炼塔供电线上。连续加工几炉精炼坯，比较同一时段的收电、用电和核心余量。"]}
+    ]
+  },
+  {
+    "stage":3,
+    "title":"水晶与限流",
+    "subtitle":"先分清端口、中继和无线水晶，再给聚合与精炼分别留出功率。",
+    "icon":"draconicevolution:flux_gate",
+    "quests":[
+      {"id":"power_port","x":0,"y":0,"needs":["power_relay"],"items":[["draconicevolution:basic_io_crystal",2]],"text":["两个同级端口可以重新合为一颗中继水晶。"]},
+      {"id":"power_binder","x":2,"y":0,"needs":["power_port","cargo_linker"],"items":["draconicevolution:crystal_binder"],"text":["用扳手连接两个水晶。先确认端口的输入输出方向，再向远处加中继。"]},
+      {"id":"power_wireless","x":4,"y":0,"needs":["power_binder","power_particle"],"items":["draconicevolution:basic_wireless_crystal"]},
+      {"id":"power_wyvern_relay","x":6,"y":0,"needs":["power_binder","astro_pair"],"items":[["draconicevolution:wyvern_relay_crystal",4]]},
+      {"id":"power_wyvern_io","x":8,"y":0,"needs":["power_wyvern_relay"],"title":"飞龙端口与无线支路","items":[["draconicevolution:wyvern_io_crystal",2],"draconicevolution:wyvern_wireless_crystal"],"text":["飞龙无线水晶要用空白卫星芯片，收好写有卫星编号的卡。"]},
+      {"id":"power_trim","x":0,"y":2,"needs":["c_dragon","cargo_control"],"items":["draconicevolution:potentiometer"]},
+      {"id":"power_gate","x":2,"y":2,"needs":["power_trim","power_station"],"items":["draconicevolution:flux_gate"],"text":["把能量阀门装在储电站通往精炼塔的支路上。改变红石信号，观察电表读数。限流后还要相应减少同时投入的批次。"]},
+      {"id":"power_charger","x":4,"y":2,"needs":["power_gate","power_pylon"],"items":["draconicevolution:energy_transfuser"],"text":["给能量输送器另做一座能量塔，保留储电站收发用的两座塔。"]},
+      {"id":"power_dragon_relay","x":10,"y":0,"needs":["power_wyvern_relay","infinity_injectors","matter_matrix"],"items":[["draconicevolution:draconic_relay_crystal",4]]},
+      {"id":"power_dragon_io","x":12,"y":0,"needs":["power_dragon_relay"],"title":"神龙端口与无线支路","items":[["draconicevolution:draconic_io_crystal",2],"draconicevolution:draconic_wireless_crystal"],"text":["神龙无线水晶改用空白行星芯片。"]}
+    ]
+  },
+  {
+    "stage":3,
+    "title":"光伏和引雷",
+    "subtitle":"同一批晶体分送晶圆、互连件和控制器。引雷单独储电，别将雷雨算进持续产量。",
+    "icon":"enviroenergy:pladium_solar_ccu",
+    "quests":[
+      {"id":"power_rod","x":0,"y":0,"needs":["c_link","cargo_cable"],"items":["enviroenergy:insulated_lightning_rod"]},
+      {"id":"power_strike","x":2,"y":0,"needs":["power_rod"],"items":["enviroenergy:litherite_lightning_ccu"],"text":["给引雷站接入有余量的储能设备，留出接收瞬间大量电能的空间。"]},
+      {"id":"power_wafer","x":0,"y":2,"needs":["c_erodium_link","cargo_solar_controller"],"title":"晶圆与互连件","items":[["envirocore:erodium_wafer",12],["envirocore:erodium_interconnect",8]]},
+      {"id":"power_erodium","x":2,"y":2,"needs":["power_wafer","s_contact"],"items":["enviroenergy:erodium_solar_ccu"],"text":["升级控制器要额外消耗四片电池，阵列上正在发电的电池另算。"]},
+      {"id":"power_capture","x":4,"y":0,"needs":["power_strike","c_kyronite","matter_magnet"],"items":["enviroenergy:kyronite_lightning_ccu"]},
+      {"id":"power_kyronite","x":4,"y":2,"needs":["power_erodium","c_kyronite","c_coil"],"items":["enviroenergy:kyronite_solar_ccu"]},
+      {"id":"power_pladium","x":6,"y":2,"needs":["power_kyronite","c_pladium","c_array"],"items":["enviroenergy:pladium_solar_ccu"]},
+      {"id":"power_shield","x":6,"y":0,"needs":["power_capture","matter_field","c_pladium"],"items":["enviroenergy:pladium_lightning_ccu"]},
+      {"id":"power_ionite","x":8,"y":2,"needs":["c_pladium"],"items":["envirocore:ionite_crystal"],"text":["在 Pladium 级虚空矿机上运行晶体程序。先留够升级矿机的 Ionite，余下的再做晶圆和互连件。"]},
+      {"id":"power_ion_array","x":10,"y":2,"needs":["power_ionite","power_pladium","matter_glass"],"items":["enviroenergy:ionite_solar_ccu"]},
+      {"id":"power_aethium","x":10,"y":0,"needs":["power_ionite"],"items":["envirocore:aethium_crystal"],"text":["五阶矿机能采出 Aethium。下两阶晶体都要在末地采集，记得提前运去电源和框架。"]},
+      {"id":"power_surge","x":12,"y":0,"needs":["power_shield","power_aethium","matter_matrix","s_manifold"],"items":["enviroenergy:aethium_lightning_ccu"]},
+      {"id":"power_endmine","x":12,"y":2,"needs":["power_aethium"],"title":"末地限定晶体","items":["envirocore:nanorite_crystal","envirocore:xerothium_crystal"],"text":["在末地用六阶矿机采 Nanorite。攒够框架和互连件，升到七阶再采 Xerothium。两个矿池都限定末地。"]},
+      {"id":"power_high_sun","x":14,"y":2,"needs":["power_endmine","power_ion_array","mill_billet","d_prism","d_plate"],"items":["enviroenergy:xerothium_solar_ccu"]},
+      {"id":"power_high_storm","x":14,"y":0,"needs":["power_endmine","power_surge","matter_exit","power_dragon"],"items":["enviroenergy:xerothium_lightning_ccu"]}
+    ]
+  },
+  {
+    "stage":3,
+    "title":"聚变供料与感应矩阵",
+    "subtitle":"把点火用的少量混合燃料和长期供应的两条气路分开。按输入功率选择感应供应器。",
+    "icon":"mekanismgenerators:hohlraum",
+    "quests":[
+      {"id":"power_pumps","x":0,"y":0,"needs":["atom_filter","s_separate"],"title":"重水泵与过滤升级","items":[["mekanism:electric_pump",2],["mekanism:upgrade_filter",2]],"text":["每台泵装一个过滤升级，把重水送到独立的电解分离机。氧气出口一旦堵塞，氘也会停产。"]},
+      {"id":"power_tritium","x":0,"y":2,"needs":["atom_lithium","s_solar"],"title":"氚生产线","items":["mekanism:rotary_condensentrator","mekanism:solar_neutron_activator"],"text":["先把液态锂转成气态锂，再送去露天的太阳能中子活化器。处理核废料的活化器要独立运行。"]},
+      {"id":"power_reserve","x":2,"y":0,"needs":["power_pumps","power_tritium","s_tank"],"items":[["mekanism:advanced_chemical_tank",2]],"text":["氘和氚分罐储存。入夜前看氚的库存能撑多久，再调聚变堆注入率。只把点火用的少量气体送去混合。"]},
+      {"id":"power_ignition","x":4,"y":0,"needs":["power_reserve","s_mix","atom_fusion"],"items":["mekanismgenerators:hohlraum"],"text":["在化学灌注器里把氘和氚各五份混成十份氘氚燃料，刚好装满一个空腔。先充满，再放进聚变反应堆控制器。"]},
+      {"id":"power_manifold","x":2,"y":2,"needs":["atom_ports","matter_magnet"],"items":[["mekanismgenerators:fusion_reactor_frame",12]],"text":["精密装配线做六个端口会用完这十二块框架，堆体的框架另备。"]},
+      {"id":"power_window","x":4,"y":2,"needs":["atom_focus","matter_glass"],"items":[["mekanismgenerators:reactor_glass",16]]},
+      {"id":"power_fire","x":6,"y":0,"needs":["power_ignition","atom_ports","atom_focus","atom_amplifier"],"title":"观察聚变反应堆控制器","items":[{"observe":"mekanismgenerators:fusion_reactor_controller"}],"icon":"mekanismgenerators:fusion_reactor_controller","text":["点火前确认堆体已成型、黑体辐射腔已装满、氘和氚都在补给。清空聚焦矩阵前的光路。", "从较低的注入率起步，过夜后比较两罐库存。任务只需观察控制器，是否点燃要看堆温和燃料消耗。"]},
+      {"id":"power_buffer","x":0,"y":4,"needs":["atom_cell","atom_provider"],"title":"扩充感应矩阵","items":["mekanism:advanced_induction_cell","mekanism:advanced_induction_provider"],"text":["元件决定能存多少电，供应器决定每刻能进出多少电。储能充足却供不上电时，先查供应器和输出线路。"]},
+      {"id":"power_peak","x":2,"y":4,"needs":["power_buffer","mill_tower"],"items":["mekanism:elite_induction_provider"]}
+    ]
+  },
+  {
+    "stage":3,
+    "title":"远行储能与龙球链接",
+    "subtitle":"给装备加容量，给基地留接口。升级用的模块和通量容器先别安装或充电。",
+    "icon":"draconicevolution:wyvern_capacitor",
+    "quests":[
+      {"id":"power_module","x":0,"y":0,"needs":["c_dragon","cargo_chips"],"items":["draconicevolution:module_core"]},
+      {"id":"power_energy","x":2,"y":0,"needs":["power_module","matter_magnet"],"items":["draconicevolution:item_wyvern_energy"]},
+      {"id":"power_link","x":2,"y":2,"needs":["power_module","power_wireless","astro_pair","c_wyvern_core"],"items":["draconicevolution:item_wyvern_energy_link"],"text":["准备继续升级的链接模块先别绑定。"]},
+      {"id":"power_cap","x":4,"y":0,"needs":["power_wyvern","matter_magnet","c_wyvern"],"items":["draconicevolution:wyvern_capacitor"]},
+      {"id":"power_dragon","x":6,"y":0,"needs":["power_stabilizer","power_wyvern","d_awaken"],"items":["draconicevolution:draconic_energy_core"]},
+      {"id":"power_dragon_cap","x":8,"y":0,"needs":["power_cap","power_dragon","infinity_core","matter_exit","mill_billet"],"items":["draconicevolution:draconic_capacitor"],"text":["升级时只用全新的双足飞龙通量容器。装过模块的留在充电站继续用。"]},
+      {"id":"power_dragon_link","x":6,"y":2,"needs":["power_link","power_wyvern_io","infinity_core","matter_exit"],"items":["draconicevolution:item_draconic_energy_link"]},
+      {"id":"power_dragon_module","x":8,"y":2,"needs":["power_energy","d_awaken","c_coil"],"items":["draconicevolution:item_draconic_energy"]}
+    ]
+  },
+  {
+    "stage":3,
+    "title":"混沌聚合与反应堆",
+    "subtitle":"整套按四个稳定器、一个能量注入器和一座堆芯备料。先备独立电源和停堆回路。",
+    "icon":"draconicevolution:reactor_core",
+    "quests":[
+      {"id":"power_shard","x":0,"y":0,"needs":["infinity_injectors"],"items":["draconicevolution:chaos_shard"],"text":["击败末地混沌岛的守卫后再开采混沌晶体，预留撤离路线。", "一座混沌反应堆先备八块混沌碎片。一块完整留给堆芯，七块拆成六十三块大残片。随身装备另算。"]},
+      {"id":"power_chaos_core","x":2,"y":0,"needs":["power_shard","infinity_core"],"items":["draconicevolution:chaotic_core"],"text":["先备齐十二个神龙级注入器。四个稳定器共需四个混沌核心，要用二十块大残片。先聚合完这四个核心，再升级注入器。"]},
+      {"id":"power_chaos_injector","x":4,"y":0,"needs":["power_chaos_core","power_dragon","matter_exit"],"items":["draconicevolution:chaotic_crafting_injector"],"text":["每次只拆一台神龙级注入器，升级后先装回去再取下一台。龙蛋留在原位。", "做满八台要三十二块大残片，其余四台保留神龙级。"]},
+      {"id":"power_rotors","x":0,"y":2,"needs":["power_dragon","mill_billet"],"title":"内转子与外转子","items":[["draconicevolution:reactor_prt_in_rotor",12],["draconicevolution:reactor_prt_out_rotor",8]],"text":["四套转子总成共用八个内转子和八个外转子。多出的四个内转子留给反应堆能量注入器。"]},
+      {"id":"power_rings","x":2,"y":2,"needs":["power_rotors","matter_glass"],"title":"转子总成与聚焦环","items":[["draconicevolution:reactor_prt_rotor_full",4],["draconicevolution:reactor_prt_focus_ring",4]]},
+      {"id":"power_frame","x":4,"y":2,"needs":["power_stabilizer","power_dragon"],"items":[["draconicevolution:reactor_prt_stab_frame",4]],"text":["反应堆另做四只储电站用的稳定器，别拆掉正在供电的那一套。"]},
+      {"id":"power_feed","x":6,"y":0,"needs":["power_chaos_injector","power_gate","power_rotors"],"items":["draconicevolution:reactor_injector"],"text":["先做齐八个混沌级聚合注入器，再用预留的四个内转子装配供电部件。"]},
+      {"id":"power_ring","x":6,"y":2,"needs":["power_frame","power_rings","power_chaos_injector","matter_field"],"items":[["draconicevolution:reactor_stabilizer",4]]},
+      {"id":"power_reactor","x":8,"y":0,"needs":["power_ring","power_feed","matter_fusion_coil"],"items":["draconicevolution:reactor_core"],"text":["单独选址，远离基地和储电站。四只稳定器在同一平面朝向核心，各与核心中心相距四至七格。供能注入器沿另一轴对准核心。"]},
+      {"id":"power_control","x":10,"y":0,"needs":["power_reactor"],"title":"力场备用供电","items":[["draconicevolution:flux_gate",2],"draconicevolution:potentiometer"],"text":["分别限制抽电和力场补电。先接好独立储电、监测和停堆控制，再考虑装填。停堆冷却期间保持力场供电。", "这里只检查备件，无需点火。反应堆失控会造成大范围爆炸。无法持续补电和监控时，请保持空载。"]},
+      {"id":"power_chaos_cell","x":2,"y":4,"needs":["power_chaos_core","power_dragon"],"items":["draconicevolution:chaotic_energy_core"]},
+      {"id":"power_chaos_cap","x":4,"y":4,"needs":["power_chaos_cell","power_chaos_injector","power_dragon_cap","d_paired"],"items":["draconicevolution:chaotic_capacitor"],"text":["升级时只用全新的神龙通量容器。双相星岩不够时可以再次派出矿船。"]},
+      {"id":"power_chaos_modules","x":6,"y":4,"needs":["power_chaos_core","power_dragon_module","power_dragon_link","power_dragon_io","d_prism"],"title":"混沌储能与远程补给","items":["draconicevolution:item_chaotic_energy","draconicevolution:item_chaotic_energy_link"],"text":["先做齐反应堆部件，再把剩余的大残片拆成小残片给随身装备。"]}
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "uplink": {
+      "trigger": "minecraft:default_block_use",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "minecraft:overworld",
+              "block": {
+                "blocks": "adv_rocketry:railgun",
+                "nbt": "{inventory:{Items:[{id:\"adv_rocketry:linker\",components:{\"adv_rocketry:link\":{position:{dimension:\"adv_rocketry:space\"}}}}]}}"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "sends_telemetry_event": false
+}

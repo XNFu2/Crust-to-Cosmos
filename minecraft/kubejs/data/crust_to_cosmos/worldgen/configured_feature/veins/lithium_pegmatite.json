@@ -1,0 +1,49 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 54,
+    "discard_chance_on_air_exposure": 0.0,
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:stone",
+          "probability": 0.22
+        },
+        "state": {
+          "Name": "adv_rocketry:dilithium_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:stone",
+          "probability": 0.0897436
+        },
+        "state": {
+          "Name": "adv_rocketry:iridium_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:stone",
+          "probability": 0.2112676
+        },
+        "state": {
+          "Name": "matteroverdrive:dilithium_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:stone",
+          "probability": 0.3928571
+        },
+        "state": {
+          "Name": "matteroverdrive:tritanium_ore"
+        }
+      }
+    ]
+  }
+}

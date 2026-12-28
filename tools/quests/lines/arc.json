@@ -1,0 +1,147 @@
+[
+  {
+    "stage": 2,
+    "title": "绕线与传动",
+    "subtitle": "线圈、机架与管道",
+    "icon": "oritech:magnetic_coil",
+    "quests": [
+      {"id": "arc_coil", "x": 0, "y": 0, "needs": ["l_frame"], "items": [["oritech:magnetic_coil", 4]], "text": ["先拿两只电磁线圈做四台马达。余下两只可以做伺服执行器，或留给充能台做一对末影核心。"]},
+      {"id": "arc_support", "x": 2, "y": 0, "needs": ["arc_coil"], "items": ["oritech:machine_frame_block"]},
+      {"id": "arc_plating", "x": 4, "y": 0, "needs": ["arc_support"], "items": ["oritech:machine_plating_block"]},
+      {"id": "arc_itempipe", "x": 4, "y": -2, "needs": ["arc_support"], "items": ["oritech:item_pipe"]},
+      {"id": "arc_foundry", "x": 2, "y": 2, "needs": ["l_motor"], "items": ["oritech:foundry_block"]},
+      {"id": "arc_crush", "x": 6, "y": 0, "needs": ["arc_plating"], "items": ["oritech:pulverizer_block"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "导体与储能",
+    "subtitle": "绝缘材料、合金和蓄电设备",
+    "icon": "enderio:double_layer_capacitor",
+    "quests": [
+      {"id": "arc_conductive", "x": 0, "y": 0, "needs": ["l_smelter"], "items": ["enderio:conductive_alloy_ingot"]},
+      {"id": "arc_binder", "x": 2, "y": -2, "needs": ["arc_conductive"], "items": ["enderio:conduit_binder"]},
+      {"id": "arc_insulation", "x": 4, "y": -2, "needs": ["arc_binder"], "items": ["enderio:industrial_insulation"]},
+      {"id": "arc_energy", "x": 6, "y": -4, "needs": ["arc_insulation"], "items": ["oritech:energy_pipe"]},
+      {"id": "arc_battery", "x": 6, "y": -2, "needs": ["l_cap"], "items": ["oritech:basic_battery"], "text": ["第一只电池可以手工组装。等离心机能处理硫酸后，再用大型电容批量生产。"]},
+      {"id": "arc_hot", "x": 2, "y": 0, "needs": ["l_red"], "items": ["enderio:energetic_alloy_ingot"]},
+      {"id": "arc_double", "x": 6, "y": 0, "needs": ["arc_hot", "arc_insulation"], "items": ["enderio:double_layer_capacitor"]},
+      {"id": "arc_bank", "x": 8, "y": 0, "needs": ["arc_double", "arc_battery", "l_processor"], "items": ["enderio:advanced_capacitor_bank"]},
+      {"id": "arc_crude", "x": 2, "y": 2, "needs": ["arc_conductive"], "items": ["enderio_evolution:crude_steel_ingot"]},
+      {"id": "arc_construction", "x": 4, "y": 2, "needs": ["arc_crude"], "items": ["enderio_evolution:construction_alloy_ingot"]},
+      {"id": "arc_smelt_upgrade", "x": 6, "y": 2, "needs": ["arc_construction"], "items": ["enderio_evolution:basic_alloy_smelter"]},
+      {"id": "arc_batch", "x": 8, "y": 2, "needs": ["arc_smelt_upgrade"], "items": ["enderio_evolution:basic_batch_upgrade"]},
+      {"id": "arc_charger", "x": 8, "y": -4, "needs": ["arc_battery", "arc_energy", "arc_coil"], "items": ["oritech:charger_block"]},
+      {"id": "arc_wired", "x": 8, "y": -2, "needs": ["arc_battery", "arc_insulation", "solar_winding"], "items": ["enderio:wired_charger"]},
+      {"id": "arc_wireless", "x": 10, "y": -2, "needs": ["arc_wired", "l_board"], "items": ["enderio:wireless_charger"]},
+      {"id": "arc_composite", "x": 0, "y": 4, "needs": ["l_fibre"], "items": ["enderio:photovoltaic_composite"]},
+      {"id": "arc_film", "x": 2, "y": 4, "needs": ["arc_composite", "arc_conductive"], "items": ["enderio:photovoltaic_plate"]},
+      {"id": "arc_octadic", "x": 10, "y": 0, "needs": ["arc_double", "arc_sheet", "solar_hotred", "arc_enderic"], "items": ["enderio:octadic_capacitor"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "信号与分拣",
+    "subtitle": "焊台、逻辑门和导管过滤",
+    "icon": "morered:soldering_table",
+    "quests": [
+      {"id": "arc_wire", "x": 0, "y": 0, "needs": ["l_red"], "items": ["morered:red_alloy_wire"]},
+      {"id": "arc_post", "x": 2, "y": -2, "needs": ["arc_wire"], "items": ["morered:redwire_post_plate"]},
+      {"id": "arc_base", "x": 4, "y": -2, "needs": ["arc_post"], "items": ["enderio:redstone_filter_base"]},
+      {"id": "arc_pulse", "x": 4, "y": 0, "needs": ["arc_wire", "arc_plate"], "items": ["morered:pulse_gate"]},
+      {"id": "arc_diode", "x": 2, "y": 2, "needs": ["arc_wire", "arc_plate"], "items": ["morered:diode"]},
+      {"id": "arc_mux", "x": 4, "y": 2, "needs": ["arc_diode"], "items": ["morered:multiplexer"]},
+      {"id": "arc_item_filter", "x": 4, "y": 4, "needs": ["arc_diode", "solar_filter"], "items": ["enderio:basic_item_filter"]},
+      {"id": "arc_sort", "x": 6, "y": 4, "needs": ["arc_item_filter", "arc_itempipe"], "items": ["oritech:item_filter_block"]},
+      {"id": "arc_solder", "x": 0, "y": -4, "needs": ["arc_wire"], "items": ["morered:soldering_table"]},
+      {"id": "arc_bundle", "x": 4, "y": -4, "needs": ["arc_colored"], "items": ["morered:bundled_network_cable"], "text": ["束线能混用不同颜色的单色线。做十六根束线，手工要做六批，精密装配机只需一批。"]},
+      {"id": "arc_colored", "x": 2, "y": -4, "needs": ["arc_wire", "arc_insulation"], "items": [{"any": ["morered:white_network_cable", "morered:orange_network_cable", "morered:magenta_network_cable", "morered:light_blue_network_cable", "morered:yellow_network_cable", "morered:lime_network_cable", "morered:pink_network_cable", "morered:gray_network_cable", "morered:light_gray_network_cable", "morered:cyan_network_cable", "morered:purple_network_cable", "morered:blue_network_cable", "morered:brown_network_cable", "morered:green_network_cable", "morered:red_network_cable", "morered:black_network_cable"]}], "title": "单色网络线"},
+      {"id": "arc_monitor", "x": 6, "y": 2, "needs": ["arc_meter", "arc_mux", "solar_ender_core"], "items": ["energymeter:monitor"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "油塔与离心机",
+    "subtitle": "流体配件、聚合物和碳纤维板",
+    "icon": "oritech:refinery_block",
+    "quests": [
+      {"id": "arc_pipe", "x": 0, "y": 0, "needs": ["l_machines"], "items": ["oritech:fluid_pipe"]},
+      {"id": "arc_filter", "x": 2, "y": -2, "needs": ["arc_pipe", "solar_filter"], "items": ["enderio:basic_fluid_filter"]},
+      {"id": "arc_fluid", "x": 4, "y": -2, "needs": ["arc_filter", "arc_insulation"], "items": ["oritech:machine_fluid_addon"]},
+      {"id": "arc_bio", "x": 6, "y": -2, "needs": ["arc_fluid"], "items": ["oritech:raw_biopolymer"]},
+      {"id": "arc_biosteel", "x": 8, "y": -2, "needs": ["arc_bio"], "items": ["oritech:biosteel_ingot"]},
+      {"id": "arc_tank", "x": 2, "y": 0, "needs": ["arc_pipe"], "items": ["oritech:small_tank_block"]},
+      {"id": "arc_ref_module", "x": 4, "y": 0, "needs": ["arc_tank"], "items": ["oritech:refinery_module_block"]},
+      {"id": "arc_refinery", "x": 6, "y": 0, "needs": ["arc_ref_module"], "items": ["oritech:refinery_block"]},
+      {"id": "arc_sheet", "x": 8, "y": 0, "needs": ["arc_refinery"], "items": ["oritech:reinforced_carbon_sheet"]},
+      {"id": "arc_pump", "x": 2, "y": 2, "needs": ["arc_pipe"], "items": ["oritech:pump_block"]},
+      {"id": "arc_fuel", "x": 6, "y": 2, "needs": ["arc_pump", "arc_ref_module"], "items": ["oritech:fuel_generator_block"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "末影光学",
+    "subtitle": "末影化合物、透镜与激光器配件",
+    "icon": "oritech:enderic_lens",
+    "quests": [
+      {"id": "arc_pulsating", "x": 0, "y": 0, "needs": ["l_smelter"], "items": ["enderio:pulsating_alloy_ingot"]},
+      {"id": "arc_gem", "x": 2, "y": 0, "needs": ["arc_pulsating"], "items": ["enderio:pulsating_crystal"]},
+      {"id": "arc_enderic", "x": 2, "y": -2, "needs": ["l_machines"], "items": ["oritech:enderic_compound"], "text": ["反复发射时，用 Oritech 磨粉机直接处理末影珍珠，一颗能出八份末影化合物。给粒子加速器留一份。"]},
+      {"id": "arc_adamant", "x": 2, "y": 2, "needs": ["arc_pulsating"], "items": ["oritech:adamant_ingot"]},
+      {"id": "arc_lens", "x": 4, "y": 0, "needs": ["arc_gem", "arc_enderic", "arc_adamant"], "items": ["oritech:enderic_lens"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "灵魂工坊",
+    "subtitle": "机壳、切片与生物绑定",
+    "icon": "enderio:soul_binder",
+    "quests": [
+      {"id": "arc_soul", "x": 0, "y": 0, "needs": ["l_processor"], "items": ["enderio:soularium_ingot"]},
+      {"id": "arc_chain", "x": 2, "y": 0, "needs": ["arc_soul"], "items": ["enderio:soul_chain"]},
+      {"id": "arc_vial", "x": 2, "y": -4, "needs": ["arc_chain"], "items": ["enderio:soul_vial"]},
+      {"id": "arc_chassis", "x": 4, "y": 0, "needs": ["arc_chain"], "items": ["enderio:ensouled_chassis"]},
+      {"id": "arc_slice", "x": 6, "y": 0, "needs": ["arc_chassis"], "items": ["enderio:slice_and_splice"]},
+      {"id": "arc_logic", "x": 8, "y": 0, "needs": ["arc_slice"], "items": ["enderio:z_logic_controller"]},
+      {"id": "arc_binder_machine", "x": 10, "y": -4, "needs": ["arc_vial", "arc_logic"], "items": ["enderio:soul_binder"]},
+      {"id": "arc_bound", "x": 12, "y": -4, "needs": ["arc_binder_machine"], "items": ["enderio:ender_crystal"]},
+      {"id": "arc_spawn", "x": 10, "y": 2, "needs": ["arc_logic"], "items": ["enderio:powered_spawner"]},
+      {"id": "arc_farm", "x": 8, "y": 4, "needs": ["arc_logic"], "items": ["enderio:farming_station"]},
+      {"id": "arc_electrode", "x": 6, "y": 2, "needs": ["arc_slice"], "items": ["enderio:zombie_electrode"]},
+      {"id": "arc_engine", "x": 6, "y": 4, "needs": ["arc_electrode"], "items": ["enderio:soul_engine"]},
+      {"id": "arc_resonator", "x": 6, "y": -2, "needs": ["arc_slice"], "items": ["enderio:ender_resonator"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "超导体与推进器",
+    "subtitle": "超导体、储能与离子推进",
+    "icon": "oritech:superconductor",
+    "quests": [
+      {"id": "arc_tank_high", "x": 0, "y": 0, "needs": ["s_parallel"], "items": ["enderio:pressurized_fluid_tank"]},
+      {"id": "arc_dubios", "x": 2, "y": 0, "needs": ["arc_energite", "arc_enderic", "arc_adamant", "l_seal"], "items": ["oritech:dubios_container"]},
+      {"id": "arc_energite", "x": 2, "y": -2, "needs": ["s_parallel"], "items": ["oritech:energite_ingot"]},
+      {"id": "arc_bus", "x": 4, "y": 0, "needs": ["arc_dubios", "s_gate"], "items": ["oritech:superconductor"], "text": ["一批四件，留三件给精密装配机，够给加速环补四十八个导向环。"]},
+      {"id": "arc_cell", "x": 4, "y": -2, "needs": ["arc_energite", "arc_battery"], "items": ["oritech:advanced_battery"]},
+      {"id": "arc_ion", "x": 6, "y": -2, "needs": ["arc_cell", "arc_sheet", "s_gate"], "items": ["oritech:ion_thruster"]}
+    ]
+  },
+  {
+    "stage": 1,
+    "title": "红石机关与仪表",
+    "subtitle": "石底座、投掷器和充电站",
+    "icon": "energymeter:meter",
+    "quests": [
+      {"id": "arc_plate", "x": 0, "y": 0, "needs": ["g_0611"], "items": [["morered:stone_plate", 12]], "text": ["做四个比较器和两个中继器，合计要十二片石底座和十六支红石火把。"]},
+      {"id": "arc_repeater", "x": 2, "y": 0, "needs": ["arc_plate", "ground_wire"], "items": ["minecraft:repeater"]},
+      {"id": "arc_comparator", "x": 2, "y": -2, "needs": ["arc_plate", "ground_wire"], "items": ["minecraft:comparator"]},
+      {"id": "arc_observer", "x": 4, "y": -2, "needs": ["arc_comparator"], "items": ["minecraft:observer"]},
+      {"id": "arc_meter", "x": 6, "y": -2, "needs": ["arc_observer"], "items": ["energymeter:meter"]},
+      {"id": "arc_dropper", "x": 0, "y": 2, "needs": ["ground_wire"], "items": ["minecraft:dropper"]},
+      {"id": "arc_dispenser", "x": 2, "y": 2, "needs": ["arc_dropper"], "items": ["minecraft:dispenser"]},
+      {"id": "arc_crafter", "x": 4, "y": 0, "needs": ["ground_relay", "arc_dropper", "arc_repeater"], "items": ["minecraft:crafter"]},
+      {"id": "arc_station", "x": 0, "y": -2, "needs": ["ground_relay"], "items": ["charginggadgets:charging_station"]},
+      {"id": "arc_sticky", "x": 2, "y": 4, "needs": ["ground_wire"], "items": ["minecraft:sticky_piston"]}
+    ]
+  }
+]

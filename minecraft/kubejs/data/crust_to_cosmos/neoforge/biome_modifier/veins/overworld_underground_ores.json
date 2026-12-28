@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "crust_to_cosmos:veins/graphitic_seam",
+    "crust_to_cosmos:veins/soul_quartz",
+    "crust_to_cosmos:veins/redstone_lapis",
+    "crust_to_cosmos:veins/kimberlite",
+    "crust_to_cosmos:veins/sapphire",
+    "crust_to_cosmos:veins/lithium_pegmatite",
+    "crust_to_cosmos:veins/weathered_contact"
+  ],
+  "step": "underground_ores"
+}

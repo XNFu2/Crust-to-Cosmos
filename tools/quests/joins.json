@@ -1,0 +1,158 @@
+{
+  "l_servo": [
+    "arc_coil"
+  ],
+  "l_motor": [
+    "arc_coil"
+  ],
+  "l_red": [
+    "arc_conductive"
+  ],
+  "l_ore": [
+    "geo_wparts"
+  ],
+  "l_logic": [
+    "aether_gold"
+  ],
+  "l_me": [
+    "aether_interface",
+    "aether_cable"
+  ],
+  "l_projector": [
+    "cargo_sensor"
+  ],
+  "l_structure": [
+    "cargo_panel"
+  ],
+  "l_pad": [
+    "cargo_concrete"
+  ],
+  "l_precise": [
+    "cargo_power",
+    "cargo_items",
+    "cargo_motor"
+  ],
+  "l_electro": [
+    "cargo_fluids"
+  ],
+  "l_rolling": [
+    "gearing_steel"
+  ],
+  "l_inertial": [
+    "logic_sequencer",
+    "beam_crystal"
+  ],
+  "l_nav": [
+    "l_logic"
+  ],
+  "s_laser": [
+    "arc_lens"
+  ],
+  "s_ae": [
+    "aether_printed_calc",
+    "aether_printed_eng"
+  ],
+  "s_store": [
+    "aether_array"
+  ],
+  "s_crystal": [
+    "aether_frame"
+  ],
+  "s_separate": [
+    "atom_electrolytic_core",
+    "atom_air"
+  ],
+  "s_rotary": [
+    "atom_tablet",
+    "atom_tank",
+    "atom_air",
+    "s_tank"
+  ],
+  "s_oxidizer": [
+    "atom_personal",
+    "atom_dynamic",
+    "s_tank"
+  ],
+  "s_mix": [
+    "atom_disperser"
+  ],
+  "s_solar": [
+    "atom_solar"
+  ],
+  "c_assembler": [
+    "cargo_cpu"
+  ],
+  "c_miner": [
+    "cargo_diode"
+  ],
+  "c_basic_table": [
+    "cargo_catalyst"
+  ],
+  "d_cut": [
+    "cargo_blade"
+  ],
+  "d_shell": [
+    "cargo_photocell"
+  ],
+  "d_builder": [
+    "cargo_advanced_motor"
+  ],
+  "s_chamber": [
+    "atom_dynamic",
+    "s_tank"
+  ],
+  "s_substrate": [
+    "atom_fuel"
+  ],
+  "s_contact": [
+    "forge_graphite"
+  ],
+  "d_probe": [
+    "quantum_exit"
+  ],
+  "d_probe2": [
+    "quantum_exit",
+    "cargo_lensblock"
+  ],
+  "d_binary": [
+    "astro_exit",
+    "orbital_exit",
+    "beam_crystal"
+  ],
+  "mill_plasma": [
+    "power_station"
+  ],
+  "cosmos_exit": [
+    "mill_billet"
+  ],
+  "g_0615": [
+    "ground_clay"
+  ],
+  "g_0109": [
+    "g_0107"
+  ],
+  "l_seal": [
+    "l_hose"
+  ],
+  "cargo_cell": [
+    "solar_cap"
+  ],
+  "cargo_sort": [
+    "logic_filter"
+  ],
+  "cargo_valve": [
+    "press_gauge"
+  ],
+  "c_dragon": [
+    "reef_exit"
+  ],
+  "deep_exit": [
+    "finale_rotor"
+  ],
+  "infinity_core": [
+    "finale_insert"
+  ],
+  "mill_separator": [
+    "ref_line"
+  ]
+}

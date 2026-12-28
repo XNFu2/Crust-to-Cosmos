@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "expose": {
+      "trigger": "minecraft:default_block_use",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "adv_rocketry:space",
+              "block": {
+                "blocks": "adv_rocketry:orbital_laser",
+                "nbt": "{laser_running:1b,laser_jammed:0b}"
+              }
+            }
+          }
+        ],
+        "player": {
+          "equipment": {
+            "mainhand": {
+              "items": "crust_to_cosmos:orbital_cartridge"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sends_telemetry_event": false,
+  "rewards": {
+    "function": "crust_to_cosmos:astro/expose"
+  }
+}

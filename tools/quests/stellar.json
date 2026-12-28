@@ -1,0 +1,743 @@
+[
+  {
+    "title": "月样与锇触点",
+    "subtitle": "原子锻造、电路升级与粒子加速",
+    "icon": "oritech:atomic_forge_block",
+    "quests": [
+      {
+        "id": "s_plan",
+        "x": -4,
+        "y": 0,
+        "title": "深空零件蓝图",
+        "text": [
+          "高速精密蓝图装配线也要插入深空零件蓝图。普通的合成用零件蓝图无法替代。"
+        ],
+        "needs": [
+          "launch_exit"
+        ],
+        "items": [
+          {
+            "blueprint": "ctc_orbital"
+          }
+        ]
+      },
+      {
+        "id": "s_ingot",
+        "x": 0,
+        "y": 0,
+        "title": "锇锭",
+        "needs": [
+          "s_plan"
+        ],
+        "items": [
+          {
+            "any": [
+              "immersivegeology:ingot_osmium",
+              "mekanism:ingot_osmium"
+            ]
+          }
+        ],
+        "icon": "immersivegeology:ingot_osmium",
+        "text": [
+          "浸出时先给锇基触点留一份锇化合物粉，再把余下的送去制锭。粉末的来源见「矿物精炼」。"
+        ]
+      },
+      {
+        "id": "s_contact",
+        "x": 4,
+        "y": 0,
+        "needs": [
+          "s_ingot"
+        ],
+        "items": [
+          "crust_to_cosmos:osmium_contact"
+        ]
+      },
+      {
+        "id": "s_laser",
+        "x": 3,
+        "y": -2,
+        "title": "末影激光器与目标标识器",
+        "text": [
+          "用红石信号关闭激光，再用目标标识器设定方向。拆走目标机器前先关激光，否则光束会继续破坏后方的方块。"
+        ],
+        "needs": [
+          "s_plan"
+        ],
+        "items": [
+          "oritech:laser_arm_block",
+          "oritech:target_designator"
+        ]
+      },
+      {
+        "id": "s_gate",
+        "x": 3,
+        "y": 2,
+        "title": "昶铂锭与磁通门",
+        "needs": [
+          "s_plan"
+        ],
+        "items": [
+          "oritech:duratium_ingot",
+          [
+            "oritech:flux_gate",
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s_forge",
+        "x": 6,
+        "y": 0,
+        "text": [
+          "按轮廓装好 8 个机器核心。电缆接到末影激光器上，让光束对准锻造器。充能达到配方要求后才会出料。"
+        ],
+        "needs": [
+          "s_contact",
+          "s_laser",
+          "s_gate"
+        ],
+        "items": [
+          "oritech:atomic_forge_block"
+        ]
+      },
+      {
+        "id": "s_wafer",
+        "x": 6,
+        "y": -2,
+        "text": [
+          "自动进料时，若硅都堆在同一个槽里，把原子锻造器的输入模式改为“均匀填充”。"
+        ],
+        "needs": [
+          "s_forge"
+        ],
+        "items": [
+          "oritech:silicon_wafer"
+        ]
+      },
+      {
+        "id": "s_engine",
+        "x": 8,
+        "y": -2,
+        "needs": [
+          "s_wafer"
+        ],
+        "items": [
+          "oritech:advanced_computing_engine"
+        ]
+      },
+      {
+        "id": "s_basic",
+        "x": 8,
+        "y": 0,
+        "text": [
+          "第一枚基础控制电路要先在原子锻造器里做，之后才能装好冶金灌注机。做完锇基触点，记得留一枚琥珀金触片。"
+        ],
+        "needs": [
+          "s_forge"
+        ],
+        "items": [
+          "mekanism:basic_control_circuit"
+        ]
+      },
+      {
+        "id": "s_infuser",
+        "x": 10,
+        "y": 0,
+        "needs": [
+          "s_basic",
+          "s_engine"
+        ],
+        "items": [
+          "mekanism:metallurgic_infuser"
+        ]
+      },
+      {
+        "id": "s_shell",
+        "x": 10,
+        "y": -2,
+        "needs": [
+          "s_engine"
+        ],
+        "items": [
+          "mekanism:steel_casing"
+        ]
+      },
+      {
+        "id": "s_enrich",
+        "x": 12,
+        "y": -2,
+        "needs": [
+          "s_shell"
+        ],
+        "items": [
+          "mekanism:enrichment_chamber"
+        ]
+      },
+      {
+        "id": "s_infused",
+        "x": 12,
+        "y": 0,
+        "needs": [
+          "s_infuser"
+        ],
+        "items": [
+          "mekanism:alloy_infused"
+        ]
+      },
+      {
+        "id": "s_manifold",
+        "x": 14,
+        "y": 0,
+        "needs": [
+          "s_infused"
+        ],
+        "items": [
+          "crust_to_cosmos:cryogenic_manifold"
+        ]
+      },
+      {
+        "id": "s_advanced",
+        "x": 16,
+        "y": 0,
+        "needs": [
+          "s_manifold"
+        ],
+        "items": [
+          "mekanism:advanced_control_circuit"
+        ]
+      },
+      {
+        "id": "s_reinforced",
+        "x": 16,
+        "y": -2,
+        "text": [
+          "共用一台冶金灌注机时，先用完槽内的红石再换钻石。"
+        ],
+        "needs": [
+          "s_enrich",
+          "s_manifold"
+        ],
+        "items": [
+          "mekanism:alloy_reinforced"
+        ]
+      },
+      {
+        "id": "s_ae",
+        "x": 16,
+        "y": 2,
+        "title": "运算处理器与工程处理器",
+        "needs": [
+          "s_manifold"
+        ],
+        "items": [
+          "ae2:calculation_processor",
+          "ae2:engineering_processor"
+        ]
+      },
+      {
+        "id": "s_elite",
+        "x": 18,
+        "y": 0,
+        "needs": [
+          "s_advanced",
+          "s_reinforced",
+          "s_ae"
+        ],
+        "items": [
+          "mekanism:elite_control_circuit"
+        ]
+      },
+      {
+        "id": "s_obsidian",
+        "x": 16,
+        "y": -4,
+        "needs": [
+          "s_reinforced"
+        ],
+        "items": [
+          "mekanism:dust_refined_obsidian"
+        ]
+      },
+      {
+        "id": "s_atomic",
+        "x": 22,
+        "y": -4,
+        "needs": [
+          "s_obsidian"
+        ],
+        "items": [
+          "mekanism:alloy_atomic"
+        ]
+      },
+      {
+        "id": "s_parallel",
+        "x": 20,
+        "y": 0,
+        "needs": [
+          "s_elite"
+        ],
+        "items": [
+          "crust_to_cosmos:parallel_processor"
+        ]
+      },
+      {
+        "id": "s_ultimate",
+        "x": 22,
+        "y": 0,
+        "needs": [
+          "s_parallel",
+          "s_atomic"
+        ],
+        "items": [
+          "mekanism:ultimate_control_circuit"
+        ]
+      },
+      {
+        "id": "s_store",
+        "x": 8,
+        "y": -4,
+        "needs": [
+          "s_engine"
+        ],
+        "items": [
+          "ae2:cell_component_64k"
+        ],
+        "optional": true
+      },
+      {
+        "id": "s_factory",
+        "x": 10,
+        "y": 2,
+        "title": "基础工厂安装器或成品工厂",
+        "needs": [
+          "s_infuser"
+        ],
+        "items": [
+          {
+            "any": [
+              "mekanism:basic_tier_installer",
+              "mekanism:basic_enriching_factory",
+              "mekanism:basic_infusing_factory"
+            ]
+          }
+        ],
+        "icon": "mekanism:basic_tier_installer",
+        "optional": true
+      },
+      {
+        "id": "s_upgrade",
+        "x": 12,
+        "y": 2,
+        "title": "能量升级或速度升级",
+        "text": [
+          "支持这两种升级的机器最多各装 16 个。加速会提高每刻耗电量。先装能量升级，再逐步提速，观察机器的储能是否持续下降。"
+        ],
+        "needs": [
+          "s_infused"
+        ],
+        "items": [
+          {
+            "any": [
+              "mekanism:upgrade_energy",
+              "mekanism:upgrade_speed"
+            ]
+          }
+        ],
+        "icon": "mekanism:upgrade_energy",
+        "optional": true
+      },
+      {
+        "id": "s_tank",
+        "x": 14,
+        "y": 2,
+        "needs": [
+          "s_manifold"
+        ],
+        "items": [
+          "mekanism:basic_chemical_tank"
+        ]
+      },
+      {
+        "id": "s_me_chemical",
+        "x": 14,
+        "y": 4,
+        "text": [
+          "气态乙烯用化学品存储元件，液化后改用流体存储元件。"
+        ],
+        "needs": [
+          "s_tank"
+        ],
+        "items": [
+          "appmek:chemical_storage_cell_1k"
+        ],
+        "optional": true
+      },
+      {
+        "id": "s_crystal",
+        "x": 18,
+        "y": 2,
+        "needs": [
+          "s_parallel"
+        ],
+        "items": [
+          "extendedae:crystal_assembler"
+        ],
+        "optional": true
+      },
+      {
+        "id": "s_mass_storage",
+        "x": 22,
+        "y": 2,
+        "needs": [
+          "s_parallel"
+        ],
+        "items": [
+          "ae2:cell_component_256k"
+        ],
+        "optional": true
+      },
+      {
+        "id": "s_drill",
+        "x": 24,
+        "y": 4,
+        "text": [
+          "钻机只扫描正下方 3×3、深 3 格的范围。右击查看高亮的资源节点。装齐 26 个机器核心后，用末影激光器供能。"
+        ],
+        "needs": [
+          "s_overcharged"
+        ],
+        "items": [
+          "oritech:deep_drill_block"
+        ],
+        "optional": true
+      }
+    ]
+  },
+  {
+    "title": "裂变与同位素",
+    "subtitle": "水冷裂变堆与核废料处理",
+    "icon": "mekanismgenerators:fission_fuel_assembly",
+    "quests": [
+      {
+        "id": "s_yellow",
+        "x": 0,
+        "y": -4,
+        "needs": [
+          "s_ultimate"
+        ],
+        "items": [
+          "mekanism:yellow_cake_uranium"
+        ]
+      },
+      {
+        "id": "s_oxidizer",
+        "x": 4,
+        "y": -4,
+        "needs": [
+          "s_yellow"
+        ],
+        "items": [
+          "mekanism:chemical_oxidizer"
+        ]
+      },
+      {
+        "id": "s_fluorite",
+        "x": 0,
+        "y": -2,
+        "needs": [
+          "s_ultimate"
+        ],
+        "items": [
+          "immersivegeology:powder_fluorite"
+        ]
+      },
+      {
+        "id": "s_rotary",
+        "x": 4,
+        "y": -2,
+        "text": [
+          "切到液体转化学品模式，入口接流体管，出口接加压管道。"
+        ],
+        "needs": [
+          "s_fluorite"
+        ],
+        "items": [
+          "mekanism:rotary_condensentrator"
+        ]
+      },
+      {
+        "id": "s_mix",
+        "x": 6,
+        "y": -4,
+        "needs": [
+          "s_oxidizer",
+          "s_rotary"
+        ],
+        "items": [
+          "mekanism:chemical_infuser"
+        ]
+      },
+      {
+        "id": "s_isotope",
+        "x": 8,
+        "y": -4,
+        "text": [
+          "燃料和核废料分两台离心机处理，避免换料时拆动存有放射性物质的管道。"
+        ],
+        "needs": [
+          "s_mix"
+        ],
+        "items": [
+          "mekanism:isotopic_centrifuge"
+        ]
+      },
+      {
+        "id": "s_powder",
+        "x": 8,
+        "y": -2,
+        "text": [
+          "两种氟石粉同名。制球前，确认物品提示中的模组名是通用机械。"
+        ],
+        "needs": [
+          "s_rotary"
+        ],
+        "items": [
+          [
+            "mekanism:dust_fluorite",
+            2
+          ]
+        ]
+      },
+      {
+        "id": "s_separate",
+        "x": 0,
+        "y": 0,
+        "text": [
+          "氢气或氧气任一侧装满，电解都会暂停。把暂时用不到的气体接入独立储罐。"
+        ],
+        "needs": [
+          "s_ultimate"
+        ],
+        "items": [
+          "mekanism:electrolytic_separator"
+        ]
+      },
+      {
+        "id": "s_chamber",
+        "x": 2,
+        "y": 0,
+        "text": [
+          "组装加压反应室会用掉一台富集仓。再留一台给后面的高密度聚乙烯球压片。"
+        ],
+        "needs": [
+          "s_separate"
+        ],
+        "items": [
+          "mekanism:pressurized_reaction_chamber"
+        ]
+      },
+      {
+        "id": "s_substrate",
+        "x": 4,
+        "y": 0,
+        "text": [
+          "初次用水生产时，乙烯可以全部液化。改用盐水后，先把一部分气态乙烯送回加压反应室增产基片，再液化余下的乙烯。"
+        ],
+        "needs": [
+          "s_chamber"
+        ],
+        "items": [
+          "mekanism:substrate"
+        ]
+      },
+      {
+        "id": "s_hdpe",
+        "x": 6,
+        "y": 0,
+        "needs": [
+          "atom_hdpe"
+        ],
+        "items": [
+          "mekanism:hdpe_sheet"
+        ]
+      },
+      {
+        "id": "s_solar",
+        "x": 8,
+        "y": 0,
+        "text": [
+          "活化器上方要留空。入夜后留意核废料槽，快满时先停堆，保持冷却。"
+        ],
+        "needs": [
+          "s_hdpe"
+        ],
+        "items": [
+          "mekanism:solar_neutron_activator"
+        ]
+      },
+      {
+        "id": "s_casing",
+        "x": 0,
+        "y": 2,
+        "text": [
+          "小型水冷堆外框为 3×3×4 格，内部留一列两格。棱和角都用外壳，四面墙的中列各留一个端口。"
+        ],
+        "needs": [
+          "s_ultimate"
+        ],
+        "items": [
+          "mekanismgenerators:fission_reactor_casing"
+        ]
+      },
+      {
+        "id": "s_ports",
+        "x": 4,
+        "y": 2,
+        "text": [
+          "两个输入端口分别接水和裂变燃料。用配置工具把另两个设为冷却剂输出和废料输出。水用流体管，燃料、蒸汽和废料各用独立的加压管道。"
+        ],
+        "needs": [
+          "s_casing"
+        ],
+        "items": [
+          "mekanismgenerators:fission_reactor_port"
+        ]
+      },
+      {
+        "id": "s_fuel_rod",
+        "x": 6,
+        "y": 2,
+        "text": [
+          "在底板正中央放裂变燃料组件，紧贴它的顶面放控制棒组件，再封顶。"
+        ],
+        "needs": [
+          "s_ports"
+        ],
+        "items": [
+          "mekanismgenerators:fission_fuel_assembly"
+        ]
+      },
+      {
+        "id": "s_control_rod",
+        "x": 8,
+        "y": 2,
+        "text": [
+          "先通水，接好蒸汽和核废料出口，再供燃料。缺水、出口堵塞或温度持续上升时，立即停堆并保持冷却。"
+        ],
+        "needs": [
+          "s_fuel_rod"
+        ],
+        "items": [
+          "mekanismgenerators:control_rod_assembly"
+        ]
+      },
+      {
+        "id": "s_suit",
+        "x": 0,
+        "y": 4,
+        "title": "全套防辐射装备",
+        "text": [
+          "四件要穿齐。备用套装放在厂区外，发生泄漏时可以先换装再靠近。"
+        ],
+        "needs": [
+          "s_casing"
+        ],
+        "items": [
+          "mekanism:hazmat_mask",
+          "mekanism:hazmat_gown",
+          "mekanism:hazmat_pants",
+          "mekanism:hazmat_boots"
+        ],
+        "optional": true
+      },
+      {
+        "id": "s_meter",
+        "x": 0,
+        "y": 6,
+        "title": "盖革计数器与放射量测定器",
+        "text": [
+          "盖革计数器测周围的辐射，放射量测定器测你已受到的辐射剂量。"
+        ],
+        "needs": [
+          "s_suit"
+        ],
+        "items": [
+          "mekanism:geiger_counter",
+          "mekanism:dosimeter"
+        ],
+        "optional": true
+      },
+      {
+        "id": "s_logic",
+        "x": 4,
+        "y": 4,
+        "text": [
+          "“高温”模式只输出报警信号。要自动停堆，另装一个设为“激活”的适配器，让报警电路切断它的红石信号并保持断开，排除故障后再手动复位。"
+        ],
+        "needs": [
+          "s_ports"
+        ],
+        "items": [
+          "mekanismgenerators:fission_reactor_logic_adapter"
+        ],
+        "optional": true
+      },
+      {
+        "id": "s_waste",
+        "x": 10,
+        "y": -1,
+        "text": [
+          "把加压反应室排出的“用尽的核废料”接到桶顶或桶底。不要拆除仍有放射性物质的桶、管道或机器，以免污染周围区域。"
+        ],
+        "needs": [
+          "s_isotope",
+          "s_powder",
+          "s_solar",
+          "s_control_rod"
+        ],
+        "items": [
+          "mekanism:radioactive_waste_barrel"
+        ]
+      },
+      {
+        "id": "s_plutonium",
+        "x": 12,
+        "y": -2,
+        "needs": [
+          "s_waste"
+        ],
+        "items": [
+          "mekanism:pellet_plutonium"
+        ]
+      },
+      {
+        "id": "s_polonium",
+        "x": 12,
+        "y": 0,
+        "text": [
+          "共用一台加压反应室时，先用完槽内的钚，腾出化学品输入槽再接入钋。"
+        ],
+        "needs": [
+          "s_waste"
+        ],
+        "items": [
+          "mekanism:pellet_polonium"
+        ]
+      },
+      {
+        "id": "stellar_exit",
+        "text": ["矿机、聚合和总装共用八片。电磁分离阵列和等离子精炼塔的控制器还各要一片。做满两炉，余下六片留作备件。"],
+        "x": 14,
+        "y": -1,
+        "needs": [
+          "s_plutonium",
+          "s_polonium"
+        ],
+        "items": [
+          "crust_to_cosmos:isotope_matrix"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "terralith:cave/fungal/ore_coal_extra",
+      "required": false
+    },
+    {
+      "id": "create:zinc_ore",
+      "required": false
+    },
+    {
+      "id": "quark:ore_lapis_extra",
+      "required": false
+    },
+    {
+      "id": "tectonic:ore_diamond",
+      "required": false
+    },
+    {
+      "id": "tectonic:ore_diamond_buried",
+      "required": false
+    },
+    {
+      "id": "tectonic:ore_diamond_large",
+      "required": false
+    },
+    {
+      "id": "tectonic:ore_diamond_medium",
+      "required": false
+    },
+    {
+      "id": "tectonic:ore_gold",
+      "required": false
+    },
+    {
+      "id": "tectonic:ore_gold_extra",
+      "required": false
+    },
+    {
+      "id": "tectonic:ore_lapis",
+      "required": false
+    },
+    {
+      "id": "tectonic:ore_lapis_buried",
+      "required": false
+    },
+    {
+      "id": "tectonic:ore_redstone",
+      "required": false
+    },
+    {
+      "id": "tectonic:ore_redstone_lower",
+      "required": false
+    }
+  ]
+}

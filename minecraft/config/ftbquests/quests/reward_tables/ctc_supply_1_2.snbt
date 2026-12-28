@@ -1,0 +1,13 @@
+{
+	id: "47C101FFFF0002F0"
+	order_index: 1
+	icon: { id: "factory_blocks:gears" }
+	use_title: true
+	loot_size: 1
+	rewards: [
+		{ id: "47C101FFFF0002F1", type: "item", item: { id: "minecraft:torch", count: 1 }, count: 4, weight: 35 }
+		{ id: "47C101FFFF0002F2", type: "item", item: { id: "farmersdelight:egg_sandwich", count: 1 }, count: 2, weight: 20 }
+		{ id: "47C101FFFF0002F3", type: "item", item: { id: "factory_blocks:hazard", count: 1 }, count: 4, weight: 30 }
+		{ id: "47C101FFFF0002F4", type: "item", item: { id: "factory_blocks:gears", count: 1 }, count: 4, weight: 15 }
+	]
+}

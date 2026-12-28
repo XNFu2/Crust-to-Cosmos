@@ -1,0 +1,94 @@
+[
+  {
+    "stage": 2,
+    "title": "精魂工坊",
+    "subtitle": "从祭坛和坩埚取得精魂材料，接到工坊照明和光学器件。",
+    "icon": "malum:alchemical_calx",
+    "quests": [
+      {"id": "spirit_calx", "x": 0, "y": 0, "needs": ["g_0512", "ritual_arcane", "ritual_earthen", "ritual_water"], "items": ["malum:alchemical_calx"], "text": ["这里要用下界石英，天然石英无法替代。"]},
+      {"id": "spirit_silk", "x": 2, "y": -2, "needs": ["g_0512", "ritual_earthen", "ritual_air"], "items": ["malum:soulwoven_silk"]},
+      {"id": "spirit_spool", "x": 4, "y": -2, "needs": ["spirit_silk", "g_0513", "ground_wire"], "items": ["malum:esoteric_spool"]},
+      {"id": "spirit_bench", "x": 2, "y": -4, "needs": ["spirit_silk", "g_0503", "g_0111", "ritual_water"], "items": ["malum:runic_workbench"], "text": ["这里要用物品基座作主料，祭坛周围另摆四张物品台。"]},
+      {"id": "spirit_flesh", "x": 2, "y": 0, "needs": ["spirit_calx"], "items": ["malum:living_flesh"]},
+      {"id": "spirit_diffuser", "x": 4, "y": 0, "needs": ["spirit_silk", "spirit_flesh"], "items": ["malum:mending_diffuser"]},
+      {"id": "spirit_tissue", "x": 4, "y": 2, "needs": ["spirit_flesh"], "items": ["malum:imitation_flesh"]},
+      {"id": "spirit_diode", "x": 2, "y": 4, "needs": ["spirit_calx"], "items": ["malum:blazing_diode"]},
+      {"id": "spirit_ether", "x": 0, "y": 4, "needs": ["spirit_calx"], "items": ["malum:ether"]},
+      {"id": "spirit_catalyzer", "x": 2, "y": 6, "needs": ["spirit_diode", "spirit_ether"], "items": ["malum:spirit_catalyzer"]},
+      {"id": "spirit_lantern", "x": 0, "y": 6, "needs": ["spirit_ether"], "items": ["reliquary:lantern_of_paranoia"], "text": ["亲手击杀史莱姆、烈焰人或岩浆怪，留意它们掉落的特殊材料。"]},
+      {"id": "spirit_lens", "x": 0, "y": -2, "needs": ["spirit_calx"], "items": ["malum:prismatic_focus_lens"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "经验回收与战斗模拟",
+    "subtitle": "上方回收经验，下方训练数据模型。两条线在第二批预测矩阵汇合。",
+    "icon": "hostilenetworks:deep_learner",
+    "quests": [
+      {"id": "spirit_hopper", "x": 0, "y": 0, "needs": ["l_motor"], "items": ["mob_grinding_utils:absorption_hopper"], "text": ["在吸收漏斗里分别指定物品和液体的输出面。将箱子与储罐贴在对应的两面，先用几颗经验球试接。"]},
+      {"id": "spirit_fan", "x": 0, "y": -4, "needs": ["spirit_hopper"], "items": ["mob_grinding_utils:fan"]},
+      {"id": "spirit_spikes", "x": 4, "y": -4, "needs": ["spirit_fan"], "items": ["mob_grinding_utils:spikes"]},
+      {"id": "spirit_saw", "x": 6, "y": -4, "needs": ["spirit_spikes"], "items": ["mob_grinding_utils:saw"]},
+      {"id": "spirit_looting", "x": 8, "y": -4, "needs": ["spirit_saw", "spirit_xp"], "items": ["mob_grinding_utils:saw_upgrade_looting"]},
+      {"id": "spirit_conveyor", "x": 2, "y": -2, "needs": ["spirit_hopper"], "items": ["mob_grinding_utils:entity_conveyor"]},
+      {"id": "spirit_tank", "x": 2, "y": 0, "needs": ["spirit_hopper"], "items": ["mob_grinding_utils:tank"]},
+      {"id": "spirit_solid", "x": 4, "y": -2, "needs": ["spirit_tank", "spirit_conveyor"], "items": ["mob_grinding_utils:xpsolidifier"]},
+      {"id": "spirit_mould", "x": 4, "y": 0, "needs": ["spirit_tank"], "items": ["mob_grinding_utils:solid_xp_mould_baby"]},
+      {"id": "spirit_xp", "x": 6, "y": -2, "needs": ["spirit_solid", "spirit_mould"], "items": ["mob_grinding_utils:solid_xp_baby"]},
+      {"id": "spirit_learner", "x": 2, "y": 2, "needs": ["spirit_hopper"], "items": ["hostilenetworks:deep_learner"]},
+      {"id": "spirit_model", "x": 4, "y": 2, "needs": ["spirit_learner"], "items": ["hostilenetworks:blank_data_model"], "text": ["手持模型框架右击僵尸，把绑好的模型放进深度学习器。带着学习器亲自击杀同类，等模型升到基础级再取出。"]},
+      {"id": "spirit_chamber", "x": 6, "y": 2, "needs": ["spirit_model"], "items": ["hostilenetworks:sim_chamber"]},
+      {"id": "spirit_prediction", "x": 8, "y": 2, "needs": ["spirit_chamber"], "items": ["hostilenetworks:overworld_prediction"], "text": ["僵尸模型会产出通用主世界预测产物。把带生物名称的预测产物分开存，战利品制造器要用后者。"]},
+      {"id": "spirit_print", "x": 8, "y": 0, "needs": ["spirit_xp", "spirit_prediction"], "items": [["hostilenetworks:prediction_matrix", 48]], "text": ["给蓝图装配线留一份通用主世界预测产物。用完了也能手工补印，下轮模拟再留。"]},
+      {"id": "spirit_loot", "x": 10, "y": 2, "needs": ["spirit_prediction"], "items": ["hostilenetworks:loot_fabricator"]},
+      {"id": "spirit_directive", "x": 12, "y": 2, "needs": ["spirit_loot"], "items": ["hostilenetworks:fab_directive"], "text": ["用指令单右击战利品制造器，记下选中的掉落物。潜行右击另一台机器即可应用。"]},
+      {"id": "spirit_center", "x": 12, "y": 4, "needs": ["spirit_loot"], "title": "数据中心与端口", "items": ["hostilenetworks:data_center", "hostilenetworks:data_center_io_port"], "text": ["扩建前另备一套模拟室和战利品制造器，避免拆掉正在补货的机器。数据中心的外壳占 7×7×7，右击端口可切换模式。"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "幽冥工厂",
+    "subtitle": "从幽冥砧到铜级工厂，先做好模具，再分开处理染料、附魔书和生物之泪。",
+    "icon": "woot_revived:heart",
+    "quests": [
+      {"id": "spirit_dust", "x": 0, "y": 0, "needs": ["l_red"], "items": ["woot_revived:stygian_dust"]},
+      {"id": "spirit_guide", "x": 2, "y": -2, "needs": ["spirit_dust"], "items": ["woot_revived:guide"]},
+      {"id": "spirit_forge", "x": 2, "y": 0, "needs": ["spirit_dust"], "title": "幽冥砧与幽冥锤", "items": ["woot_revived:stygian_anvil", "woot_revived:stygian_hammer"], "text": ["把幽冥砧放在岩浆块上。逐件右击放入材料，最后用幽冥锤右击。放错时空手潜行右击取回。"]},
+      {"id": "spirit_press", "x": 4, "y": 0, "needs": ["spirit_forge"], "items": ["woot_revived:plate_mold"], "text": ["同一张模具可以反复使用。指导书中的示意图只列原模组用料，新增的辅料请查 JEI。"]},
+      {"id": "spirit_plates", "x": 6, "y": 0, "needs": ["spirit_press"], "items": [["woot_revived:stygian_plate", 3]]},
+      {"id": "spirit_base", "x": 8, "y": 0, "needs": ["spirit_plates"], "items": ["woot_revived:factory_base"]},
+      {"id": "spirit_shards", "x": 4, "y": -2, "needs": ["spirit_forge"], "items": ["woot_revived:shard_mold"]},
+      {"id": "spirit_copper", "x": 6, "y": -2, "needs": ["spirit_shards"], "items": ["woot_revived:copper_shard"], "text": ["一座铜级工厂的塔柱、柱基和生命单元合计要用 84 个铜碎片。打算用元件蓝图补货时，记得给装配台留一个碎片。"]},
+      {"id": "spirit_capture", "x": 10, "y": -6, "needs": ["spirit_shards"], "items": ["woot_revived:mob_shard"], "text": ["用生物碎片攻击目标，或把碎片投向它。再击杀同类，直到提示中的剩余数量归零，才可拿去锻造伪刷怪笼。"]},
+      {"id": "spirit_dye", "x": 10, "y": 0, "needs": ["spirit_base"], "title": "染料框架模具与液化器", "items": ["woot_revived:dye_casing_mold", "woot_revived:dye_liquifier"], "text": ["染料液化器要等各种颜色都够用才会出液。若有一种存量见底，继续投同一种花也不能开工。"]},
+      {"id": "spirit_infuser", "x": 12, "y": 0, "needs": ["spirit_dye"], "items": ["woot_revived:item_infuser"]},
+      {"id": "spirit_prism", "x": 12, "y": -2, "needs": ["spirit_infuser"], "items": ["woot_revived:prism"]},
+      {"id": "spirit_fluid", "x": 8, "y": -2, "needs": ["spirit_base"], "items": ["woot_revived:fluid_infuser"]},
+      {"id": "spirit_tears", "x": 10, "y": -2, "needs": ["spirit_fluid"], "items": ["woot_revived:mob_tears_fluid_bucket"]},
+      {"id": "spirit_fuel", "x": 10, "y": -4, "needs": ["spirit_tears"], "items": ["woot_revived:vitality_fuel_fluid_bucket"]},
+      {"id": "spirit_primary", "x": 12, "y": -4, "needs": ["spirit_capture", "spirit_prism", "spirit_fuel"], "title": "主基座与伪刷怪笼", "items": ["woot_revived:factory_ctr_base_pri", "woot_revived:fake_spawner"]},
+      {"id": "spirit_enchant_liquid", "x": 10, "y": 2, "needs": ["spirit_base"], "items": ["woot_revived:enchanted_liquifier"], "text": ["整理附魔书时，把用不上的书留给液化器。书上的附魔等级会影响出液量。"]},
+      {"id": "spirit_foil", "x": 12, "y": 2, "needs": ["spirit_enchant_liquid", "spirit_infuser"], "items": ["woot_revived:copper_enchanted_plate"]},
+      {"id": "spirit_cell", "x": 14, "y": 2, "needs": ["spirit_foil"], "items": ["woot_revived:copper_cell"]},
+      {"id": "spirit_shape", "x": 14, "y": 0, "needs": ["spirit_infuser"], "items": ["woot_revived:layout"]},
+      {"id": "spirit_frame", "x": 16, "y": 0, "needs": ["spirit_shape"], "title": "铜级工厂的支架", "items": [["woot_revived:copper_pylon", 17], ["woot_revived:copper_plinth", 6]], "text": ["把展示器切到铜级，先搭中央立柱，再围出四周的支架。"]},
+      {"id": "spirit_ports", "x": 16, "y": 2, "needs": ["spirit_cell"], "title": "工厂进出口与连接器", "items": ["woot_revived:import", "woot_revived:export", "woot_revived:factory_connect"], "text": ["投入原料输入口的物料无法取回。战利品输出口旁先放箱子或储罐，再从容器向外转运。"]},
+      {"id": "spirit_factory", "x": 18, "y": 0, "needs": ["spirit_frame", "spirit_ports", "spirit_primary"], "title": "铜级工厂的核心", "items": ["woot_revived:heart", "woot_revived:factory_upgrade"], "text": ["从工厂核心查看余下的生命燃料和当前生物需要的物品、流体。换伪刷怪笼时先停掉旧的供料。"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "宝石与附魔",
+    "subtitle": "宝石粉用于制印，附魔书架可继续升级，也可拿来建藏书馆。",
+    "icon": "apotheosis:sigil_of_socketing",
+    "quests": [
+      {"id": "spirit_slate", "x": 0, "y": 0, "needs": ["spirit_calx"], "items": ["apotheosis:gem_fused_slate"]},
+      {"id": "spirit_socket", "x": 2, "y": -2, "needs": ["spirit_slate"], "items": ["apotheosis:sigil_of_socketing"]},
+      {"id": "spirit_spawner_rune", "x": 2, "y": 0, "needs": ["spirit_slate"], "items": ["apotheosis:spawner_rune"], "text": ["想取刷怪笼锁链，选一座不用的刷怪笼。用爆炸摧毁它后先退开，几秒后还会再次爆炸并放出生物。"]},
+      {"id": "spirit_enchant", "x": 0, "y": 2, "needs": ["spirit_slate"], "items": ["apothic_enchanting:apothic_enchanting_table"]},
+      {"id": "spirit_shelf", "x": 2, "y": 2, "needs": ["spirit_enchant"], "title": "灌注下界书架或灌注海洋书架", "icon": "apothic_enchanting:infused_hellshelf", "items": [{"any": ["apothic_enchanting:infused_hellshelf", "apothic_enchanting:infused_seashelf"]}]},
+      {"id": "spirit_archive", "x": 4, "y": 2, "needs": ["spirit_shelf"], "items": ["apothic_enchanting:library"]},
+      {"id": "spirit_deep", "x": 4, "y": 4, "needs": ["spirit_shelf"], "items": ["apothic_enchanting:deepshelf"]}
+    ]
+  }
+]

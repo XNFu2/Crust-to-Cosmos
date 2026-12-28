@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": {
+    "type": "neoforge:any"
+  },
+  "features": [
+    "oritech:ore_platinum_end"
+  ]
+}

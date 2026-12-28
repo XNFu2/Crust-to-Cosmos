@@ -1,0 +1,966 @@
+[
+  {
+    "title": "航天车间",
+    "subtitle": "航天零件与车间扩建",
+    "icon": "crust_to_cosmos:orbital_frame",
+    "quests": [
+      {
+        "id": "l_stock",
+        "x": 0,
+        "y": 2,
+        "title": "钢板与铝板",
+        "needs": [
+          "ground_exit"
+        ],
+        "items": [
+          [
+            "immersiveengineering:plate_steel",
+            4
+          ],
+          [
+            "immersiveengineering:plate_aluminum",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "l_frame",
+        "x": 2,
+        "y": 0,
+        "needs": [
+          "l_stock"
+        ],
+        "items": [
+          [
+            "crust_to_cosmos:orbital_frame",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "l_line",
+        "x": 2,
+        "y": -4,
+        "title": "蓝图装配线用料",
+        "text": [
+          "首座装配线的九个重型工程块要在工作台做三批。建成后装入合成用零件蓝图，每批能装配四个。",
+          "面向工作台，用工程师锤敲正面中央的重型工程块。左侧进料，右侧出料，左下接液，机顶右侧接电。"
+        ],
+        "needs": [
+          "l_board"
+        ],
+        "items": [
+          [
+            "immersiveengineering:heavy_engineering",
+            9
+          ],
+          [
+            "immersiveengineering:blueprint_shelf",
+            2
+          ],
+          "immersiveengineering:coil_hv"
+        ],
+        "optional": true
+      },
+      {
+        "id": "l_press",
+        "x": 4,
+        "y": -6,
+        "title": "冲压中心用料",
+        "text": [
+          "若已有高速精密蓝图装配线，用「合成用零件」蓝图做十三批重型工程块。没有装配线也能在工作台做十八批，装好后多出两个。",
+          "用工程师锤敲 05 号压头下方的重型工程块。左端入口会轮流分料，指定工位请用背面同号入口。"
+        ],
+        "needs": [
+          "l_board"
+        ],
+        "items": [
+          [
+            "immersiveengineering:heavy_engineering",
+            52
+          ],
+          [
+            "minecraft:piston",
+            10
+          ],
+          "immersiveengineering:coil_hv"
+        ],
+        "optional": true
+      },
+      {
+        "id": "l_bank",
+        "x": 4,
+        "y": -4,
+        "title": "蓄电站用料",
+        "text": [
+          "高压电容器和高压线圈各手做一个。装配线用「合成用零件」蓝图再做两批电容器和一批线圈，刚好补齐。手做全部五个线圈就要多用一块航电板。",
+          "面向电量表，用工程师锤敲正面中央的重型工程块。再用锤子敲各个接口，切换输入、输出或禁用。"
+        ],
+        "needs": [
+          "l_board"
+        ],
+        "items": [
+          [
+            "immersiveengineering:capacitor_hv",
+            9
+          ],
+          [
+            "immersiveengineering:coil_hv",
+            5
+          ]
+        ],
+        "optional": true
+      },
+      {
+        "id": "l_vessel",
+        "x": 4,
+        "y": -2,
+        "title": "高压加工设施用料",
+        "text": [
+          "高压线圈要用一块航电板。若打算用装配线批量做重型工程块，先在沉浸工程的装瓶机做密封件。",
+          "用工程师锤敲正面红石工程块上方的重型工程块。切换模式前，等加工结束并清空物品槽和储罐。"
+        ],
+        "needs": [
+          "l_board"
+        ],
+        "items": [
+          [
+            "immersiveengineering:heavy_engineering",
+            10
+          ],
+          [
+            "immersiveengineering:fluid_pipe",
+            3
+          ],
+          "immersiveengineering:coil_hv"
+        ],
+        "optional": true
+      },
+      {
+        "id": "l_ore",
+        "x": 6,
+        "y": -6,
+        "title": "联合选矿冶炼厂用料",
+        "text": [
+          "不锈钢工程块可以在工作台做二十六批。用高速精密蓝图装配线只需十三批，每批另备一块航电板和一个处理器。两种做法都能剩下一块。",
+          "用工程师锤敲破碎辊下方中央的重型工程块。背面靠湿法槽的一端进主料，靠冶炼炉的一端进辅料。"
+        ],
+        "needs": [
+          "l_board"
+        ],
+        "items": [
+          [
+            "immersivegeology:engineering_block_tungsten",
+            48
+          ],
+          [
+            "immersivegeology:engineering_block_stainless_steel",
+            51
+          ],
+          [
+            "immersiveengineering:coil_hv",
+            3
+          ]
+        ],
+        "optional": true
+      },
+      {
+        "id": "l_grains",
+        "x": 4,
+        "y": 0,
+        "text": [
+          "在主世界的基岩或深板岩上点火，等待掉落物出现。深板岩圆石无效。"
+        ],
+        "needs": [
+          "l_frame"
+        ],
+        "items": [
+          "enderio:grains_of_infinity"
+        ]
+      },
+      {
+        "id": "l_cap",
+        "x": 6,
+        "y": 0,
+        "title": "虚空框架与基础电容",
+        "needs": [
+          "l_grains"
+        ],
+        "items": [
+          "enderio:void_chassis",
+          [
+            "enderio:basic_capacitor",
+            3
+          ]
+        ]
+      },
+      {
+        "id": "l_smelter",
+        "x": 8,
+        "y": 0,
+        "text": [
+          "基础电容要留在机器里。通电后仍不加工时，检查工作模式是否允许合金配方。"
+        ],
+        "needs": [
+          "l_cap"
+        ],
+        "items": [
+          "enderio:alloy_smelter"
+        ]
+      },
+      {
+        "id": "l_sag",
+        "x": 8,
+        "y": -2,
+        "needs": [
+          "l_smelter"
+        ],
+        "items": [
+          "enderio:sag_mill"
+        ],
+        "optional": true
+      },
+      {
+        "id": "l_red",
+        "x": 10,
+        "y": 0,
+        "needs": [
+          "l_smelter"
+        ],
+        "items": [
+          "enderio:redstone_alloy_ingot"
+        ]
+      },
+      {
+        "id": "l_motor",
+        "x": 4,
+        "y": 2,
+        "title": "马达与原始机器核心",
+        "needs": [
+          "l_frame"
+        ],
+        "items": [
+          "oritech:motor",
+          "oritech:machine_core_1"
+        ]
+      },
+      {
+        "id": "l_machines",
+        "x": 6,
+        "y": 2,
+        "title": "装配器与离心机",
+        "text": [
+          "放下机器后，按轮廓补齐机器核心。"
+        ],
+        "needs": [
+          "l_motor"
+        ],
+        "items": [
+          "oritech:assembler_block",
+          "oritech:centrifuge_block"
+        ]
+      },
+      {
+        "id": "l_fibre",
+        "x": 8,
+        "y": 2,
+        "needs": [
+          "l_machines"
+        ],
+        "items": [
+          "oritech:carbon_fibre_strands"
+        ]
+      },
+      {
+        "id": "l_resin",
+        "x": 2,
+        "y": 4,
+        "text": [
+          "走乙醇路线时，给精炼机留一块银板。用石油气制乙醛时，催化剂换成康铜板。"
+        ],
+        "needs": [
+          "l_stock"
+        ],
+        "items": [
+          "immersiveengineering:plate_silver"
+        ],
+        "optional": true
+      },
+      {
+        "id": "l_plastic",
+        "x": 8,
+        "y": 4,
+        "title": "工程塑胶板或塑料片",
+        "needs": [
+          "l_machines"
+        ],
+        "items": [
+          {
+            "any": [
+              "immersiveengineering:plate_duroplast",
+              "oritech:plastic_sheet"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "l_goo",
+        "x": 0,
+        "y": 6,
+        "text": [
+          "先移走附近不想转化的方块，再紧贴原初浆凝胶放下铁块，等它转化后再挖。"
+        ],
+        "needs": [
+          "l_stock"
+        ],
+        "items": [
+          "justdirethings:gooblock_tier1"
+        ]
+      },
+      {
+        "id": "l_ferricore",
+        "x": 4,
+        "y": 6,
+        "needs": [
+          "l_goo"
+        ],
+        "items": [
+          "justdirethings:ferricore_ingot"
+        ]
+      },
+      {
+        "id": "l_solar",
+        "x": 4,
+        "y": 8,
+        "needs": [
+          "l_ferricore"
+        ],
+        "items": [
+          "justdynathings:ferricore_solar_panel"
+        ],
+        "optional": true
+      },
+      {
+        "id": "l_processor",
+        "x": 10,
+        "y": 2,
+        "needs": [
+          "l_fibre",
+          "l_red",
+          "l_plastic"
+        ],
+        "items": [
+          "oritech:processing_unit"
+        ]
+      },
+      {
+        "id": "l_board",
+        "x": 12,
+        "y": 2,
+        "needs": [
+          "l_processor"
+        ],
+        "items": [
+          [
+            "crust_to_cosmos:avionics_board",
+            4
+          ]
+        ]
+      },
+      {
+        "id": "l_seal",
+        "x": 10,
+        "y": 6,
+        "needs": [
+          "l_ferricore",
+          "l_plastic"
+        ],
+        "items": [
+          [
+            "crust_to_cosmos:pressure_seal",
+            4
+          ]
+        ],
+        "text": [
+          "第一批在装瓶机做，记得给它留两根高压软管。四个密封件先分给电解机和化学反应器。",
+          "给宇航服制氧后，余下的氢还能用来做密封件。首航手动加注时，装瓶三批、反应两批共得三十二个，能余两个。"
+        ]
+      },
+      {
+        "id": "l_projector",
+        "x": 14,
+        "y": 4,
+        "text": [
+          "潜行右击选择结构，右击方块放出投影。潜行时滚动鼠标滚轮，逐层查看。"
+        ],
+        "needs": [
+          "l_board",
+          "l_seal"
+        ],
+        "items": [
+          "adv_rocketry:item_holoprojector"
+        ]
+      },
+      {
+        "id": "l_inscriber",
+        "x": 0,
+        "y": -2,
+        "title": "压印器与压印模板",
+        "text": [
+          "用陨石罗盘找到陨石，挖开中心的神秘方块取得压印模板。工具不要带精准采集。"
+        ],
+        "needs": [
+          "l_stock"
+        ],
+        "items": [
+          "ae2:inscriber",
+          "ae2:logic_processor_press",
+          "ae2:silicon_press"
+        ]
+      },
+      {
+        "id": "l_logic",
+        "x": 0,
+        "y": -4,
+        "needs": [
+          "l_inscriber"
+        ],
+        "items": [
+          "ae2:logic_processor"
+        ]
+      },
+      {
+        "id": "l_me",
+        "x": 0,
+        "y": -6,
+        "title": "ME 存储总线与终端",
+        "text": [
+          "让 ME 存储总线贴着箱子，再用 ME 线缆连到终端和能源接收器。终端能打开却看不到物品时，检查总线朝向和过滤设置。"
+        ],
+        "needs": [
+          "l_logic"
+        ],
+        "items": [
+          "ae2:energy_acceptor",
+          "ae2:terminal",
+          "ae2:storage_bus"
+        ],
+        "optional": true
+      },
+      {
+        "id": "l_flux",
+        "x": 6,
+        "y": -2,
+        "title": "通量网络输入点与接入点",
+        "text": [
+          "把输入点接在电源的输出面，接入点贴着用电设备，两端选同一个网络。"
+        ],
+        "needs": [
+          "l_grains"
+        ],
+        "items": [
+          "fluxnetworks:flux_plug",
+          "fluxnetworks:flux_point"
+        ],
+        "optional": true
+      }
+    ]
+  },
+  {
+    "title": "月面往返",
+    "subtitle": "火箭组装、登月与采样返航",
+    "icon": "adv_rocketry:rocket_motor",
+    "quests": [
+      {
+        "id": "l_structure",
+        "x": 0,
+        "y": 0,
+        "text": [
+          "控制器朝外，投影标出的空位要留空。电缆接电源插头，管道接对应的舱口。"
+        ],
+        "needs": [
+          "l_projector"
+        ],
+        "items": [
+          "adv_rocketry:block_structure_block"
+        ]
+      },
+      {
+        "id": "l_pad",
+        "x": 0,
+        "y": -2,
+        "text": [
+          "在上方开阔的地方铺满一层 5×5 发射台，外沿留给结构塔和火箭组装机。"
+        ],
+        "needs": [
+          "l_structure"
+        ],
+        "items": [
+          [
+            "adv_rocketry:launch_pad",
+            25
+          ]
+        ]
+      },
+      {
+        "id": "l_builder",
+        "x": 2,
+        "y": -4,
+        "title": "结构塔与火箭组装机",
+        "text": [
+          "紧贴发射台外沿竖起结构塔，塔顶要高过火箭。组装机放在台边，比台面高一格，再接电。"
+        ],
+        "needs": [
+          "l_pad"
+        ],
+        "items": [
+          [
+            "adv_rocketry:structure_tower",
+            8
+          ],
+          "adv_rocketry:rocket_builder"
+        ]
+      },
+      {
+        "id": "l_seat",
+        "x": 6,
+        "y": -4,
+        "text": [
+          "回收座椅和发射台时要用镐。徒手拆除不会掉落物品。"
+        ],
+        "needs": [
+          "l_builder"
+        ],
+        "items": [
+          "adv_rocketry:seat"
+        ]
+      },
+      {
+        "id": "l_fueling",
+        "x": 2,
+        "y": -6,
+        "text": [
+          "给加注站接电。若火箭离得远，先把它和加注站链接起来。"
+        ],
+        "needs": [
+          "l_builder"
+        ],
+        "items": [
+          "adv_rocketry:fueling_station"
+        ],
+        "optional": true
+      },
+      {
+        "id": "l_precise",
+        "x": 2,
+        "y": -2,
+        "needs": [
+          "l_structure"
+        ],
+        "items": [
+          "adv_rocketry:precision_assembler"
+        ]
+      },
+      {
+        "id": "l_whole",
+        "x": 4,
+        "y": -2,
+        "needs": [
+          "l_precise"
+        ],
+        "items": [
+          [
+            "adv_rocketry:basic_circuit_plate",
+            2
+          ]
+        ],
+        "text": [
+          "第一批两块基础电路板都留整板，用来做追踪电路。切成基础电路后就不能用了。"
+        ]
+      },
+      {
+        "id": "l_track",
+        "x": 6,
+        "y": -2,
+        "needs": [
+          "l_whole"
+        ],
+        "items": [
+          [
+            "adv_rocketry:tracking_circuit",
+            2
+          ]
+        ]
+      },
+      {
+        "id": "l_nav",
+        "x": 10,
+        "y": -2,
+        "text": [
+          "手动选择目的地时，制导计算机的芯片槽留空。"
+        ],
+        "needs": [
+          "l_inertial",
+          "l_seat"
+        ],
+        "items": [
+          "adv_rocketry:guidance_computer"
+        ]
+      },
+      {
+        "id": "l_inertial",
+        "x": 8,
+        "y": -2,
+        "needs": [
+          "l_track"
+        ],
+        "items": [
+          "crust_to_cosmos:inertial_unit"
+        ]
+      },
+      {
+        "id": "l_servo",
+        "x": 6,
+        "y": 0,
+        "needs": [
+          "solar_steel",
+          "cargo_motor"
+        ],
+        "items": [
+          ["crust_to_cosmos:servo_actuator", 2]
+        ]
+      },
+      {
+        "id": "l_hose",
+        "x": 8,
+        "y": 2,
+        "needs": [
+          "press_tube"
+        ],
+        "items": [
+          ["crust_to_cosmos:reinforced_hose", 4]
+        ],
+        "text": [
+          "首航手动加注时，先手做四根，精密装配机开工后再做十二根。九只燃料箱用三根，氧气充装机用一根，按装瓶三批、余氢制密封件两批计算还要十二根。",
+          "若另建固定加注站，再备两根软管。"
+        ]
+      },
+      {
+        "id": "l_titanium",
+        "x": 4,
+        "y": 0,
+        "title": "钛板",
+        "needs": [
+          "l_precise"
+        ],
+        "items": [
+          {
+            "any": [
+              "immersivegeology:plate_titanium",
+              "adv_rocketry:titanium_plate"
+            ]
+          }
+        ],
+        "text": [
+          "两台发动机共用 8 块钛板。走火法时先给大型高炉留一批钛铁矿碎矿，别全送进回转窑。炉衬和铸模见「矿物精炼」。"
+        ]
+      },
+      {
+        "id": "l_engine",
+        "x": 8,
+        "y": 0,
+        "text": [
+          "喷口朝下，两台发动机并排放在火箭底部。"
+        ],
+        "needs": [
+          "l_servo",
+          "l_titanium"
+        ],
+        "items": [
+          [
+            "adv_rocketry:rocket_motor",
+            2
+          ]
+        ]
+      },
+      {
+        "id": "l_rolling",
+        "x": 2,
+        "y": 2,
+        "needs": [
+          "l_structure",
+          "cargo_motor"
+        ],
+        "items": [
+          "adv_rocketry:rolling_machine"
+        ]
+      },
+      {
+        "id": "l_sheets",
+        "x": 4,
+        "y": 2,
+        "needs": [
+          "l_rolling"
+        ],
+        "items": [
+          [
+            "adv_rocketry:steel_sheet",
+            3
+          ]
+        ]
+      },
+      {
+        "id": "l_tanks",
+        "x": 6,
+        "y": 2,
+        "text": [
+          "两台发动机上方各叠三只普通燃料箱，顶部并排放座椅和制导计算机。另留两只燃料箱给氧气充装机，一只给胸甲。"
+        ],
+        "needs": [
+          "l_sheets",
+          "l_hose"
+        ],
+        "items": [
+          [
+            "adv_rocketry:fuel_tank",
+            6
+          ]
+        ]
+      },
+      {
+        "id": "l_pressure",
+        "x": 4,
+        "y": 4,
+        "needs": [
+          "l_sheets"
+        ],
+        "items": [
+          [
+            "adv_rocketry:portable_pressure_tank_steel",
+            2
+          ]
+        ]
+      },
+      {
+        "id": "l_oxygen",
+        "x": 6,
+        "y": 4,
+        "title": "太空服工作台与氧气充装机",
+        "needs": [
+          "l_tanks",
+          "l_pressure"
+        ],
+        "items": [
+          "adv_rocketry:suit_workstation",
+          "adv_rocketry:oxygen_charger"
+        ]
+      },
+      {
+        "id": "l_suit",
+        "x": 8,
+        "y": 4,
+        "title": "全套宇航服",
+        "text": [
+          "在太空服工作台给胸甲装两只钢制便携式压力罐。穿齐宇航服，站到接通氧气的充装机上，等氧量条充满。",
+          "月面没有可供呼吸的空气，出发前另带充好氧的备用罐。"
+        ],
+        "needs": [
+          "l_oxygen",
+          "l_electro"
+        ],
+        "items": [
+          "adv_rocketry:space_helmet",
+          "adv_rocketry:space_chestplate",
+          "adv_rocketry:space_leggings",
+          "adv_rocketry:space_boots"
+        ]
+      },
+      {
+        "id": "l_electro",
+        "x": 0,
+        "y": 2,
+        "text": [
+          "氢、氧分开接出。任一出口堵塞都会停产，制燃料前先留够宇航服用氧。"
+        ],
+        "needs": [
+          "l_structure"
+        ],
+        "items": [
+          "adv_rocketry:electrolyzer"
+        ]
+      },
+      {
+        "id": "l_reactor",
+        "x": 0,
+        "y": 4,
+        "needs": [
+          "l_electro"
+        ],
+        "items": [
+          "adv_rocketry:chemical_reactor"
+        ],
+        "text": [
+          "给两只钢制便携式压力罐制氧时，能余四桶氢，够在化学反应器里做两批密封件。每批另备三根高压软管、四块塑料板、两锭核源铁和半桶酚醛树脂，得到十个密封件。",
+          "切换到火箭燃料前，先排空树脂输入舱，再接入氧气。"
+        ]
+      },
+      {
+        "id": "l_light",
+        "x": 0,
+        "y": 6,
+        "text": [
+          "普通火把在月面会熄灭。"
+        ],
+        "needs": [
+          "l_reactor"
+        ],
+        "items": [
+          "adv_rocketry:thermite_torch"
+        ],
+        "optional": true
+      },
+      {
+        "id": "l_reserve",
+        "x": 10,
+        "y": 6,
+        "text": [
+          "按本章的双引擎火箭准备八桶燃料，六桶装船，另两桶随身留作返程。任务只检查随身的两桶。改过箭体或载荷后，按新的扫描结果核对油量。"
+        ],
+        "needs": [
+          "l_suit",
+          "l_reactor"
+        ],
+        "items": [
+          [
+            "adv_rocketry:rocket_fuel_bucket",
+            2
+          ]
+        ]
+      },
+      {
+        "id": "l_launch",
+        "x": 12,
+        "y": 0,
+        "title": "火箭发射",
+        "text": [
+          "在火箭组装机点「扫描」，检查推力、质量和燃料容量。扫描通过后点「组装」，手持火箭燃料桶右击火箭加注。",
+          "空手潜行右击打开面板，在「下一目的地」中选月球（Luna）。确认供氧和返程燃料后，空手右击入座，按跳跃键发射。"
+        ],
+        "needs": [
+          "l_nav",
+          "l_engine",
+          "l_reserve"
+        ],
+        "items": [
+          {
+            "advancement": "adv_rocketry:normal/liftoff"
+          }
+        ],
+        "icon": "adv_rocketry:rocket_motor"
+      },
+      {
+        "id": "l_luna",
+        "x": 14,
+        "y": 0,
+        "title": "登月",
+        "text": [
+          "等火箭落稳再离座，记下着陆坐标。先核对返程目的地是地球（Earth），确认余油足够再出发采样。返程无需在月面重建发射台。"
+        ],
+        "needs": [
+          "l_launch"
+        ],
+        "items": [
+          {
+            "advancement": "adv_rocketry:normal/moonlanding"
+          }
+        ],
+        "icon": "adv_rocketry:moon_turf"
+      },
+      {
+        "id": "l_sample",
+        "x": 14,
+        "y": -2,
+        "title": "月球样本",
+        "text": [
+          "月壤、暗色月壤和月球角砾岩任选一种。暗色浮土不算样本，遇到它就向下找月球角砾岩。"
+        ],
+        "needs": [
+          "l_luna"
+        ],
+        "items": [
+          {
+            "any": [
+              "adv_rocketry:moon_turf",
+              "adv_rocketry:moon_turf_dark",
+              "adv_rocketry:lunar_breccia"
+            ]
+          }
+        ],
+        "icon": "adv_rocketry:lunar_breccia"
+      },
+      {
+        "id": "l_return",
+        "x": 14,
+        "y": -4,
+        "title": "携样返航",
+        "text": [
+          "登月的玩家要亲自乘火箭从月球返回主世界。样本放在快捷栏或主物品栏。若装在随身背包或货舱里，抵达后再取出来。"
+        ],
+        "needs": [
+          "l_sample"
+        ],
+        "items": [
+          {
+            "advancement": "crust_to_cosmos:launch/return_sample"
+          }
+        ],
+        "icon": "adv_rocketry:space_boots"
+      },
+      {
+        "id": "launch_exit",
+        "x": 12,
+        "y": -4,
+        "text": [
+          "使用流体离心时，给离心机装上流体处理插件，管道接机器本体。装好后打开一次机器界面。"
+        ],
+        "needs": [
+          "l_return"
+        ],
+        "items": [
+          "crust_to_cosmos:lunar_concentrate"
+        ]
+      },
+      {
+        "id": "l_upgrade",
+        "x": 12,
+        "y": -6,
+        "needs": [
+          "launch_exit"
+        ],
+        "items": [
+          "adv_rocketry:advanced_rocket_motor"
+        ],
+        "optional": true
+      },
+      {
+        "id": "l_relaunch",
+        "x": 16,
+        "y": -4,
+        "title": "再次发射",
+        "text": [
+          "由已完成携样返航的玩家从主世界再次乘火箭发射。"
+        ],
+        "needs": [
+          "l_return"
+        ],
+        "items": [
+          {
+            "advancement": "crust_to_cosmos:launch/relaunch"
+          }
+        ],
+        "icon": "adv_rocketry:launch_pad",
+        "optional": true
+      }
+    ]
+  }
+]

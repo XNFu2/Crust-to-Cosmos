@@ -1,0 +1,49 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 54,
+    "discard_chance_on_air_exposure": 0.0,
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:deepslate",
+          "probability": 0.04
+        },
+        "state": {
+          "Name": "minecraft:deepslate_diamond_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:deepslate",
+          "probability": 0.0416667
+        },
+        "state": {
+          "Name": "minecraft:deepslate_emerald_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:deepslate",
+          "probability": 0.3043478
+        },
+        "state": {
+          "Name": "minecraft:deepslate_coal_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:deepslate",
+          "probability": 0.09375
+        },
+        "state": {
+          "Name": "malum:cthonic_gold_ore"
+        }
+      }
+    ]
+  }
+}

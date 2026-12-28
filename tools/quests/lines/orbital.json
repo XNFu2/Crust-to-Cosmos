@@ -1,0 +1,130 @@
+[
+  {
+    "stage": 3,
+    "title": "轨道空间站",
+    "subtitle": "第一趟把站体送入地球轨道，第二趟带人上站。给舱室供氧后，让整座空间站跃迁到月球上空。",
+    "icon": "adv_rocketry:space_station",
+    "quests": [
+      {
+        "id": "orbital_builder", "x": 0, "y": 0,
+        "needs": ["launch_exit", "cargo_chips", "cargo_monitor"],
+        "items": ["adv_rocketry:station_builder"],
+        "text": [
+          "留一台火箭组装机给运载火箭。建站时可沿用登月的发射台和结构塔，空间站组装机放在台边，高出台面一格。",
+          "在台上搭甲板，摆好降落坪，给整枚火箭留出降落空间。甲板别超出平台，结构塔要高过站体。"
+        ]
+      },
+      {
+        "id": "orbital_hatches", "x": 2, "y": 0,
+        "title": "卫星舱与空白空间站 ID 芯片",
+        "needs": ["orbital_builder", "d_hatch", "cargo_land"],
+        "items": [["adv_rocketry:satellite_hatch", 3], "adv_rocketry:station_id_chip"],
+        "text": [
+          "三只卫星舱先一起放进物品栏。第一只放在甲板上，第二只和空白站卡分别放进空间站组装机的两个输入槽，第三只留给运载火箭。"
+        ]
+      },
+      {
+        "id": "orbital_pack", "x": 4, "y": 0,
+        "needs": ["orbital_hatches"],
+        "items": ["adv_rocketry:space_station"],
+        "text": [
+          "清空两个输出槽，给组装机充入 1,000 FE。确认扫描范围内只有要发射的结构，再点「打包空间站模块」。站体会从平台上移走。",
+          "取出站体模块和写好站号的卡。模块先放进物品栏，再装入火箭上的第三只卫星舱。站卡留给下一趟。"
+        ]
+      },
+      {
+        "id": "orbital_glass", "x": 4, "y": -2,
+        "needs": ["orbital_builder"],
+        "items": ["minecraft:spyglass"],
+        "text": ["把望远镜带上空间站。参加跃迁后，带着它从空间站直接回主世界，才能带回双谱导航仪所需的跃迁观测记录。"]
+      },
+      {
+        "id": "orbital_board", "x": 6, "y": 0,
+        "title": "从地球登上空间站",
+        "icon": "adv_rocketry:station_id_chip",
+        "needs": ["orbital_pack", "orbital_glass"],
+        "items": [{"advancement": "adv_rocketry:normal/space_station"}],
+        "text": [
+          "第一趟从地球飞往 Luna，照登月时的办法返航。火箭离开地球时会把模块部署在地球上空。",
+          "第二趟把站卡插进载人火箭的制导计算机，核对站号后发射。带上充满氧的宇航服、返程燃料、舱室供氧设备和独立电源。",
+          "主手拿空白站卡，松开潜行键，右击站内降落坪，确认站号后把卡交给同伴。原卡丢失时，建站者可在地面的空间站组装机里用空卡和 1,000 FE 补办。"
+        ]
+      },
+      {
+        "id": "orbital_air", "x": 8, "y": 0,
+        "title": "在密封舱里呼吸",
+        "icon": "adv_rocketry:oxygen_vent",
+        "needs": ["orbital_board", "cargo_vent"],
+        "items": [{"advancement": "adv_rocketry:normal/sealed_room"}],
+        "text": [
+          "关上气密门，给舱内供氧口接电和高级火箭的氧气。检查供氧口有无红石信号禁用，再用密封检测器逐块排查漏气。",
+          "等供氧口显示「正在供应可呼吸空气」，走进舱内停留一秒。可以一直穿着宇航服。"
+        ]
+      },
+      {
+        "id": "orbital_dilithium", "x": 8, "y": 4,
+        "title": "双锂晶体",
+        "icon": "adv_rocketry:dilithium_crystal",
+        "needs": ["cargo_grow"],
+        "items": [{"any": ["adv_rocketry:dilithium_crystal", "matteroverdrive:dilithium_crystal"]}],
+        "text": [
+          "主世界的锂伟晶岩矿脉里能找到双锂矿。建站时留一份双锂粉去结晶，带晶体上站。"
+        ]
+      },
+      {
+        "id": "orbital_core", "x": 10, "y": 2,
+        "title": "站内跃迁核心",
+        "icon": "adv_rocketry:warp_core",
+        "needs": ["orbital_air", "orbital_dilithium", "s_manifold"],
+        "items": [{"observe": "adv_rocketry:warp_core"}],
+        "text": [
+          "用全息投影仪在站上搭好跃迁核心，把准星对准核心方块。确认界面显示「跃迁核心已成型」，再往顶部中央的物品输入舱放双锂晶体。",
+          "一颗补充 500 点，整站最多储存 1,000 点。地球和月球之间单程只用 1 点。"
+        ]
+      },
+      {
+        "id": "orbital_target", "x": 12, "y": 2,
+        "title": "跃迁控制器",
+        "icon": "adv_rocketry:warp_controller",
+        "needs": ["orbital_core"],
+        "items": [{"observe": "adv_rocketry:warp_controller"}],
+        "text": [
+          "在同一座空间站内另放跃迁控制器，给它充入 1,000 FE。点「选择目标」，选月球（Luna）。若已连接太空电梯，先手持连接器潜行右击电梯，解除锚定。",
+          "跃迁途中光伏会停发，给供氧设备接好备用电源再出发。"
+        ]
+      },
+      {
+        "id": "orbital_exit", "x": 14, "y": 2,
+        "title": "随空间站跃迁",
+        "icon": "adv_rocketry:warp_core",
+        "needs": ["orbital_target"],
+        "items": [{"advancement": "adv_rocketry:normal/givingitallshesgot"}],
+        "text": [
+          "等同行玩家都登站再点「跃迁」。启动时在站上的玩家都能取得进度。留在地球的队友要等空间站回到地球轨道，才能用站卡登站。",
+          "返程先跃迁回地球（Earth），等空间站停稳，再用原站卡乘火箭下降。下降前把原版望远镜放到快捷栏或主物品栏，另留一个空格接收记录。副手、随身背包和货舱都不算。"
+        ]
+      },
+      {
+        "id": "orbital_dock", "x": 6, "y": -2,
+        "icon": "adv_rocketry:docking_port",
+        "optional": true,
+        "needs": ["orbital_board"],
+        "items": ["adv_rocketry:docking_port"],
+        "text": [
+          "先给站上的对接口设置自身编号。将新模块对接口的目标编号填成这个编号，留出足够空间，再从站下方的星球发射模块。"
+        ]
+      },
+      {
+        "id": "orbital_gravity", "x": 8, "y": -2,
+        "title": "空间站重力控制器",
+        "icon": "adv_rocketry:station_gravity_controller",
+        "optional": true,
+        "needs": ["orbital_air"],
+        "items": [{"observe": "adv_rocketry:station_gravity_controller"}],
+        "text": [
+          "站内重力会逐渐接近设定值。先调到 100%，等双脚落地，再按施工需要降低重力。"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,79 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 54,
+    "discard_chance_on_air_exposure": 0.0,
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:stone",
+          "probability": 0.32
+        },
+        "state": {
+          "Name": "malum:soulstone_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:stone",
+          "probability": 0.1617647
+        },
+        "state": {
+          "Name": "malum:brilliant_stone"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:stone",
+          "probability": 0.2807018
+        },
+        "state": {
+          "Name": "malum:natural_quartz_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:deepslate",
+          "probability": 0.32
+        },
+        "state": {
+          "Name": "malum:deepslate_soulstone_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:deepslate",
+          "probability": 0.1617647
+        },
+        "state": {
+          "Name": "malum:brilliant_deepslate"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:deepslate",
+          "probability": 0.2807018
+        },
+        "state": {
+          "Name": "malum:deepslate_quartz_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:deepslate",
+          "probability": 0.2195122
+        },
+        "state": {
+          "Name": "malum:cthonic_gold_ore"
+        }
+      }
+    ]
+  }
+}

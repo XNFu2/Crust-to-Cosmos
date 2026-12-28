@@ -1,0 +1,16 @@
+{
+  "icon": "ctc_shop:textures/icons/shop.png",
+  "sort_index": 580,
+  "required_mods": ["ftbeconomy"],
+  "click": ["command:/shop"],
+  "shift_click": ["command:/shop sell"],
+  "tooltip": [
+    {"translate": "sidebar_button.ctc_shop.shop.buy", "color": "gold"},
+    {"translate": "sidebar_button.ctc_shop.shop.sell", "color": "green"},
+    {"translate": "sidebar_button.ctc_shop.shop.cells", "color": "aqua"}
+  ],
+  "shift_tooltip": [
+    {"translate": "sidebar_button.ctc_shop.shop.balance", "color": "gold"},
+    {"translate": "sidebar_button.ctc_shop.shop.edit", "color": "gray"}
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "shop.crust_to_cosmos.supplies.locked": "工厂补给暂未解锁。队伍完成「工程师锤与剪线钳」等对应物品任务后，重新打开商城即可补购。",
+  "shop.crust_to_cosmos.decor.locked": "物资收购暂未解锁。队伍完成「钢板与钢机械零件」等对应物品任务后，按住 Shift 左击商城即可出售余货。",
+  "block.ftbeconomy.receiving_station": "收货站"
+}

@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "laser": {
+      "trigger": "minecraft:default_block_use",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "adv_rocketry:space",
+              "block": {
+                "blocks": "adv_rocketry:orbital_laser",
+                "nbt": "{laser_running:1b,laser_jammed:0b}"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "sends_telemetry_event": false
+}

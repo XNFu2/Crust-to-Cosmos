@@ -1,0 +1,439 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = title_screen
+  is_enabled = true
+  widget_identifier_revision = 2
+  render_custom_elements_behind_vanilla = false
+  randommode = false
+  layout_index = 0
+  last_edited_time = 1798416000000
+  [loading_requirement_container_meta:ctc-title_screen] = [groups:][instances:]
+}
+
+menu_background {
+  instance_identifier = ctc-title_screen-sky
+  background_type = image
+  show_background = true
+  image_path = [source:local]/config/fancymenu/assets/ctc/main.png
+  slide = false
+  repeat_texture = false
+  parallax = false
+  restart_animated_on_menu_load = false
+}
+
+customization {
+  action = backgroundoptions
+  keepaspectratio = true
+}
+
+scroll_list_customization {
+  show_screen_background_overlay_on_custom_background = false
+  apply_vanilla_background_blur = false
+}
+
+element {
+  element_type = image
+  instance_identifier = ctc-title
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-title
+  [loading_requirement_container_meta:ctc-req-ctc-title] = [groups:][instances:]
+  source = [source:local]/config/fancymenu/assets/ctc/title.png
+  advanced_posx = {"placeholder":"calc","values":{"expression":"{"placeholder":"guiwidth"} * 0.18 - 48 + 0","decimal":"false"}}
+  anchor_point = mid-left
+  sticky_anchor = false
+  x = 24
+  y = -94
+  width = 175
+  height = 49
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_singleplayer_button
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-mc_titlescreen_singleplayer_button
+  [loading_requirement_container_meta:ctc-req-mc_titlescreen_singleplayer_button] = [groups:][instances:]
+  button_element_executable_block_identifier = ctc-action-singleplayer
+  [executable_block:ctc-action-singleplayer][type:generic] = [executables:]
+  is_hidden = false
+  navigatable = true
+  automated_button_clicks = 0
+  transparent_background = false
+  nine_slice_custom_background = false
+  underline_label_on_hover = false
+  label_shadow = true
+  label_hover_color = #FFFFFFFF
+  backgroundnormal = [source:local]/config/fancymenu/assets/ctc/solo_normal.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/ctc/solo_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/ctc/solo_inactive.png
+  advanced_posx = {"placeholder":"calc","values":{"expression":"{"placeholder":"guiwidth"} * 0.18 - 48 + 0","decimal":"false"}}
+  anchor_point = mid-left
+  sticky_anchor = false
+  x = 24
+  y = -31
+  width = 175
+  height = 25
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_multiplayer_button
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-mc_titlescreen_multiplayer_button
+  [loading_requirement_container_meta:ctc-req-mc_titlescreen_multiplayer_button] = [groups:][instances:]
+  button_element_executable_block_identifier = ctc-action-multiplayer
+  [executable_block:ctc-action-multiplayer][type:generic] = [executables:]
+  is_hidden = false
+  navigatable = true
+  automated_button_clicks = 0
+  transparent_background = false
+  nine_slice_custom_background = false
+  underline_label_on_hover = false
+  label_shadow = true
+  label_hover_color = #FFFFFFFF
+  backgroundnormal = [source:local]/config/fancymenu/assets/ctc/multi_normal.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/ctc/multi_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/ctc/multi_inactive.png
+  advanced_posx = {"placeholder":"calc","values":{"expression":"{"placeholder":"guiwidth"} * 0.18 - 48 + 0","decimal":"false"}}
+  anchor_point = mid-left
+  sticky_anchor = false
+  x = 24
+  y = -2
+  width = 175
+  height = 25
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = titlescreen_mods_button
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-titlescreen_mods_button
+  [loading_requirement_container_meta:ctc-req-titlescreen_mods_button] = [groups:][instances:]
+  button_element_executable_block_identifier = ctc-action-mods
+  [executable_block:ctc-action-mods][type:generic] = [executables:]
+  is_hidden = false
+  navigatable = true
+  automated_button_clicks = 0
+  transparent_background = false
+  nine_slice_custom_background = false
+  underline_label_on_hover = false
+  label_shadow = true
+  label_hover_color = #FFFFFFFF
+  backgroundnormal = [source:local]/config/fancymenu/assets/ctc/utility_normal.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/ctc/utility_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/ctc/utility_inactive.png
+  advanced_posx = {"placeholder":"calc","values":{"expression":"{"placeholder":"guiwidth"} * 0.18 - 48 + 0","decimal":"false"}}
+  anchor_point = mid-left
+  sticky_anchor = false
+  x = 24
+  y = 28
+  width = 85
+  height = 21
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_options_button
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-mc_titlescreen_options_button
+  [loading_requirement_container_meta:ctc-req-mc_titlescreen_options_button] = [groups:][instances:]
+  button_element_executable_block_identifier = ctc-action-options
+  [executable_block:ctc-action-options][type:generic] = [executables:]
+  is_hidden = false
+  navigatable = true
+  automated_button_clicks = 0
+  transparent_background = false
+  nine_slice_custom_background = false
+  underline_label_on_hover = false
+  label_shadow = true
+  label_hover_color = #FFFFFFFF
+  backgroundnormal = [source:local]/config/fancymenu/assets/ctc/utility_normal.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/ctc/utility_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/ctc/utility_inactive.png
+  advanced_posx = {"placeholder":"calc","values":{"expression":"{"placeholder":"guiwidth"} * 0.18 - 48 + 90","decimal":"false"}}
+  anchor_point = mid-left
+  sticky_anchor = false
+  x = 114
+  y = 28
+  width = 85
+  height = 21
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_realms_button
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-mc_titlescreen_realms_button
+  [loading_requirement_container_meta:ctc-req-mc_titlescreen_realms_button] = [groups:][instances:]
+  button_element_executable_block_identifier = ctc-action-realms
+  [executable_block:ctc-action-realms][type:generic] = [executables:]
+  is_hidden = false
+  navigatable = true
+  automated_button_clicks = 0
+  transparent_background = false
+  nine_slice_custom_background = false
+  underline_label_on_hover = false
+  label_shadow = true
+  label_hover_color = #FFFFFFFF
+  backgroundnormal = [source:local]/config/fancymenu/assets/ctc/online_normal.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/ctc/online_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/ctc/online_inactive.png
+  advanced_posx = {"placeholder":"calc","values":{"expression":"{"placeholder":"guiwidth"} * 0.18 - 48 + 0","decimal":"false"}}
+  anchor_point = mid-left
+  sticky_anchor = false
+  x = 24
+  y = 53
+  width = 100
+  height = 21
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_quit_button
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-mc_titlescreen_quit_button
+  [loading_requirement_container_meta:ctc-req-mc_titlescreen_quit_button] = [groups:][instances:]
+  button_element_executable_block_identifier = ctc-action-quit
+  [executable_block:ctc-action-quit][type:generic] = [executables:]
+  is_hidden = false
+  navigatable = true
+  automated_button_clicks = 0
+  transparent_background = false
+  nine_slice_custom_background = false
+  underline_label_on_hover = false
+  label_shadow = true
+  label_hover_color = #FFFFFFFF
+  backgroundnormal = [source:local]/config/fancymenu/assets/ctc/leave_normal.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/ctc/leave_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/ctc/leave_inactive.png
+  advanced_posx = {"placeholder":"calc","values":{"expression":"{"placeholder":"guiwidth"} * 0.18 - 48 + 105","decimal":"false"}}
+  anchor_point = mid-left
+  sticky_anchor = false
+  x = 129
+  y = 53
+  width = 70
+  height = 21
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = 604354
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-604354
+  [loading_requirement_container_meta:ctc-req-604354] = [groups:][instances:]
+  button_element_executable_block_identifier = ctc-action-config
+  [executable_block:ctc-action-config][type:generic] = [executables:]
+  is_hidden = false
+  navigatable = true
+  automated_button_clicks = 0
+  transparent_background = false
+  nine_slice_custom_background = false
+  underline_label_on_hover = false
+  label_shadow = true
+  label_hover_color = #FFFFFFFF
+  anchor_point = top-right
+  sticky_anchor = false
+  x = -78
+  y = 10
+  width = 20
+  height = 20
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_language_button
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-mc_titlescreen_language_button
+  [loading_requirement_container_meta:ctc-req-mc_titlescreen_language_button] = [groups:][instances:]
+  button_element_executable_block_identifier = ctc-action-language
+  [executable_block:ctc-action-language][type:generic] = [executables:]
+  is_hidden = false
+  navigatable = true
+  automated_button_clicks = 0
+  transparent_background = false
+  nine_slice_custom_background = false
+  underline_label_on_hover = false
+  label_shadow = true
+  label_hover_color = #FFFFFFFF
+  backgroundnormal = [source:local]/config/fancymenu/assets/ctc/square_normal.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/ctc/square_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/ctc/square_inactive.png
+  anchor_point = top-right
+  sticky_anchor = false
+  x = -54
+  y = 10
+  width = 20
+  height = 20
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_accessibility_button
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-mc_titlescreen_accessibility_button
+  [loading_requirement_container_meta:ctc-req-mc_titlescreen_accessibility_button] = [groups:][instances:]
+  button_element_executable_block_identifier = ctc-action-accessibility
+  [executable_block:ctc-action-accessibility][type:generic] = [executables:]
+  is_hidden = false
+  navigatable = true
+  automated_button_clicks = 0
+  transparent_background = false
+  nine_slice_custom_background = false
+  underline_label_on_hover = false
+  label_shadow = true
+  label_hover_color = #FFFFFFFF
+  backgroundnormal = [source:local]/config/fancymenu/assets/ctc/square_normal.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/ctc/square_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/ctc/square_inactive.png
+  anchor_point = top-right
+  sticky_anchor = false
+  x = -30
+  y = 10
+  width = 20
+  height = 20
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-version
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-version
+  [loading_requirement_container_meta:ctc-req-ctc-version] = [groups:][instances:]
+  source = ^^^%n%Minecraft 1.21.1   /   NeoForge%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.0
+  base_color = #C2E2ECFF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  advanced_posx = {"placeholder":"calc","values":{"expression":"{"placeholder":"guiwidth"} * 0.18 - 48 + 0","decimal":"false"}}
+  anchor_point = mid-left
+  sticky_anchor = false
+  x = 24
+  y = 85
+  width = 175
+  height = 16
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_logo_widget
+  is_hidden = true
+  automated_button_clicks = 0
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_splash_widget
+  is_hidden = true
+  automated_button_clicks = 0
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_realms_notification_icons_widget
+  is_hidden = true
+  automated_button_clicks = 0
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_branding_widget
+  is_hidden = true
+  automated_button_clicks = 0
+}
+

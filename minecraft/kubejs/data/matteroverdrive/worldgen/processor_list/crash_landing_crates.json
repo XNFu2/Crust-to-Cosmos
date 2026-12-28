@@ -1,0 +1,62 @@
+{
+  "processors": [
+    {
+      "processor_type": "matteroverdrive:crate_loot",
+      "loot_table": "matteroverdrive:chests/crashed_ship",
+      "quest": "matteroverdrive:crash_landing"
+    },
+    {
+      "processor_type": "minecraft:rule",
+      "rules": [
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:block_match",
+            "block": "matteroverdrive:matter_replicator"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "matteroverdrive:decorative.coils"
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:block_match",
+            "block": "matteroverdrive:matter_analyzer"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "matteroverdrive:industrial_glass"
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:block_match",
+            "block": "matteroverdrive:pattern_storage"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "matteroverdrive:decorative.beams"
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:block_match",
+            "block": "matteroverdrive:star_map"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "matteroverdrive:holo_matrix"
+          }
+        }
+      ]
+    }
+  ]
+}

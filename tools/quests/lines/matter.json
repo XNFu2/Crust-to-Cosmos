@@ -1,0 +1,163 @@
+[
+  {
+    "stage": 1,
+    "title": "三钛合金作坊",
+    "subtitle": "勘矿时留好合金粉和双锂晶体，先用几块板做随身工具。",
+    "icon": "matteroverdrive:tritanium_ingot",
+    "quests": [
+      {"id": "matter_ingot", "x": 0, "y": 0, "needs": ["g_0105", "g_0615"], "items": ["matteroverdrive:tritanium_ingot"], "text": ["主世界 Y 5～56 的锂伟晶岩矿脉里有三钛合金矿石。用铁级镐采粉，直接烧成锭。附近的双锂矿石要钻石级镐。", "找不到矿脉时，等航天车间有钛后也能用 Ender IO 合金炉补货。"]},
+      {"id": "matter_plate", "x": 2, "y": 0, "needs": ["matter_ingot", "g_0121"], "items": ["matteroverdrive:tritanium_plate"], "text": ["工程师锤每两锭打出一块板。有电后换板材模具冲压，每锭一块。"]},
+      {"id": "matter_glass", "x": 4, "y": 0, "needs": ["matter_plate"], "items": [["matteroverdrive:industrial_glass", 4]], "text": ["刻录机和 ME 转换矩阵各要两块工业玻璃。还要做力场发射器的话，再备一块。"]},
+      {"id": "matter_vent", "x": 4, "y": 2, "needs": ["matter_plate"], "items": ["matteroverdrive:vent_closed"], "text": ["机器外壳要用关闭的通风口，留好用量再改成开启状态。"]},
+      {"id": "matter_crate", "x": 4, "y": -2, "needs": ["matter_plate"], "items": ["matteroverdrive:tritanium_crate"]},
+      {"id": "matter_wrench", "x": 2, "y": -2, "needs": ["matter_plate"], "items": ["matteroverdrive:tritanium_wrench"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "超导磁体与机壳",
+    "subtitle": "航电车间多备一批线圈和密封件，留给返航后的刻录机。",
+    "icon": "matteroverdrive:s_magnet",
+    "quests": [
+      {"id": "matter_crystal", "x": 0, "y": -2, "needs": ["ground_exit"], "title": "两种双锂晶体", "items": [{"any": ["matteroverdrive:dilithium_crystal", "adv_rocketry:dilithium_crystal"]}], "icon": "matteroverdrive:dilithium_crystal", "text": ["超能物质的双锂矿石用钻石级镐直接挖晶体。高级火箭的双锂矿石先烧成粉，再送结晶器。两种晶体都能交给矩阵车间。"]},
+      {"id": "matter_alloy", "x": 2, "y": -2, "needs": ["l_titanium", "matter_crystal"], "items": [["matteroverdrive:tritanium_ingot", 3]], "icon": "matteroverdrive:tritanium_ingot", "text": ["先给火箭留足钛板，再用合金炉补充三钛合金。"]},
+      {"id": "matter_hull", "x": 0, "y": 0, "needs": ["matter_vent", "ground_exit"], "items": ["matteroverdrive:machine_hull"]},
+      {"id": "matter_casing", "x": 2, "y": 0, "needs": ["matter_hull", "l_seal"], "items": ["matteroverdrive:machine_casing"]},
+      {"id": "matter_magnet", "x": 2, "y": 2, "needs": ["matter_plate", "l_processor", "arc_pulsating"], "items": [["matteroverdrive:s_magnet", 4]], "text": ["首台刻录机用一个磁体，两种矩阵连同力场发射器再用四个。Oritech 装配器做两批余三个。"]},
+      {"id": "matter_battery", "x": 4, "y": -2, "needs": ["matter_crystal", "matter_ingot", "l_cap"], "items": ["matteroverdrive:battery_regular"]},
+      {"id": "matter_battery_high", "x": 4, "y": 2, "needs": ["matter_battery", "matter_magnet"], "items": ["matteroverdrive:battery_highcapacity"], "text": ["要升级的电池先别充电。这里用全新的电池，传送器和储能升级也要用空电池。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "刻录与两种矩阵",
+    "subtitle": "机壳装 ME 转换矩阵，控制器装集成矩阵。先刻录两枚 Mk2。",
+    "icon": "matteroverdrive:me_conversion_matrix",
+    "quests": [
+      {"id": "matter_mk1", "x": 0, "y": 0, "needs": ["s_basic"], "items": ["matteroverdrive:isolinear_circuit_tier1"], "text": ["先做四枚 Mk1。刻录机和力场发射器各用一枚，另外两枚留在刻录机旁，等高级控制电路送到。"]},
+      {"id": "matter_inscriber", "x": 2, "y": 0, "needs": ["matter_mk1", "matter_glass", "matter_magnet", "matter_casing", "l_servo"], "items": ["matteroverdrive:inscriber"]},
+      {"id": "matter_mk2", "x": 4, "y": 0, "needs": ["matter_inscriber", "s_advanced"], "items": ["matteroverdrive:isolinear_circuit_tier2"]},
+      {"id": "matter_field", "x": 2, "y": 2, "needs": ["matter_mk1", "matter_magnet", "matter_glass", "matter_crystal"], "items": ["matteroverdrive:forcefield_emitter"]},
+      {"id": "matter_matrix", "x": 6, "y": 0, "needs": ["matter_mk2", "matter_crystal", "arc_enderic"], "items": ["matteroverdrive:me_conversion_matrix"], "text": ["别把转换矩阵全部做成机壳，两座控制器各需要一件集成矩阵。"]},
+      {"id": "matter_exit", "x": 8, "y": 0, "needs": ["matter_matrix", "matter_field", "l_logic"], "items": ["matteroverdrive:integration_matrix"]},
+      {"id": "matter_mk3", "x": 6, "y": -2, "needs": ["matter_mk2", "s_elite"], "items": ["matteroverdrive:isolinear_circuit_tier3"]},
+      {"id": "matter_mk4", "x": 8, "y": -2, "needs": ["matter_mk3", "s_ultimate"], "items": ["matteroverdrive:isolinear_circuit_tier4"], "text": ["留一枚终极控制电路给复制机，别把库存全部升成 Mk4。"]},
+      {"id": "matter_pad", "x": 0, "y": -2, "needs": ["matter_mk1", "matter_glass"], "items": ["matteroverdrive:data_pad"], "text": ["终端可以查设备操作。本包限制了可分解的物品，备料范围见物质分解机任务。"]},
+      {"id": "matter_compensator", "x": 6, "y": 2, "needs": ["matter_mk2", "matter_field", "l_inertial"], "items": ["matteroverdrive:h_compensator"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "四套设备的订单",
+    "subtitle": "把短缺的材料留给小批蓝图，长期需求交给高速装配线。",
+    "icon": "matteroverdrive:integration_matrix",
+    "quests": [
+      {"id": "matter_batch_shell", "x": 0, "y": 0, "needs": ["matter_casing", "ref_line", "s_plan"], "items": [["matteroverdrive:machine_casing", 4]]},
+      {"id": "matter_batch_magnets", "x": 0, "y": -2, "needs": ["matter_magnet", "ref_line", "s_contact"], "items": [["matteroverdrive:s_magnet", 8]]},
+      {"id": "matter_batch_field", "x": 2, "y": 0, "needs": ["matter_batch_magnets", "matter_field"], "items": [["matteroverdrive:forcefield_emitter", 4]], "text": ["高速装配四个发射器用掉六个超导磁体，还能留两个做转换矩阵。手工装配会用完这批磁体。"]},
+      {"id": "matter_batch_matrix", "x": 2, "y": -2, "needs": ["matter_batch_magnets", "matter_matrix", "arc_gem"], "items": [["matteroverdrive:me_conversion_matrix", 8]], "text": ["八件转换矩阵要六个磁体。若刚用高速线装完四个发射器，还差四个，正好用 Oritech 装配器补一批。"]},
+      {"id": "matter_batch_exit", "x": 4, "y": 0, "needs": ["matter_batch_field", "matter_batch_shell", "matter_batch_matrix", "matter_exit", "s_ae"], "title": "转换矩阵与集成矩阵", "items": [["matteroverdrive:me_conversion_matrix", 4], ["matteroverdrive:integration_matrix", 4]], "text": ["八件转换矩阵留四件，另四件做成集成矩阵。两道装配合计用六枚 Mk2，比普通蓝图少两枚。"]},
+      {"id": "matter_compensator_run", "x": 4, "y": 2, "needs": ["matter_compensator", "matter_batch_shell"], "items": [["matteroverdrive:h_compensator", 4]]},
+      {"id": "matter_dilithium", "x": 0, "y": 2, "needs": ["matter_crystal", "s_enrich"], "items": [["matteroverdrive:dilithium_crystal", 2]], "text": ["精准采集的超能物质双锂矿石送去富集。时运挖到的晶体可直接装配。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "样本与物质网络",
+    "subtitle": "线缆传样本指令，导管运物质，供电单独接。",
+    "icon": "matteroverdrive:pattern_storage",
+    "quests": [
+      {"id": "matter_cable", "x": 0, "y": 0, "needs": ["matter_mk1", "matter_glass"], "items": [["matteroverdrive:network_cable_regular", 16]], "text": ["分析仪和样本存储器都从背面接入网络。"]},
+      {"id": "matter_flash", "x": 2, "y": 0, "needs": ["matter_cable"], "items": ["matteroverdrive:network_flash_drive"], "text": ["监视器连同内置的交换机、分析仪和复制机共要四只空白闪存盘。已写入资料的另放。"]},
+      {"id": "matter_switch", "x": 4, "y": 0, "needs": ["matter_flash", "matter_casing", "l_logic"], "items": ["matteroverdrive:network_switch"]},
+      {"id": "matter_holo", "x": 2, "y": -2, "needs": ["matter_cable"], "items": ["matteroverdrive:holo_sign"]},
+      {"id": "matter_monitor", "x": 6, "y": 0, "needs": ["matter_switch", "matter_holo", "matter_mk2"], "items": ["matteroverdrive:pattern_monitor"], "text": ["把监视器接入样本存储器所在的网络。样本列表为空时，先看存储器里有没有驱动器，再核对各设备的接线面。"]},
+      {"id": "matter_drive", "x": 2, "y": 2, "needs": ["matter_casing", "matter_mk1", "aether_small"], "items": ["matteroverdrive:pattern_drive"], "text": ["准备三只空驱动器。存储器中装一只，另两只分别用来合成分析仪和复制机。"]},
+      {"id": "matter_storage", "x": 4, "y": 2, "needs": ["matter_drive", "matter_cable", "matter_mk3", "aether_chest"], "items": ["matteroverdrive:pattern_storage"], "text": ["驱动器装进样本存储器。ME 箱子只用于合成机身。"]},
+      {"id": "matter_analyzer", "x": 6, "y": 2, "needs": ["matter_storage", "matter_flash", "matter_exit", "s_ae"], "items": ["matteroverdrive:matter_analyzer"], "text": ["每次成功分析消耗一件物品，样本完整度增加 20%。先用五块工业玻璃建一份完整样本。"]},
+      {"id": "matter_scanner", "x": 6, "y": 4, "needs": ["matter_storage", "arc_lens"], "items": ["matteroverdrive:matter_scanner"], "text": ["扫描前先将扫描仪关联到装有空驱动器的样本存储器。现场扫描会消耗目标方块，避开承重墙和气密舱壁。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "调剂备件与回收",
+    "subtitle": "把多余的通风口转成工业玻璃，给新增设备补料。",
+    "icon": "matteroverdrive:matter_replicator",
+    "quests": [
+      {"id": "matter_container", "x": 0, "y": 0, "needs": ["matter_magnet", "matter_glass", "s_plan"], "items": ["matteroverdrive:matter_container_regular"], "text": ["装有物质的容器单独收好，升级件和等离子核心要用空容器。"]},
+      {"id": "matter_pipe", "x": 2, "y": 0, "needs": ["matter_container"], "items": [["matteroverdrive:matter_conduit_regular", 8]], "text": ["网络线缆传送样本数据，物质导管把分解出来的物质送到复制机。两路都要接。"]},
+      {"id": "matter_heavy_pipe", "x": 2, "y": -2, "needs": ["matter_pipe"], "items": [["matteroverdrive:matter_conduit_heavy", 8]]},
+      {"id": "matter_decomposer", "x": 4, "y": 0, "needs": ["matter_pipe", "matter_exit", "matter_mk3"], "items": ["matteroverdrive:matter_decomposer"], "text": ["可分解的备件有工业玻璃、两种通风口、装饰梁、装饰线圈、碳纤维板、三钛合金灯、三钛合金铁轨、三钛合金导向板、黄色条纹和软质墙板。每件提供 8 单位物质，原矿、电路和矩阵都不收。"]},
+      {"id": "matter_recycler", "x": 4, "y": -2, "needs": ["matter_decomposer"], "items": ["matteroverdrive:matter_recycler"], "text": ["失败时单独收集粗物质粉。送回收机处理成保留原值的物质粉，再送回分解机。"]},
+      {"id": "matter_shield", "x": 6, "y": 0, "needs": ["matter_decomposer"], "items": [["matteroverdrive:tritanium_plate", 5]], "text": ["制作复制机本体的板材另备。把这五块板都放进防护槽，缺板时运行会使附近生物凋零。"]},
+      {"id": "matter_replicator", "x": 8, "y": 0, "needs": ["matter_shield", "matter_analyzer", "matter_monitor", "matter_compensator", "matter_mk4"], "items": ["matteroverdrive:matter_replicator"], "text": ["先装满防护槽，再接电和导管。样本网络从背面接入，监视器选工业玻璃。样本只有 20% 时基础失败率约 2.5%，完整后约 0.5%。"]},
+      {"id": "matter_exchange", "x": 10, "y": 0, "needs": ["matter_replicator"], "title": "工业玻璃样本与分解用料", "items": [["matteroverdrive:vent_closed", 6], ["matteroverdrive:industrial_glass", 5]], "text": ["先用五块工业玻璃建完整样本。六只通风口若全部分解成功，能得到 48 单位物质，够复制六块玻璃。样本完整后仍可能失败，给粗物质粉留个出口。", "任务只检查备料。默认速度下，成功分解和复制各一次共耗 98,880 FE，建样、失败和待机另算。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "设备升级与加速",
+    "subtitle": "先分清是缺料、缺电还是工序太慢，再选升级。",
+    "icon": "matteroverdrive:upgrade_speed",
+    "quests": [
+      {"id": "matter_base", "x": 0, "y": 0, "needs": ["matter_mk1", "matter_plate"], "items": ["matteroverdrive:upgrade_base"]},
+      {"id": "matter_power", "x": 2, "y": -2, "needs": ["matter_base", "matter_battery"], "items": ["matteroverdrive:upgrade_power"]},
+      {"id": "matter_reserve", "x": 4, "y": -2, "needs": ["matter_base", "matter_battery_high"], "items": ["matteroverdrive:upgrade_power_storage"]},
+      {"id": "matter_capacity", "x": 2, "y": 2, "needs": ["matter_base", "matter_container"], "items": ["matteroverdrive:upgrade_matter_storage"]},
+      {"id": "matter_failsafe", "x": 4, "y": 2, "needs": ["matter_base", "matter_recycler"], "items": ["matteroverdrive:upgrade_fail_safe"], "text": ["先把样本补到 100%，再给仍在频繁出粉的机器装故障保护升级。"]},
+      {"id": "matter_speed", "x": 2, "y": 0, "needs": ["matter_base", "matter_mk2", "l_servo"], "items": ["matteroverdrive:upgrade_speed"]},
+      {"id": "matter_hyper", "x": 4, "y": 0, "needs": ["matter_speed", "matter_mk4"], "items": ["matteroverdrive:upgrade_hyper_speed"]},
+      {"id": "matter_accel", "x": 6, "y": 0, "needs": ["matter_mk4", "matter_compensator", "matter_decomposer"], "items": ["matteroverdrive:spacetime_accelerator"], "text": ["加速器同时耗电和物质，布置在支持超能物质升级的设备旁。分解机与复制机共用供料时，先给复制订单预留库存。"]},
+      {"id": "matter_noise", "x": 0, "y": 2, "needs": ["matter_base"], "items": ["matteroverdrive:upgrade_muffler"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "传送与星图",
+    "subtitle": "给工厂和远征营地留路，再单独展开超能物质的星图。",
+    "icon": "matteroverdrive:transporter",
+    "quests": [
+      {"id": "matter_coord", "x": 0, "y": 0, "needs": ["matter_mk2", "matter_plate"], "items": ["matteroverdrive:transporter_flashdrive"]},
+      {"id": "matter_transporter", "x": 2, "y": 0, "needs": ["matter_coord", "matter_compensator", "matter_exit", "matter_mk3", "matter_battery_high"], "items": ["matteroverdrive:transporter"], "text": ["核对坐标和储能后再站上平台，先把动物带开。传送后冷却 100 刻。"]},
+      {"id": "matter_range", "x": 4, "y": 0, "needs": ["matter_base", "arc_lens", "matter_mk2"], "items": ["matteroverdrive:upgrade_range"]},
+      {"id": "matter_security", "x": 0, "y": 2, "needs": ["l_logic", "matter_mk1"], "items": ["matteroverdrive:security_protocol"]},
+      {"id": "matter_starmap", "x": 2, "y": 2, "needs": ["matter_security", "matter_mk3", "s_parallel", "matter_field"], "items": ["matteroverdrive:star_map"], "text": ["矿船、空间站和跃迁都在高级火箭的设备上操作，这里的星图只管理超能物质的星系和行星。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "引力异常与聚变",
+    "subtitle": "先安排防护和物质储备，最后接入聚变控制器。",
+    "icon": "matteroverdrive:fusion_reactor_controller",
+    "quests": [
+      {"id": "matter_solar", "x": 0, "y": -2, "needs": ["matter_mk2", "matter_casing", "solar_steel"], "items": ["matteroverdrive:solar_panel"]},
+      {"id": "matter_equalizer", "x": 0, "y": 0, "needs": ["matter_compensator"], "items": ["matteroverdrive:spacetime_equalizer"], "text": ["寻找主世界或下界的引力异常之前，先把平衡器穿到胸甲栏。抵抗引力时每 200 刻消耗一点耐久，返回前留足余量。"]},
+      {"id": "matter_stabilizer", "x": 2, "y": 0, "needs": ["matter_equalizer", "matter_holo"], "items": ["matteroverdrive:gravitational_stabilizer"], "text": ["合成稳定器会用掉一件平衡器，自己穿的那件另备。把发射方向指向异常，光束路径留空。供电需求随压力从 200 到 2,000 FE/t 变化。"]},
+      {"id": "matter_pylon", "x": 2, "y": -2, "needs": ["matter_exit", "matter_pad", "matter_decomposer", "matter_wrench"], "items": [["matteroverdrive:pylon", 12]], "text": ["把十二块塔身搭成 2×2×3 的实心柱。若未成型，核对尺寸后用三钛合金扳手右击。单独接入物质导管，给放电留出空地。"]},
+      {"id": "matter_fusion_coil", "x": 2, "y": 2, "needs": ["matter_mk2", "matter_magnet"], "items": [["matteroverdrive:fusion_reactor_coil", 4]], "text": ["控制器里要装四个线圈，环上还要九个。十三个线圈合计用二十六枚 Mk2 和五十二个超导磁体。"]},
+      {"id": "matter_fusion_io", "x": 4, "y": 2, "needs": ["matter_heavy_pipe", "matter_mk2"], "items": [["matteroverdrive:fusion_reactor_io", 2]]},
+      {"id": "matter_reactor", "x": 6, "y": 0, "needs": ["matter_stabilizer", "matter_fusion_coil", "matter_fusion_io", "matter_mk4", "stellar_exit", "matter_exit", "s_parallel"], "items": ["matteroverdrive:fusion_reactor_controller"], "text": ["引力异常正好位于环心时发电效率最高。外接电源先带动分解机，给反应堆备一批物质。", "将反应堆的每刻耗量乘以 500，估算一台未升级的分解机每轮加工期间要供多少物质。每件备件最多供 8 单位，还要留出失败余量。"]},
+      {"id": "matter_reactor_ring", "x": 8, "y": 0, "needs": ["matter_reactor", "matter_decomposer"], "title": "十一格宽的聚变环", "items": [["matteroverdrive:machine_hull", 16], ["matteroverdrive:fusion_reactor_coil", 9], ["matteroverdrive:fusion_reactor_io", 2]], "text": ["让控制器屏幕朝向自己。往后五格是环心。把两只端口摆在控制器两侧，左右两边和正对面各摆一排三个线圈。", "在端口外侧各接一块机器外壳，随后沿斜角逐格向后，再接三块外壳就到侧边线圈。四处拐角各用四块。全部摆完后等两秒，让控制器复查结构。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "远征装备与仿生人",
+    "subtitle": "加工武器零件，也能利用探索中带回的装备和失控仿生人部件。",
+    "icon": "matteroverdrive:weapon_station",
+    "quests": [
+      {"id": "matter_plasma", "x": 0, "y": 0, "needs": ["matter_container"], "items": ["matteroverdrive:plasma_core"]},
+      {"id": "matter_handle", "x": 0, "y": -2, "needs": ["matter_plate", "s_plan"], "items": ["matteroverdrive:weapon_handle"]},
+      {"id": "matter_receiver", "x": 2, "y": -2, "needs": ["matter_magnet", "l_servo", "s_plan"], "items": ["matteroverdrive:weapon_receiver"]},
+      {"id": "matter_station", "x": 2, "y": 0, "needs": ["matter_field", "matter_mk3", "matter_battery"], "items": ["matteroverdrive:weapon_station"]},
+      {"id": "matter_phaser", "x": 4, "y": 0, "needs": ["matter_handle", "matter_plasma", "matter_mk3"], "items": [{"any": ["matteroverdrive:phaser", "matteroverdrive:phaser_rifle", "matteroverdrive:plasma_shotgun"]}], "title": "远征副武器", "icon": "matteroverdrive:phaser"},
+      {"id": "matter_scope", "x": 4, "y": 2, "needs": ["matter_station", "arc_lens"], "items": ["matteroverdrive:sniper_scope"]},
+      {"id": "matter_sniper", "x": 6, "y": 2, "needs": ["matter_mk4", "matter_receiver", "matter_handle", "matter_plasma"], "items": ["matteroverdrive:ion_sniper"]},
+      {"id": "matter_tool", "x": 4, "y": -2, "needs": ["matter_plasma", "matter_handle", "matter_receiver", "matter_field", "matter_mk3"], "items": ["matteroverdrive:omni_tool"]},
+      {"id": "matter_contract", "x": 0, "y": 2, "needs": ["matter_casing", "s_plan"], "items": ["matteroverdrive:contract_market"], "text": ["做两种矩阵都无需完成合同。"]},
+      {"id": "matter_parts", "x": 0, "y": 4, "needs": ["s_plan"], "items": ["matteroverdrive:rogue_android_head", "matteroverdrive:rogue_android_arms", "matteroverdrive:rogue_android_chest"], "title": "头部、双臂和躯干", "text": ["失控仿生人有机会掉落这些部件，遗迹里的三钛合金箱也能补齐。工作站这次不需要双腿。"]},
+      {"id": "matter_android", "x": 2, "y": 4, "needs": ["matter_parts", "matter_matrix", "matter_mk3", "matter_field"], "items": ["matteroverdrive:android_station"], "text": ["仿生人改造为选修。当前设置下转化会导致角色死亡，先安置背包、确认重生点和充能条件，再决定是否使用药丸。"]},
+      {"id": "matter_charger", "x": 4, "y": 4, "needs": ["matter_exit", "matter_battery_high"], "items": ["matteroverdrive:charger"]}
+    ]
+  }
+]

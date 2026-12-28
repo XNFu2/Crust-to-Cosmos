@@ -1,0 +1,47 @@
+{
+	id: "47C104E812A3FE00"
+	filename: "ctc_04_market"
+	group: "47C1040000000000"
+	order_index: 0
+	icon: { id: "minecraft:emerald", count: 1, components: { "ftbquests:icon": "crust_to_cosmos:textures/quests/sidebar/market.png" } }
+	default_hide_dependency_lines: false
+	quest_enhance_chapter_background: "crust_to_cosmos:textures/quests/orbit/canvas.png"
+	default_min_width: 360
+	autofocus_id: "47C104B58C77CE00"
+	images: [
+		{ id: "47C1049D93130700", image: "crust_to_cosmos:textures/quests/orbit/home.png", position_locked: 1b, x: 5.5d, y: -5.45d, width: 34.4d, height: 4.3d }
+		{ id: "47C104049A42BD00", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: -5d, y: -2.25d, width: 10.5d, height: 1.75d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1010000000600" }
+		{ id: "47C104739D722B00", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: 5.5d, y: -2.25d, width: 12d, height: 2d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C104EDF9E78800", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: 16d, y: -2.25d, width: 10.5d, height: 1.75d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C10487592C6000" }
+		{ id: "47C1049AFED71E00", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: 4.62d, y: 0.0d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C10403F786A400", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: 4.62d, y: 4.05d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+	]
+	quest_links: [
+	]
+	quests: [
+		{
+			id: "47C104B58C77CE00"
+			icon: { id: "minecraft:emerald" }
+			shape: "rsquare"
+			dependencies: []
+			x: 10.10d
+			y: 0.00d
+			optional: true
+			tasks: [
+				{ id: "47C1044D0A9EC700", type: "checkmark" }
+			]
+		}
+		{
+			id: "47C104A45BD04700"
+			icon: { id: "minecraft:note_block" }
+			shape: "rsquare"
+			dependencies: []
+			x: 10.10d
+			y: 4.05d
+			optional: true
+			tasks: [
+				{ id: "47C10487ED830300", type: "checkmark" }
+			]
+		}
+	]
+}

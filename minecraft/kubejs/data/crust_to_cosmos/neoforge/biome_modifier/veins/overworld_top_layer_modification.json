@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "crust_to_cosmos:veins/resource_node_common",
+    "crust_to_cosmos:veins/resource_node_other",
+    "crust_to_cosmos:veins/resource_node_rare"
+  ],
+  "step": "top_layer_modification"
+}

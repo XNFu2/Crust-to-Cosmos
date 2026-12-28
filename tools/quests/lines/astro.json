@@ -1,0 +1,113 @@
+[
+  {
+    "stage": 3,
+    "title": "从卫星收电",
+    "subtitle": "地面接收卫星电力，空间站另装太阳能阵列。跃迁前把供氧切到备用电源。",
+    "icon": "adv_rocketry:microwave_receiver",
+    "quests": [
+      {"id": "astro_pair", "x": 0, "y": 0, "needs": ["d_terminal", "cargo_chips"], "items": [["adv_rocketry:microwave_transmitter",2]], "text": ["一个装进发电卫星，另一个留给地面的微波接收器。"]},
+      {"id": "astro_bus", "x": 2, "y": 0, "title": "发电卫星的供电与储能", "needs": ["astro_pair"], "items": ["adv_rocketry:satellite", "adv_rocketry:large_satellite_solar_panel", "adv_rocketry:advanced_battery", "adv_rocketry:satellite_id_chip"], "text": ["给发电卫星另备一张空白卫星 ID 芯片，别拿光学卫星的原卡。"]},
+      {"id": "astro_launch", "x": 4, "y": 0, "title": "观察卫星组装机", "needs": ["astro_bus"], "items": [{"observe": "adv_rocketry:satellite_builder"}], "text": ["给组装机下方的能源输入口供电，留出输出位置。装好后，核对卫星的功能和编号。", "从地球发射。卫星放进卫星舱，写好的卡留在地面。把这张卡插进制导计算机会让火箭尝试回收卫星。"], "icon": "adv_rocketry:satellite_builder"},
+      {"id": "astro_cells", "x": 6, "y": 0, "needs": ["cargo_sun", "d_terminal"], "items": [["adv_rocketry:solar_cell",12]]},
+      {"id": "astro_panels", "x": 8, "y": 0, "needs": ["astro_cells"], "items": [["adv_rocketry:solar_panel",12]], "text": ["做接收场的太阳能板时，先把能源输入口单独合成为输出口。"]},
+      {"id": "astro_receiver", "x": 10, "y": 0, "title": "组装微波接收器", "needs": ["astro_panels", "astro_pair"], "items": [{"observe": "adv_rocketry:microwave_receiver"}], "text": ["在主世界露天铺一层。接收器居中，周围八格和 5×5 范围的四个角各放一块太阳能板。接收器下方接储能设备或用电的机器，上方留空。"], "icon": "adv_rocketry:microwave_receiver"},
+      {"id": "astro_power", "x": 12, "y": 0, "title": "接收轨道卫星供电", "needs": ["astro_receiver", "astro_launch"], "items": [{"advancement": "crust_to_cosmos:astro/receiver"}], "text": ["插入已部署的发电卫星卡，等功率升起，关闭界面再右击接收器。站在阵列外侧操作，避开上方的微波束。", "若功率为零，先让相邻机器耗电，再核对卫星编号和部署星球。电池充满、机器停工时，接收器也会停止取电。"], "icon": "adv_rocketry:microwave_receiver"},
+      {"id": "astro_wing", "x": 14, "y": 0, "needs": ["orbital_board", "cargo_sun"], "items": [["adv_rocketry:solar_array_panel",9]], "text": ["空间站用太阳能阵列面板。地面接收场的独立太阳能板留在原处。"]},
+      {"id": "astro_array", "x": 16, "y": 0, "title": "组装空间站太阳能阵列", "needs": ["astro_wing"], "items": [{"observe": "adv_rocketry:solar_array"}], "text": ["控制器左右各放一个能源输出口，后面铺三排，每排三块。向后留出扩建位置，最多可以装二十一排。把两边的输出接进站内电网。"], "icon": "adv_rocketry:solar_array"},
+      {"id": "astro_sun", "x": 18, "y": 0, "title": "空间站光伏供电", "needs": ["astro_array"], "items": [{"advancement": "crust_to_cosmos:astro/sunlight"}], "text": ["在空间站停稳后，等阵列显示发电，再右击阵列控制器。检查面板是否见天，控制器、两只输出口和面板是否处于同一平面。"], "icon": "adv_rocketry:solar_array"},
+      {"id": "astro_reserve", "x": 0, "y": 2, "title": "供氧备用电源", "needs": ["orbital_air"], "items": ["adv_rocketry:coal_generator",["minecraft:coal_block",2]], "text": ["跃迁时站上光伏会停发。把燃煤发电机和供氧口接在同一条备用线上，先断开大功率负载，确认燃料储量再出航。"]},
+      {"id": "astro_scrub", "x": 2, "y": 2, "title": "二氧化碳洗涤器与滤芯", "needs": ["astro_reserve", "cargo_scrub"], "items": [["adv_rocketry:carbon_scrubber",2],["adv_rocketry:carbon_scrubber_cartridge",2]], "text": ["把两台装好滤芯的洗涤器贴着供氧口。以一千格气密舱为例，维持供氧的耗电从 1 升到 21 FE/t，耗氧从 10 mB/t 降到零。漏气和更换滤芯时仍要备氧。"]},
+      {"id": "astro_service", "x": 4, "y": 2, "title": "观察二氧化碳洗涤器", "needs": ["astro_scrub"], "items": [{"observe": "adv_rocketry:carbon_scrubber"}], "text": ["洗涤器工作时每十秒扣一次滤芯耐久。损伤值达到 32,766 的耗尽滤芯才能送入化学反应器回收，记得预备替换件。"], "icon": "adv_rocketry:carbon_scrubber"},
+      {"id": "astro_composition", "x": 6, "y": 2, "title": "成分卫星的载荷", "needs": ["d_processor"], "items": ["adv_rocketry:composition_sensor", "adv_rocketry:item_data_storage", "adv_rocketry:large_satellite_solar_panel"], "text": ["成分研究能提高找到矿体后的产量。矿船能否找到矿体仍取决于距离研究。"]},
+      {"id": "astro_mass", "x": 8, "y": 2, "title": "质量卫星的载荷", "needs": ["d_processor"], "items": ["adv_rocketry:mass_detector", "adv_rocketry:item_data_storage", "adv_rocketry:large_satellite_solar_panel"], "text": ["在终端里依次读取三颗卫星的卡，给三类数据分开留存储器。每路 1,000 点能做满一张小行星芯片。"]},
+      {"id": "astro_research", "x": 10, "y": 2, "title": "观察天体数据处理器", "needs": ["astro_composition", "astro_mass"], "items": [{"observe": "adv_rocketry:astrobody_data_processor"}], "text": ["给写好目标的芯片开启三路研究，优先补满距离数据。成分和质量各有一次增产判定。", "三路并行共用 100 FE/t，每路每二十个工作刻写一点。三路从零做到满共需 200 万 FE。"], "icon": "adv_rocketry:astrobody_data_processor"},
+      {"id": "astro_repeat", "x": 12, "y": 2, "needs": ["astro_research"], "items": ["adv_rocketry:observatory_auto_programmer"], "text": ["先手动选定目标，保留对应探头，再让自动编程器写入空白小行星芯片。每张芯片都要单独研究。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "锚定地球与轨道货运",
+    "subtitle": "先把空间站开回地球，再搭电梯运送施工人员。货物能随人上站，也可以另建运输线。",
+    "icon": "adv_rocketry:space_elevator",
+    "quests": [
+      {"id": "astro_orbit", "x": 0, "y": 0, "title": "观察空间站高度控制器", "needs": ["orbital_exit"], "items": [{"observe": "adv_rocketry:station_altitude_controller"}], "text": ["若刚完成地月跃迁，先选地球返航并等空间站停稳。把高度调到 177 至 181 档。若界面显示公里数，调到 35,500 至 36,300 公里。"], "icon": "adv_rocketry:station_altitude_controller"},
+      {"id": "astro_level", "x": 2, "y": 0, "title": "观察空间站姿态控制器", "needs": ["astro_orbit"], "items": [{"observe": "adv_rocketry:station_orientation_controller"}], "text": ["把 X、Z 两轴调到水平附近，偏差各不超过 10.8°。三个轴的转速都要归零，再连接电梯。"], "icon": "adv_rocketry:station_orientation_controller"},
+      {"id": "astro_pairchip", "x": 4, "y": 0, "needs": ["orbital_board"], "items": [["adv_rocketry:elevator_chip",2]], "text": ["配对电梯前仍要乘火箭登站。收好写入站号的空间站 ID 芯片。"]},
+      {"id": "astro_liftkit", "x": 6, "y": 0, "needs": ["astro_pairchip"], "items": [["adv_rocketry:space_elevator",2]], "text": ["地面和空间站各放一台。地面端放在发射场外，避免被火箭一起打包。"]},
+      {"id": "astro_base", "x": 8, "y": 0, "title": "太空电梯的承重件", "needs": ["astro_liftkit"], "items": [["adv_rocketry:block_advanced_structure_block",32],["adv_rocketry:block_energy_input_block",4],["adv_rocketry:block_motor_block",2]], "text": ["两端各用十六块高级机器结构、两个能源输入口、一个马达和四个钢块。按投影搭两座 9×10 的底座，标空的位置不要封死。"]},
+      {"id": "astro_steps", "x": 10, "y": 0, "needs": ["astro_liftkit"], "items": [["minecraft:smooth_stone_slab",44]], "text": ["每端四十四块，共八十八块。海晶石台阶不能替代平滑石台阶。"]},
+      {"id": "astro_anchor", "x": 12, "y": 0, "title": "观察太空电梯", "needs": ["astro_base", "astro_steps", "astro_level", "astro_power"], "items": [{"observe": "adv_rocketry:space_elevator"}], "text": ["用连接器选中地面控制器，带着它和站卡乘火箭上站。两端都要保持加载。", "站端按相同投影搭好。确认空间站还没有锚定，松开潜行键，用同一个连接器点站端控制器。"], "icon": "adv_rocketry:space_elevator"},
+      {"id": "astro_tether", "x": 14, "y": 0, "title": "锚定地球轨道", "needs": ["astro_anchor"], "items": [{"advancement": "crust_to_cosmos:astro/tether"}], "text": ["收起连接器，右击空间站上的电梯控制器，检查它已连到主世界。连不上时按顺序复查两座底座、轨道高度、站体倾角和转速。"], "icon": "adv_rocketry:space_elevator"},
+      {"id": "astro_ride", "x": 16, "y": 0, "title": "乘电梯下行", "needs": ["astro_tether", "astro_sun"], "items": [{"advancement": "adv_rocketry:normal/space_elevator"}], "text": ["出发端先存够 50,000 FE，在电梯界面发车。坐进电梯轿厢便能留下乘坐记录。确认人已抵达地面，再为上行端补电。", "锚定期间空间站无法跃迁。远征出发前手持连接器潜行右击电梯解除锚定，回到地球后再配对。"], "icon": "adv_rocketry:space_elevator"},
+      {"id": "astro_hold", "x": 18, "y": 0, "needs": ["cargo_load", "orbital_board"], "items": [["adv_rocketry:block_item_input_block",2]], "text": ["两只物品货舱共八格，都要装在火箭扫描范围内。卫星舱只放特殊载荷。"]},
+      {"id": "astro_loader", "x": 0, "y": 2, "title": "观察火箭物品装载器", "needs": ["astro_hold"], "items": [{"observe": "adv_rocketry:rocket_item_loader"}, "adv_rocketry:rocket_item_unloader"], "text": ["地面装载器旁接物品导管，用连接器先点装载器，再点停稳的火箭或组装机。卸载器随第一趟上站，接收端也要单独连接。"], "icon": "adv_rocketry:rocket_item_loader"},
+      {"id": "astro_tank", "x": 2, "y": 2, "title": "火箭运氧", "needs": ["cargo_liquid", "orbital_board"], "items": ["adv_rocketry:block_fluid_input_block", "adv_rocketry:rocket_fluid_unloader",["adv_rocketry:fluid_pipe",4]], "text": ["一只液体货舱可装 16,000 mB。地面给流体装载器接高级火箭的氧气，站上卸载器接储罐。供氧管和推进剂管分开。"]},
+      {"id": "astro_unload", "x": 4, "y": 2, "title": "观察火箭流体卸载器", "needs": ["astro_tank", "astro_loader"], "items": [{"observe": "adv_rocketry:rocket_fluid_unloader"}], "text": ["火箭停稳后，用连接器关联卸载器和火箭。储罐里的液量没变时，先查货舱里的流体种类和站端余量，再查管道方向。"], "icon": "adv_rocketry:rocket_fluid_unloader"},
+      {"id": "astro_guns", "x": 6, "y": 2, "needs": ["orbital_board", "cargo_coil"], "items": [["adv_rocketry:railgun",2]], "text": ["同一恒星内的两端可以直送物品。地面和站内各留出 9×11×9 的空间，接货端的物品输出舱旁留出分拣位置。"]},
+      {"id": "astro_barrel", "x": 8, "y": 2, "title": "电磁炮的九层线圈", "needs": ["astro_guns"], "items": [["adv_rocketry:block_coilcopper",36],["adv_rocketry:block_structure_block",9]], "text": ["每层中央放一块普通机器结构，四面各装一个铜线圈方块。手里只有线圈物品时，先把它合成为方块。另一端也要备九层。"]},
+      {"id": "astro_breech", "x": 10, "y": 2, "title": "两座电磁炮的底座", "needs": ["astro_guns"], "items": [["adv_rocketry:block_advanced_structure_block",64],["minecraft:smooth_stone_slab",52],["adv_rocketry:block_energy_input_block",6]], "text": ["除了清单上的材料，每端还要八个钢块、五个钛块、一个马达和物品输入舱、输出舱各一只。"]},
+      {"id": "astro_target", "x": 12, "y": 2, "title": "观察货运电磁炮", "needs": ["astro_barrel", "astro_breech"], "items": [{"observe": "adv_rocketry:railgun"}, "adv_rocketry:linker"], "text": ["拿空连接器先点站内接收端控制器，带回地面，放入地面电磁炮的连接器槽。要反向送货时另做一个连接器，记录地面端的位置。"], "icon": "adv_rocketry:railgun"},
+      {"id": "astro_uplink", "x": 14, "y": 2, "title": "电磁炮的空间站地址", "needs": ["astro_target"], "items": [{"advancement": "crust_to_cosmos:astro/uplink"}], "text": ["插好记录了空间坐标的连接器，关闭界面再右击地面端。地址只说明目的维度，仍要核对站号、坐标和两端结构。", "先用一组圆石试送。最小发送量别超过这组的数量，检查红石模式和接收端空位。每次预留 100,000 FE，确认收货后再送采样盒。"], "icon": "adv_rocketry:railgun"}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "冰壳与甲烷海",
+    "subtitle": "远航前查地表环境，带回浮冰和液态甲烷。低温结晶能把一批红宝石晶体块的产量翻倍。",
+    "icon": "adv_rocketry:biome_scanner",
+    "quests": [
+      {"id": "astro_air", "x": 0, "y": 0, "title": "大气分析仪与备用压力罐", "needs": ["orbital_exit"], "items": ["adv_rocketry:atm_analyzer",["adv_rocketry:portable_pressure_tank_steel",2]], "text": ["提前给宇航服补氧，并带两只已充氧的备用压力罐。到达陌生地表先用分析仪读数，气压高也可能完全没有氧气。"]},
+      {"id": "astro_chart", "x": 2, "y": 0, "needs": ["astro_air"], "items": ["adv_rocketry:holographic_planet_selector"], "text": ["在站上查看太阳系，找出 Rime 和 Tholin。正式出发仍要操作跃迁控制器，启程前先解除电梯锚定。"]},
+      {"id": "astro_dish", "x": 4, "y": 0, "title": "扫描仪天线盘", "needs": ["orbital_exit"], "items": [["adv_rocketry:structure_tower",4], "adv_rocketry:block_motor_block", "minecraft:redstone_block"], "text": ["给扫描仪留出 5×4×5 的位置。备十六个铝块，四段结构塔围住中央的普通机器结构，上方装马达，底部中央放红石块。"]},
+      {"id": "astro_sensor", "x": 6, "y": 0, "needs": ["astro_dish"], "items": ["adv_rocketry:satellite_biome_changer"], "text": ["生物群系扫描仪会用掉一个改造模块。还要发射改造卫星时，再备一个。"]},
+      {"id": "astro_scan", "x": 8, "y": 0, "title": "观察生物群系扫描仪", "needs": ["astro_sensor"], "items": [{"observe": "adv_rocketry:biome_scanner"}], "text": ["控制器装在天线盘上方，向下留出无遮挡的通道。扫描仪能查看下方星球的生物群系，地下矿物要另查。"], "icon": "adv_rocketry:biome_scanner"},
+      {"id": "astro_map", "x": 10, "y": 0, "needs": ["astro_air"], "items": [["adv_rocketry:ore_scanner",2]], "text": ["第一台用来制作矿物测绘仪。第二台保持未绑定，放进卫星组装机的芯片槽。"]},
+      {"id": "astro_mapper", "x": 12, "y": 0, "needs": ["astro_map"], "items": ["adv_rocketry:ore_mapper"], "text": ["给卫星装上测绘仪、太阳能板和电池，配对后把手持扫描仪留在身上。要查哪颗星球的地表，就从那里发射。"]},
+      {"id": "astro_outward", "x": 14, "y": 0, "title": "远航返程补给", "needs": ["astro_air", "astro_reserve"], "items": ["adv_rocketry:station_id_chip",["adv_rocketry:rocket_fuel_bucket",2],["minecraft:bucket",3]], "text": ["带上写好站号的站卡。两桶火箭燃料只作备用，按实际载荷另备往返两段的燃料。给跃迁核心加满燃料，再另带两颗双锂晶体供回程。", "若两地直达超过整站 1,000 点上限，先回地球轨道中转。等载人火箭和取样人员都回到站内再跃迁。"]},
+      {"id": "astro_rimekit", "x": 16, "y": 0, "needs": ["astro_outward"], "items": ["minecraft:diamond_pickaxe"], "text": ["手工做钻石镐要用铁棒和木握柄。给镐附上精准采集，才能带回浮冰。", "把空间站开到 Rime 上空，停稳后乘装有本站站卡的火箭下降。落地前检查氧量和返航燃料。"]},
+      {"id": "astro_ice", "x": 18, "y": 0, "title": "从 Rime 带浮冰回站", "needs": ["astro_rimekit"], "items": [{"advancement": "crust_to_cosmos:astro/rime"}], "text": ["在潮汐冰原采浮冰，三批低温结晶共需六块。至少留一块在快捷栏或主物品栏，用同一张站卡从 Rime 直接回到空间站。"], "icon": "minecraft:packed_ice"},
+      {"id": "astro_sea", "x": 0, "y": 2, "title": "甲烷海取样", "needs": ["astro_outward"], "items": ["adv_rocketry:fluid_pump",["adv_rocketry:fluid_pipe",4]], "text": ["让空间站停在 Tholin 上空，带好站卡和备用氧下降。海岸附近先找安全落点。取样用空桶，批量装运再接泵和储罐。"]},
+      {"id": "astro_methane", "x": 2, "y": 2, "title": "从 Tholin 带液态甲烷回站", "needs": ["astro_sea"], "items": [{"advancement": "crust_to_cosmos:astro/tholin"}], "text": ["海里装的是高级火箭的液态甲烷。装三桶够三批低温结晶。至少一桶要放在快捷栏或主物品栏，从 Tholin 直接回站。别先把它汽化。"], "icon": "adv_rocketry:liquid_methane_bucket"},
+      {"id": "astro_cold", "x": 4, "y": 2, "title": "低温结晶的三批原料", "needs": ["astro_ice", "astro_methane", "cargo_grow"], "items": [["minecraft:packed_ice",6],["adv_rocketry:liquid_methane_bucket",3]], "text": ["把浮冰和液态甲烷带回地面工厂，甲烷接结晶器的流体输入舱。三批能得四十八块红宝石晶体块。暂时找不到两颗星球时，可用紫水晶碎片做常温结晶。"]},
+      {"id": "astro_remote", "x": 6, "y": 2, "title": "生物群系改造遥控器与模块", "needs": ["astro_scan"], "items": ["adv_rocketry:biome_changer_remote", "adv_rocketry:satellite_biome_changer"], "text": ["另装一颗改造卫星，与遥控器配对，保证卫星能存下至少 1,920 FE。部署到目标星球上空后，潜行使用遥控器取样。操作会改变一片 32×32 的区域，先选自己的试验区。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "轨道激光采矿",
+    "subtitle": "结晶器生长红宝石，精密装配机批产发射器。两只输出舱接到分拣线上，再试射。",
+    "icon": "adv_rocketry:orbital_laser",
+    "quests": [
+      {"id": "astro_oxide", "x": 0, "y": 0, "needs": ["orbital_board", "cargo_grow"], "items": [["immersivegeology:metal_oxide_aluminum",8]], "text": ["做红宝石晶体时，记得在还原成金属前分出氧化铝。"]},
+      {"id": "astro_chrome", "x": 2, "y": 0, "needs": ["orbital_board"], "items": ["immersivegeology:metal_oxide_chromium"]},
+      {"id": "astro_seed", "x": 4, "y": 0, "needs": ["orbital_board"], "items": ["crust_to_cosmos:lunar_concentrate"], "text": ["常温和低温结晶每批都要一份月壤精矿。给采样盒另留一份。"]},
+      {"id": "astro_ruby", "x": 6, "y": 0, "needs": ["astro_oxide", "astro_chrome", "astro_seed"], "items": [["adv_rocketry:ruby_crystal_block",8]], "text": ["四十八台机身用真空激光器需要三十六块红宝石晶体块，采样盒另用一块。常温做五批，或低温做三批就够。"]},
+      {"id": "astro_glass", "x": 8, "y": 0, "title": "透镜块的批量装配", "needs": ["orbital_board", "cargo_lensblock"], "items": [["adv_rocketry:basic_lens",8],["minecraft:glass",8],["immersiveengineering:plate_silver",2], "crust_to_cosmos:servo_actuator"]},
+      {"id": "astro_optics", "x": 10, "y": 0, "needs": ["astro_glass"], "items": [["adv_rocketry:lens_block",14]], "text": ["机身用十四块透镜块，六批发射器用三十六块，控制器和采样盒的备用发射器各用一块。合计五十二块，按每批四块备十三批。"]},
+      {"id": "astro_banks", "x": 12, "y": 0, "needs": ["astro_ruby", "astro_glass"], "items": [["adv_rocketry:vacuum_laser",8]]},
+      {"id": "astro_emitters", "x": 14, "y": 0, "needs": ["astro_banks"], "items": [["adv_rocketry:vacuum_laser",48]], "text": ["机身两层各用二十四台。采样盒另需一台，记得保留材料单做。"]},
+      {"id": "astro_frame", "x": 16, "y": 0, "title": "轨道激光器的支架", "needs": ["orbital_board"], "items": [["adv_rocketry:block_advanced_structure_block",36],["adv_rocketry:block_structure_block",13]], "text": ["给轨道激光器在站外留 11×3×9 的空间。按投影搭好支撑框架，下面不要横穿气密舱或运输管线，给光束留通道。"]},
+      {"id": "astro_ports", "x": 18, "y": 0, "title": "轨道激光器的供电与出料", "needs": ["astro_frame"], "items": [["adv_rocketry:block_energy_input_block",8],["adv_rocketry:block_item_output_block",2]], "text": ["两组发射器旁共八个能源输入口，控制器两旁各一个物品输出舱。每次作业预留 10,000 FE，给供氧设备另留备用电源。"]},
+      {"id": "astro_sort", "x": 0, "y": 2, "title": "圆石和矿石分仓", "needs": ["astro_ports"], "items": [["adv_rocketry:item_conduit",4],["minecraft:chest",2]], "text": ["先把两个输出舱都接到能持续抽取的管线。让圆石进大仓，矿石进加工线。地面点位不会挖出竖井，绝大多数作业会得到五块圆石。"]},
+      {"id": "astro_control", "x": 2, "y": 2, "title": "组装轨道激光器", "needs": ["astro_frame", "cargo_chips"], "items": [{"observe": "adv_rocketry:orbital_laser"}], "text": ["在空间站上放置控制器，再用全息投影仪核对朝向。透镜块贯穿两层，每组发射器都要对准投影。"], "icon": "adv_rocketry:orbital_laser"},
+      {"id": "astro_firstlight", "x": 4, "y": 2, "title": "启动轨道激光器", "needs": ["astro_control", "astro_emitters", "astro_optics", "astro_ports"], "items": [{"advancement": "crust_to_cosmos:astro/laser"}], "text": ["让空间站停在地球或月球上空，给机器充足电，检查下方通道和输出舱，启动虚拟采矿。关掉界面，空手再次右击控制器。", "试机和取样只检查已启动且未堵塞。断电后仍可能显示已启动，持续供电和实际出矿要看储能与输出舱。"], "icon": "adv_rocketry:orbital_laser"},
+      {"id": "astro_overflow", "x": 6, "y": 2, "needs": ["astro_firstlight", "astro_sort"], "items": [["minecraft:cobblestone",64]]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "轨道取样与返航",
+    "subtitle": "把前两次远征的回货封进采样盒，在已启动且未堵塞的轨道激光器上取样。送回地球后，先给双谱导航仪留样。",
+    "icon": "crust_to_cosmos:orbital_sample",
+    "quests": [
+      {"id": "astro_stock", "x": 0, "y": 0, "title": "采样盒的远征材料", "needs": ["d_prism"], "items": ["crust_to_cosmos:meteoric_laminate", "crust_to_cosmos:spectral_prism"], "text": ["给采样盒留一块陨铁复合板和一枚星辉棱镜。双谱导航仪另需两块板和两枚棱镜，星海铸造核心还要各一件。"]},
+      {"id": "astro_spare", "x": 2, "y": 0, "title": "采样盒的备用发射器", "needs": ["astro_banks"], "items": ["adv_rocketry:vacuum_laser", "crust_to_cosmos:lunar_concentrate"], "text": ["保留机身上的四十八台真空激光器。拿余下的晶体块和一块透镜块，在工作台单做一台。"]},
+      {"id": "astro_cartridge", "x": 4, "y": 0, "needs": ["astro_stock", "astro_spare"], "items": ["crust_to_cosmos:orbital_cartridge"], "text": ["先把采样盒放进物品栏，再乘梯上站或用货运线送盒。完成乘梯、启动激光器和封盒任务后，再把四份样本一起放进物品栏。"]},
+      {"id": "astro_sample", "x": 6, "y": 0, "needs": ["astro_firstlight", "astro_cartridge", "astro_ride"], "items": [["crust_to_cosmos:orbital_sample",4]], "text": ["确认轨道激光器已启动且未堵塞，关闭界面。物品栏留一个空格，主手拿采样盒，松开潜行键，右击控制器一次。", "一只盒换四份轨道实验样本。若提前取过样，把四份重新放在一起，再分给队友。"]},
+      {"id": "astro_return", "x": 8, "y": 0, "title": "携轨道样本返回主世界", "needs": ["astro_sample"], "items": [{"advancement": "crust_to_cosmos:astro/home"}], "text": ["至少留一份样本在快捷栏或主物品栏，从空间站直接回主世界。可从锚定地球的电梯下行，也可等空间站回到地球上空，再用站卡乘火箭下降。", "提前把样本发回仓库的队伍，可以把一份样本带上站再返航。经其他维度中转不会留下这趟记录。"], "icon": "crust_to_cosmos:orbital_sample"},
+      {"id": "astro_exit", "x": 10, "y": 0, "needs": ["astro_return"], "items": ["crust_to_cosmos:orbital_sample"], "text": ["双谱导航仪和星海铸造转子各留一份样本。余下两份可以用来补充卫星设备或制作双相嵌片。需要补样时，另做采样盒回站取样。"]},
+      {"id": "astro_constellation", "x": 12, "y": 0, "title": "卫星太阳能板的批量装配", "needs": ["astro_exit"], "items": ["crust_to_cosmos:orbital_sample",["adv_rocketry:solar_cell",4],["adv_rocketry:control_circuit_board",2],["immersiveengineering:wire_electrum",4]], "text": ["保留原来的光学卫星。新做的四块大型卫星太阳能板，成分卫星、质量卫星和发电卫星各用一块，余下一块留作替换。"]},
+      {"id": "astro_drive", "x": 14, "y": 0, "needs": ["astro_exit"], "items": [["adv_rocketry:elite_motor",2]], "text": ["按投影检查马达位置。每台精英马达给天文台增加 175 的观测距离，探头和研究数据仍要照常准备。"]}
+    ]
+  }
+]

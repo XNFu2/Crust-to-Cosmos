@@ -1,0 +1,15 @@
+[
+  {
+    "stage": 1,
+    "title": "换模压齿轮",
+    "subtitle": "给气动、工业先锋和航天设备备一套通用模具。",
+    "icon": "immersiveengineering:mold_gear",
+    "quests": [
+      {"id": "gearing_die", "x": 0, "y": 0, "needs": ["g_0304", "g_0127"], "items": ["immersiveengineering:mold_gear"], "text": ["做第一副齿轮模具无需现成的齿轮。先用合成用零件蓝图做铁机械零件，再换上金属冲压模具蓝图。"]},
+      {"id": "gearing_iron", "x": 2, "y": 0, "needs": ["gearing_die"], "icon": "immersivegeology:gear_iron", "title": "铁齿轮", "items": [{"raw": {"item": {"id": "ftbfiltersystem:smart_filter", "components": {"ftbfiltersystem:filter": "item_tag(c:gears/iron)"}}}}], "text": ["换上齿轮模具，四锭铁叠在一起送入。若出口只见原料，检查模具和每叠数量。", "给铸造厂做石墨齿轮模具时，作为样件的铁齿轮会退回。"]},
+      {"id": "gearing_steel", "x": 4, "y": -2, "needs": ["gearing_iron"], "icon": "immersivegeology:gear_steel", "title": "钢齿轮", "items": [{"raw": {"item": {"id": "ftbfiltersystem:smart_filter", "components": {"ftbfiltersystem:filter": "item_tag(c:gears/steel)"}}}}], "text": ["首航的轧机要两只钢齿轮。另建压板机要一只，锯片组件要两只。", "以后压铝化钛齿轮和钛铱合金齿轮时，每叠改放五锭。"]},
+      {"id": "gearing_gold", "x": 4, "y": 0, "needs": ["gearing_iron"], "icon": "immersivegeology:gear_gold", "title": "金齿轮", "items": [{"raw": {"item": {"id": "ftbfiltersystem:smart_filter", "components": {"ftbfiltersystem:filter": "item_tag(c:gears/gold)"}}}}]},
+      {"id": "gearing_diamond", "x": 4, "y": 2, "needs": ["gearing_iron"], "items": ["industrialforegoing:diamond_gear"], "text": ["第一只钻石齿轮留给工业先锋的溶解成型机。"]}
+    ]
+  }
+]

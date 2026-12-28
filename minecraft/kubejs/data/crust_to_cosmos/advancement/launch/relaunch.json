@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "crew_launch": {
+      "trigger": "adv_rocketry:milestone",
+      "conditions": {
+        "milestone": "rocket_launch",
+        "player": {
+          "location": { "dimension": "minecraft:overworld" },
+          "type_specific": {
+            "type": "minecraft:player",
+            "advancements": { "crust_to_cosmos:launch/return_sample": true }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [["crew_launch"]],
+  "sends_telemetry_event": false
+}

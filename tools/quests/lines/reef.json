@@ -1,0 +1,32 @@
+[
+  {
+    "stage": 3,
+    "title": "龙矿礁带",
+    "subtitle": "先从矿船取回两块含龙角砾岩，用旧厂的离心机和结晶器炼出首枚龙芯的用料。",
+    "icon": "crust_to_cosmos:dragon_breccia",
+    "quests": [
+      {"id": "reef_probe", "x": 0, "y": 0, "needs": ["d_processor", "d_drill", "s_parallel"], "items": ["crust_to_cosmos:resonance_probe"], "text": ["给结晶器另留一个低温集流器。天文台观测距离要达到 20。", "探头放进遗物槽，点「观测」，再用「下一目标」选龙矿礁带。没找到就重新观测，每次耗 100 点距离数据。"]},
+      {"id": "reef_ore", "x": 2, "y": 0, "needs": ["reef_probe"], "items": [["crust_to_cosmos:dragon_breccia", 2], "crust_to_cosmos:iridium_nodule"], "title": "矿船带回的两种矿样", "text": ["探头留在天文台，放入空小行星芯片，花 500 FE 点「写入芯片」。到天体数据处理器把距离研究加满 1,000 点，只做这一路要手动取片。", "矿船拆掉座位，装空木桶，四个钻头上方各留两格空气。把芯片装入制导计算机，核对推力和燃料再发射。", "返航停稳后点「拆解」，从复原的木桶取货。每趟都要重新写入并研究芯片。"]},
+      {"id": "reef_acid", "x": 2, "y": -2, "needs": ["reef_probe"], "items": ["oritech:still_sulfuric_acid_bucket"], "text": ["Oritech 精炼厂顶部装一个罐室模块，五桶熔岩能炼一桶硫酸。硫酸从模块收，蒸汽从底部排。不装模块只能收到蒸汽。"]},
+      {"id": "reef_concentrate", "x": 4, "y": 0, "needs": ["reef_ore"], "items": [["crust_to_cosmos:dragon_concentrate", 2]], "text": ["Oritech 离心机要装流体处理插件。头两块角砾岩用半桶 Oritech 硫酸，沉浸地质学的硫酸不能替代。", "别把整船矿都酸洗掉。电磁分离阵列投产后，同样的矿能多收一半精矿。"]},
+      {"id": "reef_dust", "x": 6, "y": 0, "needs": ["reef_concentrate"], "items": [["draconicevolution:draconium_dust", 4]], "text": ["高级火箭结晶器的物品输入舱里要留一个低温集流器，可以反复用。水接流体入口。"]},
+      {"id": "reef_exit", "x": 8, "y": 0, "needs": ["reef_dust"], "items": [["draconicevolution:draconium_ingot", 4]], "text": ["首批六枚龙芯中，聚合核心用一枚，八个基础注入器用两枚，剩下三枚做十二个聚能线圈。"]},
+      {"id": "reef_stock", "x": 8, "y": 2, "needs": ["reef_exit"], "items": [["draconicevolution:draconium_ingot", 24]], "text": ["首批二十四锭包括刚才的四锭，共需十二块含龙角砾岩、三桶硫酸和三桶水。", "先建电磁分离阵列会用掉两个聚能线圈，投产后再补一批，给 5×5 工作台留够两个。"]},
+      {"id": "reef_second", "x": 4, "y": 2, "needs": ["reef_ore"], "items": [["crust_to_cosmos:dragon_breccia", 40], ["crust_to_cosmos:iridium_nodule", 10]], "title": "成分与质量研究", "text": ["只做满距离研究，每趟有三十二块角砾岩和八个结核。再做满成分或质量研究，可收四十块和十个。三路都满可收五十块和十二个。", "探头留在天文台，船上木桶留两个空格。普通货舱卸货器取不到这两种矿。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "铱回收与批量精炼",
+    "subtitle": "先分出要进阵列的铱结核。其余送去富集，给高级火箭换钛铱合金零件。",
+    "icon": "crust_to_cosmos:iridium_nodule",
+    "quests": [
+      {"id": "reef_iridium", "x": 0, "y": 0, "needs": ["reef_ore"], "items": ["adv_rocketry:iridium_dust"], "text": ["每四块待分选的角砾岩留一个铱结核，余下的再送通用机械的富集仓。"]},
+      {"id": "reef_alloy", "x": 2, "y": 0, "needs": ["reef_iridium"], "items": [["adv_rocketry:titanium_iridium_ingot", 8]], "text": ["高级火箭电弧炉里要留一个并行处理器。备一台精英马达的合金件时，留五锭冲齿轮，两锭制板后轧成薄板。"]},
+      {"id": "reef_primary", "x": 0, "y": 2, "needs": ["reef_ore", "mill_separator"], "items": [["crust_to_cosmos:dragon_concentrate", 6], "adv_rocketry:iridium_dust"], "title": "龙精矿分选", "text": ["选「主产优先」。精炼塔还没建好时，照旧把龙精矿送进结晶器。"]},
+      {"id": "reef_secondary", "x": 2, "y": 2, "needs": ["reef_ore", "mill_separator"], "items": [["crust_to_cosmos:dragon_concentrate", 4], ["adv_rocketry:iridium_dust", 3]], "title": "伴生铱回收", "text": ["等上一批出完再切到「伴生回收」。每批少收两份龙精矿，多收两份铱粉。"]},
+      {"id": "reef_order", "x": 4, "y": 2, "needs": ["reef_ore", "mill_separator"], "items": [["crust_to_cosmos:dragon_breccia", 60], ["crust_to_cosmos:iridium_nodule", 15]], "title": "给储电站和远征核心备矿", "text": ["首趟收三十二块，第二趟收四十块，酸洗十二块后还剩六十块。和十五个铱结核一起收进背包，再给阵列接 7,500 mB 王水。", "主产优先做十五批，九十份精矿经结晶可再炼一百八十锭。加上先前的二十四锭，按工作台小批合成，够建一级储电站和做两枚远征核心。"]},
+      {"id": "reef_tower", "x": 6, "y": 2, "needs": ["reef_concentrate", "mill_tower"], "items": [["draconicevolution:draconium_ingot", 12]], "text": ["主产优先分选两批，十二份精矿正好够等离子精炼塔开三炉，合计三十六锭。余下不足四份的精矿留到下一批，或送回结晶器。"]}
+    ]
+  }
+]

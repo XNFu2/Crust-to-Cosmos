@@ -1,0 +1,347 @@
+{
+	id: "47C101EB53C63100"
+	filename: "ctc_01_workshop"
+	group: "47C1010000000000"
+	order_index: 4
+	icon: { id: "farmersdelight:cutting_board", count: 1, components: { "ftbquests:icon": "crust_to_cosmos:textures/quests/sidebar/workshop.png" } }
+	default_hide_dependency_lines: false
+	quest_enhance_chapter_background: "crust_to_cosmos:textures/quests/orbit/canvas.png"
+	default_min_width: 360
+	autofocus_id: "47C101A7F50A5100"
+	images: [
+		{ id: "47C101D64AE99000", image: "crust_to_cosmos:textures/quests/orbit/ground.png", position_locked: 1b, x: 5.5d, y: -5.45d, width: 34.4d, height: 4.3d }
+		{ id: "47C1014F43B82A00", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: -5d, y: -2.25d, width: 10.5d, height: 1.75d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1010000000600" }
+		{ id: "47C101384488BC00", image: "crust_to_cosmos:textures/quests/orbit/tab1.png", position_locked: 1b, x: 5.5d, y: -2.25d, width: 12d, height: 2d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C101A6201D1F00", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: 16d, y: -2.25d, width: 10.5d, height: 1.75d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1018A02419900" }
+		{ id: "47C101D1272D8900", image: "crust_to_cosmos:textures/quests/orbit/tab1.png", position_locked: 1b, x: -4.18d, y: 2.1d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C101482E7C3300", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: -4.18d, y: 10.35d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+	]
+	quest_enhance_hidden_dependency_lines: [
+		{ dependency: "l:47c101c3e2198700", source: "l:47c101caea1a5700", reveal_on_hover: 1b }
+		{ dependency: "l:47c101d6be3d9300", source: "l:47c101e3e59b0800", reveal_on_hover: 1b }
+		{ dependency: "l:47c10152f27ff600", source: "l:47c10108633d8d00", reveal_on_hover: 1b }
+		{ dependency: "q:47c101b0d4785d00", source: "l:47c10152f27ff600", reveal_on_hover: 1b }
+	]
+	quest_links: [
+		{ id: "47C101D6BE3D9300", linked_quest: "47C1010000010500", x: 1.30d, y: 2.10d }
+		{ id: "47C101CAEA1A5700", linked_quest: "47C1010000061500", x: 3.50d, y: 0.00d }
+		{ id: "47C101E3E59B0800", linked_quest: "47C1010000012100", x: 5.70d, y: 0.00d }
+		{ id: "47C101C3E2198700", linked_quest: "47C1010000011700", x: 1.30d, y: 10.35d }
+		{ id: "47C10108633D8D00", linked_quest: "47C10124AF1AD700", x: 14.50d, y: 8.25d }
+		{ id: "47C10152F27FF600", linked_quest: "47C101D9600B3B00", x: 1.30d, y: 8.25d }
+		{ id: "47C1013DE279C500", linked_quest: "47C1010000102200", x: 14.50d, y: 12.45d }
+		{ id: "47C101D8ECB40F00", linked_quest: "47C1010000012500", x: 10.10d, y: 12.45d }
+	]
+	quests: [
+		{
+			id: "47C101A7F50A5100"
+			icon: { id: "matteroverdrive:tritanium_ingot" }
+			shape: "gear"
+			dependencies: ["47C1010000010500", "47C1010000061500"]
+			x: 3.50d
+			y: 2.10d
+			rewards: [{ id: "47C10121F5F03400", type: "currency", amount: 10L }, { id: "47C101A7F50A5192", type: "random", table_id: 5170416046204519152L }]
+			tasks: [
+				{ id: "47C101EDE49BA700", type: "item", item: { count: 1, id: "matteroverdrive:tritanium_ingot" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C101A707A0F300"
+			icon: { id: "matteroverdrive:tritanium_plate" }
+			shape: "gear"
+			dependencies: ["47C101A7F50A5100", "47C1010000012100"]
+			x: 5.70d
+			y: 2.10d
+			rewards: [{ id: "47C101FC52BE6900", type: "currency", amount: 10L }, { id: "47C101A707A0F392", type: "random", table_id: 5170416046204519152L }]
+			tasks: [
+				{ id: "47C101B7A3685500", type: "item", item: { count: 1, id: "matteroverdrive:tritanium_plate" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C101CE52C8F700"
+			icon: { id: "matteroverdrive:industrial_glass" }
+			shape: "circle"
+			dependencies: ["47C101A707A0F300"]
+			x: 7.90d
+			y: 2.10d
+			rewards: [{ id: "47C1014D7E520800", type: "currency", amount: 6L }, { id: "47C101CE52C8F792", type: "random", table_id: 5170416046204518896L }]
+			tasks: [
+				{ id: "47C1011196394300", type: "item", item: { count: 1, id: "matteroverdrive:industrial_glass" }, consume_items: false, count: 4L }
+			]
+		}
+		{
+			id: "47C101C2CE9A3B00"
+			icon: { id: "matteroverdrive:vent_closed" }
+			shape: "circle"
+			dependencies: ["47C101A707A0F300"]
+			x: 7.90d
+			y: 4.20d
+			rewards: [{ id: "47C101A4FFDD9900", type: "currency", amount: 6L }, { id: "47C101C2CE9A3B92", type: "random", table_id: 5170416046204518896L }]
+			tasks: [
+				{ id: "47C101054D10E900", type: "item", item: { count: 1, id: "matteroverdrive:vent_closed" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10130816D0D00"
+			icon: { id: "matteroverdrive:tritanium_crate" }
+			shape: "rsquare"
+			dependencies: ["47C101A707A0F300"]
+			x: 7.90d
+			y: 0.00d
+			rewards: [{ id: "47C10139876F3200", type: "currency", amount: 2L }, { id: "47C10130816D0D92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C10130A5B89400", type: "item", item: { count: 1, id: "matteroverdrive:tritanium_crate" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C101BF24ADCD00"
+			icon: { id: "matteroverdrive:tritanium_wrench" }
+			shape: "rsquare"
+			dependencies: ["47C101A707A0F300"]
+			x: 5.70d
+			y: 4.20d
+			rewards: [{ id: "47C101C56E79D400", type: "currency", amount: 2L }, { id: "47C101BF24ADCD92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C101E0AD8F2000", type: "item", item: { count: 1, id: "matteroverdrive:tritanium_wrench" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C101B0D4785D00"
+			icon: { id: "farmersdelight:cutting_board" }
+			shape: "rsquare"
+			dependencies: ["47C1010000011700"]
+			x: 3.50d
+			y: 10.35d
+			rewards: [{ id: "47C101798F026D00", type: "currency", amount: 4L }, { id: "47C101B0D4785D92", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1015DC1348B00", type: "item", item: { count: 1, id: "farmersdelight:cutting_board" }, consume_items: false }
+				{ id: "47C1012AC6041D00", type: "item", item: { count: 1, id: "farmersdelight:flint_knife" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10125A6890200"
+			icon: { id: "horsepowered:drying_rack" }
+			shape: "rsquare"
+			dependencies: ["47C101B0D4785D00"]
+			x: 5.70d
+			y: 10.35d
+			rewards: [{ id: "47C101ADC3AB9900", type: "currency", amount: 2L }, { id: "47C10125A6890292", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1015F1EC55000", type: "item", item: { count: 1, id: "horsepowered:drying_rack" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C101F95404BD00"
+			icon: { id: "cyclic:shears_flint" }
+			shape: "rsquare"
+			dependencies: ["47C101B0D4785D00"]
+			x: 5.70d
+			y: 12.45d
+			rewards: [{ id: "47C101BE5F675E00", type: "currency", amount: 2L }, { id: "47C101F95404BD92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C101757BF80300", type: "item", item: { components: { "ftbfiltersystem:filter": "or(item(cyclic:shears_flint)item(minecraft:shears))" }, count: 1, id: "ftbfiltersystem:smart_filter" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C101E6EA92BF00"
+			icon: { id: "minecraft:beehive" }
+			shape: "rsquare"
+			dependencies: ["47C101F95404BD00"]
+			x: 7.90d
+			y: 12.45d
+			rewards: [{ id: "47C101B619003800", type: "currency", amount: 2L }, { id: "47C101E6EA92BF92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1018E56EDC800", type: "item", item: { count: 1, id: "minecraft:beehive" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1016AA649CC00"
+			icon: { id: "minecraft:saddle" }
+			shape: "rsquare"
+			dependencies: ["47C10125A6890200"]
+			x: 7.90d
+			y: 10.35d
+			rewards: [{ id: "47C101FD08C7D200", type: "currency", amount: 2L }, { id: "47C1016AA649CC92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C10111A3775900", type: "item", item: { count: 1, id: "minecraft:saddle" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1017F3B23F300"
+			icon: { id: "horsepowered:work_saddle" }
+			shape: "rsquare"
+			dependencies: ["47C1016AA649CC00"]
+			x: 10.10d
+			y: 10.35d
+			rewards: [{ id: "47C101C39309BE00", type: "currency", amount: 2L }, { id: "47C1017F3B23F392", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C101A8B6CAD200", type: "item", item: { count: 1, id: "horsepowered:work_saddle" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10167EB4C9E00"
+			icon: { id: "minecraft:barrel" }
+			shape: "rsquare"
+			dependencies: ["47C10124AF1AD700"]
+			x: 16.70d
+			y: 8.25d
+			rewards: [{ id: "47C101E72AF46900", type: "currency", amount: 2L }, { id: "47C10167EB4C9E92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C101A72D5A5100", type: "item", item: { count: 1, id: "minecraft:barrel" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10186B326F300"
+			icon: { id: "minecraft:composter" }
+			shape: "rsquare"
+			dependencies: ["47C101D9600B3B00"]
+			x: 3.50d
+			y: 8.25d
+			rewards: [{ id: "47C1015D87F61000", type: "currency", amount: 2L }, { id: "47C10186B326F392", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1018283F91F00", type: "item", item: { count: 1, id: "minecraft:composter" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C101483DF6DF00"
+			icon: { id: "aquaculture:worm_farm" }
+			shape: "rsquare"
+			dependencies: ["47C10186B326F300"]
+			x: 5.70d
+			y: 8.25d
+			rewards: [{ id: "47C101E7E8226200", type: "currency", amount: 2L }, { id: "47C101483DF6DF92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C10100E4211E00", type: "item", item: { count: 1, id: "aquaculture:worm_farm" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10132F63E6400"
+			icon: { id: "minecraft:fishing_rod" }
+			shape: "rsquare"
+			dependencies: ["47C10124AF1AD700"]
+			x: 16.70d
+			y: 10.35d
+			rewards: [{ id: "47C1012176759700", type: "currency", amount: 2L }, { id: "47C10132F63E6492", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C101456A3FAF00", type: "item", item: { count: 1, id: "minecraft:fishing_rod" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C101E12806F000"
+			icon: { id: "aquaculture:iron_hook" }
+			shape: "rsquare"
+			dependencies: ["47C10132F63E6400"]
+			x: 18.90d
+			y: 10.35d
+			rewards: [{ id: "47C101AD98264000", type: "currency", amount: 4L }, { id: "47C101E12806F092", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C101B4E03F0F00", type: "item", item: { count: 1, id: "aquaculture:iron_hook" }, consume_items: false }
+				{ id: "47C101C3E70F9900", type: "item", item: { count: 1, id: "aquaculture:fishing_line" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C101E1E16A6E00"
+			icon: { id: "aquaculture:iron_fishing_rod" }
+			shape: "rsquare"
+			dependencies: ["47C101E12806F000"]
+			x: 18.90d
+			y: 8.25d
+			rewards: [{ id: "47C10171E5ED0500", type: "currency", amount: 2L }, { id: "47C101E1E16A6E92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C101902477E500", type: "item", item: { count: 1, id: "aquaculture:iron_fishing_rod" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1014D79479100"
+			icon: { id: "aquaculture:tackle_box" }
+			shape: "rsquare"
+			dependencies: ["47C101E12806F000"]
+			x: 18.90d
+			y: 12.45d
+			rewards: [{ id: "47C101118398DD00", type: "currency", amount: 2L }, { id: "47C1014D79479192", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1015FEBE15100", type: "item", item: { count: 1, id: "aquaculture:tackle_box" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1012AC2F01F00"
+			icon: { id: "cyclic:hopper" }
+			shape: "rsquare"
+			dependencies: ["47C1010000011700"]
+			x: 1.30d
+			y: 12.45d
+			rewards: [{ id: "47C1010D1FFC4B00", type: "currency", amount: 2L }, { id: "47C1012AC2F01F92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C10141EBA58C00", type: "item", item: { components: { "ftbfiltersystem:filter": "or(item(cyclic:hopper)item(horsepowered:wooden_hopper))" }, count: 1, id: "ftbfiltersystem:smart_filter" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C101824E243400"
+			icon: { id: "cyclic:hopper_gold" }
+			shape: "rsquare"
+			dependencies: ["47C1010000102200"]
+			x: 14.50d
+			y: 10.35d
+			rewards: [{ id: "47C101385D9AF200", type: "currency", amount: 2L }, { id: "47C101824E243492", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C101F937FAAA00", type: "item", item: { count: 1, id: "cyclic:hopper_gold" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1013124A1F000"
+			icon: { id: "minecraft:hopper_minecart" }
+			shape: "rsquare"
+			dependencies: ["47C1010000102200"]
+			x: 16.70d
+			y: 12.45d
+			rewards: [{ id: "47C1014568409500", type: "currency", amount: 2L }, { id: "47C1013124A1F092", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C101535D4AC100", type: "item", item: { count: 1, id: "minecraft:hopper_minecart" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C101F81139B900"
+			icon: { id: "minecraft:hopper" }
+			shape: "rsquare"
+			dependencies: ["47C1010000012500"]
+			x: 12.30d
+			y: 10.35d
+			rewards: [{ id: "47C101D508322200", type: "currency", amount: 2L }, { id: "47C101F81139B992", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C101117F783F00", type: "item", item: { count: 1, id: "minecraft:hopper" }, consume_items: false, count: 4L }
+			]
+		}
+		{
+			id: "47C1013E61ABBC00"
+			icon: { id: "minecraft:rail" }
+			shape: "rsquare"
+			dependencies: ["47C1010000012500"]
+			x: 12.30d
+			y: 12.45d
+			rewards: [{ id: "47C101C0B169AB00", type: "currency", amount: 2L }, { id: "47C1013E61ABBC92", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C101B91DB1C500", type: "item", item: { count: 1, id: "minecraft:rail" }, consume_items: false, count: 32L }
+			]
+		}
+	]
+}

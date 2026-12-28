@@ -1,0 +1,22 @@
+{
+  "distance": 20,
+  "mass": 16,
+  "mass_variability": 0,
+  "richness": 0.5,
+  "richness_variability": 0,
+  "probability": 40,
+  "time_multiplier": 1,
+  "base": "crust_to_cosmos:meteoric_blank",
+  "ores": [
+    {
+      "item": "immersivegeology:normal_ore_platinum",
+      "weight": 1
+    }
+  ],
+  "required_artifacts": [
+    {
+      "id": "crust_to_cosmos:ferrous_probe",
+      "count": 1
+    }
+  ]
+}

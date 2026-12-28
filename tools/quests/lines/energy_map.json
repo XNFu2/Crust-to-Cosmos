@@ -1,0 +1,94 @@
+[
+  {
+    "stage": 2,
+    "title": "地面 · 就地发电",
+    "subtitle": "按地形选风车或水车，缺电时再添燃煤机组。",
+    "icon": "immersiveengineering:windmill_sail",
+    "quests": [
+      {"id": "grid_sail", "reward_stage": 1, "x": 0, "y": 0, "needs": ["g_0147", "g_0107"], "items": ["immersiveengineering:windmill_sail"], "text": ["手持帆右击风车就能提速，叶片前方要留空。改用水力可以跳过风车帆，一台动能发电机能同轴连接三架水车。"]},
+      {"id": "grid_coal", "reward_stage": 1, "x": 2, "y": 0, "needs": ["g_0322", "grid_relay"], "items": ["rftoolspower:coalgenerator"], "text": ["车间偶尔缺电时可以烧煤补电。每份煤炭按 60 RF/t 发电 600 刻，合计 36,000 RF。", "两批加工之间仍充不满电，可换柴油发电机。有稳定蒸汽供应时也可用蒸汽轮机带动交流发电机。"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "地面 · 低压配线",
+    "subtitle": "先接通机器，再比较接线器和储能方块的流量。",
+    "icon": "immersiveengineering:connector_lv_relay",
+    "quests": [
+      {"id": "grid_relay", "reward_stage": 1, "x": 0, "y": 0, "needs": ["g_0109", "g_0107"], "items": ["immersiveengineering:connector_lv_relay"], "text": ["铜线每段最长 16 格。转弯、分线用低压继电器，接机器用接线器。", "铜线能传 2,048 IF/t，单个低压接线器只能传 256 IF/t。多台机器共用一个电源接头时，多接继电器也提不了速。"]},
+      {"id": "grid_cell", "reward_stage": 1, "x": 2, "y": 0, "needs": ["grid_relay", "g_0322"], "items": ["rftoolspower:cell1"], "text": ["单块能存 50 万 RF，每面最多传 250 RF/t。给冲压机单配一块电池，趁停机时充电。", "电池有电却频繁停机，先查电池输出面和机器输入面，再看同一支路上还有哪些机器在用电。"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "地面 · 带电防护",
+    "subtitle": "让通道避开裸线，检修前隔离电源。",
+    "icon": "immersiveengineering:electric_lantern",
+    "quests": [
+      {"id": "grid_insulation", "reward_stage": 1, "x": 0, "y": 0, "needs": ["g_0109", "g_0111"], "items": ["immersiveengineering:electric_lantern"], "text": ["绝缘低压线能直接接到灯上。铺楼板时避开电线下垂处，方块碰到线会把它挤断。", "改线前断开发电机和储能方块。风车停转后，电池仍可能送电。"]},
+      {"id": "grid_faraday", "reward_stage": 1, "x": 2, "y": 0, "needs": ["ritual_faraday"], "title": "补齐法拉第防护服", "items": ["immersiveengineering:armor_faraday_chestplate", "immersiveengineering:armor_faraday_leggings", "immersiveengineering:armor_faraday_boots"], "text": ["戴上精魂工坊做的头盔，穿齐四件才能防护裸线电击。高功率特斯拉线圈会让穿这套衣服的人受到更多伤害，靠近前先关掉它。"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "发射 · 连续供电",
+    "subtitle": "按现有燃料和冷却条件选一条支线。",
+    "icon": "powah:furnator_starter",
+    "quests": [
+      {"id": "grid_furnator", "reward_stage": 2, "x": 0, "y": 0, "needs": ["solar_case", "solar_tiny"], "items": ["powah:furnator_starter"], "text": ["夜间可用木炭给光伏车间补电。初级熔炉发电机持续发电只有 20 FE/t，靠存电才能短时输出 80 FE/t。"]},
+      {"id": "grid_magmator", "reward_stage": 2, "x": 2, "y": 0, "needs": ["solar_case", "solar_tiny"], "items": ["powah:magmator_starter"], "text": ["初级岩浆发电机要往机内送熔岩，发电量为 20 FE/t。若熔岩泵也靠它供电，机旁备桶熔岩或给泵留块满电电池，方便停机后重启。"]},
+      {"id": "grid_thermal", "reward_stage": 2, "x": 4, "y": 0, "needs": ["solar_case", "solar_tiny"], "items": ["powah:thermo_generator_starter"], "text": ["熔岩放在机器正下方，冷却水送进机内。照沉浸工程温差发电机的接法把冷热流体放在两侧，机器不会工作。"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "发射 · 厂区输配",
+    "subtitle": "分清每刻能送出的电和停机前能存下的电。",
+    "icon": "powah:energy_cell_basic",
+    "quests": [
+      {"id": "grid_cable", "reward_stage": 2, "x": 0, "y": 0, "needs": ["solar_cable"], "items": ["powah:energy_cable_basic"], "text": ["初级线缆能传 500 FE/t，基础线缆能传 2,000 FE/t。升级时别漏掉墙里和机器底下的旧线。", "跨厂架空线和变压器见「重型工厂与配电」。联合选矿线开机后，留意车间旁的大型工业蓄电站能否回充。"]},
+      {"id": "grid_bank", "reward_stage": 2, "x": 2, "y": 0, "needs": ["solar_case", "solar_cap"], "items": ["powah:energy_cell_basic"], "text": ["基础能量单元能存 400 万 FE，进出上限 4,000 FE/t。单条基础线缆只能传其中一半。", "关掉发电机测夜间耗电。若每刻耗 1,000 FE，满电可用 4,000 刻，按每秒 20 刻算约 3 分 20 秒。"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "发射 · 支路诊断",
+    "subtitle": "查通量网络的输入、分配和额外用电。",
+    "icon": "fluxnetworks:flux_configurator",
+    "quests": [
+      {"id": "grid_config", "reward_stage": 2, "x": 0, "y": 0, "needs": ["l_flux"], "items": ["fluxnetworks:flux_configurator"], "text": ["先接一台机器试供电，再复制配置。整网断电查电源旁的输入点，单台停机查机器旁的接入点。核对两端网络、传输上限和机器进出面。"]},
+      {"id": "grid_controller", "reward_stage": 2, "x": 2, "y": 0, "needs": ["l_flux"], "items": ["fluxnetworks:flux_controller"], "text": ["只给固定机器供电，有输入点和接入点就够了。给随身装备无线充电才需要控制器。", "回厂后机器突然变慢，先暂停随身充电，看看耗电是否回落。"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "深空 · 基地电源",
+    "subtitle": "比较风电的选址成本和燃气的原料去向。",
+    "icon": "mekanismgenerators:wind_generator",
+    "quests": [
+      {"id": "grid_wind", "reward_stage": 3, "x": 0, "y": 0, "needs": ["s_infused", "atom_tablet"], "items": ["mekanismgenerators:wind_generator"], "text": ["普通风机能发 60～480 J/t。按 2.5 J 折合 1 FE 算，相当于 24～192 FE/t。", "在露天高处试装一台。没有电时先检查顶部有无流体或遮挡，再确认当前维度允许风力发电。"]},
+      {"id": "grid_gas", "reward_stage": 3, "x": 2, "y": 0, "needs": ["s_substrate", "atom_disperser"], "items": ["mekanismgenerators:gas_burning_generator"], "text": ["先留足生产高密度聚乙烯的乙烯，再从液化前的加压管道分流给发电机。", "算净发电量时要扣掉电解、制燃料和供水的用电。给这些机器另留启动电源，以免燃气耗尽后无法重启。"]},
+      {"id": "grid_large_wind", "reward_stage": 3, "x": 4, "y": 0, "needs": ["grid_wind", "grid_ultimate", "atom_robot", "atom_rotor"], "items": ["mekmm:large_wind_generator"], "text": ["矩阵满电而车间停机时，先查输出端和感应供应器。若存电持续下降，再把下一块终极感应元件留给大型风机。"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "深空 · 大容量储能",
+    "subtitle": "按蓄电余量和峰值负载分别扩建感应矩阵。",
+    "icon": "mekanism:elite_induction_cell",
+    "quests": [
+      {"id": "grid_elite", "reward_stage": 3, "x": 0, "y": 0, "needs": ["power_buffer", "s_reinforced", "atom_cube"], "items": ["mekanism:elite_induction_cell"], "text": ["一块精英感应元件增加 5,120 亿 J 容量。戴森射线接收站只在晴天白昼收电。矩阵正午充满、半夜见底，可以加装元件或另建龙能蓄电站。", "矩阵有电而设备一起掉速，检查感应供应器的传输上限和端口方向。"]},
+      {"id": "grid_ultimate", "reward_stage": 3, "x": 2, "y": 0, "needs": ["grid_elite", "s_atomic"], "items": ["mekanism:ultimate_induction_cell"], "text": ["一块终极感应元件能存 4 万亿 J，折合 1.6 万亿 FE。拆旧元件前确认剩余容量装得下现有存电，先给冷却设备接好备用电源。"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "深空 · 停堆与检修",
+    "subtitle": "先查冷却管网，再把异常信号接到报警和停堆回路。",
+    "icon": "mekanism:industrial_alarm",
+    "quests": [
+      {"id": "grid_reader", "reward_stage": 3, "x": 0, "y": 0, "needs": ["atom_tablet", "forge_tube", "s_infused"], "items": ["mekanism:network_reader"], "text": ["堆内缺水先停堆。给网络读取器充电后，右击通用机械的线缆或管道，沿冷却管线核对连接数和缓冲量。管内有水却送不进堆时，检查端口模式和末端管道连接面。"]},
+      {"id": "grid_alarm", "reward_stage": 3, "x": 2, "y": 0, "needs": ["s_logic", "forge_tube"], "items": ["mekanism:industrial_alarm"], "text": ["高温信号分两路，一路触发警报，另一路切断并锁住裂变堆的激活信号。开堆前用拉杆模拟报警，确认解除报警后不会自动重启。", "停堆后继续给冷却和废料处理供电。等温度回落、冷却剂补足、废料能排出，再手动复位。"]}
+    ]
+  }
+]

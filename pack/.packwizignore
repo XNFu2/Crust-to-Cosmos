@@ -1,0 +1,29 @@
+# Packwiz & Git scaffolding (go-gitignore does not match leading '/')
+.git/
+.gitignore
+.packwizignore
+.vscode/
+
+# Sync / export / TUI scripts & build outputs
+sync-manifest.json
+sync-and-export.ps1
+set-stage-profile.ps1
+pack-tui.ps1
+pack-menu.bat
+sync.bat
+export.bat
+README.md
+dist/
+*.zip
+*.mrpack
+
+# Re-include legitimate modpack assets inside subdirectories
+!configureddefaults/**
+!kubejs/**
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak

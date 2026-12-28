@@ -1,0 +1,133 @@
+[
+  {
+    "stage": 2,
+    "title": "首枚束流晶片",
+    "subtitle": "铺设双向环线，错开发射两束粒子",
+    "icon": "oritech:accelerator_controller",
+    "quests": [
+      {
+        "id": "beam_stock", "x": 0, "y": 0, "needs": ["arc_plating", "l_fibre", "arc_insulation"],
+        "title": "给加速环备料", "items": [["oritech:metal_girder_block", 6], ["oritech:industrial_glass_block", 8]],
+        "text": [
+          "给轨道留出 13×13 格，四周另留检修空间。粒子脱轨会伤人、破坏方块，别让弯道对着仓库。",
+          "六根工业承重梁中，四根给导向环，两根给直线型马达。"
+        ]
+      },
+      {
+        "id": "arc_ring", "code": "47C103982FB1CA00", "x": 2, "y": 0,
+        "needs": ["beam_stock", "arc_diode"], "items": [["oritech:accelerator_ring", 16]],
+        "text": [
+          "轨道共二十个位置。把十六个导向环中的一个改成传感器，余下十五个原样安装，另装四台直线型马达。",
+          "沿 13×13 正方形的四边，从角上数第 3、5、7、9、11 格各放一件，全部同高。每边首尾放导向环，右击调成 45°，让相邻两边的斜管对准。",
+          "中间三处沿边直通。弯环收到红石信号会改为直行，布线时绕开八个弯环。"
+        ]
+      },
+      {
+        "id": "arc_accel_motor", "code": "47C1033011133200", "x": 2, "y": -2,
+        "needs": ["beam_stock", "arc_double", "l_motor"], "items": [["oritech:accelerator_motor", 4]],
+        "text": [
+          "每条边正中第 7 格装直线型马达，从下方接电。控制器负责投料，四台马达要各自充电。",
+          "无插件时，一束粒子从 1 加速到 251 米每秒需要 313,750 FE。第一次手动试车可给每台空马达充约十万 FE，再断开供电，避免等待第二束时冲出弯道。"
+        ]
+      },
+      {
+        "id": "s_accelerator", "code": "47C1030BFB4AC500", "x": 4, "y": -2,
+        "needs": ["l_board", "arc_dropper", "arc_mux", "arc_plating"], "items": [["oritech:accelerator_controller", 2]],
+        "text": [
+          "在北边从西往东数，第 5 和第 9 格各装一个东西走向的直线导向环。两台控制器的背面都要紧贴环。",
+          "第 5 格的控制器放在轨道北侧，正面朝北。第 9 格的放在南侧，正面朝南。这样两束粒子会沿环反向运行。",
+          "先空着两个输入槽。控制器一有原料就可能发射，装好传感器再试。"
+        ]
+      },
+      {
+        "id": "arc_sensor", "code": "47C1038547647E00", "x": 4, "y": 0,
+        "needs": ["arc_ring", "arc_observer", "arc_pulse", "arc_comparator"],
+        "items": ["oritech:accelerator_sensor", "minecraft:comparator"], "title": "加速环测速",
+        "text": [
+          "东侧从北数第 5 格装传感器，比较器背靠传感器，输出朝环外。放七格红石粉作标尺。第七格亮起时，测到的速度已超过 250 米每秒。",
+          "装好两台控制器和四台马达后，可先在两台控制器各放一块圆石，检查两束能否相遇。圆石碰撞不会出货。若一束冲出直道，检查下一格轨道的距离和弯环方向。"
+        ]
+      },
+      {
+        "id": "beam_crystal", "x": 6, "y": 0, "needs": ["arc_sensor", "arc_accel_motor", "s_accelerator", "arc_enderic", "solar_hotred"],
+        "items": ["crust_to_cosmos:beam_crystal"], "text": [
+          "先给一台控制器放一份末影化合物。比较器信号达到七级时，再给另一台放一颗充能红石水晶。两束速度之和至少要达到 250 米每秒，过早相撞会损失两件原料。",
+          "两台控制器都要检查，取走晶片再投下一批。首枚晶片用来做惯性制导组件。返航后用月壤精矿增产，同样一枚晶片能做两个组件。"
+        ]
+      },
+      {
+        "id": "beam_interlock", "x": 8, "y": 0, "needs": ["beam_crystal"],
+        "items": ["morered:latch", "morered:pulse_gate"], "title": "防止重复投料",
+        "text": [
+          "把第七格红石线的信号接到锁存器。第一次达到阈值时，用脉冲触发朝向第二台控制器的投掷器，送入一颗水晶。锁住后续信号，避免每圈再送一颗。",
+          "从两台控制器都抽取晶片。等成品通过分拣口、测速信号归零，再复位并放下一份末影化合物。没收到成品就停机检查。"
+        ]
+      }
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "扩环与自动对撞",
+    "subtitle": "过充水晶、速子回收和网络调度",
+    "icon": "oritech:overcharged_crystal",
+    "quests": [
+      {
+        "id": "beam_wide", "x": 0, "y": 0, "needs": ["beam_crystal", "s_manifold"],
+        "items": [["oritech:accelerator_ring", 16]], "text": [
+          "过充水晶要 5,000 J。把原环扩到 37×37 格，每边仍从第 3 格开始，隔一格放一件，直到第 35 格。四角保持原样，旧设备都能沿用。",
+          "每边多十二个位置，合计要补四十八个导向环。精密装配机做三批就够，拆小环前先备好三枚束流晶片。"
+        ]
+      },
+      {
+        "id": "beam_target", "x": 0, "y": 2, "needs": ["s_laser", "arc_energite"],
+        "items": ["oritech:fluxite", "oritech:energite_dust"], "title": "辐水晶与辐镍晶粉",
+        "text": [
+          "用末影激光器照射成熟的紫水晶簇，或让琥珀金粉与红石粉以 1,000 J 碰撞。备两颗辐水晶，一颗留作靶材，另一颗用来制辐镍晶粉。"
+        ]
+      },
+      {
+        "id": "s_overcharged", "x": 2, "y": 0, "needs": ["beam_wide", "beam_target"],
+        "items": ["oritech:overcharged_crystal"], "text": [
+          "先送入辐镍晶粉，比较器信号达到十二级再发射辐水晶。从 1 加速到 5,001 米每秒，单束无插件需要 125,025,000 FE。四台马达的总容量只有两千万 FE，保持供电。",
+          "速度突然归零且两个输出槽都空着，检查控制器显示的上次事件。高速脱轨时先拉长最短的直道，再检查弯环有没有误接红石。"
+        ]
+      },
+      {
+        "id": "arc_speed", "x": 2, "y": -2, "needs": ["arc_sensor", "s_forge"],
+        "items": ["oritechthings:particle_accelerator_speed_sensor", "oritechthings:advanced_target_designator"],
+        "title": "加速环的速度传感器",
+        "text": [
+          "用高级目标指示器先右击发射快粒子的控制器，再右击速度传感器。选手动模式，给不同配方分别设置速度阈值。"
+        ]
+      },
+      {
+        "id": "beam_recover", "x": 4, "y": 0, "needs": ["s_overcharged", "arc_bus", "arc_film"],
+        "items": ["oritech:particle_collector_block"], "text": [
+          "从控制器上查看上次碰撞的位置。把速子吸收器布在附近的轨道外，接出能量，别堵住粒子的去路。速子向各处散射，单个吸收器只有一百万 FE 容量。"
+        ]
+      },
+      {
+        "id": "beam_link", "x": 2, "y": 4, "needs": ["beam_crystal", "s_ae", "aether_provider"],
+        "items": ["nep:particle_collision_controller", "nep:linker"], "title": "用 ME 网络控制碰撞",
+        "text": [
+          "再做一台粒子加速器，用来合成 NEP 的碰撞控制器。给它留七个频道。用 Linker 依次右击环旁的两台加速器，再右击碰撞控制器同步，距离保持在 64 格内。",
+          "先关掉原有投料线路，手动做一枚晶片，让新控制器记录环速。两台加速器都清空后再交给网络。"
+        ]
+      },
+      {
+        "id": "beam_encode", "x": 4, "y": 4, "needs": ["beam_link"],
+        "items": ["nep:particle_collision_pattern"], "text": [
+          "在样板编码终端录入配方，确认拿到的是粒子碰撞样板。",
+          "碰撞控制器会等环速足够再发射第二件。若提示速度不足，检查它记录的最高速度，再手动跑一次目标配方。"
+        ]
+      },
+      {
+        "id": "beam_matrix", "x": 6, "y": 2, "needs": ["beam_encode", "s_overcharged", "arc_bus", "aether_assembler"],
+        "items": ["nep:particle_collision_matrix"], "text": [
+          "另备一台碰撞控制器做矩阵。别拆掉正在调度加速环的那台。",
+          "矩阵能独立执行碰撞样板。用致密线缆接入，预留十五个频道。加工时同时消耗 FE 和网络能量。"
+        ]
+      }
+    ]
+  }
+]

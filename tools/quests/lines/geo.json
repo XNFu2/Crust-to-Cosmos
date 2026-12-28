@@ -1,0 +1,71 @@
+[
+  {
+    "stage": 2,
+    "title": "第一套热力工程块",
+    "subtitle": "锡石伴生的钨留着补缺口。想按时开窑，就单独采一批钨矿。",
+    "icon": "immersivegeology:mechanical_component_tungsten",
+    "quests": [
+      {"id": "geo_w_feed", "x": 0, "y": 0, "needs": ["ground_exit"], "items": [{"any": ["immersivegeology:crushed_ore_scheelite", "immersivegeology:crushed_ore_wolframite"]}], "title": "白钨矿或黑钨矿碎矿", "text": ["白钨矿和黑钨矿都能在主世界找到。手头只有贫矿时，可直接交给重力选矿器。想多收些碎矿，先粉碎再洗。"]},
+      {"id": "geo_w_powder", "x": 2, "y": 0, "needs": ["geo_w_feed"], "items": [{"any": ["immersivegeology:powder_scheelite", "immersivegeology:powder_wolframite"]}], "title": "白钨矿粉或黑钨矿粉", "text": ["第一座回转窑就要用钨。先用电弧炉从矿粉里提取氧化钨，造粒后用普通高炉还原。"]},
+      {"id": "geo_w_sheet", "x": 4, "y": -2, "needs": ["geo_w_powder", "ground_tungsten"], "items": ["immersivegeology:sheetmetal_block_tungsten"]},
+      {"id": "geo_wparts", "x": 4, "y": 0, "needs": ["geo_w_powder", "ground_tungsten"], "items": ["immersivegeology:mechanical_component_tungsten"], "text": ["做完钨机械零件，还要留四块钨板做钣金，才能装出热力工程块。"]},
+      {"id": "geo_carbide", "x": 4, "y": 2, "needs": ["ground_tungsten"], "items": ["immersivegeology:ingot_tungsten_carbide"]},
+      {"id": "geo_wire", "x": 6, "y": 2, "needs": ["geo_carbide"], "items": ["immersivegeology:wire_tungsten_carbide"]},
+      {"id": "geo_hard", "x": 6, "y": 4, "needs": ["geo_carbide"], "items": ["immersivegeology:drill_head_tungsten_carbide"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "双炉的内衬",
+    "subtitle": "先开回转窑，分三路备齐耐火材料。",
+    "icon": "immersivegeology:storage_block_industrial_refractory_brick",
+    "quests": [
+      {"id": "geo_bed", "x": 0, "y": 0, "needs": ["geo_wparts"], "items": ["immersivegeology:storage_block_srconcrete"], "text": ["回转窑、离心机和铸造厂都要钢筋混凝土。"]},
+      {"id": "geo_alum", "x": 2, "y": -2, "needs": ["geo_bed"], "items": ["immersivegeology:grit_bauxite"]},
+      {"id": "geo_soda_mud", "x": 4, "y": -2, "needs": ["geo_alum"], "items": ["immersivegeology:compound_dust_aluminum"]},
+      {"id": "geo_al_oxide", "x": 6, "y": -2, "needs": ["geo_soda_mud"], "items": ["immersivegeology:metal_oxide_aluminum"]},
+      {"id": "geo_carnallite", "x": 2, "y": 0, "needs": ["geo_bed"], "items": [{"any": ["immersivegeology:sediment_carnallite", "immersivegeology:crystal_carnallite"]}], "title": "光卤石晶体或沉积物"},
+      {"id": "geo_mag", "x": 4, "y": 0, "needs": ["geo_carnallite"], "items": ["immersivegeology:compound_dust_magnesium"]},
+      {"id": "geo_mag_oxide", "x": 6, "y": 0, "needs": ["geo_mag"], "items": ["immersivegeology:metal_oxide_magnesium"]},
+      {"id": "geo_zircon", "x": 2, "y": 2, "needs": ["geo_bed"], "items": ["immersivegeology:powder_zircon"]},
+      {"id": "geo_z_feed", "x": 4, "y": 2, "needs": ["geo_zircon"], "items": ["immersivegeology:compound_dust_zirconium"]},
+      {"id": "geo_z_oxide", "x": 6, "y": 2, "needs": ["geo_z_feed"], "items": ["immersivegeology:metal_oxide_zirconium"]},
+      {"id": "geo_lining", "x": 8, "y": 0, "needs": ["geo_al_oxide", "geo_mag_oxide", "geo_z_oxide"], "items": ["immersivegeology:storage_block_industrial_refractory_brick"], "text": ["大型高炉用 50 块，铸造厂再用 14 块。两座炉另备 15 个热力工程块，回转窑里的 3 个还得留在原处。"]},
+      {"id": "geo_flux", "x": 10, "y": -2, "needs": ["geo_lining"], "items": ["immersivegeology:metal_oxide_calcium"]},
+      {"id": "geo_mold", "x": 10, "y": 2, "needs": ["geo_lining"], "items": ["immersivegeology:mold_blank_graphite"]},
+      {"id": "geo_die", "x": 12, "y": 2, "needs": ["geo_mold"], "items": ["immersivegeology:mold_plate_graphite"], "text": ["铸造厂装板材模具能直接出钛板。留够两台发动机的用量再换模。"]},
+      {"id": "geo_charge", "x": 12, "y": 0, "needs": ["geo_flux"], "items": ["immersivegeology:crushed_ore_ilmenite"], "text": ["钛铁矿也能分选出铁。给发动机备料时，把碎矿直接送大型高炉，别让前面的回转窑收走全部进料。"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "耐酸设备",
+    "subtitle": "一批铬分给不锈钢和哈氏合金，镍与钼另开两条支线。",
+    "icon": "immersivegeology:engineering_block_hastelloy",
+    "quests": [
+      {"id": "geo_ore_bin", "x": 0, "y": 0, "needs": ["ground_exit"], "items": ["immersivegeology:grit_chromite"], "text": ["先留一批铬铁矿砂给电弧炉。等有稳定的钠化合物粉供应，再把余量磨成矿粉。"]},
+      {"id": "geo_shell", "x": 4, "y": -2, "needs": ["geo_ore_bin", "ground_steel"], "items": ["immersivegeology:sheetmetal_block_stainless_steel", "immersivegeology:scaffolding_stainless_steel_standard"], "title": "小型反应釜的外壳"},
+      {"id": "geo_nickel", "x": 4, "y": 2, "needs": ["ground_roast"], "items": ["immersivegeology:slag_millerite"]},
+      {"id": "geo_molyslag", "x": 2, "y": 4, "needs": ["ground_roast"], "items": ["immersivegeology:slag_molybdenite"], "text": ["辉钼矿在下界生成。第一批矿渣粉可以在电弧炉里干法提钼，无需先建反应釜。"]},
+      {"id": "geo_hparts", "x": 6, "y": 2, "needs": ["geo_nickel", "geo_molyslag", "ground_hast"], "items": ["immersivegeology:mechanical_component_hastelloy", "immersivegeology:sheetmetal_block_hastelloy"], "title": "耐蚀外壳和传动件", "text": ["小型化学反应釜和结晶器各用 3 个化学工程块，离心机另用 7 个。给浸出液和母液分开留罐。"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "母液回流",
+    "subtitle": "按缺口选择钨、银铅或镁盐的回收路线。",
+    "icon": "immersivegeology:crystal_magnesium",
+    "quests": [
+      {"id": "geo_salt", "x": 0, "y": 0, "needs": ["geo_shell", "geo_hparts"], "items": [{"any": ["immersivegeology:crystal_rocksalt", "immersivegeology:sediment_rocksalt"]}], "title": "岩盐晶体或沉积物", "text": ["晶体能直接配成澄清卤水。沉积物配出的浑浊卤水要先过离心机，接好两个流体出口再开机。"]},
+      {"id": "geo_sodium", "x": 2, "y": 0, "needs": ["geo_salt"], "items": ["immersivegeology:compound_dust_sodium"]},
+      {"id": "geo_w_liquor", "x": 4, "y": -2, "needs": ["geo_sodium"], "items": ["immersivegeology:compound_dust_tungsten"], "text": ["钨浸出液和氨水一起送入反应釜。钨化合物粉送回原来的回转窑，钨氧化物球团仍能用普通高炉还原。"]},
+      {"id": "geo_reducer", "x": 4, "y": 0, "needs": ["geo_sodium"], "items": [{"any": ["immersivegeology:grit_sodium", "immersivegeology:grit_magnesium"]}], "title": "钛还原剂"},
+      {"id": "geo_ti_grit", "x": 6, "y": 0, "needs": ["geo_reducer"], "items": ["immersivegeology:grit_titanium"], "text": ["两种还原剂各自回收不同的卤水。换配方前先排空输出罐。"]},
+      {"id": "geo_liquor", "x": 2, "y": -4, "needs": ["geo_salt"], "items": ["immersivegeology:powdered_slag_galena"]},
+      {"id": "geo_lead_silver", "x": 4, "y": -4, "needs": ["geo_liquor"], "items": ["immersivegeology:crystal_silver"], "text": ["第一遍结晶后收好铅母液，换罐再送回结晶器。"]},
+      {"id": "geo_lead", "x": 6, "y": -4, "needs": ["geo_lead_silver"], "items": ["immersivegeology:crystal_lead"]},
+      {"id": "geo_vanadium", "x": 4, "y": 2, "needs": ["geo_sodium"], "items": ["immersivegeology:crystal_vanadium"], "text": ["钒铅矿先入高炉收铅。把剩下的矿渣磨细后分选，钒就在这批矿渣里。"]},
+      {"id": "geo_v_plate", "x": 6, "y": 2, "needs": ["geo_vanadium"], "items": ["immersivegeology:plate_vanadium"], "text": ["钒板可以替代铅板给精炼厂作催化剂。反射炉送来的二氧化硫不够用时，优先换这一块。"]}
+    ]
+  }
+]

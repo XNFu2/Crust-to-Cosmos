@@ -1,0 +1,9 @@
+{
+  "sidebar_button.ctc_shop.shop": "商城",
+  "sidebar_button.ctc_shop.shop.buy": "左键打开工厂补给  /shop",
+  "sidebar_button.ctc_shop.shop.sell": "Shift + 左键打开物资收购",
+  "sidebar_button.ctc_shop.shop.cells": "ME 无限元件  /shop cells",
+  "sidebar_button.ctc_shop.shop.tooltip": "左键打开物资收购  /shop sell",
+  "sidebar_button.ctc_shop.shop.balance": "查询余额  /ftbeconomy balance",
+  "sidebar_button.ctc_shop.shop.edit": "右键编辑侧栏，拖动图标调整顺序"
+}

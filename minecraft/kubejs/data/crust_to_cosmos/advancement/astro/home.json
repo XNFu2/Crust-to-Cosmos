@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "home": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "from": "adv_rocketry:space",
+        "to": "minecraft:overworld",
+        "player": {
+          "slots": {
+            "container.*": {
+              "items": "crust_to_cosmos:orbital_sample"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sends_telemetry_event": false
+}

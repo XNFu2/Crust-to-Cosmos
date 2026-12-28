@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "tholin": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "from": "adv_rocketry:tholin",
+        "to": "adv_rocketry:space",
+        "player": {
+          "slots": {
+            "container.*": {
+              "items": "adv_rocketry:liquid_methane_bucket"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sends_telemetry_event": false
+}

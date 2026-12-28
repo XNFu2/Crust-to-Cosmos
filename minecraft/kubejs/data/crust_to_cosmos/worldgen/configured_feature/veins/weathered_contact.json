@@ -1,0 +1,69 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 58,
+    "discard_chance_on_air_exposure": 0.0,
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:stone",
+          "probability": 0.44
+        },
+        "state": {
+          "Name": "immersivegeology:minecraft_poor_ore_block_hematite_stone"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:stone",
+          "probability": 0.3928571
+        },
+        "state": {
+          "Name": "immersivegeology:minecraft_poor_ore_block_cuprite_stone"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:stone",
+          "probability": 0.2058824
+        },
+        "state": {
+          "Name": "immersivegeology:minecraft_poor_ore_block_lead_stone"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:deepslate",
+          "probability": 0.44
+        },
+        "state": {
+          "Name": "immersivegeology:minecraft_poor_ore_block_hematite_deepslate"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:deepslate",
+          "probability": 0.3928571
+        },
+        "state": {
+          "Name": "immersivegeology:minecraft_poor_ore_block_cuprite_deepslate"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:random_block_match",
+          "block": "minecraft:deepslate",
+          "probability": 0.2058824
+        },
+        "state": {
+          "Name": "immersivegeology:minecraft_poor_ore_block_lead_deepslate"
+        }
+      }
+    ]
+  }
+}

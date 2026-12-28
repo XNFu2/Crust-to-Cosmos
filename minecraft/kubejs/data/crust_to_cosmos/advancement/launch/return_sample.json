@@ -1,0 +1,65 @@
+{
+  "criteria": {
+    "arrive_home": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "from": "adv_rocketry:luna",
+        "to": "minecraft:overworld",
+        "player": {
+          "type_specific": {
+            "type": "minecraft:player",
+            "advancements": { "crust_to_cosmos:launch/depart_luna": true }
+          }
+        }
+      }
+    },
+    "carry_sample": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "from": "adv_rocketry:luna",
+        "to": "minecraft:overworld",
+        "player": {
+          "type_specific": {
+            "type": "minecraft:player",
+            "advancements": { "crust_to_cosmos:launch/depart_luna": true }
+          },
+          "slots": {
+            "container.*": {
+              "items": [
+                "adv_rocketry:moon_turf",
+                "adv_rocketry:moon_turf_dark",
+                "adv_rocketry:lunar_breccia"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "unpack_sample": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "location": { "dimension": "minecraft:overworld" },
+          "type_specific": {
+            "type": "minecraft:player",
+            "advancements": { "crust_to_cosmos:launch/depart_luna": true }
+          }
+        },
+        "items": [
+          {
+            "items": [
+              "adv_rocketry:moon_turf",
+              "adv_rocketry:moon_turf_dark",
+              "adv_rocketry:lunar_breccia"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    ["arrive_home"],
+    ["carry_sample", "unpack_sample"]
+  ],
+  "sends_telemetry_event": false
+}

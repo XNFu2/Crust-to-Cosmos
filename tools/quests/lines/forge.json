@@ -1,0 +1,91 @@
+[
+  {
+    "stage": 2,
+    "title": "跨厂配电",
+    "subtitle": "变压、远距离输电与高温线圈",
+    "icon": "immersiveengineering:transformer",
+    "quests": [
+      {"id": "forge_mw", "x": 0, "y": 0, "needs": ["l_motor"], "items": ["immersiveengineering:wirecoil_electrum"]},
+      {"id": "forge_jack", "x": 2, "y": -2, "needs": ["forge_mw"], "items": ["immersiveengineering:connector_mv", "immersiveengineering:connector_lv_relay"], "title": "中压接线器与低压继电器"},
+      {"id": "forge_core", "x": 2, "y": 0, "needs": ["forge_mw"], "items": ["immersiveengineering:coil_mv"]},
+      {"id": "forge_step", "x": 4, "y": 0, "needs": ["forge_jack", "forge_core"], "items": ["immersiveengineering:transformer"]},
+      {"id": "forge_meter", "x": 4, "y": -2, "needs": ["forge_jack"], "items": ["immersiveengineering:current_transformer"], "text": ["把电流互感器串在线路中，右击查看平均输电量。底座旁的比较器能读出线路负载。"]},
+      {"id": "forge_shield", "x": 2, "y": 2, "needs": ["forge_mw"], "items": ["immersiveengineering:wirecoil_electrum_ins"]},
+      {"id": "forge_frame", "x": 4, "y": 2, "needs": ["forge_shield"], "items": ["immersiveengineering:wirecoil_steel"]},
+      {"id": "forge_hj", "x": 6, "y": 0, "needs": ["forge_step", "forge_frame"], "items": ["immersiveengineering:connector_hv", "immersiveengineering:connector_hv_relay"], "title": "高压接线器与继电器"},
+      {"id": "forge_stepup", "x": 8, "y": 0, "needs": ["forge_hj", "l_board"], "items": ["immersiveengineering:transformer_hv"], "text": ["高压变压器能直接接低压线，但无法像普通变压器那样挂在电线杆上。"]},
+      {"id": "forge_cable", "x": 6, "y": 2, "needs": ["forge_frame"], "items": ["immersive_mechanical:aluminum_conductor_steel_reinforced"]},
+      {"id": "forge_span", "x": 8, "y": 2, "needs": ["forge_cable"], "items": ["immersive_mechanical:ehv_wire_coil"]},
+      {"id": "forge_grid", "x": 10, "y": 0, "needs": ["forge_stepup", "forge_span"], "items": ["immersive_mechanical:connector_ehv", "immersive_mechanical:connector_ehv_relay"], "title": "超高压接线器与续电器"},
+      {"id": "forge_pack", "x": 10, "y": -2, "needs": ["forge_stepup"], "items": ["immersive_mechanical:large_battery_core"]},
+      {"id": "forge_winding", "x": 6, "y": 4, "needs": ["forge_frame"], "items": ["immersive_mechanical:wire_nichrome", "immersive_mechanical:nichrome_wire_coil"], "title": "镍铬丝绕组"},
+      {"id": "forge_kiln", "x": 8, "y": 4, "needs": ["forge_winding"], "items": [["immersive_mechanical:coil_nichrome", 8]]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "车间联锁",
+    "subtitle": "采样、计时和分批投料",
+    "icon": "immersiveengineering:redstone_switchboard",
+    "quests": [
+      {"id": "forge_tube", "x": 0, "y": 0, "needs": ["ground_exit"], "items": ["immersiveengineering:electron_tube"]},
+      {"id": "forge_probe", "x": 2, "y": -2, "needs": ["forge_tube"], "items": ["immersiveengineering:connector_probe"]},
+      {"id": "forge_interface", "x": 4, "y": -2, "needs": ["forge_probe"], "items": ["immersiveengineering:machine_interface"], "text": ["把机器接口贴在多方块的红石控制面上，再打开界面添加检测条件，选好输出信号的颜色。"]},
+      {"id": "forge_siren", "x": 6, "y": -2, "needs": ["forge_interface"], "items": ["immersiveengineering:siren"]},
+      {"id": "forge_switch", "x": 8, "y": -2, "needs": ["forge_siren"], "items": ["immersiveengineering:breaker_switch"]},
+      {"id": "forge_cut", "x": 10, "y": -2, "needs": ["forge_switch"], "items": ["immersiveengineering:redstone_breaker"]},
+      {"id": "forge_latch", "x": 2, "y": 0, "needs": ["forge_tube"], "items": ["immersiveengineering:redstone_state_cell"]},
+      {"id": "forge_panel", "x": 4, "y": 0, "needs": ["forge_latch"], "items": ["immersiveengineering:redstone_switchboard"], "text": ["面对面板时，信号只从左向右传。用工程师螺丝刀打开面板，依次点选输入端和输出端。"]},
+      {"id": "forge_timer", "x": 6, "y": 0, "needs": ["forge_panel"], "items": ["immersiveengineering:redstone_timer"]},
+      {"id": "forge_hopper", "x": 8, "y": 0, "needs": ["forge_timer"], "items": ["immersiveengineering:hatch"]},
+      {"id": "forge_batch", "x": 10, "y": 0, "needs": ["forge_hopper"], "items": ["immersiveengineering:item_batcher"]},
+      {"id": "forge_feed", "x": 12, "y": 0, "needs": ["forge_batch", "forge_cut"], "items": ["immersiveengineering:conveyor_redstone", "immersiveengineering:conveyor_dropper"], "title": "定量投料口"},
+      {"id": "forge_table", "x": 2, "y": 2, "needs": ["forge_tube"], "items": ["immersiveengineering:circuit_table"]},
+      {"id": "forge_processor", "x": 4, "y": 2, "needs": ["forge_table"], "items": ["immersiveengineering:logic_unit"]},
+      {"id": "forge_bundle", "x": 6, "y": 2, "needs": ["forge_processor"], "items": ["immersiveengineering:connector_bundled"], "text": ["把接口接线器装在逻辑单元侧面，再接入彩色红石网络。"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "余热与油品",
+    "subtitle": "蒸汽回收、熔盐和炼油副产",
+    "icon": "immersivetechnology:hot_water_bucket",
+    "quests": [
+      {"id": "forge_rad", "x": 0, "y": 0, "needs": ["l_frame"], "items": ["immersiveengineering:radiator"]},
+      {"id": "forge_water", "x": 2, "y": -2, "needs": ["forge_rad"], "items": ["immersivetechnology:hot_water_bucket"], "text": ["换热器的两路输出分开接。热水和蒸馏水同槽混装会堵住回水。"]},
+      {"id": "forge_salt", "x": 4, "y": -2, "needs": ["forge_water"], "items": ["immersivetechnology:salt_slurry_bucket"]},
+      {"id": "forge_hot", "x": 6, "y": -2, "needs": ["forge_salt"], "items": ["immersivetechnology:heated_salt_slurry_bucket"]},
+      {"id": "forge_melt", "x": 8, "y": -2, "needs": ["forge_hot"], "items": ["immersivetechnology:molten_salt_bucket"]},
+      {"id": "forge_h2", "x": 6, "y": -4, "needs": ["forge_salt"], "items": ["immersivetechnology:hydrogen_bucket", "immersivetechnology:chlorine_bucket"], "title": "盐浆电解的两路气体", "text": ["热盐浆还有单独的出口。电解停机时，检查三个出口的余量。"]},
+      {"id": "forge_slurry", "x": 4, "y": 0, "needs": ["forge_water"], "items": ["immersivetechnology:gravel_slurry_bucket"]},
+      {"id": "forge_tank", "x": 2, "y": 2, "needs": ["forge_rad"], "items": ["immersiveengineering:metal_barrel", "immersiveengineering:pipe_valve"], "title": "油品分罐"},
+      {"id": "forge_distill", "x": 4, "y": 2, "needs": ["forge_tank"], "items": ["immersivepetroleum:kerosene_bucket", "immersivepetroleum:naphtha_bucket"], "title": "轻油馏分"},
+      {"id": "forge_benzol", "x": 6, "y": 2, "needs": ["forge_distill"], "items": ["immersivepetroleum:benzol_bucket"]},
+      {"id": "forge_fuel", "x": 8, "y": 2, "needs": ["forge_benzol"], "items": ["immersivepetroleum:gasoline_bucket"]},
+      {"id": "forge_coal", "x": 4, "y": 4, "needs": ["forge_tank"], "items": ["immersivepetroleum:bitumen"]},
+      {"id": "forge_petcoke", "x": 6, "y": 4, "needs": ["forge_coal"], "items": ["immersivepetroleum:petcoke"]},
+      {"id": "forge_graphite", "x": 8, "y": 4, "needs": ["l_frame"], "items": ["immersiveengineering:dust_hop_graphite"], "text": ["压榨石油焦粉时，给含硫柴油留出储罐。"]}
+    ]
+  },
+  {
+    "stage": 2,
+    "title": "机修班",
+    "subtitle": "现场检修、备件与移动供电",
+    "icon": "immersiveengineering:maintenance_kit",
+    "quests": [
+      {"id": "forge_kit", "x": 0, "y": 0, "needs": ["l_plastic"], "items": ["immersiveengineering:maintenance_kit"]},
+      {"id": "forge_grip", "x": 2, "y": 0, "needs": ["forge_kit"], "items": ["immersiveengineering:wooden_grip"]},
+      {"id": "forge_drill", "x": 4, "y": 0, "needs": ["forge_grip"], "items": ["immersiveengineering:drill", "immersiveengineering:drillhead_iron"], "title": "采矿手钻与钻头"},
+      {"id": "forge_lube", "x": 6, "y": 0, "needs": ["forge_drill"], "items": ["immersiveengineering:toolupgrade_drill_lube"]},
+      {"id": "forge_seal", "x": 6, "y": -2, "needs": ["forge_drill"], "items": ["immersiveengineering:toolupgrade_drill_waterproof"]},
+      {"id": "forge_pump", "x": 8, "y": 0, "needs": ["forge_lube", "forge_seal"], "items": ["immersiveengineering:toolupgrade_drill_capacity"]},
+      {"id": "forge_saw", "x": 4, "y": 2, "needs": ["forge_grip"], "items": ["immersiveengineering:buzzsaw", "immersiveengineering:sawblade"], "title": "电锯与锯片"},
+      {"id": "forge_gear", "x": 6, "y": 2, "needs": ["forge_saw", "gearing_die"], "items": ["immersiveengineering:hemp_fabric"], "text": ["做研磨盘时可以借用冲压机上的齿轮模具。灌装机出料时，记得把模具也收回来。"]},
+      {"id": "forge_disk", "x": 8, "y": 2, "needs": ["forge_gear"], "items": ["immersiveengineering:grindingdisk"]},
+      {"id": "forge_power", "x": 2, "y": -4, "needs": ["forge_kit"], "items": ["immersiveengineering:powerpack"]},
+      {"id": "forge_aerial", "x": 4, "y": -4, "needs": ["forge_power"], "items": ["immersiveengineering:toolupgrade_powerpack_antenna"]},
+      {"id": "forge_lift", "x": 2, "y": 4, "needs": ["forge_kit"], "items": ["immersiveengineering:wirecoil_structure_steel", "immersiveengineering:connector_structural"], "title": "架空钢索"},
+      {"id": "forge_hook", "x": 4, "y": 4, "needs": ["forge_lift"], "items": ["immersiveengineering:skyhook"], "text": ["靠近钢索时按住右键挂上天钩。在空中潜行或切换手持物会脱钩。"]}
+    ]
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "criteria": {
+    "sunlight": {
+      "trigger": "minecraft:default_block_use",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "adv_rocketry:space",
+              "block": {
+                "blocks": "adv_rocketry:solar_array"
+              }
+            }
+          },
+          {
+            "condition": "minecraft:inverted",
+            "term": {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "dimension": "adv_rocketry:space",
+                "block": {
+                  "blocks": "adv_rocketry:solar_array",
+                  "nbt": "{power_last_tick:0}"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "sends_telemetry_event": false
+}

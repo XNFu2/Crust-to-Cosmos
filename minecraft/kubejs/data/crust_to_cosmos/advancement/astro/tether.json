@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "tether": {
+      "trigger": "minecraft:default_block_use",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "adv_rocketry:space",
+              "block": {
+                "blocks": "adv_rocketry:space_elevator",
+                "nbt": "{elevator_dimension:\"minecraft:overworld\"}"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "sends_telemetry_event": false
+}

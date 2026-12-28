@@ -1,0 +1,135 @@
+{
+	id: "47C1010000000600"
+	filename: "ctc_welcome"
+	group: ""
+	order_index: 0
+	icon: { id: "minecraft:compass", count: 1, components: { "ftbquests:icon": "crust_to_cosmos:textures/quests/sidebar/welcome.png" } }
+	default_hide_dependency_lines: false
+	quest_enhance_chapter_background: "crust_to_cosmos:textures/quests/orbit/canvas.png"
+	default_min_width: 360
+	autofocus_id: ""
+	images: [
+		{ id: "47C101FDDB060E00", image: "crust_to_cosmos:textures/quests/orbit/home.png", position_locked: 1b, x: 0d, y: -8.06d, width: 30d, height: 3.75d }
+		{ id: "47C10164D257B400", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: -8.95d, y: -4.21d, width: 9.5d, height: 1.4d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C10113D5672200", image: "crust_to_cosmos:textures/quests/orbit/tab1.png", position_locked: 1b, x: -8.95d, y: -2.81d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1010000000100" }
+		{ id: "47C1018DB1F28100", image: "crust_to_cosmos:textures/quests/orbit/tab1.png", position_locked: 1b, x: -8.95d, y: -1.61d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1016E31D48500" }
+		{ id: "47C101FAB6C21700", image: "crust_to_cosmos:textures/quests/orbit/tab1.png", position_locked: 1b, x: -8.95d, y: -0.41d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1010000000200" }
+		{ id: "47C10163BF93AD00", image: "crust_to_cosmos:textures/quests/orbit/tab1.png", position_locked: 1b, x: -8.95d, y: 0.79d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1010000000300" }
+		{ id: "47C10114B8A33B00", image: "crust_to_cosmos:textures/quests/orbit/tab1.png", position_locked: 1b, x: -8.95d, y: 1.99d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C101EB53C63100" }
+		{ id: "47C1018407BEAA00", image: "crust_to_cosmos:textures/quests/orbit/tab1.png", position_locked: 1b, x: -8.95d, y: 3.19d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1018A02419900" }
+		{ id: "47C101F3008E3C00", image: "crust_to_cosmos:textures/quests/orbit/tab1.png", position_locked: 1b, x: -8.95d, y: 4.39d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1010000000400" }
+		{ id: "47C101139E292000", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: -8.95d, y: 5.59d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C101649919B600", image: "crust_to_cosmos:textures/quests/orbit/tab2.png", position_locked: 1b, x: -8.95d, y: 6.79d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C104E812A3FE00" }
+		{ id: "47C101FD90480C00", image: "crust_to_cosmos:textures/quests/orbit/tab2.png", position_locked: 1b, x: -8.95d, y: 7.99d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C10487592C6000" }
+		{ id: "47C1018A97789A00", image: "crust_to_cosmos:textures/quests/orbit/tab2.png", position_locked: 1b, x: -8.95d, y: 9.19d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C102486A20C500" }
+		{ id: "47C10114F3ED3900", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: 0.0d, y: -4.21d, width: 9.5d, height: 1.4d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C10163F4DDAF00", image: "crust_to_cosmos:textures/quests/orbit/tab2.png", position_locked: 1b, x: 0.0d, y: -2.81d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C102A95D88DB00" }
+		{ id: "47C101FAFD8C1500", image: "crust_to_cosmos:textures/quests/orbit/tab2.png", position_locked: 1b, x: 0.0d, y: -1.61d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1021792884800" }
+		{ id: "47C1018DFABC8300", image: "crust_to_cosmos:textures/quests/orbit/tab2.png", position_locked: 1b, x: 0.0d, y: -0.41d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C102F59600F200" }
+		{ id: "47C1011D45A11200", image: "crust_to_cosmos:textures/quests/orbit/tab2.png", position_locked: 1b, x: 0.0d, y: 0.79d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1024D49A38F00" }
+		{ id: "47C1016A42918400", image: "crust_to_cosmos:textures/quests/orbit/tab2.png", position_locked: 1b, x: 0.0d, y: 1.99d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C102B91A45BA00" }
+		{ id: "47C10138B37AE300", image: "crust_to_cosmos:textures/quests/orbit/tab2.png", position_locked: 1b, x: 0.0d, y: 3.19d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C10236B4FDB900" }
+		{ id: "47C1014FB44A7500", image: "crust_to_cosmos:textures/quests/orbit/tab2.png", position_locked: 1b, x: 0.0d, y: 4.39d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1010000000500" }
+		{ id: "47C101D6BD1BCF00", image: "crust_to_cosmos:textures/quests/orbit/tab2.png", position_locked: 1b, x: 0.0d, y: 5.59d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C102FA0971C000" }
+		{ id: "47C101A1BA2B5900", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: 8.95d, y: -4.21d, width: 9.5d, height: 1.4d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C1013FDEBEFA00", image: "crust_to_cosmos:textures/quests/orbit/tab3.png", position_locked: 1b, x: 8.95d, y: -2.81d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1032420193A00" }
+		{ id: "47C10148D98E6C00", image: "crust_to_cosmos:textures/quests/orbit/tab3.png", position_locked: 1b, x: 8.95d, y: -1.61d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1035E56196E00" }
+		{ id: "47C101D1D0DFD600", image: "crust_to_cosmos:textures/quests/orbit/tab3.png", position_locked: 1b, x: 8.95d, y: -0.41d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1033360BD5A00" }
+		{ id: "47C101A6D7EF4000", image: "crust_to_cosmos:textures/quests/orbit/tab3.png", position_locked: 1b, x: 8.95d, y: 0.79d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1036C23195A00" }
+		{ id: "47C1013668F2D100", image: "crust_to_cosmos:textures/quests/orbit/tab3.png", position_locked: 1b, x: 8.95d, y: 1.99d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C103C629F3B700" }
+		{ id: "47C101416FC24700", image: "crust_to_cosmos:textures/quests/orbit/tab3.png", position_locked: 1b, x: 8.95d, y: 3.19d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1035C54F5A000" }
+		{ id: "47C10121A84BA200", image: "crust_to_cosmos:textures/quests/orbit/tab3.png", position_locked: 1b, x: 8.95d, y: 4.39d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C10397B46C8100" }
+		{ id: "47C10156AF7B3400", image: "crust_to_cosmos:textures/quests/orbit/tab3.png", position_locked: 1b, x: 8.95d, y: 5.59d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C103D9D1F70400" }
+		{ id: "47C101CFA62A8E00", image: "crust_to_cosmos:textures/quests/orbit/tab3.png", position_locked: 1b, x: 8.95d, y: 6.79d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C103E5A5F3B400" }
+		{ id: "47C101B8A11A1800", image: "crust_to_cosmos:textures/quests/orbit/tab3.png", position_locked: 1b, x: 8.95d, y: 7.99d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C103B5921A1100" }
+		{ id: "47C10126C58FBB00", image: "crust_to_cosmos:textures/quests/orbit/tab3.png", position_locked: 1b, x: 8.95d, y: 9.19d, width: 9.5d, height: 1.12d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C103ED85A44800" }
+	]
+	quest_links: [
+	]
+	quests: [
+		{
+			id: "47C1010000060000"
+			icon: { id: "minecraft:compass" }
+			shape: "hexagon"
+			dependencies: []
+			x: 0.00d
+			y: -5.64d
+			size: 1.35d
+			tasks: [
+				{ id: "47C1010000060010", type: "dimension", dimension: "minecraft:overworld" }
+			]
+		}
+		{
+			id: "47C1012EAF80CE00"
+			icon: { id: "immersivegeology:normal_ore_hematite" }
+			shape: "rsquare"
+			dependencies: []
+			x: -9.00d
+			y: -5.64d
+			optional: true
+			tasks: [
+				{ id: "47C101A9BD841700", type: "checkmark" }
+			]
+		}
+		{
+			id: "47C1011CE8CC6C00"
+			icon: { id: "minecraft:book" }
+			shape: "rsquare"
+			dependencies: []
+			x: -6.00d
+			y: -5.64d
+			optional: true
+			tasks: [
+				{ id: "47C101B1E2383400", type: "checkmark" }
+			]
+		}
+		{
+			id: "47C1014A9616DA00"
+			icon: { id: "minecraft:map" }
+			shape: "rsquare"
+			dependencies: []
+			x: -3.00d
+			y: -5.64d
+			optional: true
+			tasks: [
+				{ id: "47C101E966733700", type: "checkmark" }
+			]
+		}
+		{
+			id: "47C101A503220500"
+			icon: { id: "minecraft:chest" }
+			shape: "rsquare"
+			dependencies: []
+			x: 3.00d
+			y: -5.64d
+			optional: true
+			tasks: [
+				{ id: "47C101BCFCBC2E00", type: "checkmark" }
+			]
+		}
+		{
+			id: "47C1018AF12E2700"
+			icon: { id: "crust_to_cosmos:stellar_foundry" }
+			shape: "rsquare"
+			dependencies: []
+			x: 6.00d
+			y: -5.64d
+			optional: true
+			tasks: [
+				{ id: "47C10159B9E8B500", type: "checkmark" }
+			]
+		}
+		{
+			id: "47C10190AF7BDE00"
+			icon: { id: "minecraft:spyglass" }
+			shape: "rsquare"
+			dependencies: []
+			x: 9.00d
+			y: -5.64d
+			optional: true
+			tasks: [
+				{ id: "47C1014C9BC8AA00", type: "checkmark" }
+			]
+		}
+	]
+}

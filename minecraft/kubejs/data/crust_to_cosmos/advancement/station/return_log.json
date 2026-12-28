@@ -1,0 +1,20 @@
+{
+  "criteria": {
+    "return_with_optics": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "from": "adv_rocketry:space",
+        "to": "minecraft:overworld",
+        "player": {
+          "type_specific": {
+            "type": "minecraft:player",
+            "advancements": { "adv_rocketry:normal/givingitallshesgot": true }
+          },
+          "slots": { "container.*": { "items": "minecraft:spyglass" } }
+        }
+      }
+    }
+  },
+  "rewards": { "function": "crust_to_cosmos:station/return_log" },
+  "sends_telemetry_event": false
+}

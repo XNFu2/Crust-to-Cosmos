@@ -1,0 +1,457 @@
+{
+	id: "47C1016E31D48500"
+	filename: "ctc_01_ritual"
+	group: "47C1010000000000"
+	order_index: 1
+	icon: { id: "malum:soul_stained_steel_plating", count: 1, components: { "ftbquests:icon": "crust_to_cosmos:textures/quests/sidebar/ritual.png" } }
+	default_hide_dependency_lines: false
+	quest_enhance_chapter_background: "crust_to_cosmos:textures/quests/orbit/canvas.png"
+	default_min_width: 360
+	autofocus_id: "47C1010000050900"
+	images: [
+		{ id: "47C101FAF842CE00", image: "crust_to_cosmos:textures/quests/orbit/ground.png", position_locked: 1b, x: 5.5d, y: -5.45d, width: 34.4d, height: 4.3d }
+		{ id: "47C10163F1137400", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: -5d, y: -2.25d, width: 10.5d, height: 1.75d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1010000000600" }
+		{ id: "47C10114F623E200", image: "crust_to_cosmos:textures/quests/orbit/tab1.png", position_locked: 1b, x: 5.5d, y: -2.25d, width: 12d, height: 2d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C1018A92B64100", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: 16d, y: -2.25d, width: 10.5d, height: 1.75d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C102A95D88DB00" }
+		{ id: "47C101FD9586D700", image: "crust_to_cosmos:textures/quests/orbit/tab1.png", position_locked: 1b, x: -11.98d, y: 2.1d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C101649CD76D00", image: "crust_to_cosmos:textures/quests/orbit/tab1.png", position_locked: 1b, x: 12.43d, y: 2.1d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C101139BE7FB00", image: "crust_to_cosmos:textures/quests/orbit/tab1.png", position_locked: 1b, x: -11.98d, y: 9.3d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C1018324FA6A00", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: 12.43d, y: 9.3d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+		{ id: "47C101F423CAFC00", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: -0.87d, y: 15.45d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
+	]
+	quest_enhance_hidden_dependency_lines: [
+		{ dependency: "q:47c1010000051200", source: "q:47c1010000050300", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000050400", source: "q:47c1010000050500", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000051200", source: "q:47c1010000051300", reveal_on_hover: 1b }
+		{ dependency: "l:47c101e58ffc8300", source: "q:47c1023f781a7e00", reveal_on_hover: 1b }
+		{ dependency: "q:47c10138ea7ef000", source: "q:47c1010000051600", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000051200", source: "q:47c102fdc1dcc900", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000050100", source: "q:47c1010000050500", reveal_on_hover: 1b }
+		{ dependency: "l:47c1011c659fc600", source: "q:47c101fd304f2a00", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000050900", source: "q:47c10138ea7ef000", reveal_on_hover: 1b }
+		{ dependency: "q:47c101222af0d600", source: "q:47c10195e75d3e00", reveal_on_hover: 1b }
+		{ dependency: "q:47c1014d350d9000", source: "q:47c10227759b3000", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000050300", source: "q:47c1010000051400", reveal_on_hover: 1b }
+		{ dependency: "q:47c101c1e74a6000", source: "q:47c10227759b3000", reveal_on_hover: 1b }
+		{ dependency: "q:47c1013899526400", source: "q:47c102fdc1dcc900", reveal_on_hover: 1b }
+		{ dependency: "q:47c1014d350d9000", source: "q:47c102af25e2c300", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000051100", source: "q:47c1019e31b20b00", reveal_on_hover: 1b }
+		{ dependency: "q:47c1017abc14cb00", source: "q:47c10227759b3000", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000050300", source: "q:47c102af25e2c300", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000050300", source: "q:47c1010000051500", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000051200", source: "q:47c10227759b3000", reveal_on_hover: 1b }
+		{ dependency: "q:47c1014d350d9000", source: "q:47c1010000051600", reveal_on_hover: 1b }
+		{ dependency: "q:47c101c1e74a6000", source: "q:47c1010000051300", reveal_on_hover: 1b }
+		{ dependency: "q:47c1017abc14cb00", source: "q:47c102fdc1dcc900", reveal_on_hover: 1b }
+		{ dependency: "q:47c10195e75d3e00", source: "q:47c1010000051600", reveal_on_hover: 1b }
+		{ dependency: "q:47c101c1e74a6000", source: "q:47c1010000050400", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000050900", source: "q:47c101222af0d600", reveal_on_hover: 1b }
+		{ dependency: "l:47c101d03e709e00", source: "q:47c1019e31b20b00", reveal_on_hover: 1b }
+		{ dependency: "q:47c1019a3c61fe00", source: "q:47c1010000050400", reveal_on_hover: 1b }
+		{ dependency: "q:47c101222af0d600", source: "q:47c1010000050300", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000050900", source: "q:47c101c1e74a6000", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000050900", source: "q:47c1013899526400", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000051200", source: "q:47c10195e75d3e00", reveal_on_hover: 1b }
+		{ dependency: "q:47c1017abc14cb00", source: "q:47c1010000050400", reveal_on_hover: 1b }
+		{ dependency: "q:47c101c1e74a6000", source: "q:47c1010000050300", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000050900", source: "q:47c1019a3c61fe00", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000050900", source: "q:47c1014d350d9000", reveal_on_hover: 1b }
+		{ dependency: "q:47c1010000050900", source: "q:47c1017abc14cb00", reveal_on_hover: 1b }
+		{ dependency: "l:47c101cc6a575a00", source: "l:47c10175145a0800", reveal_on_hover: 1b }
+		{ dependency: "l:47c101605d0f9500", source: "l:47c101d21ca20200", reveal_on_hover: 1b }
+	]
+	quest_links: [
+		{ id: "47C101D03E709E00", linked_quest: "47C1010000061500", x: -6.50d, y: 2.10d }
+		{ id: "47C101CC6A575A00", linked_quest: "47C1010000010500", x: -4.30d, y: 0.00d }
+		{ id: "47C101C0930DF400", linked_quest: "47C1010000060900", x: 0.10d, y: 0.00d }
+		{ id: "47C10180ED496500", linked_quest: "47C1010000012800", x: -2.10d, y: 4.20d }
+		{ id: "47C101E58FFC8300", linked_quest: "47C1010000010600", x: -6.50d, y: 10.35d }
+		{ id: "47C1011C659FC600", linked_quest: "47C1010000101000", x: -2.10d, y: 8.25d }
+		{ id: "47C101605D0F9500", linked_quest: "47C1010000012500", x: 17.91d, y: 8.25d }
+		{ id: "47C10175145A0800", linked_quest: "47C1010000100500", x: 17.91d, y: 10.35d }
+		{ id: "47C101D21CA20200", linked_quest: "47C1010000011100", x: 11.20d, y: 14.40d }
+	]
+	quests: [
+		{
+			id: "47C1010000050900"
+			icon: { id: "malum:refined_soulstone" }
+			shape: "circle"
+			dependencies: ["47C1010000061500"]
+			x: -4.30d
+			y: 2.10d
+			rewards: [{ id: "47C1010000050991", type: "currency", amount: 6L }, { id: "47C1010000050992", type: "random", table_id: 5170416046204518896L }]
+			tasks: [
+				{ id: "47C1010000050910", type: "item", item: { count: 1, id: "malum:refined_soulstone" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000051000"
+			icon: { id: "malum:encyclopedia_arcana" }
+			shape: "rsquare"
+			dependencies: ["47C1010000050900"]
+			x: -4.30d
+			y: 4.20d
+			rewards: [{ id: "47C1010000051091", type: "currency", amount: 2L }, { id: "47C1010000051092", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000051010", type: "item", item: { count: 1, id: "malum:encyclopedia_arcana" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000050100"
+			icon: { id: "malum:crude_scythe" }
+			shape: "rsquare"
+			dependencies: ["47C1010000050900", "47C1010000010500"]
+			x: -2.10d
+			y: 0.00d
+			rewards: [{ id: "47C1010000050191", type: "currency", amount: 4L }, { id: "47C1010000050192", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000050110", type: "item", item: { count: 1, id: "malum:crude_scythe" }, consume_items: false }
+				{ id: "47C1010000050111", type: "item", consume_items: false, item: { id: "ftbfiltersystem:smart_filter", count: 1, components: { "ftbfiltersystem:filter": "item_tag(malum:aspected_spirits)" } } }
+			]
+		}
+		{
+			id: "47C1010000051100"
+			icon: { id: "malum:runewood_planks" }
+			shape: "circle"
+			dependencies: ["47C1010000060900"]
+			x: 2.30d
+			y: 0.00d
+			rewards: [{ id: "47C1010000051191", type: "currency", amount: 6L }, { id: "47C1010000051192", type: "random", table_id: 5170416046204518896L }]
+			tasks: [
+				{ id: "47C1010000051110", type: "item", item: { count: 1, id: "malum:runewood_planks" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000050200"
+			icon: { id: "malum:spirit_altar" }
+			shape: "gear"
+			dependencies: ["47C1010000050900", "47C1010000051100", "47C1010000012800"]
+			x: -2.10d
+			y: 2.10d
+			rewards: [{ id: "47C1010000050291", type: "currency", amount: 10L }, { id: "47C1010000050292", type: "random", table_id: 5170416046204519152L }]
+			tasks: [
+				{ id: "47C1010000050210", type: "item", item: { count: 1, id: "malum:spirit_altar" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000051200"
+			icon: { id: "malum:runewood_item_pedestal" }
+			shape: "circle"
+			dependencies: ["47C1010000050200"]
+			x: 0.10d
+			y: 2.10d
+			rewards: [{ id: "47C1010000051291", type: "currency", amount: 6L }, { id: "47C1010000051292", type: "random", table_id: 5170416046204518896L }]
+			quest_enhance_minimum_tasks: 1
+			tasks: [
+				{ id: "47C1010000051210", type: "item", item: { count: 1, id: "malum:runewood_item_pedestal" }, consume_items: false }
+				{ id: "47C1010000051211", type: "item", item: { count: 1, id: "malum:runewood_item_stand" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000050300"
+			icon: { id: "malum:hallowed_gold_ingot" }
+			shape: "gear"
+			dependencies: ["47C1010000051200", "47C101222AF0D600", "47C101C1E74A6000", "47C1010000010600"]
+			x: -4.30d
+			y: 10.35d
+			rewards: [{ id: "47C1010000050391", type: "currency", amount: 10L }, { id: "47C1010000050392", type: "random", table_id: 5170416046204519152L }]
+			tasks: [
+				{ id: "47C1010000050310", type: "item", item: { count: 1, id: "malum:hallowed_gold_ingot" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000050400"
+			icon: { id: "malum:soul_stained_steel_ingot" }
+			shape: "gear"
+			dependencies: ["47C1010000051200", "47C1019A3C61FE00", "47C1017ABC14CB00", "47C101C1E74A6000", "47C1010000101000"]
+			x: 0.10d
+			y: 8.25d
+			rewards: [{ id: "47C1010000050491", type: "currency", amount: 10L }, { id: "47C1010000050492", type: "random", table_id: 5170416046204519152L }]
+			tasks: [
+				{ id: "47C1010000050410", type: "item", item: { count: 1, id: "malum:soul_stained_steel_ingot" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000051300"
+			icon: { id: "malum:hex_ash" }
+			shape: "rsquare"
+			dependencies: ["47C1010000051200", "47C101C1E74A6000"]
+			x: 4.60d
+			y: 16.50d
+			rewards: [{ id: "47C1010000051391", type: "currency", amount: 4L }, { id: "47C1010000051392", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000051310", type: "item", item: { count: 1, id: "malum:hex_ash" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000050500"
+			icon: { id: "malum:soul_stained_steel_scythe" }
+			shape: "rsquare"
+			dependencies: ["47C1010000050400", "47C1010000051300", "47C1010000050100"]
+			x: 6.80d
+			y: 16.50d
+			rewards: [{ id: "47C1010000050591", type: "currency", amount: 4L }, { id: "47C1010000050592", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000050510", type: "item", item: { count: 1, id: "malum:soul_stained_steel_scythe" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000051400"
+			icon: { id: "malum:spirit_jar" }
+			shape: "rsquare"
+			dependencies: ["47C1010000050300"]
+			x: 6.80d
+			y: 14.40d
+			rewards: [{ id: "47C1010000051491", type: "currency", amount: 2L }, { id: "47C1010000051492", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000051410", type: "item", item: { count: 1, id: "malum:spirit_jar" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000051500"
+			icon: { id: "malum:runewood_obelisk" }
+			shape: "rsquare"
+			dependencies: ["47C1010000050300"]
+			x: 13.40d
+			y: 14.40d
+			rewards: [{ id: "47C1010000051591", type: "currency", amount: 2L }, { id: "47C1010000051592", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000051510", type: "item", item: { count: 1, id: "malum:runewood_obelisk" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1010000051600"
+			icon: { id: "malum:spirit_crucible" }
+			shape: "rsquare"
+			dependencies: ["47C1010000051300", "47C10195E75D3E00", "47C10138EA7EF000", "47C1014D350D9000"]
+			x: 4.60d
+			y: 14.40d
+			rewards: [{ id: "47C1010000051691", type: "currency", amount: 4L }, { id: "47C1010000051692", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010000051610", type: "item", item: { count: 1, id: "malum:spirit_crucible" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1019E31B20B00"
+			icon: { id: "malum:arcane_charcoal" }
+			shape: "rsquare"
+			dependencies: ["47C1010000051100", "47C1010000061500"]
+			x: 17.91d
+			y: 2.10d
+			rewards: [{ id: "47C101F0CB797200", type: "currency", amount: 4L }, { id: "47C1019E31B20B92", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1010D6E457600", type: "item", item: { count: 1, id: "malum:arcane_charcoal" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C101222AF0D600"
+			icon: { id: "malum:sacred_spirit" }
+			shape: "circle"
+			dependencies: ["47C1010000050900"]
+			x: 20.11d
+			y: 2.10d
+			rewards: [{ id: "47C1013DB03BC600", type: "currency", amount: 6L }, { id: "47C101222AF0D692", type: "random", table_id: 5170416046204518896L }]
+			tasks: [
+				{ id: "47C101C57EDB2500", type: "item", item: { count: 1, id: "malum:sacred_spirit" }, consume_items: false, count: 2L }
+			]
+		}
+		{
+			id: "47C101C1E74A6000"
+			icon: { id: "malum:arcane_spirit" }
+			shape: "circle"
+			dependencies: ["47C1010000050900"]
+			x: 22.31d
+			y: 2.10d
+			rewards: [{ id: "47C101079C41B800", type: "currency", amount: 6L }, { id: "47C101C1E74A6092", type: "random", table_id: 5170416046204518896L }]
+			tasks: [
+				{ id: "47C101E8C5531000", type: "item", item: { count: 1, id: "malum:arcane_spirit" }, consume_items: false, count: 2L }
+			]
+		}
+		{
+			id: "47C1019A3C61FE00"
+			icon: { id: "malum:wicked_spirit" }
+			shape: "circle"
+			dependencies: ["47C1010000050900"]
+			x: 24.51d
+			y: 2.10d
+			rewards: [{ id: "47C1019760222C00", type: "currency", amount: 6L }, { id: "47C1019A3C61FE92", type: "random", table_id: 5170416046204518896L }]
+			tasks: [
+				{ id: "47C101D8706D6F00", type: "item", item: { count: 1, id: "malum:wicked_spirit" }, consume_items: false, count: 3L }
+			]
+		}
+		{
+			id: "47C1017ABC14CB00"
+			icon: { id: "malum:earthen_spirit" }
+			shape: "circle"
+			dependencies: ["47C1010000050900"]
+			x: 26.71d
+			y: 2.10d
+			rewards: [{ id: "47C1010A300B2400", type: "currency", amount: 6L }, { id: "47C1017ABC14CB92", type: "random", table_id: 5170416046204518896L }]
+			tasks: [
+				{ id: "47C1011E5D8A4200", type: "item", item: { count: 1, id: "malum:earthen_spirit" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C101279D6A6E00"
+			icon: { id: "malum:hallowed_gold_nugget" }
+			shape: "circle"
+			dependencies: ["47C1010000050300"]
+			x: -2.10d
+			y: 10.35d
+			rewards: [{ id: "47C1012856D0D400", type: "currency", amount: 6L }, { id: "47C101279D6A6E92", type: "random", table_id: 5170416046204518896L }]
+			tasks: [
+				{ id: "47C101FF20CBF100", type: "item", item: { count: 1, id: "malum:hallowed_gold_nugget" }, consume_items: false, count: 2L }
+			]
+		}
+		{
+			id: "47C101C798CE1100"
+			icon: { id: "malum:soul_stained_steel_plating" }
+			shape: "circle"
+			dependencies: ["47C1010000050400"]
+			x: 2.30d
+			y: 8.25d
+			rewards: [{ id: "47C101CDFA723B00", type: "currency", amount: 6L }, { id: "47C101C798CE1192", type: "random", table_id: 5170416046204518896L }]
+			tasks: [
+				{ id: "47C1017912F68300", type: "item", item: { count: 1, id: "malum:soul_stained_steel_plating" }, consume_items: false, count: 2L }
+			]
+		}
+		{
+			id: "47C101803A367900"
+			icon: { id: "malum:soul_stained_steel_nugget" }
+			shape: "circle"
+			dependencies: ["47C1010000050400"]
+			x: 0.10d
+			y: 10.35d
+			rewards: [{ id: "47C1016F83419500", type: "currency", amount: 6L }, { id: "47C101803A367992", type: "random", table_id: 5170416046204518896L }]
+			tasks: [
+				{ id: "47C10134AEC30700", type: "item", item: { count: 1, id: "malum:soul_stained_steel_nugget" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C101FD304F2A00"
+			icon: { id: "malum:arcane_spirit" }
+			shape: "rsquare"
+			dependencies: ["47C1010000012500", "47C1019E31B20B00", "47C1010000101000"]
+			x: 20.11d
+			y: 8.25d
+			rewards: [{ id: "47C1011F51FAA000", type: "currency", amount: 4L }, { id: "47C101FD304F2A92", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C101D95B0CC400", type: "item", item: { count: 1, id: "malum:arcane_spirit" }, consume_items: false, count: 6L }
+			]
+		}
+		{
+			id: "47C1014D350D9000"
+			icon: { id: "malum:aqueous_spirit" }
+			shape: "rsquare"
+			dependencies: ["47C1010000050900"]
+			x: 24.51d
+			y: 8.25d
+			rewards: [{ id: "47C10165BD58DE00", type: "currency", amount: 2L }, { id: "47C1014D350D9092", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C101CA5C76A700", type: "item", item: { count: 1, id: "malum:aqueous_spirit" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1013899526400"
+			icon: { id: "malum:aerial_spirit" }
+			shape: "rsquare"
+			dependencies: ["47C1010000050900"]
+			x: 22.31d
+			y: 8.25d
+			rewards: [{ id: "47C10135332DFF00", type: "currency", amount: 2L }, { id: "47C1013899526492", type: "random", table_id: 5170416046204518896L }]
+			optional: true
+			tasks: [
+				{ id: "47C1014E83F07600", type: "item", item: { count: 1, id: "malum:aerial_spirit" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10138EA7EF000"
+			icon: { id: "malum:infernal_spirit" }
+			shape: "rsquare"
+			dependencies: ["47C1010000050900", "47C1010000100500"]
+			x: 20.11d
+			y: 10.35d
+			rewards: [{ id: "47C1013F1476FB00", type: "currency", amount: 4L }, { id: "47C10138EA7EF092", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1019B18FD0B00", type: "item", item: { count: 1, id: "malum:infernal_spirit" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C10195E75D3E00"
+			icon: { id: "malum:tainted_rock" }
+			shape: "rsquare"
+			dependencies: ["47C1010000051200", "47C101222AF0D600", "47C1019A3C61FE00", "47C101C1E74A6000"]
+			x: 26.71d
+			y: 8.25d
+			rewards: [{ id: "47C101643DC6C000", type: "currency", amount: 4L }, { id: "47C10195E75D3E92", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C101C1936B2C00", type: "item", item: { count: 1, id: "malum:tainted_rock" }, consume_items: false, count: 8L }
+				{ id: "47C101B6945BBA00", type: "item", item: { count: 1, id: "malum:twisted_rock" }, consume_items: false, count: 8L }
+			]
+		}
+		{
+			id: "47C10227759B3000"
+			icon: { id: "malum:alchemical_calx" }
+			shape: "rsquare"
+			dependencies: ["47C1010000051200", "47C101C1E74A6000", "47C1017ABC14CB00", "47C1014D350D9000"]
+			x: 15.60d
+			y: 14.40d
+			rewards: [{ id: "47C102ED0269D800", type: "currency", amount: 4L }, { id: "47C10227759B3092", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C1024AA01FB900", type: "item", item: { count: 1, id: "malum:alchemical_calx" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102FDC1DCC900"
+			icon: { id: "malum:soulwoven_silk" }
+			shape: "rsquare"
+			dependencies: ["47C1010000051200", "47C1017ABC14CB00", "47C1013899526400"]
+			x: 9.00d
+			y: 16.50d
+			rewards: [{ id: "47C10224238F0A00", type: "currency", amount: 4L }, { id: "47C102FDC1DCC992", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C10205B5AD4E00", type: "item", item: { count: 1, id: "malum:soulwoven_silk" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C1023F781A7E00"
+			icon: { id: "malum:esoteric_spool" }
+			shape: "rsquare"
+			dependencies: ["47C102FDC1DCC900", "47C1010000051300", "47C1010000010600"]
+			x: 9.00d
+			y: 14.40d
+			rewards: [{ id: "47C102CB2F1CBD00", type: "currency", amount: 4L }, { id: "47C1023F781A7E92", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C102E6456D2100", type: "item", item: { count: 1, id: "malum:esoteric_spool" }, consume_items: false }
+			]
+		}
+		{
+			id: "47C102AF25E2C300"
+			icon: { id: "malum:runic_workbench" }
+			shape: "rsquare"
+			dependencies: ["47C102FDC1DCC900", "47C1010000050300", "47C1010000011100", "47C1014D350D9000"]
+			x: 11.20d
+			y: 16.50d
+			rewards: [{ id: "47C102CF16379200", type: "currency", amount: 4L }, { id: "47C102AF25E2C392", type: "random", table_id: 5170416046204519152L }]
+			optional: true
+			tasks: [
+				{ id: "47C10223E532EB00", type: "item", item: { count: 1, id: "malum:runic_workbench" }, consume_items: false }
+			]
+		}
+	]
+}

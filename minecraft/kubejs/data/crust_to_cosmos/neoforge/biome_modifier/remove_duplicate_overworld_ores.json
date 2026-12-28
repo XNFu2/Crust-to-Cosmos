@@ -1,0 +1,30 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": {
+    "type": "neoforge:any"
+  },
+  "features": [
+    "mekanism:ore_tin_small",
+    "mekanism:ore_tin_large",
+    "mekanism:ore_osmium_upper",
+    "mekanism:ore_osmium_middle",
+    "mekanism:ore_osmium_small",
+    "mekanism:ore_uranium_small",
+    "mekanism:ore_uranium_buried",
+    "mekanism:ore_lead_normal",
+    "mekanism:ore_fluorite_normal",
+    "mekanism:ore_fluorite_buried",
+    "mekmm:ore_silver_small",
+    "mekmm:ore_silver_large",
+    "enderio_evolution:silver_ore",
+    "enderio_evolution:silver_ore_extra",
+    "enderio_evolution:silver_ore_lower",
+    "oritech:ore_nickel",
+    "oritech:ore_platinum",
+    "oritech:uranium_patch",
+    "adv_rocketry:aluminum_ore",
+    "adv_rocketry:tin_ore",
+    "adv_rocketry:titanium_ore",
+    "immersive_mechanical:chrome_ore_large"
+  ]
+}

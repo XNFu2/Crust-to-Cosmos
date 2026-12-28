@@ -1,0 +1,35 @@
+[
+  {
+    "stage": 3,
+    "title": "核热矿船",
+    "subtitle": "矿船往返频繁、地面有富余氢气时，再考虑更换推进系统。",
+    "icon": "adv_rocketry:nuclear_rocket_motor",
+    "quests": [
+      {"id": "shipping_tank", "x": 0, "y": 0, "needs": ["l_upgrade"], "items": ["adv_rocketry:nuclear_fuel_tank"], "text": ["首趟采矿用普通油箱和火箭燃料就够了。改核动力要同时换发动机和油箱。", "给加注站送高级火箭电解器产出的流体氢，氧气另接储罐。通用机械加压管道里的氢不能直接加注。"]},
+      {"id": "shipping_core", "x": 2, "y": 0, "needs": ["shipping_tank", "orbital_dilithium", "cargo_chips"], "items": ["adv_rocketry:nuclear_core"], "text": ["给精密装配机备 32 颗双锂晶体，每台发动机另留一颗。", "漏装核心时，核动力发动机推力为零。小型矿船装一个就够，每台发动机推力 35，总推力上限 1,000。"]},
+      {"id": "shipping_motor", "x": 4, "y": 0, "needs": ["shipping_core", "reef_alloy"], "items": ["adv_rocketry:nuclear_rocket_motor"], "text": ["高级发动机改成核动力后，单台推力从 50 降到 35。装齐钻头和货舱再扫描，推力不足就减重或加发动机，燃料容量不足再加核燃料箱。", "换氢燃料不会缩短采矿时间。四个钻头上方各留两格空气时，采矿约需 3 分 45 秒，往返飞行另算。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "三路数据",
+    "subtitle": "让距离、成分和质量各有一颗卫星、一台终端和一条数据总线。",
+    "icon": "adv_rocketry:satellite_terminal",
+    "quests": [
+      {"id": "shipping_pair", "x": 0, "y": 0, "needs": ["astro_composition", "astro_mass"], "title": "一箭补齐两颗卫星", "items": [["adv_rocketry:satellite", 2], ["adv_rocketry:satellite_hatch", 2]], "text": ["光学卫星负责距离。另两颗卫星分别装成分传感器和质量探测器。两颗各配一块大型卫星太阳能板和一个数据存储器。", "核对两张卫星 ID 芯片编号不同，都留在地面。无人火箭每舱装一颗卫星，制导槽留空，一趟就能部署到起飞星球上空。"]},
+      {"id": "shipping_desk", "x": 2, "y": 0, "needs": ["shipping_pair"], "title": "给成分和质量各添一台终端", "items": [["adv_rocketry:satellite_terminal", 2]], "text": ["三台终端各放对应的芯片。下载无反应时，确认卫星已在同一恒星系部署，终端有电，存储器为空或只装同类数据且还有余量。", "一块大型板就能让卫星每 50 刻采集 1 点。按每秒 20 刻算，攒满 1,000 点约需 41 分 40 秒。每次观测另备 100 点距离数据。"]},
+      {"id": "shipping_buffer", "x": 4, "y": 0, "needs": ["shipping_desk", "astro_research"], "title": "给三条总线各留一份数据", "items": [["adv_rocketry:item_data_storage", 3]], "text": ["按成分、距离、质量的顺序装数据存储器。先把成分和质量数据送到处理器。写芯片时，天文台会耗掉这两种数据来估算矿量。", "三路各满 1,000 点才会自动出片。单路停滞查总线里的数据类型和余量，只做距离研究就从控制器手动取片。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "遥测与回收",
+    "subtitle": "把已下载的数据送到处理器，备份卫星芯片，给返航火箭留空舱。",
+    "icon": "adv_rocketry:wireless_transceiver",
+    "quests": [
+      {"id": "shipping_radio", "x": 0, "y": 0, "needs": ["d_terminal", "cargo_linker", "arc_pulsating"], "title": "从终端送到数据总线", "items": [["adv_rocketry:wireless_transceiver", 2]], "text": ["收发器背面分别贴住卫星终端和数据总线。空手右击，把终端侧设为发送，总线侧设为接收，再用链接器配对。", "两端都要装数据存储器，仍需在终端点「下载」。三路各用一对收发器，避免空存储器被其他数据占用。"]},
+      {"id": "shipping_copy", "x": 0, "y": 2, "needs": ["d_link"], "title": "给卫星 ID 芯片留副本", "items": [["adv_rocketry:satellite_id_chip", 2]], "text": ["把原卡和空白卫星 ID 芯片放进卫星组装机，点「复制芯片」。核对两卡编号相同，留一张在地面。", "副本读取同一颗卫星。想多收距离数据，另发一颗编号不同的光学卫星。"]},
+      {"id": "shipping_recover", "x": 2, "y": 2, "needs": ["shipping_copy", "d_hatch", "cargo_access"], "title": "给回收船留一只空舱", "items": ["adv_rocketry:guidance_access_hatch", "adv_rocketry:satellite_hatch"], "text": ["给制导计算机装上目标卫星的绑定芯片，确认航线可达。至少留一只空卫星舱，否则火箭可能空手返航。", "落地后查看舱内是否有带模块的卫星。回收后卫星停止采集，保留配对芯片供重新部署。"]}
+    ]
+  }
+]

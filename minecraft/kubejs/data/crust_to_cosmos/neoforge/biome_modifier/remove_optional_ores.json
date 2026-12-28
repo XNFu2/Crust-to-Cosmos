@@ -1,0 +1,7 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": {
+    "type": "neoforge:any"
+  },
+  "features": "#crust_to_cosmos:optional_scattered_ores"
+}

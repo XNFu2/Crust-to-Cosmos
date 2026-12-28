@@ -1,0 +1,26 @@
+{
+  "distance": 30,
+  "mass": 24,
+  "mass_variability": 0,
+  "richness": 0.5,
+  "richness_variability": 0,
+  "probability": 40,
+  "time_multiplier": 1,
+  "base": "crust_to_cosmos:paired_sample",
+  "ores": [
+    {
+      "item": "crust_to_cosmos:meteoric_blank",
+      "weight": 1
+    },
+    {
+      "item": "crust_to_cosmos:spectral_geode",
+      "weight": 1
+    }
+  ],
+  "required_artifacts": [
+    {
+      "id": "crust_to_cosmos:binary_telescope",
+      "count": 1
+    }
+  ]
+}

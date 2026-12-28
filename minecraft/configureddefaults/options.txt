@@ -1,0 +1,17 @@
+version:3955
+autoJump:false
+tutorialStep:none
+onboardAccessibility:false
+narrator:0
+darkMojangStudiosBackground:true
+skipMultiplayerWarning:true
+hideBundleTutorial:true
+key_key.inventoryessentials.sort_inventory:key.keyboard.unknown
+key_key.kubejs.kubedex:key.keyboard.apostrophe
+key_key.ftbchunks.map:key.keyboard.unknown
+key_key.ftbchunks.toggle_minimap:key.keyboard.unknown
+key_key.ftbchunks.claim_manager:key.keyboard.unknown
+key_key.ftbchunks.minimap.zoomIn:key.keyboard.unknown
+key_key.ftbchunks.minimap.zoomOut:key.keyboard.unknown
+key_key.ftbchunks.add_waypoint:key.keyboard.unknown
+key_key.ftbchunks.waypoint_manager:key.keyboard.unknown

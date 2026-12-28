@@ -1,0 +1,13 @@
+{
+	id: "47C103FFFF0001F0"
+	order_index: 6
+	icon: { id: "factory_blocks:pgcircuit" }
+	use_title: true
+	loot_size: 1
+	rewards: [
+		{ id: "47C103FFFF0001F1", type: "item", item: { id: "minecraft:pearlescent_froglight", count: 1 }, count: 1, weight: 40 }
+		{ id: "47C103FFFF0001F2", type: "item", item: { id: "farmersdelight:hamburger", count: 1 }, count: 1, weight: 25 }
+		{ id: "47C103FFFF0001F3", type: "item", item: { id: "factory_blocks:large_plating", count: 1 }, count: 2, weight: 25 }
+		{ id: "47C103FFFF0001F4", type: "item", item: { id: "factory_blocks:pgcircuit", count: 1 }, count: 2, weight: 10 }
+	]
+}

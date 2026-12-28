@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "depart_luna": {
+      "trigger": "adv_rocketry:milestone",
+      "conditions": {
+        "milestone": "rocket_launch",
+        "player": {
+          "location": { "dimension": "adv_rocketry:luna" },
+          "type_specific": {
+            "type": "minecraft:player",
+            "advancements": { "adv_rocketry:normal/moonlanding": true }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [["depart_luna"]],
+  "sends_telemetry_event": false
+}

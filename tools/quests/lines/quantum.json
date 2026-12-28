@@ -1,0 +1,151 @@
+[
+  {
+    "stage": 3,
+    "title": "奇点与量子合金",
+    "subtitle": "用反应仓做第一炉，给飞龙注入器留两份合金，另一份先压成电路板。",
+    "icon": "advanced_ae:quantum_alloy",
+    "quests": [
+      {"id":"quantum_balls","x":0,"y":-2,"needs":["aether_condenser","s_parallel"],"items":[["ae2:matter_ball",64]],"text":["一组物质球折合 16,384 件废料或 2,048 桶水。废料不足时，可给物质聚合器单接水管。"]},
+      {"id":"quantum_sing","x":0,"y":0,"needs":["aether_reactor","s_parallel"],"items":["ae2:singularity"],"text":["反应仓用一组物质球制一颗奇点，消耗 100 万 AE。物质聚合器直接制奇点要 256,000 点，装 64k 组件才够，16k 放不下。"]},
+      {"id":"quantum_shard","x":2,"y":0,"needs":["quantum_sing"],"items":[["advanced_ae:shattered_singularity",2]]},
+      {"id":"quantum_dust","x":4,"y":0,"needs":["quantum_shard"],"items":["advanced_ae:quantum_infused_dust"]},
+      {"id":"quantum_bronze","x":2,"y":2,"needs":["s_parallel","aether_charge"],"items":[["megacells:sky_bronze_ingot",4]],"text":["初次用熔岩转化就能得到陨青铜。量产时改用水晶装配器，接管道持续供熔岩。"]},
+      {"id":"quantum_alloy","x":6,"y":0,"needs":["quantum_dust","quantum_bronze"],"items":["advanced_ae:quantum_alloy"],"text":["首批三份合金，两份留给聚合，一份拿去压印。连同压印模板，常规做法需二十颗奇点，十二颗保持完整，八颗破碎。高速装配线能省六颗。"]},
+      {"id":"quantum_die","x":4,"y":-2,"needs":["quantum_shard","aether_masks","aether_gold"],"items":["advanced_ae:quantum_processor_press"],"text":["先复制一套工程和逻辑压印模板，原件留在车间。"]},
+      {"id":"quantum_print","x":6,"y":-2,"needs":["quantum_die","quantum_alloy"],"items":["advanced_ae:printed_quantum_processor"]},
+      {"id":"quantum_chip","x":8,"y":-2,"needs":["quantum_print","s_contact","aether_silicon"],"items":["advanced_ae:quantum_processor"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "两块探头用板",
+    "subtitle": "先把两枚远征核心都带回聚合车间。只借其中一枚，做完再取下来。",
+    "icon": "advanced_ae:quantum_alloy_plate",
+    "quests": [
+      {"id":"quantum_link","x":0,"y":0,"needs":["s_parallel","aether_glass"],"items":["ae2:quantum_link"],"text":["探头用板消耗一座链接仓。要同时铺设量子桥，另备两座。"]},
+      {"id":"quantum_large_shard","x":0,"y":-2,"needs":["quantum_shard","arc_enderic"],"items":[["advanced_ae:shattered_singularity",8]],"text":["改用红石酸前，先抽空反应仓里的熔岩。"]},
+      {"id":"quantum_large_alloy","x":2,"y":-2,"needs":["quantum_large_shard","quantum_bronze","quantum_dust","ref_line","matter_matrix","aether_concurrent"],"items":[["advanced_ae:quantum_alloy",3]],"text":["高速装配线用深空零件蓝图。连同压印模板共备十四颗奇点，八颗保持完整，六颗破碎成十二份。装配用八份，磨粉两份，模板一份，最后剩一份。"]},
+      {"id":"quantum_exit","x":4,"y":0,"needs":["quantum_link","quantum_chip","aether_concurrent","matter_exit","cosmos_exit"],"items":[["advanced_ae:quantum_alloy_plate",2]],"text":["把远征核心放在飞龙级注入器上，聚合后取回。两块板先一起放进物品栏，再分给两种探头，各配一枚远征核心。"]},
+      {"id":"quantum_refit","x":6,"y":0,"needs":["quantum_exit","d_probe"],"items":["crust_to_cosmos:ferrous_probe","advanced_ae:quantum_alloy_plate"],"title":"磁选探头与量子合金板","text":["补做合金板时，任一种探头都能代替注入器上的远征核心。聚合后取回探头，扫描前放回天文台。这里检查的是磁选探头。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "基地与地外工厂的量子桥",
+    "subtitle": "把一对缠绕态奇点分送两地。先让两端独立供电，再接入生产网络。",
+    "icon": "ae2:quantum_ring",
+    "quests": [
+      {"id":"quantum_ring","x":0,"y":0,"needs":["aether_dense","aether_cell","s_crystal"],"items":[["ae2:quantum_ring",8]]},
+      {"id":"quantum_chambers","x":0,"y":2,"needs":["quantum_link","matter_matrix","aether_concurrent"],"items":[["ae2:quantum_link",2]]},
+      {"id":"quantum_pair","x":2,"y":-2,"needs":["quantum_sing"],"items":[["ae2:quantum_entangled_singularity",2]],"text":["远离厂房做爆炸转化，一次只做一对。两端各装同一对中的一颗。任务只检查数量，混用两批奇点可能无法连通。"]},
+      {"id":"quantum_start","x":2,"y":2,"needs":["quantum_ring","aether_densecell"],"items":["ae2:energy_acceptor","ae2:dense_energy_cell"],"title":"量子桥的备用电源","text":["远端先靠当地电网启动。空间站跃迁时太阳能板会停供，提前充满致密能源元件。"]},
+      {"id":"quantum_bridge","x":4,"y":0,"needs":["quantum_ring","quantum_chambers","quantum_pair","quantum_start"],"items":[["ae2:quantum_ring",16],["ae2:quantum_link",2]],"title":"量子桥两端的环与链接仓","text":["每端摆成 3×3 的平面，外圈八块量子环，中心一座链接仓。奇点装在中间，线缆接在边的中点。", "连上终端却看不到库存时，检查两端是否都在加载、供电是否稳定、奇点是否来自同一对。合并网络时只保留一组有效的 ME 控制器。"]},
+      {"id":"quantum_card","x":4,"y":-2,"needs":["quantum_ring","quantum_link","aether_wireless"],"items":["ae2wtlib:quantum_bridge_card"],"text":["给量子桥卡另留四块量子环和一座链接仓，避免从桥上拆件。"]},
+      {"id":"quantum_hand","x":6,"y":-2,"needs":["quantum_card","aether_encoder","aether_access"],"items":["ae2wtlib:wireless_pattern_access_terminal","ae2wtlib:wireless_pattern_encoding_terminal"],"title":"无线样板终端","text":["一台用于调整样板供应器，另一台用于重写处理样板。"]},
+      {"id":"quantum_terminal","x":8,"y":-2,"needs":["quantum_hand"],"items":["ae2wtlib:wireless_universal_terminal"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "气体库存与裂变副产物",
+    "subtitle": "化学品单独分区。普通气体、放射性材料和乏核废料各用自己的去处。",
+    "icon": "appmek:chemical_storage_cell_16k",
+    "quests": [
+      {"id":"quantum_case","x":0,"y":0,"needs":["s_me_chemical","s_parallel"],"items":[["appmek:chemical_cell_housing",2]]},
+      {"id":"quantum_gas","x":2,"y":0,"needs":["quantum_case","aether_array"],"items":["appmek:chemical_storage_cell_16k"],"text":["氧气容易占满公共空间。用元件工作台分区，给氢气或乙烯单独留一只元件。"]},
+      {"id":"quantum_portable","x":2,"y":-2,"needs":["quantum_case"],"items":["appmek:portable_chemical_cell_1k"],"text":["液态乙烯和气态乙烯在终端里是两个条目，化学品元件只收气态乙烯。"]},
+      {"id":"quantum_casings","x":2,"y":2,"needs":["quantum_case","s_hdpe","s_crystal","aether_red"],"items":[["appmek:chemical_cell_housing",8]]},
+      {"id":"quantum_osmium","x":4,"y":2,"needs":["s_ingot","s_crystal"],"items":[["megacells:sky_osmium_ingot",8]]},
+      {"id":"quantum_mega_shell","x":6,"y":2,"needs":["quantum_osmium","quantum_casings","aether_alloy"],"items":[["megacells:mega_chemical_cell_housing",4]]},
+      {"id":"quantum_mega_gas","x":8,"y":2,"needs":["quantum_mega_shell","quantum_component"],"items":["megacells:chemical_storage_cell_1m"]},
+      {"id":"quantum_waste","x":4,"y":-2,"needs":["s_waste","s_mass_storage","quantum_accum"],"items":["megacells:radioactive_cell_component"],"text":["另做两只空废料桶，保留反应堆现有的排废管路。"]},
+      {"id":"quantum_radio","x":6,"y":-2,"needs":["quantum_waste","s_polonium","quantum_case"],"items":["megacells:radioactive_chemical_cell"],"text":["先在元件工作台指定一种放射性化学品，再接到对应管线。本包不允许这种元件收纳乏核废料，原来的废料桶还要保留。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "Oritech 远程加工",
+    "subtitle": "扩展坞接网络，机器接动力。先让样板的产物回库，再把第二台机器并进来。",
+    "icon": "applied_oritech:me_dock",
+    "quests": [
+      {"id":"quantum_dock","x":0,"y":0,"needs":["s_parallel","aether_smart","l_machines"],"items":["applied_oritech:me_dock"],"text":["把 ME 扩展坞接到有插件位的 Oritech 机器上，线缆接扩展坞。除网络耗电外，每搬运一组物品还要从机器本身扣 20 RF。"]},
+      {"id":"quantum_interface","x":2,"y":-2,"needs":["quantum_dock","aether_interface"],"items":["applied_oritech:me_interface_addon"]},
+      {"id":"quantum_provider","x":2,"y":0,"needs":["quantum_dock","aether_provider"],"items":["applied_oritech:me_pattern_provider_addon"],"text":["把第一张处理样板交给样板供应器插件。机器已经出料但合成任务仍在等待时，检查自动回收产物开关。空手潜行右击插件可切换。"]},
+      {"id":"quantum_magnet","x":4,"y":0,"needs":["quantum_provider","matter_magnet"],"items":[["matteroverdrive:s_magnet",12]],"text":["给装配器写处理样板时，产物数量填四个超导磁体。请求十二个，机器应加工三批。"]},
+      {"id":"quantum_core5","x":0,"y":2,"needs":["quantum_dock","s_contact"],"items":[["oritech:machine_core_5",2]]},
+      {"id":"quantum_machine","x":2,"y":2,"needs":["quantum_core5","quantum_interface","quantum_provider"],"items":["applied_oritech:me_interface_core","applied_oritech:me_pattern_core"],"title":"接口核心与样板核心"},
+      {"id":"quantum_ex_interface","x":4,"y":-2,"needs":["quantum_interface","aether_concurrent"],"items":["applied_oritech:me_extended_interface_addon"]},
+      {"id":"quantum_ex_provider","x":6,"y":0,"needs":["quantum_magnet","aether_ex_provider"],"items":["applied_oritech:me_extended_pattern_provider_addon"],"text":["插件默认回收机器输出。若另接了抽取管，确认产物能回到发起请求的网络。"]},
+      {"id":"quantum_ex_cores","x":6,"y":2,"needs":["quantum_ex_provider","quantum_ex_interface","quantum_machine"],"items":["applied_oritech:me_extended_pattern_core","applied_oritech:me_extended_interface_core"],"title":"扩展接口核心与扩展样板核心"}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "扩展工作台装配站",
+    "subtitle": "按成品数量写处理样板。工作台升级装配站前，先把桌上未完成的材料收好。",
+    "icon": "applied_extended_crafting:table_advanced_pattern_provider",
+    "quests": [
+      {"id":"quantum_table","x":0,"y":0,"needs":["c_basic_table","aether_provider","s_parallel"],"items":["extendedcrafting:basic_auto_table"],"text":["升级装配站会用掉自动工作台，保留原来的手工工位。"]},
+      {"id":"quantum_basic","x":2,"y":0,"needs":["quantum_table","aether_cores"],"items":["applied_extended_crafting:table_basic_pattern_provider"],"text":["装配站接收对应等级的扩展合成配方。先把原料按物品合并计数，再按整批产物写处理样板。普通工作台配方仍可交给分子装配室。"]},
+      {"id":"quantum_advanced","x":4,"y":0,"needs":["quantum_basic","c_advanced_table","c_array"],"items":["applied_extended_crafting:table_advanced_pattern_provider"],"text":["给 5×5 导航阵列写处理样板时，合并重复格后共七种原料，产物填四件。"]},
+      {"id":"quantum_elite","x":6,"y":0,"needs":["quantum_advanced","c_elite_table"],"items":["applied_extended_crafting:table_elite_pattern_provider"],"text":["第二次远征带回星辉棱镜后，把一次做八件导航阵列的样板放到这一站，和一次四件的分开。"]},
+      {"id":"quantum_ultimate","x":8,"y":0,"needs":["quantum_elite","cosmos_exit","c_auto_table"],"items":["applied_extended_crafting:table_ultimate_pattern_provider"],"text":["升级终极自动工作台前先清空物料。远征核心的处理样板要写十一种原料，其中包括两块等离子精炼坯，产物填两枚核心。", "网络不接受样板时，先核对整批用量和产量，再查工作台等级。"]},
+      {"id":"quantum_ender","x":0,"y":2,"needs":["cargo_enderline","c_crystaltine"],"items":["extendedcrafting:auto_ender_crafter",["extendedcrafting:ender_star",2]],"title":"末影合成器自动化","text":["先做好两颗末影之星，再把唯一的末影合成器升级成自动机。"]},
+      {"id":"quantum_ender_station","x":2,"y":2,"needs":["quantum_ender","quantum_link","aether_concurrent"],"items":["applied_extended_crafting:ender_crafter_pattern_provider"]},
+      {"id":"quantum_flux","x":0,"y":-2,"needs":["cargo_fluxline","c_crystaltine"],"items":["extendedcrafting:auto_flux_crafter",["extendedcrafting:flux_star",2]],"title":"通量合成器自动化","text":["先做好两颗通量之星，升级自动机时会用掉原合成器。"]},
+      {"id":"quantum_flux_station","x":2,"y":-2,"needs":["quantum_flux","aether_power","aether_concurrent"],"items":["applied_extended_crafting:flux_crafter_pattern_provider"]},
+      {"id":"quantum_combination","x":4,"y":2,"needs":["c_crystaltine","aether_assembler"],"items":["extendedcrafting:crafting_core"],"text":["这是扩展合成的合成核心。飞龙注入器仍接原来的聚合核心。"]},
+      {"id":"quantum_combination_station","x":6,"y":2,"needs":["quantum_combination","matter_exit","aether_dense"],"items":["applied_extended_crafting:crafter_core_pattern_provider"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "MEGA 合成与大宗存储",
+    "subtitle": "先分开解决容量不足和并行不足。已有的合成单元可以继续接小订单。",
+    "icon": "megacells:mega_crafting_unit",
+    "quests": [
+      {"id":"quantum_accum_die","x":0,"y":0,"needs":["quantum_sing","aether_masks"],"items":["megacells:accumulation_processor_press"],"text":["复制一套运算、工程模板。这里用完整奇点，量子压印模板用破碎奇点。"]},
+      {"id":"quantum_accum","x":2,"y":0,"needs":["quantum_accum_die","aether_alloy"],"items":["megacells:accumulation_processor"]},
+      {"id":"quantum_component","x":4,"y":-2,"needs":["quantum_accum","s_mass_storage","stellar_exit"],"items":["megacells:cell_component_1m"]},
+      {"id":"quantum_mega_unit","x":4,"y":0,"needs":["quantum_accum","aether_cpu","s_parallel"],"items":["megacells:mega_crafting_unit"]},
+      {"id":"quantum_mega_storage","x":6,"y":-2,"needs":["quantum_component","quantum_mega_unit"],"items":["megacells:1m_crafting_storage"],"text":["合成存储器只给合成 CPU 提供任务空间，产物入库还要另备物品存储元件。"]},
+      {"id":"quantum_accel","x":6,"y":0,"needs":["quantum_mega_unit","s_ae"],"items":["megacells:mega_crafting_accelerator"],"text":["若任务空间充足，同一订单中的多个工位却在排队，先给 CPU 增加并行处理单元，再查样板供应器是否只有一个出料方向。"]},
+      {"id":"quantum_monitor","x":6,"y":2,"needs":["quantum_mega_unit","aether_monitor"],"items":["megacells:mega_crafting_monitor"]},
+      {"id":"quantum_mega_provider","x":8,"y":0,"needs":["quantum_accel","aether_provider","aether_dense"],"items":["megacells:mega_pattern_provider"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "量子计算机扩容",
+    "subtitle": "从单个核心起步。扩建时只让结构玻璃接触外界，内部留给核心、存储器和加速器。",
+    "icon": "advanced_ae:quantum_core",
+    "quests": [
+      {"id":"quantum_unit","x":0,"y":0,"needs":["quantum_sing","aether_cpu","aether_concurrent","stellar_exit"],"items":["advanced_ae:quantum_unit"]},
+      {"id":"quantum_spatial","x":0,"y":-2,"needs":["s_crystal","aether_concurrent"],"items":[["ae2:spatial_cell_component_2",4]]},
+      {"id":"quantum_storage","x":2,"y":-2,"needs":["quantum_chip","quantum_spatial","s_mass_storage","stellar_exit"],"items":[["advanced_ae:quantum_storage_component",4]]},
+      {"id":"quantum_128","x":4,"y":-2,"needs":["quantum_storage","quantum_unit"],"items":["advanced_ae:quantum_storage_128"],"text":["量子计算机核心要两块 128M 合成存储器，共用八只量子存储组件。别把第一块先装到别处。"]},
+      {"id":"quantum_256","x":6,"y":-2,"needs":["quantum_128","s_manifold"],"items":["advanced_ae:quantum_storage_256"]},
+      {"id":"quantum_accelerator","x":2,"y":0,"needs":["quantum_unit","quantum_shard"],"items":["advanced_ae:quantum_accelerator"],"text":["核心合成时就要用掉一块加速器。装入完整结构的额外加速器每块提供八个线程。"]},
+      {"id":"quantum_core","x":6,"y":0,"needs":["quantum_accelerator","quantum_256","quantum_chip"],"items":["advanced_ae:quantum_core"],"text":["核心可以单独接网。扩建时只放一个核心，所有功能方块都要放在外壳内部。"]},
+      {"id":"quantum_shell","x":6,"y":2,"needs":["quantum_core","matter_matrix"],"items":[["advanced_ae:quantum_structure",26]],"text":["用二十六块结构玻璃围成 3×3×3 的立方体，中央放量子计算机核心。这个尺寸放不下额外的加速器。"]},
+      {"id":"quantum_larger","x":8,"y":2,"needs":["quantum_shell","quantum_accelerator"],"items":[["advanced_ae:quantum_structure",34],"advanced_ae:quantum_accelerator"],"title":"加装量子加速器","text":["在原外壳上加八块结构玻璃，改成 3×3×4。内部沿长边并排放核心与一块加速器，外表面用结构玻璃封满。每边最长七格。"]},
+      {"id":"quantum_threads","x":8,"y":0,"needs":["quantum_core","quantum_accel"],"items":["advanced_ae:quantum_multi_threader"],"text":["每台限装一块。制作时会消耗另一枚核心，别拆正在运行的那枚。"]},
+      {"id":"quantum_entangler","x":8,"y":-2,"needs":["quantum_core","quantum_link","quantum_ring"],"items":["advanced_ae:data_entangler"],"text":["每台限装一块。和多线程处理器、核心及加速器一起用，至少留四个内部位置。"]}
+    ]
+  },
+  {
+    "stage": 3,
+    "title": "远端工位的补货与核对",
+    "subtitle": "把经常短缺的零件设为常备，留出一条能看到实际回货的通道。",
+    "icon": "advanced_ae:throughput_monitor",
+    "quests": [
+      {"id":"quantum_stock","x":0,"y":0,"needs":["s_parallel","aether_export","aether_craftcard","aether_emitter"],"items":["advanced_ae:stock_export_bus_part"],"text":["给远端料箱设好常备数量。同一只料箱若还在无条件往网络里抽取，物品会来回循环。"]},
+      {"id":"quantum_bus","x":2,"y":0,"needs":["quantum_stock","aether_combo","quantum_chip"],"items":["advanced_ae:advanced_io_bus_part"]},
+      {"id":"quantum_meter","x":0,"y":-2,"needs":["s_parallel","aether_monitor","aether_emitter"],"items":["advanced_ae:throughput_monitor"]},
+      {"id":"quantum_config","x":2,"y":-2,"needs":["quantum_meter","aether_memory"],"items":["advanced_ae:throughput_monitor_configurator"]},
+      {"id":"quantum_crafter","x":4,"y":0,"needs":["quantum_accelerator","aether_assembler"],"items":["advanced_ae:quantum_crafter"],"text":["这里只接受工作台合成样板。装配线的处理样板仍要交给样板供应器。"]},
+      {"id":"quantum_craft_term","x":6,"y":0,"needs":["quantum_crafter","aether_encoder"],"items":["advanced_ae:quantum_crafter_terminal"],"text":["设定常备数量前，关掉重复补充同一种物料的输出总线。"]},
+      {"id":"quantum_remote","x":8,"y":0,"needs":["quantum_craft_term","aether_wireless","quantum_chip"],"items":["advanced_ae:wireless_quantum_crafter_terminal"],"text":["出发前，先在目标网络绑定无线终端。"]}
+    ]
+  }
+]
