@@ -10,6 +10,7 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
+from ctc_paths import outputs
 import re
 import sys
 import tomllib
@@ -104,12 +105,12 @@ def main():
     root = args.root.resolve()
     mods = root / "minecraft/mods"
     if args.mods:
-        target = root / "outputs/source-v4/MODS.md"
+        target = outputs(root) / "source-v4/MODS.md"
         expected = mod_list(root, mods)
     else:
         target = root / "minecraft/kubejs" / TABLE
         expected = loot_override(mods)
-    if target.is_symlink() or not target.resolve().is_relative_to(root):
+    if target.is_symlink() or not target.resolve().is_relative_to(outputs(root) if args.mods else root):
         raise ValueError("Refusing to write through an unexpected link")
     if target.exists():
         if target.read_text("utf-8") == expected:
@@ -122,7 +123,7 @@ def main():
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("w" if args.mods else "x", encoding="utf-8", newline="\n") as output:
         output.write(expected)
-    print(f"Wrote {target.relative_to(root)}")
+    print(f"Wrote {target}")
 
 
 if __name__ == "__main__":

@@ -45,6 +45,7 @@
     "matteroverdrive/matteroverdrive.common.toml",
     "crust_to_cosmos-server.toml",
     "adv_rocketry-server.toml",
+    "servercore/optimizations.yml",
     "almostunified/**",
     "drippyloadingscreen/options.txt",
     "fancymenu/assets/**",

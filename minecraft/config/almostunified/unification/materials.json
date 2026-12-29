@@ -23,7 +23,8 @@
     "matteroverdrive",
     "supplementaries",
     "cyclic",
-    "excessive_utilities"
+    "malum",
+    "deeperdarker"
   ],
   "priority_overrides": {
     "c:silicon": "ae2"
@@ -35,7 +36,9 @@
     "diorite",
     "granite",
     "netherrack",
-    "end_stone"
+    "end_stone",
+    "sculk_stone",
+    "gloomslate"
   ],
   "tags": [
     "c:dusts/{material}",
@@ -50,15 +53,12 @@
     "c:storage_blocks/raw_{material}",
     "c:storage_blocks/{material}",
     "c:wires/{material}",
-    "c:tiny/{material}",
-    "c:tiny/coal",
     "c:silicon"
   ],
   "ignored_tags": [
     "c:gems/quartz",
     "c:gems/certus_quartz",
-    "c:plates/plastic",
-    "c:ingots/plutonium"
+    "c:plates/plastic"
   ],
   "ignored_items": [
     "oritech:biosteel_ingot",

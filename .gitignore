@@ -66,6 +66,7 @@ desktop.ini
 
 # 本机草图、临时报告、运行数据、缓存与备份
 /outputs/
+/.ctc-local.json
 /minecraft/kubejs/config/*
 !/minecraft/kubejs/config/common.json
 /minecraft/kubejs/README.txt

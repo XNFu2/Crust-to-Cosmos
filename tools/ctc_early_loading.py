@@ -6,11 +6,12 @@ import io
 import re
 import tomllib
 from pathlib import Path
+from ctc_paths import outputs
 
 from PIL import Image, ImageDraw, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
-STAGE = ROOT / "outputs/early-v4"
+STAGE = outputs(ROOT) / "early-v4"
 OPTIONS = Path("config/drippyloadingscreen/options.txt")
 ART = Path("config/fancymenu/assets/ctc")
 SETTINGS = {
@@ -136,7 +137,7 @@ def main():
     staged = args.write or args.staged or args.preview
     target = (STAGE if staged else args.game) / OPTIONS
     installed = args.game / ART
-    art = art_files(ROOT / "outputs/brand-v4" if staged else installed, installed)
+    art = art_files(outputs(ROOT) / "brand-v4" if staged else installed, installed)
     if staged:
         for name, data in art.items():
             asset = STAGE / ART / name

@@ -125,7 +125,7 @@ def home(quests):
         "先挖沙砾找燧石。木制和石制工具的原版配方已关闭，用燧石工具和马力砧板开工。",
         "点下方第一列的「从燧石到控制单元」。第一座工厂要能炼钢、供电、冲压，再交付工业控制单元。"])
     tips = [
-        ("guide_rock", "immersivegeology:normal_ore_hematite", "在脚下找矿",
+        ("guide_rock", "immersivegeology:poor_ore_hematite", "在脚下找矿",
          "开局先找浅层贫矿。按当地地表或海床向下约 12～16 格，再横向开探巷。发现贫赤铁矿时，沿矿体找铜和铅。"),
         ("guide_jei", "minecraft:book", "看配方与去向",
          "鼠标指向物品时，默认按 R 看配方，按 U 看用途。遇到多台可用机器，比较每批产量和回收物，再决定先造哪一台。",

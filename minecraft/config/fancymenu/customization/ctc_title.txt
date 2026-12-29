@@ -33,6 +33,18 @@ scroll_list_customization {
   apply_vanilla_background_blur = false
 }
 
+customization {
+  action = setopenaudio
+  path = [source:location]minecraft:block/note_block/pling.ogg
+}
+
+screen_audio_settings {
+  open_audio_volume = 0.75
+  open_audio_sound_channel = master
+  close_audio_volume = 1.0
+  close_audio_sound_channel = master
+}
+
 element {
   element_type = image
   instance_identifier = ctc-title
@@ -67,7 +79,7 @@ element {
   base_opacity = 1.0
   element_loading_requirement_container_identifier = ctc-req-ctc-pack-version
   [loading_requirement_container_meta:ctc-req-ctc-pack-version] = [groups:][instances:]
-  source = ^^^%n%CTC v0.1.0%n%^^^
+  source = ^^^%n%CTC v0.2.0-beta.2%n%^^^
   source_mode = direct
   shadow = true
   scale = 1.0

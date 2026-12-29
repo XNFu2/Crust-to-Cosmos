@@ -8,15 +8,10 @@ import sys
 import tomllib
 import zipfile
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "pack/server"))
-import build
-import update
-
-
 def declarations(source, depth=0):
     """Use only JARs listed in JarJar metadata, not every archive found on disk."""
     if depth > 8:
-        raise update.Error("Jar-in-Jar nesting limit exceeded")
+        raise ValueError("Jar-in-Jar nesting limit exceeded")
     with zipfile.ZipFile(source) as jar:
         names = set(jar.namelist())
         path = "META-INF/neoforge.mods.toml"
@@ -68,7 +63,7 @@ def check(jars, refs):
         if target in providers and pin not in providers[target]:
             problems.append(f"Companion requires {target} [{pin}]. Found {providers[target]}")
     if problems:
-        raise update.Error("\n".join(problems))
+        raise ValueError("\n".join(problems))
     print(f"Server JARs: {len(jars)}, nested JARs: {nested}, mod IDs: {len(providers)}, "
           f"required dependencies: {len(required)}, direct mod class references in scripts: {len(refs)}")
     print("Pinned optional dependencies for the companion:", {key: value for key, value in pins.items() if key in providers})
@@ -76,16 +71,16 @@ def check(jars, refs):
 
 
 def main():
+    import build
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--instance", type=Path, default=build.DEFAULT_INSTANCE)
-    parser.add_argument("--list", type=Path, default=build.HERE / "mods.json")
+    parser.add_argument("--instance", type=Path, required=True)
     args = parser.parse_args()
     try:
         mc = args.instance / "minecraft"
         sync = build.load_json(args.instance / "pack/sync-manifest.json")
-        mods = build.inventory(mc / "mods", build.load_json(args.list), sync["excludeMods"])
+        mods = build.inventory(mc / "mods", build.load_json(build.HERE / "mods.json"), sync["excludeMods"] + sync.get("disabledContent", []))
         check([jar for jar, _ in mods.values()], class_references(build.override_paths(mc, sync)))
-    except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile, update.Error) as exc:
+    except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile) as exc:
         sys.exit(f"Server dependency check aborted: {exc}")
 
 

@@ -7,13 +7,14 @@ python -B tools/brand_art.py          # validate existing PNGs there
 import argparse
 import math
 from pathlib import Path
+from ctc_paths import outputs
 from random import Random
 
 import numpy as np
 from PIL import Image, ImageColor, ImageDraw, ImageFilter
 
 
-OUT = Path(__file__).resolve().parents[1] / "outputs" / "brand-v4"
+OUT = outputs(Path(__file__).resolve().parents[1]) / "brand-v4"
 SIZES = (1024, 512, 256, 128, 64, 48, 32, 16)
 W, H = 640, 360
 INK, BLACK, DARK, STEEL, EDGE = "#0b1122", "#050c19", "#15243c", "#2c4560", "#578294"

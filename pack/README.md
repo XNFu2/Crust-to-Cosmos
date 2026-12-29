@@ -1,5 +1,7 @@
 # Crust to Cosmos — Packwiz 打包工具与命令手册
 
+本机设置了 `.ctc-local.json` 时，导出目录为专项目录下的 dist/。隔离构建和未设置本机路径的源码副本仍用 pack/dist/。制作服务端、QQ 群 Beta 及完整双端复查请按[双端制作说明](../docs/PACK_UPDATE.md)。
+
 本目录（`pack/`）托管 `Crust to Cosmos`（MC `1.21.1` · NeoForge `21.1.268`）的 Packwiz 整合包工程、白名单同步脚本与交互式 TUI 工具。
 
 > **核心原则**：**无需手动复制任何文件进 `pack/`**，也不要直接编辑 `pack/mods/`、`pack/config/`、`pack/kubejs/`、`pack/configureddefaults/`（它们会在每次同步时自动与 `minecraft/` 镜像对齐）。平时照常在 Prism Launcher 中开发即可。
@@ -50,7 +52,7 @@
 ### 常用命令速查
 
 ```powershell
-# 1. 一键同步并导出 CurseForge 客户端包（输出到 pack\dist\）
+# 1. 一键同步并导出 CurseForge 客户端包（输出到 dist\）
 .\pack\sync-and-export.ps1 -Export
 
 # 2. 先预览，确认后执行第二行。第二行会更新整合包和主菜单版本并导出
@@ -69,16 +71,16 @@
 # 6. 仅导出 Modrinth (.mrpack)
 .\pack\sync-and-export.ps1 -ExportModrinth
 
-# 7. CurseForge 服务端过滤，排除 side = 'client' 的模组。同版本 ZIP 文件名与客户端共用
-.\pack\sync-and-export.ps1 -Export -Side server
+# 7. 从实例根目录预检双端与服务端模组分类
+python -B tools/release_bundle.py
 ```
 
 ### 完整参数表
 
 | 参数 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `-Export` | 开关 | `false` | 同步后执行 `packwiz curseforge export`，输出 `pack\dist\<前缀>-<版本>.zip` |
-| `-ExportModrinth` | 开关 | `false` | 同步后执行 `packwiz modrinth export`，输出 `pack\dist\<前缀>-<版本>.mrpack` |
+| `-Export` | 开关 | `false` | 同步后执行 `packwiz curseforge export`，输出 `dist\<前缀>-<版本>.zip` |
+| `-ExportModrinth` | 开关 | `false` | 同步后执行 `packwiz modrinth export`，输出 `dist\<前缀>-<版本>.mrpack` |
 | `-Version <string>` | 字符串 | 省略时校验当前版本 | 显式更新 `pack.toml` 和主菜单版本，再同步或导出。无效版本和降版会被拒绝 |
 | `-Side <client\|server\|both>` | 枚举 | `client` | 传给 `packwiz curseforge export --side` 的端侧过滤参数 |
 | `-DryRun` | 开关 | `false` | 预览版本、计划导出路径和白名单结果。即使指定 `-Version` 也不写文件、不运行 Packwiz |

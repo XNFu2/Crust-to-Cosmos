@@ -246,7 +246,13 @@ if ($packTomlRaw -notmatch '(?m)^[ \t]*version[ \t]*=[ \t]*(["''])([^"''\r\n]+)\
 }
 $packVersion = $Matches[2]
 if ($DryRun -and $changeVersion) { $packVersion = $Version }
-$exportOutDir = Join-Path $packRoot $manifest.exportDir
+$localFile = Join-Path (Split-Path -Parent $packRoot) '.ctc-local.json'
+$exportRoot = $packRoot
+if (Test-Path -LiteralPath $localFile) {
+    $exportRoot = (Get-Content -LiteralPath $localFile -Raw -Encoding UTF8 | ConvertFrom-Json).project
+    if (!(Test-Path -LiteralPath $exportRoot -PathType Container)) {throw 'Missing CTC project directory'}
+}
+$exportOutDir = Join-Path $exportRoot $manifest.exportDir
 $baseName = "{0}-{1}" -f $manifest.exportFilePrefix, $packVersion
 if ([IO.Path]::GetFileName($baseName) -cne $baseName) { throw "Invalid export name: $baseName" }
 $archives = @()

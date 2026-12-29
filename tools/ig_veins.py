@@ -8,12 +8,13 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+from ctc_paths import outputs
 import tomllib
 from zipfile import ZipFile
 
 import veins
 
-OVERLAY = veins.ROOT / 'outputs/0.5.0/overlay' / veins.PACK.relative_to(veins.ROOT)
+OVERLAY = outputs(veins.ROOT) / '0.5.0/overlay' / veins.PACK.relative_to(veins.ROOT)
 CONFIGURED = 'worldgen/configured_feature/veins/'
 PLACED = 'worldgen/placed_feature/veins/'
 MODIFIERS = 'neoforge/biome_modifier/veins/'

@@ -43,7 +43,13 @@ function Get-PackStatus {
     } else { 0 }
 
     $cfgRules = @($manifest.configInclude).Count
-    $distDir = Join-Path $packRoot $manifest.exportDir
+    $localFile = Join-Path (Split-Path -Parent $packRoot) '.ctc-local.json'
+    $exportRoot = $packRoot
+    if (Test-Path -LiteralPath $localFile) {
+        $exportRoot = (Get-Content -LiteralPath $localFile -Raw -Encoding UTF8 | ConvertFrom-Json).project
+        if (!(Test-Path -LiteralPath $exportRoot -PathType Container)) {throw 'Missing CTC project directory'}
+    }
+    $distDir = Join-Path $exportRoot $manifest.exportDir
     $latestZip = $null
     if (Test-Path -LiteralPath $distDir) {
         $latestZip = Get-ChildItem -LiteralPath $distDir -Filter "*.zip" -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1
@@ -207,7 +213,7 @@ function Open-InEditor([string]$filePath) {
 }
 
 $menuItems = @(
-    @{ Key = "1"; Title = "一键同步 + 导出 CurseForge (.zip)";       Desc = "使用当前版本，输出到 pack\dist\" }
+    @{ Key = "1"; Title = "一键同步 + 导出 CurseForge (.zip)";       Desc = "使用当前版本，输出到导出目录" }
     @{ Key = "2"; Title = "升级版本号并导出 CurseForge (.zip)";      Desc = "预览、确认并同步主菜单版本" }
     @{ Key = "3"; Title = "一键同步 + 双格式导出 (.zip + .mrpack)";  Desc = "同时导出 CurseForge 与 Modrinth 包" }
     @{ Key = "4"; Title = "仅同步并刷新 Packwiz 索引";               Desc = "同步文件并运行 packwiz refresh，不打包" }
@@ -215,7 +221,7 @@ $menuItems = @(
     @{ Key = "6"; Title = "检查 configureddefaults 同步差异";        Desc = "对比客户端预设与 minecraft/ 差异" }
     @{ Key = "7"; Title = "校验最新导出 ZIP 包内容";                 Desc = "检查 manifest.json 模组数与 overrides 明细" }
     @{ Key = "8"; Title = "编辑 sync-manifest.json (白名单)";        Desc = "增减强制导出的 config 与排除模组" }
-    @{ Key = "9"; Title = "打开导出目录 (pack\dist)";                Desc = "在资源管理器中打开输出文件夹" }
+    @{ Key = "9"; Title = "打开导出目录";                Desc = "在资源管理器中打开输出文件夹" }
     @{ Key = "V"; Title = "仅修改整合包版本或修复主菜单";            Desc = "预览并确认，不同步文件或导出" }
     @{ Key = "0"; Title = "退出";                                    Desc = "也可按 Q 或 Esc 退出" }
 )

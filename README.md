@@ -16,7 +16,7 @@ Minecraft 1.21.1 · NeoForge 21.1.268 · 专家向科技整合包
 
 主手拿着[商店](docs/SHOP_ENTRY.md)对空气右击可补购已解锁的零件和工具，按住 Shift 右击可[出售余货](docs/ECONOMY_STORE.md)。对准方块右击仍会放置个人商店。[野外电台](docs/FIELD_EVENTS.md)按世界时间轮换订单。深空的两座独立多方块支持投影和装配工具，详见[配套模组](https://github.com/XNFu2/Crust-to-Cosmos-Companion)。
 
-制作双端分发包见[发布前手动校验](docs/PACK_UPDATE.md#发布前手动校验)，升级与恢复见[版本更新与回滚](docs/PACK_UPDATE.md)。公开仓库的[专服安装工具与英文说明](pack/server/README.md)支持首次安装和增量更新。构建发行附件需要作者侧的 Prism 模组索引和完整模组列表。
+双端包的制作和复查见[发布前手动校验](docs/PACK_UPDATE.md#发布前手动校验)。[服务端包](docs/PACK_UPDATE.md#服务端安装和更新)直接提供模组、配置和脚本，服主另备对应版本的 NeoForge 服务端。构建需要作者侧的 Prism 模组索引和完整模组列表。
 
 ## 从源码准备开发实例
 
@@ -35,7 +35,7 @@ python -B tools/prepare_sources.py
 
 ## 修改流程与回归
 
-| 内容 | 作者源 | 只读检查 |
+| 内容 | 要修改的原稿 | 只读检查 |
 | --- | --- | --- |
 | 工业配方 | `tools/industry/`、`minecraft/kubejs/server_scripts/` | `python -B tools/industry_build.py --check --min-active 3000` |
 | 任务与章节 | `tools/quests/` 下的 JSON 和生成器 | `python -B tools/quests/campaign.py` |

@@ -6,12 +6,13 @@ python -B tools/menu_motion.py           # check installed assets
 import argparse
 from io import BytesIO
 from pathlib import Path
+from ctc_paths import outputs
 
 from PIL import Image, ImageChops, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 LIVE = ROOT / "minecraft/config/fancymenu/assets/ctc"
-STAGE = ROOT / "outputs/brand-v4"
+STAGE = outputs(ROOT) / "brand-v4"
 SIZE = (640, 360)
 STEP = 170
 ICE = (161, 237, 255)

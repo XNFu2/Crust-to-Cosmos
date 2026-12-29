@@ -9,6 +9,7 @@ import io
 import math
 import re
 from pathlib import Path
+from ctc_paths import outputs
 from zipfile import ZipFile
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -22,7 +23,7 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / "minecraft"
-STAGE = ROOT / "outputs/menu-v4"
+STAGE = outputs(ROOT) / "menu-v4"
 FM = Path("config/fancymenu")
 ASSETS = "assets/ctc"
 LOCAL = f"[source:local]/{FM.as_posix()}/{ASSETS}/"
@@ -129,6 +130,11 @@ def caption(name, text, color, **pos):
 
 def title_layout():
     layout = header(TITLE, "main")
+    layout += block("customization", action="setopenaudio",
+                    path="[source:location]minecraft:block/note_block/pling.ogg")
+    layout += block("screen_audio_settings", open_audio_volume="0.75",
+                    open_audio_sound_channel="master", close_audio_volume="1.0",
+                    close_audio_sound_channel="master")
     layout += element("image", "ctc-title", source=LOCAL+"title.png", advanced_posx=left(),
                       **geometry("mid-left", 24, -94, 175, 49))
     layout += caption("ctc-pack-version", f"CTC v{read_version(ROOT)}", PACK_COLOR,
@@ -379,7 +385,7 @@ def main():
     check_bindings()
     staged = args.write or args.staged
     target = (STAGE if staged else GAME) / FM
-    generated = files(ROOT/"outputs/brand-v4" if staged else target/ASSETS)
+    generated = files(outputs(ROOT) / "brand-v4" if staged else target/ASSETS)
     layouts = (title_layout(), loading_layout())
     sizes = [(320,240), (427,240), (480,270), (534,300), (640,360), (800,450),
              (854,480), (960,540), (1147,480), (1280,720), (1920,1080), (2560,1080)]
@@ -400,7 +406,7 @@ def main():
         if actual != data:
             raise ValueError(f"Configuration drift in {dst}")
     if args.write or args.preview_title:
-        dest = STAGE if args.write else ROOT / "outputs/pack-version"
+        dest = STAGE if args.write else outputs(ROOT) / "pack-version"
         dest.mkdir(parents=True, exist_ok=True)
         names = ("title", "loading") if args.write else ("title",)
         for name, layout in zip(names, layouts):

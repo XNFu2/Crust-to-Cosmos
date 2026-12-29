@@ -61,7 +61,7 @@
 		}
 		{
 			id: "47C1012EAF80CE00"
-			icon: { id: "immersivegeology:normal_ore_hematite" }
+			icon: { id: "immersivegeology:poor_ore_hematite" }
 			shape: "rsquare"
 			dependencies: []
 			x: -9.00d

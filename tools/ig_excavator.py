@@ -9,12 +9,13 @@ import re
 import tomllib
 from collections import defaultdict
 from pathlib import Path
+from ctc_paths import outputs
 from zipfile import BadZipFile, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 MC = ROOT / "minecraft"
 SCRIPT = Path("kubejs/server_scripts/recipe/veins/excavator.js")
-TARGET = ROOT / "outputs/0.5.0/overlay/minecraft" / SCRIPT
+TARGET = outputs(ROOT) / "0.5.0/overlay/minecraft" / SCRIPT
 IE = "immersiveengineering"
 IG = "immersivegeology"
 MIX = IE + ":mineral_mix"
@@ -196,7 +197,7 @@ def main():
             TARGET.parent.mkdir(parents=True, exist_ok=True)
             TARGET.write_text(expected, encoding="utf8", newline="\n")
         require(TARGET.is_file() and TARGET.read_text("utf8") == expected, "Missing or stale overlay, use --stage")
-        print("OK", TARGET.relative_to(ROOT))
+        print("OK", TARGET)
     except (ValueError, OSError, KeyError, BadZipFile) as exc:
         parser.exit(1, f"Excavator check failed: {exc}\n")
 

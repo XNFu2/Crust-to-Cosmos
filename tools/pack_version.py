@@ -1,7 +1,7 @@
 """CTC pack version: preview by default. --write syncs pack.toml and the title.
 Examples: python -B tools/pack_version.py --bump patch [--write]
           python -B tools/pack_version.py --set 0.2.0-rc.1 [--write]
-          python -B tools/pack_version.py --verify pack/dist/Crust-to-Cosmos-0.1.0.zip
+          python -B tools/pack_version.py --verify <project>/dist/<version>/<archive>.zip
 """
 import argparse
 import hashlib
@@ -147,15 +147,17 @@ def add_icon(path, root):
 
 def verify(path, root, expected):
     pack = tomllib.loads((root / TOML).read_text("utf-8-sig"))
-    if path.name == "server-manifest.json":
-        data = json.loads(path.read_text("utf-8-sig"))
-        if data.get("pack") != "crust_to_cosmos" or data.get("version") != expected or any(
-            data.get(k) != pack["versions"][k] for k in ("minecraft", "neoforge")
-        ):
-            raise ValueError("服务端清单与整合包名称、版本或加载器不符")
+    prefix = json.loads((root / "pack/sync-manifest.json").read_text("utf-8-sig"))["exportFilePrefix"]
+    if path.name.endswith("-Server.zip"):
+        if path.name != f"{prefix}-{expected}-Server.zip":
+            raise ValueError(f"服务端归档名与包版本不一致 {path.name}")
+        with zipfile.ZipFile(path) as archive:
+            metadata = json.loads(archive.comment)
+        if metadata != {"pack": "crust_to_cosmos", "version": expected,
+                        "minecraft": pack["versions"]["minecraft"], "neoforge": pack["versions"]["neoforge"]}:
+            raise ValueError("服务端 ZIP 注释中的包名、版本或加载器不符")
     else:
         modrinth = path.suffix == ".mrpack"
-        prefix = json.loads((root / "pack/sync-manifest.json").read_text("utf-8-sig"))["exportFilePrefix"]
         if path.name != f"{prefix}-{expected}" + (".mrpack" if modrinth else ".zip"):
             raise ValueError(f"归档名与包版本不一致 {path.name}")
         with zipfile.ZipFile(path) as archive:
@@ -181,7 +183,7 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--set", dest="requested", metavar="VERSION")
     group.add_argument("--bump", choices=("patch", "minor", "major"))
-    group.add_argument("--verify", action="append", type=Path, help="check .zip, .mrpack or server-manifest.json")
+    group.add_argument("--verify", action="append", type=Path, help="check client .zip, .mrpack or -Server.zip")
     group.add_argument("--add-icon", type=Path, help="add icon.png to a staged CurseForge ZIP")
     parser.add_argument("--write", action="store_true", help="apply the preview, or repair menu from pack.toml")
     args = parser.parse_args()
