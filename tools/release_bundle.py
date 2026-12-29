@@ -88,7 +88,7 @@ def main():
     server = (args.server or project(ROOT) / "server").resolve(strict=True)
     builder = server / "build.py"
     if not builder.is_file():
-        cli.error("Cannot find the dedicated server builder. Supply --server PATH.")
+        cli.error("Cannot find the server builder. Supply --server PATH.")
     if args.write and (args.write.exists() or args.write.is_symlink()):
         cli.error("Output exists. Use a new directory.")
     version = pack_version.sync(ROOT)
@@ -120,10 +120,12 @@ def main():
         result.mkdir()
         client = result / (sync["exportFilePrefix"] + "-" + version + ".zip")
         dedicated = result / (client.stem + "-Server.zip")
+        installer = result / (client.stem + "-Server-Installer.zip")
         run("pwsh", "-NoProfile", "-File", instance / "pack/sync-and-export.ps1", "-Export")
         shutil.copyfile(instance / "pack/dist" / client.name, client)
-        run(sys.executable, "-B", builder, "--instance", instance, "--write", dedicated, *extras)
-        verify(instance, client, dedicated, kit, server / "mods.json")
+        run(sys.executable, "-B", builder, "--instance", instance, "--write", dedicated,
+            "--installer", installer, *extras)
+        verify(instance, client, dedicated, kit, server / "mods.json", installer=installer)
         hashes = []
         for f in sorted(result.iterdir()):
             with f.open("rb") as stream:

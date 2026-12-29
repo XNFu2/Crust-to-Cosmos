@@ -7,14 +7,31 @@ import json
 from pathlib import Path
 import re
 import sys
+import tempfile
 import tomllib
 import zipfile
 
 import check_dependencies as dependencies
+import update
 
 HERE = Path(__file__).resolve().parent
-RECEIVER = "mods/mc_dev_bridge_data-0.3.1.jar"
-ADAPTER = "kubejs/server_scripts/mcdb_recipes.js"
+RECEIVER, ADAPTER = update.RECEIVER, update.ADAPTER
+
+
+def describe(data):
+    return {"size": len(data), "sha256": update.digest(data)}
+
+
+def archive(items):
+    """Build the small, deterministic installer or overrides archive in memory."""
+    output = io.BytesIO()
+    with zipfile.ZipFile(output, "w") as z:
+        for name, data in sorted(items.items()):
+            info = zipfile.ZipInfo(name)
+            info.create_system = 3
+            info.external_attr = (0o100755 if name.endswith(".sh") else 0o100644) << 16
+            z.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED)
+    return output.getvalue()
 
 
 def load_json(path):
@@ -133,15 +150,37 @@ def beta_files(version, kit):
     return result
 
 
+def mod_spec(key, name, data, meta, rules):
+    spec = dict(describe(data), sha1=hashlib.sha1(data).hexdigest(), slug=key)
+    if meta:
+        download = meta["download"]
+        if hashlib.new(download["hash-format"], data).hexdigest() != download["hash"].lower():
+            raise ValueError(f"Prism metadata does not match {name}")
+    cf = meta.get("update", {}).get("curseforge")
+    if key == "crust_to_cosmos":
+        with zipfile.ZipFile(io.BytesIO(data)) as jar:
+            descriptor = tomllib.loads(jar.read("META-INF/neoforge.mods.toml").decode("utf-8-sig"))
+        versions = [m["version"] for m in descriptor["mods"] if m["modId"] == key]
+        if len(versions) != 1 or name != f"{key}-{versions[0]}.jar":
+            raise ValueError(f"Companion filename {name} does not match internal version {versions}")
+        spec.update(companion=True, version=versions[0])
+        print(f"{name} SHA256 {spec['sha256']}")
+    elif cf and key not in rules.get("modrinthOnly", []) and cf.get("allowModDistribution") is not False:
+        spec["curseforge"] = {"project": cf["project-id"], "file": cf["file-id"]}
+    return spec
+
+
 def prepare(instance, kit):
     pack = instance / "pack"
-    version = tomllib.loads((pack / "pack.toml").read_text(encoding="utf-8-sig"))["version"]
+    settings = tomllib.loads((pack / "pack.toml").read_text(encoding="utf-8-sig"))
+    version = settings["version"]
     if not re.fullmatch(r"\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?", version):
         raise ValueError(f"Unexpected pack version {version}")
     extras = beta_files(version, kit)
     sync = load_json(pack / "sync-manifest.json")
     mc = (instance / "minecraft").resolve(strict=True)
-    mods = inventory(mc / "mods", load_json(HERE / "mods.json"), sync["excludeMods"] + sync.get("disabledContent", []))
+    rules = load_json(HERE / "mods.json")
+    mods = inventory(mc / "mods", rules, sync["excludeMods"] + sync.get("disabledContent", []))
     paths = sorted(set(override_paths(mc, sync)))
     files = {}
 
@@ -159,20 +198,10 @@ def prepare(instance, kit):
     for name in ("config/servercore/optimizations.yml", "config/fml.toml"):
         if name not in files:
             raise ValueError(f"Missing required file {name}")
-    jars = []
+    jars, specs = [], {}
     for key, (jar, meta) in mods.items():
         data = add(jar)
-        if meta:
-            download = meta["download"]
-            if hashlib.new(download["hash-format"], data).hexdigest() != download["hash"].lower():
-                raise ValueError(f"Prism metadata does not match {jar.name}")
-        if key == "crust_to_cosmos":
-            with zipfile.ZipFile(io.BytesIO(data)) as archive:
-                descriptor = tomllib.loads(archive.read("META-INF/neoforge.mods.toml").decode("utf-8-sig"))
-            versions = [m["version"] for m in descriptor["mods"] if m["modId"] == key]
-            if len(versions) != 1 or jar.name != f"{key}-{versions[0]}.jar":
-                raise ValueError(f"Companion filename {jar.name} does not match internal version {versions}")
-            print(f"{jar.name} SHA256 {hashlib.sha256(data).hexdigest()}")
+        specs["mods/" + jar.name] = mod_spec(key, jar.name, data, meta, rules)
         jars.append(io.BytesIO(data))
     if RECEIVER in extras:
         jars.append(io.BytesIO(extras[RECEIVER]))
@@ -181,7 +210,53 @@ def prepare(instance, kit):
     if len({n.casefold() for n in files}) != len(files):
         raise ValueError("Case-insensitive ZIP name collision")
     print(f"CTC {version}, {len(mods)} base mods, {len(paths)} shared files, {len(extras)} beta files")
-    return files
+    metadata = dict(pack="crust_to_cosmos", version=version, minecraft=settings["versions"]["minecraft"],
+                    neoforge=settings["versions"]["neoforge"])
+    return metadata, files, specs
+
+
+def release_assets(metadata, files, specs):
+    """Derive the format-1 update source from the exact bytes going into the full ZIP."""
+    content = {n: b for n, b in files.items() if not n.startswith("mods/") or n == RECEIVER}
+    if set(specs) != files.keys() - content.keys():
+        raise ValueError("Missing or unexpected mod download metadata")
+    records = {n: describe(data) for n, data in content.items()}
+    if RECEIVER in records:
+        records[RECEIVER].update(slug="mc_dev_bridge_data", version="0.3.1", archive=True,
+                                 sha1=hashlib.sha1(content[RECEIVER]).hexdigest())
+    companion, = (n for n, s in specs.items() if s.get("companion"))
+    overrides = archive(content)
+    manifest = update.validate(dict(metadata, format=1, files=specs | records, overrides=describe(overrides)))
+    return {update.MANIFEST: (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode(),
+            update.OVERRIDES: overrides, update.COMPANION: files[companion]}
+
+
+def scripts(version, repository=None, tag=None):
+    if tag is not None and (not repository or not re.fullmatch(update.LABEL_RE, tag)):
+        raise ValueError("--release-tag requires --repository and a valid GitHub release tag")
+    update.quest_reviews(HERE / update.QUEST_REVIEW)
+    names = ("install.bat", "install.sh", "update.py", update.QUEST_REVIEW)
+    result = {n: (HERE / n).read_text("utf-8").encode() for n in names}
+    result["README.md"] = (HERE / "INSTALL.md").read_text("utf-8").encode()
+    result["install.bat"] = result["install.bat"].replace(b"\n", b"\r\n")
+    if repository is not None:
+        if not re.fullmatch(r"[\w-]+/[\w-][\w.-]*", repository, re.ASCII):
+            raise ValueError("Use OWNER/REPO for --repository")
+        result["source.txt"] = f"https://github.com/{repository}/releases/latest/download\n".encode()
+    if tag is not None:
+        result[update.RELEASE_PIN] = json.dumps({"tag": tag, "version": version}).encode()
+    return result
+
+
+def write_assets(target, assets):
+    """Prepare an optional directory for an operator-managed update source. Never upload."""
+    with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
+        pending = Path(tmp) / "assets"
+        pending.mkdir()
+        for name, data in assets.items():
+            (pending / name).write_bytes(data)
+        pending.rename(target)
+    print(f"Local update assets: {target}. Nothing uploaded.")
 
 
 def write_zip(target, files, metadata=None):
@@ -207,18 +282,41 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--instance", type=Path, required=True)
     parser.add_argument("--bridge-kit", type=Path)
-    parser.add_argument("--write", type=Path)
+    parser.add_argument("--write", type=Path, help="new full server ZIP")
+    parser.add_argument("--installer", type=Path, help="new ZIP with install scripts and local update assets")
+    parser.add_argument("--assets", type=Path, help="new local directory for an optional update feed")
+    parser.add_argument("--repository", help="OWNER/REPO for the optional feed bootstrap only")
+    parser.add_argument("--release-tag", help="pin the bootstrap's first installation to this tag")
     args = parser.parse_args()
     try:
-        files = prepare(args.instance.resolve(strict=True), args.bridge_kit)
+        instance = args.instance.resolve(strict=True)
+        targets = [p for p in (args.write, args.installer, args.assets) if p is not None]
+        if len({p.resolve() for p in targets}) != len(targets):
+            parser.error("Use a distinct destination for each output")
+        for p in targets:
+            if p.exists() or p.is_symlink() or not p.parent.is_dir() or p.resolve().is_relative_to(instance / "minecraft"):
+                parser.error(f"Choose a new path outside minecraft/ with an existing parent: {p}")
+            if p != args.assets and p.suffix.lower() != ".zip":
+                parser.error("ZIP output names must end with .zip")
+        if (args.repository is not None or args.release_tag is not None) and args.assets is None:
+            parser.error("--repository and --release-tag only configure --assets")
+        metadata, files, specs = prepare(instance, args.bridge_kit)
+        assets = release_assets(metadata, files, specs)
+        local = scripts(metadata["version"])
+        if args.assets:
+            bootstrap = archive(scripts(metadata["version"], args.repository, args.release_tag))
         if args.write:
-            pack = tomllib.loads((args.instance / "pack/pack.toml").read_text("utf-8-sig"))
-            write_zip(args.write, files, {"pack": "crust_to_cosmos", "version": pack["version"],
-                                         "minecraft": pack["versions"]["minecraft"],
-                                         "neoforge": pack["versions"]["neoforge"]})
-        else:
+            write_zip(args.write, files, metadata)
+        if args.installer:
+            data = archive(local | assets)
+            with args.installer.open("xb") as f:
+                f.write(data)
+            print(f"{args.installer} SHA256 {update.digest(data)}")
+        if args.assets:
+            write_assets(args.assets, assets | {"ctc-server.zip": bootstrap})
+        if not targets:
             print("Preflight passed. No output written.")
-    except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile, RuntimeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile, RuntimeError, update.Error) as exc:
         sys.exit(f"Server build aborted: {exc}")
 
 

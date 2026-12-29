@@ -44,7 +44,7 @@ class ReleaseCheck(unittest.TestCase):
                              dict(name=d, exclude=[]) for d in ("kubejs", "configureddefaults")])
         self.put("pack/sync-manifest.json", json.dumps(self.sync))
         self.rules = self.put("server/mods.json", json.dumps(dict(
-            server=["core"], client=["ui"], local={"core": "crust_to_cosmos-*.jar"})))
+            server=["crust_to_cosmos"], client=["ui"], local={"crust_to_cosmos": "crust_to_cosmos-*.jar"})))
         self.put("minecraft/" + UI, b"ui")
         self.put("minecraft/mods/.index/ui.pw.toml",
                  'filename="ui.jar"\n[download]\nhash-format="sha256"\n'
@@ -155,6 +155,53 @@ class ReleaseCheck(unittest.TestCase):
                 self.client[name] = self.client[name].replace(self.version, "0.9.0")
                 with self.assertRaisesRegex(ValueError, reason):
                     pack_version.verify(self.archives()[0], self.root, self.version)
+
+    def installer(self):
+        def describe(data):
+            return dict(size=len(data), sha256=hashlib.sha256(data).hexdigest())
+
+        content = {k: v for k, v in self.server.items() if k != CORE}
+        bundle = archive(self.root / "overrides.zip", content).read_bytes()
+        records = {k: describe(v) for k, v in self.server.items()}
+        records[CORE].update(companion=True, version="1", slug="crust_to_cosmos",
+                             sha1=hashlib.sha1(self.server[CORE]).hexdigest())
+        for name in content:
+            if name.startswith("mods/"):
+                records[name].update(archive=True, version="0.3.1", slug="mc_dev_bridge_data",
+                                     sha1=hashlib.sha1(content[name]).hexdigest())
+        manifest = dict(self.meta, format=1, files=records, overrides=describe(bundle))
+        scripts = {"install.bat": b"echo test\r\n", "install.sh": b"echo test\n", "README.md": b"usage",
+                   "update.py": b"# fixture", "quest-writebacks.json": b'{"format":1,"entries":[]}'}
+        for name, data in scripts.items():
+            self.put("server/" + ("INSTALL.md" if name == "README.md" else name), data)
+        return scripts | {"server-manifest.json": json.dumps(manifest), "server-overrides.zip": bundle,
+                          "ctc-companion.jar": self.server[CORE]}
+
+    def check_installer(self, files):
+        path = archive(self.root / f"CTC-{self.version}-Server-Installer.zip", files)
+        release_check.verify(self.root, *self.archives(), self.kit, self.rules, installer=path)
+
+    def test_installer_and_full_agree(self):
+        for version in ("1.0.0", "1.0.1-beta.1"):
+            self.prepare(version)
+            files = self.installer()
+            self.check_installer(files)
+            for name in ("update.py", "install.bat", "install.sh", "source.txt",
+                         "ctc-companion.jar", "server-overrides.zip"):
+                with self.subTest(version=version, name=name), self.assertRaises(ValueError):
+                    self.check_installer(files | {name: b"unexpected"})
+
+    def test_installer_rejects_manifest_drift(self):
+        self.prepare("1.0.0-beta.2")
+        files = self.installer()
+        for name in (CONFIG, CORE, *BRIDGE):
+            manifest = json.loads(files["server-manifest.json"])
+            manifest["files"][name]["sha256"] = "a" * 64
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "file metadata"):
+                self.check_installer(files | {"server-manifest.json": json.dumps(manifest)})
+        manifest["version"] = "1.0.0-beta.1"
+        with self.assertRaisesRegex(ValueError, "清单版本"):
+            self.check_installer(files | {"server-manifest.json": json.dumps(manifest)})
 
 
 if __name__ == "__main__":

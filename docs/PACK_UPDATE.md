@@ -6,17 +6,37 @@
 |---|---|
 | `Crust-to-Cosmos-<版本>.zip` | 普通客户端。导入启动器后按清单补齐第三方模组 |
 | `Crust-to-Cosmos-<版本>-Client-Full.zip` | QQ 群内测的全模组客户端。仍需匹配的游戏、加载器和 Java 环境 |
-| `Crust-to-Cosmos-<版本>-Server.zip` | 常规服务端包，解压后直接得到 `mods/`、`config/`、`kubejs/` |
+| `Crust-to-Cosmos-<版本>-Server-Installer.zip` | 服务端轻量安装包，首次安装可下载 NeoForge 和第三方模组，已有服务端可增量更新 |
+| `Crust-to-Cosmos-<版本>-Server.zip` | 同一服务端的完整游戏文件，解压后直接得到 `mods/`、`config/`、`kubejs/` |
 | `SHA256SUMS.txt` | 与所在目录中的 ZIP 对应，用于核对传输完整性 |
 
 同版本客户端任选其一。专属中文资源包由作者单独提供，可按个人需要启用。
 
 ## 服务端安装和更新
 
-1. 准备独立的 Minecraft 1.21.1、NeoForge 21.1.268 服务端和 Java 21 环境。核对包版本、来源及 SHA-256。压缩包只提供整合包内容，基础服务端和启动脚本由服主准备。
-2. 初次使用时，把服务端 ZIP 的三个目录解压到服务端根目录。检查没有多套一层文件夹。由服主阅读并决定是否接受 Minecraft EULA，再按 NeoForge 的常规方式启动。
-3. 更新前停服，完整备份旧服目录。在干净的新目录准备同版基础服务端并解压新包，按需迁移世界副本、白名单和经审核的服主设置。不要把旧模组、旧脚本和新版本混放。保留旧服与原始备份，先验证副本。
-4. 恢复时停服，整套换回更新前的服务端和对应存档。避免用旧模组直接加载已升级的世界。
+两种方式使用同一份游戏文件，任选一种。核对来源、版本和 SHA-256。使用 Minecraft 1.21.1、NeoForge 21.1.268 和 64 位 Java 21。接受 Minecraft EULA 和启动游戏由服主自行决定。
+
+### 首次安装
+
+准备 Python 3.11+，将轻量安装包解压到空目录，双击 `install.bat` 或执行 `sh install.sh`。核对目录及版本并确认，脚本会安装 NeoForge、校验并补齐整合包文件。完成后用 `run.bat` 或 `sh run.sh` 开服。已有对应版本的空白 NeoForge 服务端时，也可直接将完整 ZIP 的三个目录解压到其根目录。
+
+### 从 Beta.1 更新
+
+先停服，完整备份旧服及世界，保留 `.ctc/server-manifest.json`。把新版轻量安装包解压到单独目录，在该目录打开终端并将下方示例路径换成旧服根目录。删除 `--interactive` 参数可只预览。
+
+```powershell
+.\install.bat --target "D:\CTC-Server" --interactive
+```
+
+```sh
+sh install.sh --target "/srv/ctc" --interactive
+```
+
+确认目标版本和差异后输入 `y`。未变化的模组直接复用。若旧服自行生成过不同的 `config/servercore/optimizations.yml`，脚本会报冲突，先备份、核对并移开冲突文件，重试后按需合并设置。脚本的自动备份只覆盖被替换或删除的受管文件和原清单。回滚需停服并恢复同一时间点的完整备份。
+
+### 更新来源
+
+群包默认读取随附清单。Beta.1 原脚本可用 `--source` 指向新版轻量包的解压目录，直接双击旧脚本仍会读旧清单。升级后请用新版脚本。Beta.2 起也可把 `--source` 指向新版轻量 ZIP。需要在每次运行时自动检查固定来源，可在脚本旁的 `source.txt` 写入受信任的绝对路径或 HTTPS 更新目录。仅推送源码不会改变更新源。详见轻量包里的 `README.md`。
 
 ### QQ 群 Beta 和正式版
 
@@ -58,7 +78,17 @@ python -B tools/release_check.py "$pair"
 python -B tools/release_full_client.py "$pair/Crust-to-Cosmos-$v.zip" --write "$full"
 ```
 
-双端构建从主实例复制白名单输入到临时目录，在那里生成任务书、导出客户端并制作服务端。独立复核会比对主实例、客户端和服务端的实际文件，检查模组分类、版本、摘要、清单、任务书、ServerCore YAML 和菜单资源。服务端 `config/fml.toml` 使用 FML 自带的早期窗口。全模组客户端另从已校验的普通客户端和主实例 JAR 生成。工具不启动游戏、不上传或发布。
+双端构建从主实例复制白名单输入到临时目录，在那里生成任务书、导出客户端并制作服务端。完整服务端和轻量安装包来自同一组内存中的文件。独立复核会比对主实例、客户端和服务端的实际文件，检查模组分类、版本、摘要、更新清单、下载标识、内嵌文件、任务书、ServerCore YAML 和菜单资源。服务端 `config/fml.toml` 使用 FML 自带的早期窗口。全模组客户端另从已校验的普通客户端和主实例 JAR 生成。工具不启动游戏、不上传或发布。
+
+### 4. 隔离核对安装和升级
+
+下面的演练用旧安装包还原受管文件，再从新版完整 ZIP 取相同摘要的第三方 JAR。需要两版第三方 JAR 均可在新包中找到。新装演练通过本地导入提供第三方文件，只验证整合包文件。演练使用临时目录，不读取真实服务端或玩家存档。工具说明和可选更新源制作见服务端构建工具目录的 `README.md`。
+
+```powershell
+python -B tools/test_release_check.py
+python -B -m unittest discover -s "$project/server" -b
+python -B "$project/server/rehearse_update.py" --previous "$project/history/dist/0.2.0-beta.1/Crust-to-Cosmos-0.2.0-beta.1-Server.zip" --installer "$pair/Crust-to-Cosmos-$v-Server-Installer.zip" --full "$pair/Crust-to-Cosmos-$v-Server.zip" --fresh
+```
 
 ## 客户端更新与回滚
 

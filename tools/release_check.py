@@ -2,6 +2,7 @@
 import argparse
 import fnmatch
 import hashlib
+import io
 import json
 import re
 from pathlib import Path
@@ -98,11 +99,13 @@ def _entries(z):
 
 def _server_jars(mc, jars, rules):
     """Reconcile every enabled client JAR with exactly one side in the reviewed list."""
-    slugs = {}
+    slugs, origins = {}, {}
     for meta in (mc / "mods/.index").glob("*.pw.toml"):
-        name = tomllib.loads(meta.read_text("utf-8-sig"))["filename"]
+        index = tomllib.loads(meta.read_text("utf-8-sig"))
+        name = index["filename"]
         if name in jars:
             slugs[name] = meta.name.removesuffix(".pw.toml")
+            origins[name] = index["update"]["curseforge"]
     server = set(rules["server"])
     all_mods = rules["server"] + rules["client"]
     _require(server and len(set(all_mods)) == len(all_mods), "Invalid mod classifications")
@@ -114,7 +117,59 @@ def _server_jars(mc, jars, rules):
         _require(len(candidates) == 1 and candidates[0] not in names, f"Ambiguous mod source: {filename}")
         names[candidates[0]] = "mods/" + filename
     _same(set(names), set(all_mods), "Server classification")
-    return {names[slug] for slug in server}
+    result = {}
+    for slug in server:
+        name = names[slug]
+        cf = origins.get(name[5:])
+        spec = {"slug": slug}
+        if slug == "crust_to_cosmos":
+            spec.update(companion=True, version=name.removeprefix("mods/crust_to_cosmos-").removesuffix(".jar"))
+        elif cf and cf.get("allowModDistribution") is not False and slug not in rules.get("modrinthOnly", []):
+            spec["curseforge"] = {"project": cf["project-id"], "file": cf["file-id"]}
+        result[name] = spec
+    return result
+
+
+def _installer(installer, srv, source, origins, receiver):
+    """Independently check the exact installer payload, without importing packaged code."""
+    def description(data):
+        return dict(size=len(data), sha256=hashlib.sha256(data).hexdigest())
+
+    scripts = {"install.bat", "install.sh", "update.py", "quest-writebacks.json", "README.md"}
+    assets = {"server-manifest.json", "server-overrides.zip", "ctc-companion.jar"}
+    with ZipFile(installer) as z:
+        _same(_entries(z), scripts | assets, "Installer ZIP")
+        _require(len(z.infolist()) == len(scripts | assets), "Unexpected installer directory")
+        for name in scripts:
+            original = source / ("INSTALL.md" if name == "README.md" else name)
+            body = original.read_text("utf-8").encode()
+            if name == "install.bat":
+                body = body.replace(b"\n", b"\r\n")
+            _require(z.read(name) == body, f"Different installer script or instructions: {name}")
+        manifest = json.loads(z.read("server-manifest.json"))
+        contents = _entries(srv)
+        _same(set(manifest["files"]), contents, "Installer manifest")
+        body = z.read("server-overrides.zip")
+        _require(manifest["overrides"] == description(body), "Installer override archive hash mismatch")
+        with ZipFile(io.BytesIO(body)) as overrides:
+            bundled = contents - origins.keys()
+            _same(_entries(overrides), bundled, "Installer overrides")
+            _require(len(overrides.infolist()) == len(bundled), "Unexpected overrides directory")
+            for name in sorted(contents):
+                data = srv.read(name)
+                spec = description(data)
+                if name in bundled:
+                    _require(overrides.read(name) == data, f"Installer override differs: {name}")
+                if name.startswith("mods/"):
+                    spec.update(sha1=hashlib.sha1(data).hexdigest())
+                    if name == receiver:
+                        spec.update(archive=True, slug="mc_dev_bridge_data", version="0.3.1")
+                    else:
+                        spec.update(origins[name])
+                    if spec.get("companion"):
+                        _require(z.read("ctc-companion.jar") == data, "Installer companion differs")
+                _require(manifest["files"][name] == spec, f"Installer file metadata differs: {name}")
+        print(f"Installer verified: {len(contents)} managed files, {len(bundled)} bundled overrides")
 
 
 def _motion(client):
@@ -135,7 +190,7 @@ def _motion(client):
              "Invalid Drippy animation reference")
 
 
-def _verify(root, client, server, bridge_kit, rules):
+def _verify(root, client, server, bridge_kit, rules, installer):
     version = pack_version.read_version(root)
     pack_version.verify(client, root, version)
     pack_version.verify(server, root, version)
@@ -159,7 +214,8 @@ def _verify(root, client, server, bridge_kit, rules):
     if beta:
         with ZipFile(bridge_kit) as kit:
             extra = {n: kit.read("server/" + n) for n in (receiver, adapter)}
-    base = _server_jars(mc, jars, json.loads(rules.read_text("utf-8-sig")))
+    origins = _server_jars(mc, jars, json.loads(rules.read_text("utf-8-sig")))
+    base = set(origins)
     mods = base | {n for n in extra if n.startswith("mods/")}
     _require(len([n for n in mods if n.startswith("mods/crust_to_cosmos-")]) == 1,
              "Missing or duplicate companion")
@@ -193,14 +249,18 @@ def _verify(root, client, server, bridge_kit, rules):
                     data = data.replace(b"drippy_early_window", b"fmlearlywindow", 1)
                 _require(data == srv.read(name), f"Server payload differs for {name}")
         _motion(cf)
+        if installer is not None:
+            pack_version.verify(installer, root, version)
+            _installer(installer, srv, rules.parent, origins, receiver)
     print(f"Verified: {len(indexed)} CurseForge, {len(raw)} local, {len(mods)} server mods, "
           f"{len(expected) - len(raw)} client overrides, {len(shared)} shared, 2 APNG")
 
 
-def verify(root: Path, client: Path, server: Path, bridge_kit: Path | None = None, rules: Path | None = None) -> None:
+def verify(root: Path, client: Path, server: Path, bridge_kit: Path | None = None,
+           rules: Path | None = None, *, installer: Path | None = None) -> None:
     """Raise ValueError on mismatch without exposing local paths."""
     try:
-        _verify(root, client, server, bridge_kit, rules or project(root) / "server/mods.json")
+        _verify(root, client, server, bridge_kit, rules or project(root) / "server/mods.json", installer)
     except (OSError, BadZipFile, KeyError, TypeError, AttributeError, RuntimeError, struct.error) as exc:
         raise ValueError(f"Missing or malformed release input ({type(exc).__name__})") from None
 
@@ -216,13 +276,17 @@ def main():
     prefix = json.loads((root / "pack/sync-manifest.json").read_text("utf-8-sig"))["exportFilePrefix"]
     client = args.bundle / f"{prefix}-{version}.zip"
     dedicated = args.bundle / f"{prefix}-{version}-Server.zip"
+    installer = args.bundle / f"{prefix}-{version}-Server-Installer.zip"
     kit = data_kit(root, version, args.bridge_kit)
-    verify(root, client, dedicated, kit, (args.server or project(root) / "server") / "mods.json")
+    verify(root, client, dedicated, kit, (args.server or project(root) / "server") / "mods.json",
+           installer=installer)
     sums = []
-    for f in sorted((client, dedicated)):
+    for f in sorted((client, dedicated, installer)):
         with f.open("rb") as stream:
             sums.append(hashlib.file_digest(stream, "sha256").hexdigest() + "  " + f.name)
-    _same(set((args.bundle / "SHA256SUMS.txt").read_text("utf-8-sig").splitlines()), set(sums), "SHA256SUMS")
+    recorded = (args.bundle / "SHA256SUMS.txt").read_text("utf-8-sig").splitlines()
+    _same(set(recorded), set(sums), "SHA256SUMS")
+    _require(len(recorded) == len(sums), "Duplicate checksums")
 
 
 if __name__ == "__main__":

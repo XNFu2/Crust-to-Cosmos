@@ -148,7 +148,18 @@ def add_icon(path, root):
 def verify(path, root, expected):
     pack = tomllib.loads((root / TOML).read_text("utf-8-sig"))
     prefix = json.loads((root / "pack/sync-manifest.json").read_text("utf-8-sig"))["exportFilePrefix"]
-    if path.name.endswith("-Server.zip"):
+    if path.name.endswith("-Server-Installer.zip"):
+        if path.name != f"{prefix}-{expected}-Server-Installer.zip":
+            raise ValueError(f"服务端安装包归档名与包版本不一致 {path.name}")
+        with zipfile.ZipFile(path) as archive:
+            if archive.namelist().count("server-manifest.json") != 1:
+                raise ValueError("缺少或重复的服务端更新清单")
+            manifest = json.loads(archive.read("server-manifest.json"))
+            if (manifest.get("format") != 1 or manifest.get("pack") != "crust_to_cosmos"
+                    or manifest.get("version") != expected
+                    or any(manifest.get(k) != pack["versions"][k] for k in ("minecraft", "neoforge"))):
+                raise ValueError("服务端安装包清单版本、包名或加载器不符")
+    elif path.name.endswith("-Server.zip"):
         if path.name != f"{prefix}-{expected}-Server.zip":
             raise ValueError(f"服务端归档名与包版本不一致 {path.name}")
         with zipfile.ZipFile(path) as archive:
@@ -183,7 +194,7 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--set", dest="requested", metavar="VERSION")
     group.add_argument("--bump", choices=("patch", "minor", "major"))
-    group.add_argument("--verify", action="append", type=Path, help="check client .zip, .mrpack or -Server.zip")
+    group.add_argument("--verify", action="append", type=Path, help="check client, full server or installer archive")
     group.add_argument("--add-icon", type=Path, help="add icon.png to a staged CurseForge ZIP")
     parser.add_argument("--write", action="store_true", help="apply the preview, or repair menu from pack.toml")
     args = parser.parse_args()
