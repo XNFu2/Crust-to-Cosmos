@@ -1,0 +1,16 @@
+{
+  "ctc.menu.journey": "Journey",
+  "ctc.menu.intro": "From your first vein to the Stellar Foundry Core",
+  "ctc.menu.ground": "Industry",
+  "ctc.menu.ground1": "Mine iron, make steel, build a grid.",
+  "ctc.menu.ground2": "Build an Industrial Control Unit.",
+  "ctc.menu.launch": "Liftoff",
+  "ctc.menu.launch1": "Fuel the rocket. Fill your suit.",
+  "ctc.menu.launch2": "Bring lunar samples back to Earth.",
+  "ctc.menu.space": "Deep Space",
+  "ctc.menu.space1": "Warp the station to lunar orbit.",
+  "ctc.menu.space2": "Craft the Stellar Foundry Core.",
+  "ctc.menu.back": "Back to Title",
+  "ctc.menu.startup": "Loading resources",
+  "ctc.menu.reload": "Reloading resources"
+}

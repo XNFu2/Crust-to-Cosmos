@@ -122,7 +122,7 @@ def home(quests):
     entry = next(q for q in quests if q["id"] == "g_0600")
     y = _home_y(-5.78)
     entry.update(x=0, y=y, icon="minecraft:compass", title="从这里出发", needs=[], text=[
-        "先挖沙砾找燧石。木制和石制工具的原版配方已关闭，用燧石工具和马力砧板开工。",
+        "挖沙砾收集燧石碎片，打树叶找木棍。木制和石制工具的原版配方已关闭，用燧石工具和马力砧板开工。",
         "点下方第一列的「从燧石到控制单元」。第一座工厂要能炼钢、供电、冲压，再交付工业控制单元。"])
     tips = [
         ("guide_rock", "immersivegeology:poor_ore_hematite", "在脚下找矿",
@@ -133,6 +133,8 @@ def home(quests):
         ("guide_routes", "minecraft:map", "读懂这本任务书",
          "按分区编号找工序。同一条产线从左向右读，上下两排是配套工序。圆形是通关步骤，齿轮表示多路汇合，菱形标记里程碑，圆角方块是选修。",
          "把鼠标移到任务上能看到远处的前置。每章上方左边返回首页，右边跳到相关章节。章节列表顶部的「实用指南」收录商店、工具和全厂供电图。"),
+        ("guide_zoom", "minecraft:filled_map", "缩放任务图",
+         "按住 Ctrl 滚动鼠标滚轮即可缩放任务图。先缩小看完整章节，再放大看任务和连线。"),
         ("guide_items", "minecraft:chest", "投料前先收进背包",
          "物品任务不会收走材料。先把物品放进背包，网络或机器里的库存不算。观察机器时，对准成型的机身一秒。",
          "生产和装备任务会发钱币与随机补给。背包留好空位，在「选择奖励」里点「领取所有奖励」。用 /ftbeconomy balance 查余额。",
@@ -142,7 +144,7 @@ def home(quests):
         ("guide_crew", "minecraft:spyglass", "结伴远航",
          "登月后由同一名玩家携带样本乘火箭返回主世界。跃迁时让需要记录这次飞行的队友先登站。出发前备好独立电源，跃迁途中太阳能板会停供。"),
     ]
-    for (name,icon,label,*body),x in zip(tips,[-9,-6,-3,3,6,9]):
+    for (name,icon,label,*body),x in zip(tips,[-9,-6,-3,-12,3,6,9], strict=True):
         quests.append(dict(id=name, icon=icon, title=label, text=body, items=[{"check":True}], needs=[],
                            _stage=1, _source="tools/quests/atlas.py", x=x, y=y))
 

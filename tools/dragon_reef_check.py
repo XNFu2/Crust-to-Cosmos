@@ -23,7 +23,7 @@ def cargo():
     # AsteroidCatalog.survey and harvest. The two rolls truncate separately per stack.
     jar, = (ROOT/'mods').glob('advancedrocketry-*.jar')
     require(sha256(jar.read_bytes()).hexdigest() ==
-            '4eb16c61e90148ce24d436ec6098e3c7af706aa3e1065f28426c272e3fc27f0c',
+            'a47857381c1b464e6a16374915b87cb99f41bfa727621a8044545df3c05c1b6a',
             'Recheck AR survey, artifacts, research and disassembly for this JAR')
     spec = read(ROOT/'kubejs/data/crust_to_cosmos/adv_rocketry/asteroid/draconium_reef.json')
     items, languages = check_assets()
@@ -60,17 +60,36 @@ def quests():
             and {'power_station', 'c_wyvern'} <= ancestors('mill_tower'), 'Review mill and station timing')
 
 
+def check_supply(lava, module):
+    require(module['type'] == 'minecraft:crafting_shaped'
+            and module['pattern'] == ['fWf', 'fcf', 'sbs']
+            and module['key'] == {'W': {'item': 'oritech:fluid_pipe'},
+                                  'f': {'tag': 'c:plates/copper'}, 's': {'item': 'minecraft:slime_ball'},
+                                  'b': {'item': 'oritech:small_tank_block'}, 'c': {'item': 'oritech:metal_beam_block'}}
+            and module['result'] == {'count': 1, 'id': 'oritech:refinery_module_block'},
+            'Review refinery module crafting')
+    outputs = lava['fluidOutputs']
+    require(lava['type'] == 'oritech:refinery' and lava['fluidInput'] == {'fluid': 'minecraft:lava'}
+            and lava['ingredients'] == [] and lava['results'] == [] and lava['time'] == 80
+            and len(outputs) == 3 and outputs[0] == {'fluid': 'oritech:still_steam', 'amount': 4000}
+            and outputs[1]['fluid'] == 'oritech:still_sulfuric_acid'
+            and outputs[2] == {'fluid': 'oritech:still_sheol_fire', 'amount': 200},
+            'Review refinery lava recipe')
+    # Oritech 1.2.15 calculateOutputFluids doubles the last unlocked slot below two modules.
+    amount = outputs[1]['amount']
+    acid = (0, 2 * amount, amount)
+    require(acid == (0, 200, 100), 'Review acid per bucket with 0/1/2 modules')
+    return acid
+
+
 def factory(rows, tags):
     # With one active refinery module the second output doubles. A bare machine only makes steam.
     jar, = (ROOT/'mods').glob('oritech-neoforge-*.jar')
     require(sha256(jar.read_bytes()).hexdigest() ==
-            '7bc5ebfaea9217d445e5a65f9a784795dab0fdf4441d08f3381cbc26e6cd9c8b',
+            '6feb1028ae7f24160a3d2f8e1f1cc56e565ea3eb042afb930afa5feb4ec0cdc6',
             'Recheck RefineryBlockEntity.calculateOutputFluids and FluidIngredient.matchesFluid')
-    lava = rows['oritech:refinery/lava']
-    require(lava['fluidInput'] == {'fluid': 'minecraft:lava'} and not lava['ingredients']
-            and lava['fluidOutputs'][1] == {'fluid': 'oritech:still_sulfuric_acid', 'amount': 100}
-            and lava['fluidOutputs'][0] == {'fluid': 'oritech:still_steam', 'amount': 4000},
-            'Review the one-module acid supply')
+    acid = check_supply(rows['oritech:refinery/lava'], rows['oritech:crafting/refinerymodule'])
+    print('Sulfuric acid mB per lava bucket (0/1/2 modules):', acid)
     for path, output in [('refinery', 'refinery_block'), ('refinerymodule', 'refinery_module_block'),
                          ('addon/fluid', 'machine_fluid_addon'), ('centrifugealt', 'centrifuge_block')]:
         row = rows['oritech:crafting/'+path]

@@ -19,7 +19,7 @@
     "subtitle": "航电车间多备一批线圈和密封件，留给返航后的刻录机。",
     "icon": "matteroverdrive:s_magnet",
     "quests": [
-      {"id": "matter_crystal", "x": 0, "y": -2, "needs": ["ground_exit"], "title": "两种双锂晶体", "items": [{"any": ["matteroverdrive:dilithium_crystal", "adv_rocketry:dilithium_crystal"]}], "icon": "matteroverdrive:dilithium_crystal", "text": ["超能物质的双锂矿石用钻石级镐直接挖晶体。高级火箭的双锂矿石先烧成粉，再送结晶器。两种晶体都能交给矩阵车间。"]},
+      {"id": "matter_crystal", "x": 0, "y": -2, "needs": ["ground_exit"], "title": "两种双锂晶体", "items": [{"any": ["matteroverdrive:dilithium_crystal", "adv_rocketry:dilithium_crystal"]}], "icon": "matteroverdrive:dilithium_crystal", "text": ["主世界的锂伟晶岩矿脉里有两种双锂矿石。用钻石级镐开采超能物质的矿石，直接得到晶体。高级火箭的矿石先烧成粉，再送进结晶器。", "两种晶体都能交给矩阵车间。先给空间站组装机留 3 份双锂粉，别全拿去结晶。"]},
       {"id": "matter_alloy", "x": 2, "y": -2, "needs": ["l_titanium", "matter_crystal"], "items": [["matteroverdrive:tritanium_ingot", 3]], "icon": "matteroverdrive:tritanium_ingot", "text": ["先给火箭留足钛板，再用合金炉补充三钛合金。"]},
       {"id": "matter_hull", "x": 0, "y": 0, "needs": ["matter_vent", "ground_exit"], "items": ["matteroverdrive:machine_hull"]},
       {"id": "matter_casing", "x": 2, "y": 0, "needs": ["matter_hull", "l_seal"], "items": ["matteroverdrive:machine_casing"]},

@@ -1,0 +1,14 @@
+{
+	id: "47C101FFFF0182F0"
+	order_index: 155
+	icon: { id: "cyclic:dice", count: 1, components: {"minecraft:custom_name": "{\"text\": \"地面进阶·25补给（随机一份）\", \"italic\": false}", "minecraft:lore": ["{\"text\": \"骰子仅作标记，领奖时按权重随机抽取一份补给。\", \"color\": \"gray\", \"italic\": false}"], "minecraft:hide_additional_tooltip": {}} }
+	use_title: true
+	loot_size: 1
+	rewards: [
+		{ id: "47C101FFFF0182F1", type: "item", item: { id: "immersivegeology:raw_fire_clay", count: 1 }, count: 4, weight: 1 }
+		{ id: "47C101FFFF0182F2", type: "item", item: { id: "immersivegeology:refractory_brick", count: 1 }, count: 4, weight: 1 }
+		{ id: "47C101FFFF0182F3", type: "item", item: { id: "minecraft:clay_ball", count: 1 }, count: 4, weight: 1 }
+		{ id: "47C101FFFF0182F4", type: "item", item: { id: "minecraft:oak_planks", count: 1 }, count: 4, weight: 1 }
+		{ id: "47C101FFFF0182F5", type: "item", item: { id: "minecraft:sand", count: 1 }, count: 4, weight: 1 }
+	]
+}

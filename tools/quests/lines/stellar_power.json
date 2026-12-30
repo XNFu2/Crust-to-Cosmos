@@ -10,7 +10,7 @@
       {"id":"power_wyvern","x":0,"y":2,"needs":["c_dragon","cargo_cell"],"items":[["draconicevolution:wyvern_energy_core",2]],"text":["储电站要两个，中继水晶再用一个。精密装配线一批能做齐。"]},
       {"id":"power_core","x":4,"y":0,"needs":["power_stabilizer","power_wyvern","c_wyvern_core"],"items":["draconicevolution:energy_core"],"text":["一级核心无需外壳。给四周的稳定器留出位置。"]},
       {"id":"power_relay","x":2,"y":2,"needs":["power_wyvern"],"items":[["draconicevolution:basic_relay_crystal",4]],"text":["四颗中继水晶里，两颗做能量塔，一颗作中继，余下一颗能拆成两个端口。"]},
-      {"id":"power_pylon","x":4,"y":2,"needs":["power_relay","cargo_sensor"],"items":[["draconicevolution:energy_pylon",2]]},
+      {"id":"power_pylon","x":4,"y":2,"needs":["power_relay","cargo_sensor"],"items":[["draconicevolution:energy_pylon",2]],"text":["两座能量塔先别放下。做好核心后，把两座塔、四个稳定器和两块玻璃一起放进物品栏，再动手安装。"]},
       {"id":"power_station","x":6,"y":0,"needs":["power_core","power_pylon"],"title":"储电站的稳定器与能量塔","items":[["draconicevolution:energy_core_stabilizer",4],["draconicevolution:energy_pylon",2],["minecraft:glass",2]],"text":["在核心同一高度的东、西、南、北等距各放一个稳定器，检查结构并激活。两座塔放在旁边，塔顶各加一块玻璃。","右击塔上的玻璃球切换收发。让一座收电，一座供电。附近有多个核心时，潜行空手右击塔身选择核心，普通右击塔身查看连线。"]},
       {"id":"power_two","x":8,"y":0,"needs":["power_station"],"items":[["draconicevolution:draconium_block",6]],"text":["升到二级时，在核心六面各加一个龙块，容量从 4550 万升到 2.73 亿。升级前先停机。"]},
       {"id":"power_three","x":10,"y":0,"needs":["power_two"],"items":[["draconicevolution:draconium_block",20]],"text":["在二级的六块外再补二十块，填满 3×3×3 的外壳，中央仍是核心。三级容量 16.4 亿，增加负载前先核对线路的输电上限。"]},
@@ -117,7 +117,7 @@
     "icon":"draconicevolution:reactor_core",
     "quests":[
       {"id":"power_shard","x":0,"y":0,"needs":["infinity_injectors"],"items":["draconicevolution:chaos_shard"],"text":["击败末地混沌岛的守卫后再开采混沌晶体，预留撤离路线。", "一座混沌反应堆先备八块混沌碎片。一块完整留给堆芯，七块拆成六十三块大残片。随身装备另算。"]},
-      {"id":"power_chaos_core","x":2,"y":0,"needs":["power_shard","infinity_core"],"items":["draconicevolution:chaotic_core"],"text":["先备齐十二个神龙级注入器。四个稳定器共需四个混沌核心，要用二十块大残片。先聚合完这四个核心，再升级注入器。"]},
+      {"id":"power_chaos_core","x":2,"y":0,"needs":["power_shard","infinity_core"],"items":["draconicevolution:chaotic_core"],"text":["先备齐十二台神龙聚合注入器。四只稳定器各用一枚混沌核心，先做齐四枚，再拆注入器升级。", "这四次聚合一共要十六枚觉醒核心、二十块大残片、八枚觉醒龙锭，量子合金板和等离子精炼坯各四块。"]},
       {"id":"power_chaos_injector","x":4,"y":0,"needs":["power_chaos_core","power_dragon","matter_exit"],"items":["draconicevolution:chaotic_crafting_injector"],"text":["每次只拆一台神龙级注入器，升级后先装回去再取下一台。龙蛋留在原位。", "做满八台要三十二块大残片，其余四台保留神龙级。"]},
       {"id":"power_rotors","x":0,"y":2,"needs":["power_dragon","mill_billet"],"title":"内转子与外转子","items":[["draconicevolution:reactor_prt_in_rotor",12],["draconicevolution:reactor_prt_out_rotor",8]],"text":["四套转子总成共用八个内转子和八个外转子。多出的四个内转子留给反应堆能量注入器。"]},
       {"id":"power_rings","x":2,"y":2,"needs":["power_rotors","matter_glass"],"title":"转子总成与聚焦环","items":[["draconicevolution:reactor_prt_rotor_full",4],["draconicevolution:reactor_prt_focus_ring",4]]},

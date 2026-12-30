@@ -1,0 +1,1015 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = ctc_journey
+  is_enabled = true
+  widget_identifier_revision = 2
+  render_custom_elements_behind_vanilla = false
+  randommode = false
+  layout_index = 0
+  last_edited_time = 1798416000000
+  [loading_requirement_container_meta:ctc-ctc_journey] = [groups:][instances:]
+}
+
+menu_background {
+  instance_identifier = ctc-ctc_journey-sky
+  background_type = image
+  show_background = true
+  image_path = [source:local]/config/fancymenu/assets/ctc/journey.png
+  fallback_path = [source:local]/config/fancymenu/assets/ctc/journey.png
+  slide = false
+  repeat_texture = false
+  parallax = false
+  restart_animated_on_menu_load = false
+}
+
+customization {
+  action = backgroundoptions
+  keepaspectratio = true
+}
+
+scroll_list_customization {
+  show_screen_background_overlay_on_custom_background = false
+  apply_vanilla_background_blur = false
+}
+
+element {
+  element_type = image
+  instance_identifier = ctc-journey-rule
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-journey-rule
+  [loading_requirement_container_meta:ctc-req-ctc-journey-rule] = [groups:][instances:show-ctc-journey-rule;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:show-ctc-journey-rule] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = [source:local]/config/fancymenu/assets/ctc/journey_rule.png
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -153
+  y = -196
+  width = 306
+  height = 9
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-intro
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-intro
+  [loading_requirement_container_meta:ctc-req-ctc-intro] = [groups:][instances:show-ctc-intro;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:show-ctc-intro] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.intro"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.0
+  base_color = #B3D4E2FF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -160
+  y = -170
+  width = 320
+  height = 14
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-guide
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-guide
+  [loading_requirement_container_meta:ctc-req-ctc-guide] = [groups:][instances:show-ctc-guide;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:show-ctc-guide] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.journey"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 2.0
+  base_color = #E7FAFFFF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -145
+  y = -204
+  width = 290
+  height = 26
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = image
+  instance_identifier = ctc-ground-art
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-ground-art
+  [loading_requirement_container_meta:ctc-req-ctc-ground-art] = [groups:][instances:show-ctc-ground-art;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:show-ctc-ground-art] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = [source:local]/config/fancymenu/assets/ctc/ground.png
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -288
+  y = -138
+  width = 576
+  height = 84
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-ground
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-ground
+  [loading_requirement_container_meta:ctc-req-ctc-ground] = [groups:][instances:show-ctc-ground;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:show-ctc-ground] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.ground"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.5
+  base_color = #69DEFFFF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -236
+  y = -128
+  width = 163
+  height = 19
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-ground1
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-ground1
+  [loading_requirement_container_meta:ctc-req-ctc-ground1] = [groups:][instances:show-ctc-ground1;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:show-ctc-ground1] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.ground1"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.0
+  base_color = #E7FAFFFF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -276
+  y = -100
+  width = 242
+  height = 14
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-ground2
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-ground2
+  [loading_requirement_container_meta:ctc-req-ctc-ground2] = [groups:][instances:show-ctc-ground2;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:show-ctc-ground2] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.ground2"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.0
+  base_color = #E7FAFFFF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -276
+  y = -82
+  width = 242
+  height = 14
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = image
+  instance_identifier = ctc-launch-art
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-launch-art
+  [loading_requirement_container_meta:ctc-req-ctc-launch-art] = [groups:][instances:show-ctc-launch-art;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:show-ctc-launch-art] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = [source:local]/config/fancymenu/assets/ctc/launch.png
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -288
+  y = -42
+  width = 576
+  height = 84
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-launch
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-launch
+  [loading_requirement_container_meta:ctc-req-ctc-launch] = [groups:][instances:show-ctc-launch;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:show-ctc-launch] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.launch"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.5
+  base_color = #FFD074FF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -236
+  y = -32
+  width = 163
+  height = 19
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-launch1
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-launch1
+  [loading_requirement_container_meta:ctc-req-ctc-launch1] = [groups:][instances:show-ctc-launch1;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:show-ctc-launch1] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.launch1"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.0
+  base_color = #E7FAFFFF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -276
+  y = -4
+  width = 242
+  height = 14
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-launch2
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-launch2
+  [loading_requirement_container_meta:ctc-req-ctc-launch2] = [groups:][instances:show-ctc-launch2;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:show-ctc-launch2] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.launch2"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.0
+  base_color = #E7FAFFFF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -276
+  y = 14
+  width = 242
+  height = 14
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = image
+  instance_identifier = ctc-space-art
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-space-art
+  [loading_requirement_container_meta:ctc-req-ctc-space-art] = [groups:][instances:show-ctc-space-art;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:show-ctc-space-art] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = [source:local]/config/fancymenu/assets/ctc/space.png
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -288
+  y = 54
+  width = 576
+  height = 84
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-space
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-space
+  [loading_requirement_container_meta:ctc-req-ctc-space] = [groups:][instances:show-ctc-space;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:show-ctc-space] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.space"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.5
+  base_color = #C7A3FFFF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -236
+  y = 64
+  width = 163
+  height = 19
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-space1
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-space1
+  [loading_requirement_container_meta:ctc-req-ctc-space1] = [groups:][instances:show-ctc-space1;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:show-ctc-space1] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.space1"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.0
+  base_color = #E7FAFFFF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -276
+  y = 92
+  width = 242
+  height = 14
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-space2
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-space2
+  [loading_requirement_container_meta:ctc-req-ctc-space2] = [groups:][instances:show-ctc-space2;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:show-ctc-space2] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.space2"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.0
+  base_color = #E7FAFFFF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -276
+  y = 110
+  width = 242
+  height = 14
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = ctc-back
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-back
+  [loading_requirement_container_meta:ctc-req-ctc-back] = [groups:][instances:show-ctc-back;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:show-ctc-back] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  label = {"placeholder":"local","values":{"key":"ctc.menu.back"}}
+  label_scale = 1.0
+  button_element_executable_block_identifier = ctc-block-ctc-back
+  [executable_block:ctc-block-ctc-back][type:generic] = [executables:ctc-click-ctc-back]
+  [executable_action_instance:ctc-click-ctc-back][action_type:back_to_last_screen] =
+  is_hidden = false
+  navigatable = true
+  automated_button_clicks = 0
+  transparent_background = false
+  nine_slice_custom_background = false
+  underline_label_on_hover = false
+  label_shadow = true
+  label_hover_color = #FFFFFFFF
+  backgroundnormal = [source:local]/config/fancymenu/assets/ctc/return_normal.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/ctc/return_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/ctc/return_inactive.png
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -64
+  y = 160
+  width = 128
+  height = 24
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-guide-small
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-guide-small
+  [loading_requirement_container_meta:ctc-req-ctc-guide-small] = [groups:][instances:show-ctc-guide-small;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if_not][req_id:show-ctc-guide-small] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.journey"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.5
+  base_color = #E7FAFFFF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -108
+  y = -114
+  width = 216
+  height = 20
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = image
+  instance_identifier = ctc-ground-art-small
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-ground-art-small
+  [loading_requirement_container_meta:ctc-req-ctc-ground-art-small] = [groups:][instances:show-ctc-ground-art-small;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if_not][req_id:show-ctc-ground-art-small] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = [source:local]/config/fancymenu/assets/ctc/ground_small.png
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -150
+  y = -85
+  width = 300
+  height = 52
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-ground-small
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-ground-small
+  [loading_requirement_container_meta:ctc-req-ctc-ground-small] = [groups:][instances:show-ctc-ground-small;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if_not][req_id:show-ctc-ground-small] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.ground"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.0
+  base_color = #69DEFFFF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -120
+  y = -79
+  width = 150
+  height = 12
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-ground1-small
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-ground1-small
+  [loading_requirement_container_meta:ctc-req-ctc-ground1-small] = [groups:][instances:show-ctc-ground1-small;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if_not][req_id:show-ctc-ground1-small] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.ground1"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.0
+  base_color = #E7FAFFFF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -142
+  y = -65
+  width = 196
+  height = 12
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-ground2-small
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-ground2-small
+  [loading_requirement_container_meta:ctc-req-ctc-ground2-small] = [groups:][instances:show-ctc-ground2-small;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if_not][req_id:show-ctc-ground2-small] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.ground2"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.0
+  base_color = #E7FAFFFF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -142
+  y = -52
+  width = 196
+  height = 12
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = image
+  instance_identifier = ctc-launch-art-small
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-launch-art-small
+  [loading_requirement_container_meta:ctc-req-ctc-launch-art-small] = [groups:][instances:show-ctc-launch-art-small;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if_not][req_id:show-ctc-launch-art-small] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = [source:local]/config/fancymenu/assets/ctc/launch_small.png
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -150
+  y = -29
+  width = 300
+  height = 52
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-launch-small
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-launch-small
+  [loading_requirement_container_meta:ctc-req-ctc-launch-small] = [groups:][instances:show-ctc-launch-small;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if_not][req_id:show-ctc-launch-small] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.launch"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.0
+  base_color = #FFD074FF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -120
+  y = -23
+  width = 150
+  height = 12
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-launch1-small
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-launch1-small
+  [loading_requirement_container_meta:ctc-req-ctc-launch1-small] = [groups:][instances:show-ctc-launch1-small;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if_not][req_id:show-ctc-launch1-small] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.launch1"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.0
+  base_color = #E7FAFFFF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -142
+  y = -9
+  width = 196
+  height = 12
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-launch2-small
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-launch2-small
+  [loading_requirement_container_meta:ctc-req-ctc-launch2-small] = [groups:][instances:show-ctc-launch2-small;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if_not][req_id:show-ctc-launch2-small] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.launch2"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.0
+  base_color = #E7FAFFFF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -142
+  y = 4
+  width = 196
+  height = 12
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = image
+  instance_identifier = ctc-space-art-small
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-space-art-small
+  [loading_requirement_container_meta:ctc-req-ctc-space-art-small] = [groups:][instances:show-ctc-space-art-small;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if_not][req_id:show-ctc-space-art-small] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = [source:local]/config/fancymenu/assets/ctc/space_small.png
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -150
+  y = 27
+  width = 300
+  height = 52
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-space-small
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-space-small
+  [loading_requirement_container_meta:ctc-req-ctc-space-small] = [groups:][instances:show-ctc-space-small;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if_not][req_id:show-ctc-space-small] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.space"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.0
+  base_color = #C7A3FFFF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -120
+  y = 33
+  width = 150
+  height = 12
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-space1-small
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-space1-small
+  [loading_requirement_container_meta:ctc-req-ctc-space1-small] = [groups:][instances:show-ctc-space1-small;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if_not][req_id:show-ctc-space1-small] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.space1"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.0
+  base_color = #E7FAFFFF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -142
+  y = 47
+  width = 196
+  height = 12
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-space2-small
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-space2-small
+  [loading_requirement_container_meta:ctc-req-ctc-space2-small] = [groups:][instances:show-ctc-space2-small;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if_not][req_id:show-ctc-space2-small] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.space2"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.0
+  base_color = #E7FAFFFF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -142
+  y = 60
+  width = 196
+  height = 12
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = ctc-back-small
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-back-small
+  [loading_requirement_container_meta:ctc-req-ctc-back-small] = [groups:][instances:show-ctc-back-small;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if_not][req_id:show-ctc-back-small] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"600"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"420"]$
+  label = {"placeholder":"local","values":{"key":"ctc.menu.back"}}
+  label_scale = 1.0
+  button_element_executable_block_identifier = ctc-block-ctc-back-small
+  [executable_block:ctc-block-ctc-back-small][type:generic] = [executables:ctc-click-ctc-back-small]
+  [executable_action_instance:ctc-click-ctc-back-small][action_type:back_to_last_screen] =
+  is_hidden = false
+  navigatable = true
+  automated_button_clicks = 0
+  transparent_background = false
+  nine_slice_custom_background = false
+  underline_label_on_hover = false
+  label_shadow = true
+  label_hover_color = #FFFFFFFF
+  backgroundnormal = [source:local]/config/fancymenu/assets/ctc/return_normal.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/ctc/return_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/ctc/return_inactive.png
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -64
+  y = 90
+  width = 128
+  height = 24
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}

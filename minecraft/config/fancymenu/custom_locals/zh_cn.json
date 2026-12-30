@@ -1,0 +1,16 @@
+{
+  "ctc.menu.journey": "旅程一览",
+  "ctc.menu.intro": "从脚下的第一条矿脉，到星海铸造核心。",
+  "ctc.menu.ground": "地面时代",
+  "ctc.menu.ground1": "沿着矿脉采铁，炼钢，架起电网。",
+  "ctc.menu.ground2": "照蓝图组装第一件工业控制单元。",
+  "ctc.menu.launch": "发射时代",
+  "ctc.menu.launch1": "给火箭加注燃料，给宇航服充氧。",
+  "ctc.menu.launch2": "采集月球样本，乘火箭返回地球。",
+  "ctc.menu.space": "深空时代",
+  "ctc.menu.space1": "随空间站一起跃迁到月球轨道。",
+  "ctc.menu.space2": "用远征材料制成星海铸造核心。",
+  "ctc.menu.back": "返回主菜单",
+  "ctc.menu.startup": "正在加载资源",
+  "ctc.menu.reload": "正在重新加载资源"
+}

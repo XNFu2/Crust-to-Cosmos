@@ -177,7 +177,7 @@ def render():
     text = {f"chapter_group.{p}0000000000.title":n for p,n in GROUPS.items()}
     output = {}
     pages = read_pages()
-    rewards.audit(pages)
+    payouts, tables = rewards.audit(pages)
     book = {k:p for k,_,p in pages}
     ids = {q["id"]:q["_uid"] for _,_,p in pages for q in p["quests"]}
     needs = {q["id"]:q["needs"] for _,_,p in pages for q in p["quests"]}
@@ -240,9 +240,8 @@ def render():
                 shape="hexagon" if name=="g_0600" else "rsquare"
             fields = [f'id: "{code}"', 'icon: ' + display, f'shape: "{shape}"',
                       "dependencies: " + encode(deps), f'x: {q["x"]:.2f}d', f'y: {q["y"]:.2f}d']
-            stage = rewards.reward_stage(page, q)
-            if stage is not None:
-                fields.append(rewards.quest_rewards(q, stage, reward))
+            if name in payouts:
+                fields.append(rewards.quest_rewards(q, payouts[name], reward))
             if opt:
                 fields.append("optional: true")
             if milestone or name=="g_0600":
@@ -263,7 +262,7 @@ def render():
         output[BOOK / "chapters" / (filename + ".snbt")] = "\n".join(rows + ["\t]", "}", ""])
     entries = [f'\t\t{{ id: "47C10{group}0000000000" }}' for group in atlas.GROUP_ORDER]
     output[BOOK / "chapter_groups.snbt"] = "\n".join(["{", "\tchapter_groups: [", *entries, "\t]", "}", ""])
-    output.update(rewards.reward_files(BOOK, text))
+    output.update(rewards.reward_files(BOOK, text, tables))
     output[BOOK / "lang/zh_cn.snbt"] = "\n".join(["{", *(f"\t{k}: {encode(v)}" for k,v in text.items()), "}", ""])
     return output
 
@@ -287,8 +286,9 @@ if __name__ == "__main__":
     else:
         for path in stale:
             print("stale", path.relative_to(BOOK))
-    extra = sorted(set((BOOK/"chapters").glob("*.snbt"))-files.keys())
+    extra = sorted({p for folder in ("chapters", "reward_tables")
+                    for p in (BOOK / folder).rglob("*.snbt")} - files.keys())
     for path in extra:
-        print("Unmanaged chapter, inspect manually:",path.name)
-    print(f"{len(files)} files, {len(stale)} differences, {len(extra)} unmanaged chapters")
+        print("Unmanaged file, inspect manually:", path.relative_to(BOOK))
+    print(f"{len(files)} files, {len(stale)} differences, {len(extra)} unmanaged files")
     raise SystemExit(1 if extra or (stale and not args.write) else 0)

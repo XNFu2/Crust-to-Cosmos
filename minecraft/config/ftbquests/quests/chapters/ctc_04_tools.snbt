@@ -69,7 +69,7 @@
 			dependencies: ["47C1010000061100"]
 			x: -6.50d
 			y: 2.10d
-			rewards: [{ id: "47C1010000041491", type: "currency", amount: 2L }, { id: "47C1010000041492", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000041491", type: "currency", amount: 2L }, { id: "47C1010000041492", type: "random", table_id: 5170416046204609008L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000041410", type: "item", item: { components: { "ftbfiltersystem:filter": "or(item(sophisticatedbackpacks:backpack)item(sophisticatedbackpacks:copper_backpack)item(sophisticatedbackpacks:iron_backpack)item(sophisticatedbackpacks:gold_backpack)item(sophisticatedbackpacks:diamond_backpack)item(sophisticatedbackpacks:netherite_backpack))" }, count: 1, id: "ftbfiltersystem:smart_filter" }, consume_items: false }
@@ -82,7 +82,7 @@
 			dependencies: ["47C1010000041400"]
 			x: -4.30d
 			y: 2.10d
-			rewards: [{ id: "47C1010000041591", type: "currency", amount: 2L }, { id: "47C1010000041592", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000041591", type: "currency", amount: 2L }, { id: "47C1010000041592", type: "random", table_id: 5170416046204609008L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000041510", type: "item", item: { components: { "ftbfiltersystem:filter": "or(item(sophisticatedbackpacks:pickup_upgrade)item(sophisticatedbackpacks:advanced_pickup_upgrade))" }, count: 1, id: "ftbfiltersystem:smart_filter" }, consume_items: false }
@@ -95,7 +95,7 @@
 			dependencies: ["47C1010000041400"]
 			x: -6.50d
 			y: 0.00d
-			rewards: [{ id: "47C1010000041691", type: "currency", amount: 2L }, { id: "47C1010000041692", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000041691", type: "currency", amount: 2L }, { id: "47C1010000041692", type: "random", table_id: 5170416046204609008L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000041610", type: "item", item: { components: { "ftbfiltersystem:filter": "or(item(sophisticatedbackpacks:deposit_upgrade)item(sophisticatedbackpacks:advanced_deposit_upgrade))" }, count: 1, id: "ftbfiltersystem:smart_filter" }, consume_items: false }
@@ -108,7 +108,7 @@
 			dependencies: ["47C1010000041400"]
 			x: -4.30d
 			y: 0.00d
-			rewards: [{ id: "47C1010000041791", type: "currency", amount: 2L }, { id: "47C1010000041792", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000041791", type: "currency", amount: 2L }, { id: "47C1010000041792", type: "random", table_id: 5170416046204609008L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000041710", type: "item", item: { components: { "ftbfiltersystem:filter": "or(item(sophisticatedbackpacks:stack_upgrade_tier_1)item(sophisticatedbackpacks:stack_upgrade_tier_2)item(sophisticatedbackpacks:stack_upgrade_tier_3)item(sophisticatedbackpacks:stack_upgrade_tier_4))" }, count: 1, id: "ftbfiltersystem:smart_filter" }, consume_items: false }
@@ -121,7 +121,7 @@
 			dependencies: ["47C1010000041400"]
 			x: -4.30d
 			y: 4.20d
-			rewards: [{ id: "47C1010000043491", type: "currency", amount: 2L }, { id: "47C1010000043492", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000043491", type: "currency", amount: 2L }, { id: "47C1010000043492", type: "random", table_id: 5170416046204609008L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000043410", type: "item", item: { count: 1, id: "sophisticatedbackpacks:refill_upgrade" }, consume_items: false }
@@ -134,7 +134,7 @@
 			dependencies: ["47C1010000041400"]
 			x: -2.10d
 			y: 0.00d
-			rewards: [{ id: "47C1010000043591", type: "currency", amount: 2L }, { id: "47C1010000043592", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000043591", type: "currency", amount: 2L }, { id: "47C1010000043592", type: "random", table_id: 5170416046204609008L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000043510", type: "item", item: { count: 1, id: "sophisticatedbackpacks:tank_upgrade" }, consume_items: false }
@@ -147,7 +147,7 @@
 			dependencies: ["47C1010000041400"]
 			x: -6.50d
 			y: 4.20d
-			rewards: [{ id: "47C1010000046491", type: "currency", amount: 2L }, { id: "47C1010000046492", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000046491", type: "currency", amount: 2L }, { id: "47C1010000046492", type: "random", table_id: 5170416046204609008L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000046410", type: "item", item: { count: 1, id: "sophisticatedbackpacks:tool_swapper_upgrade" }, consume_items: false }
@@ -160,7 +160,7 @@
 			dependencies: []
 			x: 22.31d
 			y: 1.05d
-			rewards: [{ id: "47C1010000041891", type: "currency", amount: 2L }, { id: "47C1010000041892", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000041891", type: "currency", amount: 2L }, { id: "47C1010000041892", type: "random", table_id: 5170416046204629488L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000041810", type: "item", item: { components: { "ftbfiltersystem:filter": "or(item(simplemagnets:basicmagnet)item(simplemagnets:advancedmagnet))" }, count: 1, id: "ftbfiltersystem:smart_filter" }, consume_items: false }
@@ -173,7 +173,7 @@
 			dependencies: ["47C1010000041800"]
 			x: 24.51d
 			y: 1.05d
-			rewards: [{ id: "47C1010000041991", type: "currency", amount: 2L }, { id: "47C1010000041992", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000041991", type: "currency", amount: 2L }, { id: "47C1010000041992", type: "random", table_id: 5170416046204629488L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000041910", type: "item", item: { components: { "ftbfiltersystem:filter": "or(item(simplemagnets:basic_demagnetization_coil)item(simplemagnets:advanced_demagnetization_coil))" }, count: 1, id: "ftbfiltersystem:smart_filter" }, consume_items: false }
@@ -186,7 +186,7 @@
 			dependencies: ["47C1010000061100"]
 			x: 26.71d
 			y: 1.05d
-			rewards: [{ id: "47C1010000042091", type: "currency", amount: 2L }, { id: "47C1010000042092", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000042091", type: "currency", amount: 2L }, { id: "47C1010000042092", type: "random", table_id: 5170416046204609008L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000042010", type: "item", item: { count: 1, id: "toolbelt:belt" }, consume_items: false }
@@ -199,7 +199,7 @@
 			dependencies: ["47C1010000042000"]
 			x: 28.91d
 			y: 1.05d
-			rewards: [{ id: "47C1010000042191", type: "currency", amount: 2L }, { id: "47C1010000042192", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000042191", type: "currency", amount: 2L }, { id: "47C1010000042192", type: "random", table_id: 5170416046204609008L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000042110", type: "item", item: { count: 1, id: "toolbelt:pouch" }, consume_items: false }
@@ -212,7 +212,7 @@
 			dependencies: ["47C1010000061100"]
 			x: -8.70d
 			y: 10.35d
-			rewards: [{ id: "47C1010000042291", type: "currency", amount: 2L }, { id: "47C1010000042292", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000042291", type: "currency", amount: 2L }, { id: "47C1010000042292", type: "random", table_id: 5170416046204609008L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000042210", type: "item", item: { count: 1, id: "crafting_on_a_stick:crafting_table" }, consume_items: false }
@@ -225,7 +225,7 @@
 			dependencies: ["47C1010000061100"]
 			x: -6.50d
 			y: 10.35d
-			rewards: [{ id: "47C1010000042391", type: "currency", amount: 2L }, { id: "47C1010000042392", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000042391", type: "currency", amount: 2L }, { id: "47C1010000042392", type: "random", table_id: 5170416046204609008L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000042310", type: "item", item: { components: { "ftbfiltersystem:filter": "or(item(constructionstick:copper_stick)item(constructionstick:iron_stick)item(constructionstick:diamond_stick)item(constructionstick:netherite_stick))" }, count: 1, id: "ftbfiltersystem:smart_filter" }, consume_items: false }
@@ -238,7 +238,7 @@
 			dependencies: []
 			x: -4.30d
 			y: 10.35d
-			rewards: [{ id: "47C1010000042491", type: "currency", amount: 2L }, { id: "47C1010000042492", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000042491", type: "currency", amount: 2L }, { id: "47C1010000042492", type: "random", table_id: 5170416046204629488L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000042410", type: "item", item: { count: 1, id: "elevatorid:elevator_white" }, consume_items: false, count: 2L }
@@ -251,7 +251,7 @@
 			dependencies: ["47C1010000061100"]
 			x: -2.10d
 			y: 10.35d
-			rewards: [{ id: "47C1010000042591", type: "currency", amount: 2L }, { id: "47C1010000042592", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000042591", type: "currency", amount: 2L }, { id: "47C1010000042592", type: "random", table_id: 5170416046204609008L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000042510", type: "item", item: { count: 1, id: "torchmaster:megatorch" }, consume_items: false }
@@ -264,7 +264,7 @@
 			dependencies: ["47C1010000061100"]
 			x: 0.10d
 			y: 10.35d
-			rewards: [{ id: "47C1010000042691", type: "currency", amount: 2L }, { id: "47C1010000042692", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000042691", type: "currency", amount: 2L }, { id: "47C1010000042692", type: "random", table_id: 5170416046204609008L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000042610", type: "item", item: { count: 1, id: "torchmaster:feral_flare_lantern" }, consume_items: false }
@@ -277,7 +277,7 @@
 			dependencies: []
 			x: 28.91d
 			y: 3.15d
-			rewards: [{ id: "47C1010000043691", type: "currency", amount: 2L }, { id: "47C1010000043692", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000043691", type: "currency", amount: 2L }, { id: "47C1010000043692", type: "random", table_id: 5170416046204629488L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000043610", type: "item", item: { count: 1, id: "cyclic:spelunker" }, consume_items: false }
@@ -290,7 +290,7 @@
 			dependencies: ["47C1010000100600"]
 			x: 20.11d
 			y: 1.05d
-			rewards: [{ id: "47C1010000043791", type: "currency", amount: 2L }, { id: "47C1010000043792", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000043791", type: "currency", amount: 2L }, { id: "47C1010000043792", type: "random", table_id: 5170416046204559856L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000043710", type: "item", item: { count: 1, id: "horsepowered:chopper" }, consume_items: false }
@@ -303,7 +303,7 @@
 			dependencies: ["47C1010000010500"]
 			x: 22.31d
 			y: 3.15d
-			rewards: [{ id: "47C1010000043891", type: "currency", amount: 2L }, { id: "47C1010000043892", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000043891", type: "currency", amount: 2L }, { id: "47C1010000043892", type: "random", table_id: 5170416046204588528L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000043810", type: "item", item: { count: 1, id: "farmersdelight:cooking_pot" }, consume_items: false }
@@ -316,7 +316,7 @@
 			dependencies: ["47C101508EFEA600", "47C1019FE89F0B00"]
 			x: 22.31d
 			y: 18.60d
-			rewards: [{ id: "47C1010000045591", type: "currency", amount: 4L }, { id: "47C1010000045592", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C1010000045591", type: "currency", amount: 4L }, { id: "47C1010000045592", type: "random", table_id: 5170416046204531440L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000045510", type: "item", consume_items: false, item: { id: "ftbfiltersystem:smart_filter", count: 1, components: { "ftbfiltersystem:filter": "item_tag(actuallyadditions:drills)" } } }
@@ -329,7 +329,7 @@
 			dependencies: ["47C1010000045500"]
 			x: 24.51d
 			y: 18.60d
-			rewards: [{ id: "47C1010000045691", type: "currency", amount: 2L }, { id: "47C1010000045692", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000045691", type: "currency", amount: 2L }, { id: "47C1010000045692", type: "random", table_id: 5170416046204527088L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000045610", type: "item", item: { count: 1, id: "actuallyadditions:drill_upgrade_three_by_three" }, consume_items: false }
@@ -342,7 +342,7 @@
 			dependencies: ["47C102290BFB1A00"]
 			x: 20.11d
 			y: 24.75d
-			rewards: [{ id: "47C1020B04469300", type: "currency", amount: 4L }, { id: "47C102B87262CD92", type: "random", table_id: 5170417145716146672L }]
+			rewards: [{ id: "47C1020B04469300", type: "currency", amount: 4L }, { id: "47C102B87262CD92", type: "random", table_id: 5170417145716216304L }]
 			optional: true
 			tasks: [
 				{ id: "47C1022A97219300", type: "item", item: { count: 1, id: "mekanism:configurator" }, consume_items: false }
@@ -355,7 +355,7 @@
 			dependencies: ["47C102B87262CD00"]
 			x: 22.31d
 			y: 24.75d
-			rewards: [{ id: "47C10273B3F6BF00", type: "currency", amount: 4L }, { id: "47C10212B64B2192", type: "random", table_id: 5170417145716146672L }]
+			rewards: [{ id: "47C10273B3F6BF00", type: "currency", amount: 4L }, { id: "47C10212B64B2192", type: "random", table_id: 5170417145716216304L }]
 			optional: true
 			tasks: [
 				{ id: "47C102F0770E7400", type: "item", item: { components: { "ftbfiltersystem:filter": "or(item(mekanismtools:steel_paxel)item(mekanismtools:bronze_paxel))" }, count: 1, id: "ftbfiltersystem:smart_filter" }, consume_items: false }
@@ -368,7 +368,7 @@
 			dependencies: ["47C1035EE2D6ED00"]
 			x: 5.70d
 			y: 33.00d
-			rewards: [{ id: "47C10388FA7D9200", type: "currency", amount: 8L }, { id: "47C103F76B877C92", type: "random", table_id: 5170418245227774448L }]
+			rewards: [{ id: "47C10388FA7D9200", type: "currency", amount: 8L }, { id: "47C103F76B877C92", type: "random", table_id: 5170418245227872752L }]
 			optional: true
 			tasks: [
 				{ id: "47C103449B522E00", type: "item", item: { count: 1, id: "mekanism:meka_tool" }, consume_items: false }
@@ -381,7 +381,7 @@
 			dependencies: ["47C102ADA2E97100"]
 			x: -6.50d
 			y: 26.85d
-			rewards: [{ id: "47C1026E00BD4100", type: "currency", amount: 4L }, { id: "47C102CBD406B492", type: "random", table_id: 5170417145716146672L }]
+			rewards: [{ id: "47C1026E00BD4100", type: "currency", amount: 4L }, { id: "47C102CBD406B492", type: "random", table_id: 5170417145716208112L }]
 			optional: true
 			tasks: [
 				{ id: "47C10246EF9C6300", type: "item", item: { count: 1, id: "immersiveengineering:maintenance_kit" }, consume_items: false }
@@ -394,7 +394,7 @@
 			dependencies: ["47C102CBD406B400"]
 			x: -4.30d
 			y: 24.75d
-			rewards: [{ id: "47C102873789DC00", type: "currency", amount: 4L }, { id: "47C102EB09A21792", type: "random", table_id: 5170417145716146672L }]
+			rewards: [{ id: "47C102873789DC00", type: "currency", amount: 4L }, { id: "47C102EB09A21792", type: "random", table_id: 5170417145716208112L }]
 			optional: true
 			tasks: [
 				{ id: "47C102637612BE00", type: "item", item: { count: 1, id: "immersiveengineering:wooden_grip" }, consume_items: false }
@@ -407,7 +407,7 @@
 			dependencies: ["47C102EB09A21700"]
 			x: -2.10d
 			y: 24.75d
-			rewards: [{ id: "47C1020EF10F4900", type: "currency", amount: 8L }, { id: "47C102B4E9691692", type: "random", table_id: 5170417145716146928L }]
+			rewards: [{ id: "47C1020EF10F4900", type: "currency", amount: 8L }, { id: "47C102B4E9691692", type: "random", table_id: 5170417145716269808L }]
 			optional: true
 			tasks: [
 				{ id: "47C10205942F5600", type: "item", item: { count: 1, id: "immersiveengineering:drill" }, consume_items: false }
@@ -421,7 +421,7 @@
 			dependencies: ["47C102B4E9691600"]
 			x: 0.10d
 			y: 24.75d
-			rewards: [{ id: "47C10288227B2200", type: "currency", amount: 4L }, { id: "47C102B76E0EB392", type: "random", table_id: 5170417145716146672L }]
+			rewards: [{ id: "47C10288227B2200", type: "currency", amount: 4L }, { id: "47C102B76E0EB392", type: "random", table_id: 5170417145716208112L }]
 			optional: true
 			tasks: [
 				{ id: "47C10214852F1100", type: "item", item: { count: 1, id: "immersiveengineering:toolupgrade_drill_lube" }, consume_items: false }
@@ -434,7 +434,7 @@
 			dependencies: ["47C102B4E9691600"]
 			x: 0.10d
 			y: 22.65d
-			rewards: [{ id: "47C10220CAA0C400", type: "currency", amount: 4L }, { id: "47C102F1C3016D92", type: "random", table_id: 5170417145716146672L }]
+			rewards: [{ id: "47C10220CAA0C400", type: "currency", amount: 4L }, { id: "47C102F1C3016D92", type: "random", table_id: 5170417145716208112L }]
 			optional: true
 			tasks: [
 				{ id: "47C10228E7B91A00", type: "item", item: { count: 1, id: "immersiveengineering:toolupgrade_drill_waterproof" }, consume_items: false }
@@ -447,7 +447,7 @@
 			dependencies: ["47C102B76E0EB300", "47C102F1C3016D00"]
 			x: 2.30d
 			y: 24.75d
-			rewards: [{ id: "47C102CDCBBDE400", type: "currency", amount: 8L }, { id: "47C10247E41EB092", type: "random", table_id: 5170417145716146928L }]
+			rewards: [{ id: "47C102CDCBBDE400", type: "currency", amount: 8L }, { id: "47C10247E41EB092", type: "random", table_id: 5170417145716269808L }]
 			optional: true
 			tasks: [
 				{ id: "47C1025B8B898300", type: "item", item: { count: 1, id: "immersiveengineering:toolupgrade_drill_capacity" }, consume_items: false }
@@ -460,7 +460,7 @@
 			dependencies: ["47C102EB09A21700"]
 			x: -2.10d
 			y: 22.65d
-			rewards: [{ id: "47C102A340D99800", type: "currency", amount: 8L }, { id: "47C10288312FCE92", type: "random", table_id: 5170417145716146928L }]
+			rewards: [{ id: "47C102A340D99800", type: "currency", amount: 8L }, { id: "47C10288312FCE92", type: "random", table_id: 5170417145716269808L }]
 			optional: true
 			tasks: [
 				{ id: "47C10247C1F88400", type: "item", item: { count: 1, id: "immersiveengineering:buzzsaw" }, consume_items: false }
@@ -474,7 +474,7 @@
 			dependencies: ["47C10288312FCE00", "47C101D25E0B1900"]
 			x: -8.70d
 			y: 22.65d
-			rewards: [{ id: "47C102039D38B500", type: "currency", amount: 8L }, { id: "47C102D4B7FCC692", type: "random", table_id: 5170417145716146928L }]
+			rewards: [{ id: "47C102039D38B500", type: "currency", amount: 8L }, { id: "47C102D4B7FCC692", type: "random", table_id: 5170417145716269808L }]
 			optional: true
 			tasks: [
 				{ id: "47C1025FF92D4A00", type: "item", item: { count: 1, id: "immersiveengineering:hemp_fabric" }, consume_items: false }
@@ -487,7 +487,7 @@
 			dependencies: ["47C102D4B7FCC600"]
 			x: -6.50d
 			y: 22.65d
-			rewards: [{ id: "47C10272863EA400", type: "currency", amount: 4L }, { id: "47C102D387725F92", type: "random", table_id: 5170417145716146672L }]
+			rewards: [{ id: "47C10272863EA400", type: "currency", amount: 4L }, { id: "47C102D387725F92", type: "random", table_id: 5170417145716208112L }]
 			optional: true
 			tasks: [
 				{ id: "47C1023DE5EB3200", type: "item", item: { count: 1, id: "immersiveengineering:grindingdisk" }, consume_items: false }
@@ -500,7 +500,7 @@
 			dependencies: ["47C102CBD406B400"]
 			x: -6.50d
 			y: 24.75d
-			rewards: [{ id: "47C1027403ECA000", type: "currency", amount: 4L }, { id: "47C102BE8FDF4692", type: "random", table_id: 5170417145716146672L }]
+			rewards: [{ id: "47C1027403ECA000", type: "currency", amount: 4L }, { id: "47C102BE8FDF4692", type: "random", table_id: 5170417145716208112L }]
 			optional: true
 			tasks: [
 				{ id: "47C102931D540000", type: "item", item: { count: 1, id: "immersiveengineering:powerpack" }, consume_items: false }
@@ -513,7 +513,7 @@
 			dependencies: ["47C102BE8FDF4600"]
 			x: -4.30d
 			y: 22.65d
-			rewards: [{ id: "47C10254EF332F00", type: "currency", amount: 4L }, { id: "47C102D41628DF92", type: "random", table_id: 5170417145716146672L }]
+			rewards: [{ id: "47C10254EF332F00", type: "currency", amount: 4L }, { id: "47C102D41628DF92", type: "random", table_id: 5170417145716208112L }]
 			optional: true
 			tasks: [
 				{ id: "47C10269571C4800", type: "item", item: { count: 1, id: "immersiveengineering:toolupgrade_powerpack_antenna" }, consume_items: false }
@@ -526,7 +526,7 @@
 			dependencies: ["47C102CBD406B400"]
 			x: -4.30d
 			y: 26.85d
-			rewards: [{ id: "47C102E1132FF800", type: "currency", amount: 8L }, { id: "47C102AC8EB15192", type: "random", table_id: 5170417145716146928L }]
+			rewards: [{ id: "47C102E1132FF800", type: "currency", amount: 8L }, { id: "47C102AC8EB15192", type: "random", table_id: 5170417145716269808L }]
 			optional: true
 			tasks: [
 				{ id: "47C102C4EA2ECE00", type: "item", item: { count: 1, id: "immersiveengineering:wirecoil_structure_steel" }, consume_items: false }
@@ -540,7 +540,7 @@
 			dependencies: ["47C102AC8EB15100"]
 			x: -2.10d
 			y: 26.85d
-			rewards: [{ id: "47C102C66FCD4E00", type: "currency", amount: 4L }, { id: "47C1027BABEC0892", type: "random", table_id: 5170417145716146672L }]
+			rewards: [{ id: "47C102C66FCD4E00", type: "currency", amount: 4L }, { id: "47C1027BABEC0892", type: "random", table_id: 5170417145716208112L }]
 			optional: true
 			tasks: [
 				{ id: "47C1027015B8D700", type: "item", item: { count: 1, id: "immersiveengineering:skyhook" }, consume_items: false }
@@ -553,7 +553,7 @@
 			dependencies: ["47C103013286C800", "47C103495B927400", "47C103037E444900", "47C1038D6C32F000", "47C1038D25A0B800"]
 			x: 10.10d
 			y: 33.00d
-			rewards: [{ id: "47C1033A36B91600", type: "currency", amount: 16L }, { id: "47C1036F277E7192", type: "random", table_id: 5170418245227774704L }]
+			rewards: [{ id: "47C1033A36B91600", type: "currency", amount: 16L }, { id: "47C1036F277E7192", type: "random", table_id: 5170418245227922160L }]
 			optional: true
 			tasks: [
 				{ id: "47C103F226073C00", type: "item", item: { count: 1, id: "matteroverdrive:omni_tool" }, consume_items: false }
@@ -566,7 +566,7 @@
 			dependencies: ["47C101279D6A6E00"]
 			x: 2.30d
 			y: 16.50d
-			rewards: [{ id: "47C1017C89512E00", type: "currency", amount: 2L }, { id: "47C101E80715E492", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1017C89512E00", type: "currency", amount: 2L }, { id: "47C101E80715E492", type: "random", table_id: 5170416046204621296L }]
 			optional: true
 			tasks: [
 				{ id: "47C1019CAA00B800", type: "item", item: { count: 1, id: "immersiveengineering:voltmeter" }, consume_items: false }
@@ -579,7 +579,7 @@
 			dependencies: ["47C101C798CE1100", "47C1010000011100"]
 			x: 4.50d
 			y: 18.60d
-			rewards: [{ id: "47C101E736ADD300", type: "currency", amount: 4L }, { id: "47C1010921E7B692", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C101E736ADD300", type: "currency", amount: 4L }, { id: "47C1010921E7B692", type: "random", table_id: 5170416046204580592L }]
 			optional: true
 			tasks: [
 				{ id: "47C10150F8BCCD00", type: "item", item: { count: 1, id: "immersiveengineering:armor_steel_helmet" }, consume_items: false }
@@ -592,7 +592,7 @@
 			dependencies: ["47C102FDC1DCC900"]
 			x: -6.50d
 			y: 16.50d
-			rewards: [{ id: "47C1019B6D0AD300", type: "currency", amount: 2L }, { id: "47C101C236105C92", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1019B6D0AD300", type: "currency", amount: 2L }, { id: "47C101C236105C92", type: "random", table_id: 5170416046204568048L }]
 			optional: true
 			tasks: [
 				{ id: "47C1018C334EA000", type: "item", item: { count: 1, id: "immersiveengineering:armor_faraday_helmet" }, consume_items: false }
@@ -605,7 +605,7 @@
 			dependencies: ["47C102FDC1DCC900", "47C101C28D4BF700"]
 			x: -4.30d
 			y: 18.60d
-			rewards: [{ id: "47C1015BFE8EFE00", type: "currency", amount: 4L }, { id: "47C101E55F86F292", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C1015BFE8EFE00", type: "currency", amount: 4L }, { id: "47C101E55F86F292", type: "random", table_id: 5170416046204584688L }]
 			optional: true
 			tasks: [
 				{ id: "47C101F95F917600", type: "item", item: { count: 1, id: "actuallyadditions:travelers_sack" }, consume_items: false }
@@ -618,7 +618,7 @@
 			dependencies: ["47C101E55F86F200", "47C1023F781A7E00"]
 			x: -2.10d
 			y: 18.60d
-			rewards: [{ id: "47C101211FC8DE00", type: "currency", amount: 4L }, { id: "47C101B24FAED192", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C101211FC8DE00", type: "currency", amount: 4L }, { id: "47C101B24FAED192", type: "random", table_id: 5170416046204584688L }]
 			optional: true
 			tasks: [
 				{ id: "47C101DACF95B500", type: "item", item: { count: 1, id: "actuallyadditions:void_sack" }, consume_items: false }
@@ -631,7 +631,7 @@
 			dependencies: ["47C101B121378000", "47C1010000032100"]
 			x: 20.11d
 			y: 18.60d
-			rewards: [{ id: "47C1012679199B00", type: "currency", amount: 4L }, { id: "47C101508EFEA692", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C1012679199B00", type: "currency", amount: 4L }, { id: "47C101508EFEA692", type: "random", table_id: 5170416046204584688L }]
 			optional: true
 			tasks: [
 				{ id: "47C101578D3B3F00", type: "item", item: { count: 1, id: "actuallyadditions:drill_core" }, consume_items: false }
@@ -644,7 +644,7 @@
 			dependencies: ["47C1010000012200", "47C1010000010600", "47C1010000102300"]
 			x: 20.11d
 			y: 10.35d
-			rewards: [{ id: "47C101DAE6A56F00", type: "currency", amount: 4L }, { id: "47C10150FAEE2692", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C101DAE6A56F00", type: "currency", amount: 4L }, { id: "47C10150FAEE2692", type: "random", table_id: 5170416046204625648L }]
 			optional: true
 			tasks: [
 				{ id: "47C101D01F955900", type: "item", item: { count: 1, id: "crust_to_cosmos:assembly_tool" }, consume_items: false }

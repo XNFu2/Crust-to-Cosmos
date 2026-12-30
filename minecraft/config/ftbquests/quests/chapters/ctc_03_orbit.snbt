@@ -7,7 +7,7 @@
 	default_hide_dependency_lines: false
 	quest_enhance_chapter_background: "crust_to_cosmos:textures/quests/orbit/canvas.png"
 	default_min_width: 360
-	autofocus_id: "47C1039ECDF37B00"
+	autofocus_id: "47C1031CF4662F00"
 	images: [
 		{ id: "47C103E3EC018B00", image: "crust_to_cosmos:textures/quests/orbit/space.png", position_locked: 1b, x: 5.5d, y: -5.45d, width: 34.4d, height: 4.3d }
 		{ id: "47C1037AE5503100", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: -5d, y: -2.25d, width: 10.5d, height: 1.75d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C1010000000600" }
@@ -15,14 +15,17 @@
 		{ id: "47C1039386F50400", image: "crust_to_cosmos:textures/quests/orbit/tab0.png", position_locked: 1b, x: 16d, y: -2.25d, width: 10.5d, height: 1.75d, text_on_image: 1b, text_shadow: 1b, text_inset: 8, click_action: "open_quest:47C103E5A5F3B400" }
 		{ id: "47C103E481C59200", image: "crust_to_cosmos:textures/quests/orbit/tab3.png", position_locked: 1b, x: -4.18d, y: 2.1d, width: 8.7d, height: 1.45d, text_on_image: 1b, text_shadow: 1b, text_inset: 8 }
 	]
+	quest_enhance_hidden_dependency_lines: [
+		{ dependency: "q:47c1034e5d826900", source: "q:47c10328e828c500", reveal_on_hover: 1b }
+	]
 	quest_links: [
-		{ id: "47C103A430D0F600", linked_quest: "47C10221CE360900", x: 3.50d, y: 2.10d }
-		{ id: "47C1031C02771500", linked_quest: "47C10299FC91EA00", x: 3.50d, y: 0.00d }
-		{ id: "47C1033327F26B00", linked_quest: "47C102E96ACDAA00", x: 5.70d, y: 0.00d }
-		{ id: "47C103EA7018FF00", linked_quest: "47C1036BD4B0C200", x: 1.30d, y: 4.20d }
-		{ id: "47C10363556E6700", linked_quest: "47C102F883493500", x: 1.30d, y: 2.10d }
-		{ id: "47C103464F612400", linked_quest: "47C102DD99467600", x: 10.10d, y: 2.10d }
-		{ id: "47C103379184D000", linked_quest: "47C102AC47A38200", x: 14.50d, y: 4.20d }
+		{ id: "47C103A430D0F600", linked_quest: "47C10221CE360900", x: 1.30d, y: 2.10d }
+		{ id: "47C1031C02771500", linked_quest: "47C10299FC91EA00", x: 1.30d, y: 0.00d }
+		{ id: "47C1033327F26B00", linked_quest: "47C102E96ACDAA00", x: 3.50d, y: 0.00d }
+		{ id: "47C103EA7018FF00", linked_quest: "47C1036BD4B0C200", x: 5.70d, y: 0.00d }
+		{ id: "47C10363556E6700", linked_quest: "47C102F883493500", x: 7.90d, y: 0.00d }
+		{ id: "47C103464F612400", linked_quest: "47C102DD99467600", x: 12.30d, y: 0.00d }
+		{ id: "47C103C38CA4E700", linked_quest: "47C1022F351BFE00", x: 1.30d, y: 4.20d }
 		{ id: "47C103D66BD31D00", linked_quest: "47C1034DBDF44F00", x: 14.50d, y: 0.00d }
 	]
 	quests: [
@@ -31,9 +34,9 @@
 			icon: { id: "adv_rocketry:station_builder" }
 			shape: "gear"
 			dependencies: ["47C10221CE360900", "47C10299FC91EA00", "47C102E96ACDAA00"]
-			x: 5.70d
+			x: 3.50d
 			y: 2.10d
-			rewards: [{ id: "47C103C1D5A1E800", type: "currency", amount: 40L }, { id: "47C1031CF4662F92", type: "random", table_id: 5170418245227774704L }]
+			rewards: [{ id: "47C103C1D5A1E800", type: "currency", amount: 40L }, { id: "47C1031CF4662F92", type: "random", table_id: 5170418245227791088L }]
 			tasks: [
 				{ id: "47C103D9961FDB00", type: "item", item: { count: 1, id: "adv_rocketry:station_builder" }, consume_items: false }
 			]
@@ -43,9 +46,9 @@
 			icon: { id: "adv_rocketry:satellite_hatch" }
 			shape: "gear"
 			dependencies: ["47C1031CF4662F00", "47C1036BD4B0C200", "47C102F883493500"]
-			x: 3.50d
-			y: 4.20d
-			rewards: [{ id: "47C103F953D15100", type: "currency", amount: 40L }, { id: "47C1039ECDF37B92", type: "random", table_id: 5170418245227774704L }]
+			x: 5.70d
+			y: 2.10d
+			rewards: [{ id: "47C103F953D15100", type: "currency", amount: 40L }, { id: "47C1039ECDF37B92", type: "random", table_id: 5170418245227791088L }]
 			tasks: [
 				{ id: "47C103A8C6F1C800", type: "item", item: { count: 1, id: "adv_rocketry:satellite_hatch" }, consume_items: false, count: 3L }
 				{ id: "47C103DFC1C15E00", type: "item", item: { count: 1, id: "adv_rocketry:station_id_chip" }, consume_items: false }
@@ -56,9 +59,9 @@
 			icon: { id: "adv_rocketry:space_station" }
 			shape: "circle"
 			dependencies: ["47C1039ECDF37B00"]
-			x: 5.70d
-			y: 4.20d
-			rewards: [{ id: "47C103CE38E44C00", type: "currency", amount: 24L }, { id: "47C103D4BBF3A992", type: "random", table_id: 5170418245227774448L }]
+			x: 7.90d
+			y: 2.10d
+			rewards: [{ id: "47C103CE38E44C00", type: "currency", amount: 24L }, { id: "47C103D4BBF3A992", type: "random", table_id: 5170418245227782640L }]
 			tasks: [
 				{ id: "47C10316A14E9200", type: "item", item: { count: 1, id: "adv_rocketry:space_station" }, consume_items: false }
 			]
@@ -68,9 +71,9 @@
 			icon: { id: "minecraft:spyglass" }
 			shape: "circle"
 			dependencies: ["47C1031CF4662F00"]
-			x: 7.90d
-			y: 2.10d
-			rewards: [{ id: "47C103D7A38D7300", type: "currency", amount: 24L }, { id: "47C10315E5B0CC92", type: "random", table_id: 5170418245227774448L }]
+			x: 5.70d
+			y: 4.20d
+			rewards: [{ id: "47C103D7A38D7300", type: "currency", amount: 24L }, { id: "47C10315E5B0CC92", type: "random", table_id: 5170418245227782640L }]
 			tasks: [
 				{ id: "47C1030F31ADDB00", type: "item", item: { count: 1, id: "minecraft:spyglass" }, consume_items: false }
 			]
@@ -80,9 +83,9 @@
 			icon: { id: "adv_rocketry:station_id_chip" }
 			shape: "gear"
 			dependencies: ["47C103D4BBF3A900", "47C10315E5B0CC00"]
-			x: 7.90d
-			y: 4.20d
-			rewards: [{ id: "47C1035E05DF1C00", type: "currency", amount: 40L }, { id: "47C103557824D492", type: "random", table_id: 5170418245227774704L }]
+			x: 10.10d
+			y: 2.10d
+			rewards: [{ id: "47C1035E05DF1C00", type: "currency", amount: 40L }, { id: "47C103557824D492", type: "random", table_id: 5170418245227791088L }]
 			tasks: [
 				{ id: "47C1036F7590BB00", type: "advancement", criterion: "", advancement: "adv_rocketry:normal/space_station" }
 			]
@@ -94,7 +97,7 @@
 			dependencies: ["47C103557824D400", "47C102DD99467600"]
 			x: 12.30d
 			y: 2.10d
-			rewards: [{ id: "47C103CA876F9900", type: "currency", amount: 40L }, { id: "47C103B024589392", type: "random", table_id: 5170418245227774704L }]
+			rewards: [{ id: "47C103CA876F9900", type: "currency", amount: 40L }, { id: "47C103B024589392", type: "random", table_id: 5170418245227791088L }]
 			tasks: [
 				{ id: "47C1038E7B853600", type: "advancement", criterion: "", advancement: "adv_rocketry:normal/sealed_room" }
 			]
@@ -102,11 +105,11 @@
 		{
 			id: "47C1034E5D826900"
 			icon: { id: "adv_rocketry:dilithium_crystal" }
-			shape: "circle"
-			dependencies: ["47C102AC47A38200"]
-			x: 16.70d
+			shape: "gear"
+			dependencies: ["47C10221CE360900", "47C1022F351BFE00"]
+			x: 3.50d
 			y: 4.20d
-			rewards: [{ id: "47C10320DA7D6C00", type: "currency", amount: 24L }, { id: "47C1034E5D826992", type: "random", table_id: 5170418245227774448L }]
+			rewards: [{ id: "47C10320DA7D6C00", type: "currency", amount: 24L }, { id: "47C1034E5D826992", type: "random", table_id: 5170418245227839984L }]
 			tasks: [
 				{ id: "47C1036FAB3CC200", type: "item", item: { components: { "ftbfiltersystem:filter": "or(item(adv_rocketry:dilithium_crystal)item(matteroverdrive:dilithium_crystal))" }, count: 1, id: "ftbfiltersystem:smart_filter" }, consume_items: false }
 			]
@@ -118,7 +121,7 @@
 			dependencies: ["47C103B024589300", "47C1034E5D826900", "47C1034DBDF44F00"]
 			x: 14.50d
 			y: 2.10d
-			rewards: [{ id: "47C1031F5BCA6E00", type: "currency", amount: 40L }, { id: "47C10328E828C592", type: "random", table_id: 5170418245227774704L }]
+			rewards: [{ id: "47C1031F5BCA6E00", type: "currency", amount: 40L }, { id: "47C10328E828C592", type: "random", table_id: 5170418245227803376L }]
 			tasks: [
 				{ id: "47C103914D98EB00", type: "observation", observation_type: "block_entity", observe_type: 3, timer: 20L, to_observe: "adv_rocketry:warp_core{}" }
 			]
@@ -130,7 +133,7 @@
 			dependencies: ["47C10328E828C500"]
 			x: 16.70d
 			y: 2.10d
-			rewards: [{ id: "47C103D963E8BD00", type: "currency", amount: 40L }, { id: "47C1032F64C30D92", type: "random", table_id: 5170418245227774704L }]
+			rewards: [{ id: "47C103D963E8BD00", type: "currency", amount: 40L }, { id: "47C1032F64C30D92", type: "random", table_id: 5170418245227803376L }]
 			tasks: [
 				{ id: "47C103FBFDC76C00", type: "observation", observation_type: "block_entity", observe_type: 3, timer: 20L, to_observe: "adv_rocketry:warp_controller{}" }
 			]
@@ -155,7 +158,7 @@
 			dependencies: ["47C103557824D400"]
 			x: 10.10d
 			y: 4.20d
-			rewards: [{ id: "47C10367A33DE100", type: "currency", amount: 8L }, { id: "47C103015E1E6B92", type: "random", table_id: 5170418245227774448L }]
+			rewards: [{ id: "47C10367A33DE100", type: "currency", amount: 8L }, { id: "47C103015E1E6B92", type: "random", table_id: 5170418245227782640L }]
 			optional: true
 			tasks: [
 				{ id: "47C1031647C96800", type: "item", item: { count: 1, id: "adv_rocketry:docking_port" }, consume_items: false }
@@ -168,7 +171,7 @@
 			dependencies: ["47C103B024589300"]
 			x: 12.30d
 			y: 4.20d
-			rewards: [{ id: "47C10365C9F5BD00", type: "currency", amount: 16L }, { id: "47C10390CEECC192", type: "random", table_id: 5170418245227774704L }]
+			rewards: [{ id: "47C10365C9F5BD00", type: "currency", amount: 16L }, { id: "47C10390CEECC192", type: "random", table_id: 5170418245227791088L }]
 			optional: true
 			tasks: [
 				{ id: "47C103793C5C8B00", type: "observation", observation_type: "block_entity", observe_type: 3, timer: 20L, to_observe: "adv_rocketry:station_gravity_controller{}" }

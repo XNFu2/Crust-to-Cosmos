@@ -1,0 +1,17 @@
+{
+	id: "47C103FFFF0022F0"
+	order_index: 21
+	icon: { id: "cyclic:dice", count: 1, components: {"minecraft:custom_name": "{\"text\": \"深空进阶·3补给（随机一份）\", \"italic\": false}", "minecraft:lore": ["{\"text\": \"骰子仅作标记，领奖时按权重随机抽取一份补给。\", \"color\": \"gray\", \"italic\": false}"], "minecraft:hide_additional_tooltip": {}} }
+	use_title: true
+	loot_size: 1
+	rewards: [
+		{ id: "47C103FFFF0022F1", type: "item", item: { id: "actuallyadditions:advanced_coil", count: 1 }, count: 1, weight: 1 }
+		{ id: "47C103FFFF0022F2", type: "item", item: { id: "actuallyadditions:basic_coil", count: 1 }, count: 2, weight: 1 }
+		{ id: "47C103FFFF0022F3", type: "item", item: { id: "enderio:conductive_alloy_ingot", count: 1 }, count: 2, weight: 1 }
+		{ id: "47C103FFFF0022F4", type: "item", item: { id: "enderio:double_layer_capacitor", count: 1 }, count: 1, weight: 1 }
+		{ id: "47C103FFFF0022F5", type: "item", item: { id: "enderio:pulsating_alloy_ingot", count: 1 }, count: 2, weight: 1 }
+		{ id: "47C103FFFF0022F6", type: "item", item: { id: "enderio:redstone_alloy_ingot", count: 1 }, count: 4, weight: 1 }
+		{ id: "47C103FFFF0022F7", type: "item", item: { id: "immersiveengineering:ingot_electrum", count: 1 }, count: 2, weight: 1 }
+		{ id: "47C103FFFF0022F8", type: "item", item: { id: "immersiveengineering:sheetmetal_steel", count: 1 }, count: 2, weight: 1 }
+	]
+}

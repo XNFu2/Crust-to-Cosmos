@@ -1,4 +1,4 @@
-"""Local pre-release pair. Run python -B tools/release_bundle.py [--write NEW_DIRECTORY].
+"""Local pre-release pair. Run python -B tools/release_bundle.py [--write NEW_DIRECTORY] [--native].
 Requires Python 3.11+, pwsh and Packwiz. No game, Git or upload operations.
 """
 import argparse
@@ -84,11 +84,14 @@ def main():
     cli.add_argument("--server", type=Path, help="directory containing build.py and mods.json")
     cli.add_argument("--bridge-kit", type=Path, help="MC Dev Bridge data kit for beta builds only")
     cli.add_argument("--write", type=Path, help="create a NEW directory after both packages pass")
+    cli.add_argument("--native", action="store_true", help="also build the reusable Windows/Linux installers and update folder (Go 1.25+)")
     args = cli.parse_args()
     server = (args.server or project(ROOT) / "server").resolve(strict=True)
     builder = server / "build.py"
     if not builder.is_file():
         cli.error("Cannot find the server builder. Supply --server PATH.")
+    if args.native and (not (server / "build_installer.py").is_file() or not shutil.which("go")):
+        cli.error("Native installer builds require Go 1.25+ and server/build_installer.py")
     if args.write and (args.write.exists() or args.write.is_symlink()):
         cli.error("Output exists. Use a new directory.")
     version = pack_version.sync(ROOT)
@@ -126,8 +129,11 @@ def main():
         run(sys.executable, "-B", builder, "--instance", instance, "--write", dedicated,
             "--installer", installer, *extras)
         verify(instance, client, dedicated, kit, server / "mods.json", installer=installer)
+        if args.native:
+            run(sys.executable, "-B", server / "build_installer.py", "--installer", installer,
+                "--write", result / "server-installer")
         hashes = []
-        for f in sorted(result.iterdir()):
+        for f in sorted((client, dedicated, installer)):
             with f.open("rb") as stream:
                 hashes.append(hashlib.file_digest(stream, "sha256").hexdigest() + "  " + f.name)
         (result / "SHA256SUMS.txt").write_text("\n".join(hashes) + "\n", "utf-8", newline="\n")

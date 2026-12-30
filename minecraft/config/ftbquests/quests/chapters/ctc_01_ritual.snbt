@@ -79,7 +79,7 @@
 			dependencies: ["47C1010000061500"]
 			x: -4.30d
 			y: 2.10d
-			rewards: [{ id: "47C1010000050991", type: "currency", amount: 6L }, { id: "47C1010000050992", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000050991", type: "currency", amount: 6L }, { id: "47C1010000050992", type: "random", table_id: 5170416046204604912L }]
 			tasks: [
 				{ id: "47C1010000050910", type: "item", item: { count: 1, id: "malum:refined_soulstone" }, consume_items: false }
 			]
@@ -91,7 +91,7 @@
 			dependencies: ["47C1010000050900"]
 			x: -4.30d
 			y: 4.20d
-			rewards: [{ id: "47C1010000051091", type: "currency", amount: 2L }, { id: "47C1010000051092", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000051091", type: "currency", amount: 2L }, { id: "47C1010000051092", type: "random", table_id: 5170416046204604912L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000051010", type: "item", item: { count: 1, id: "malum:encyclopedia_arcana" }, consume_items: false }
@@ -104,7 +104,7 @@
 			dependencies: ["47C1010000050900", "47C1010000010500"]
 			x: -2.10d
 			y: 0.00d
-			rewards: [{ id: "47C1010000050191", type: "currency", amount: 4L }, { id: "47C1010000050192", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C1010000050191", type: "currency", amount: 4L }, { id: "47C1010000050192", type: "random", table_id: 5170416046204617456L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000050110", type: "item", item: { count: 1, id: "malum:crude_scythe" }, consume_items: false }
@@ -118,7 +118,7 @@
 			dependencies: ["47C1010000060900"]
 			x: 2.30d
 			y: 0.00d
-			rewards: [{ id: "47C1010000051191", type: "currency", amount: 6L }, { id: "47C1010000051192", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000051191", type: "currency", amount: 6L }, { id: "47C1010000051192", type: "random", table_id: 5170416046204629488L }]
 			tasks: [
 				{ id: "47C1010000051110", type: "item", item: { count: 1, id: "malum:runewood_planks" }, consume_items: false }
 			]
@@ -130,7 +130,7 @@
 			dependencies: ["47C1010000050900", "47C1010000051100", "47C1010000012800"]
 			x: -2.10d
 			y: 2.10d
-			rewards: [{ id: "47C1010000050291", type: "currency", amount: 10L }, { id: "47C1010000050292", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C1010000050291", type: "currency", amount: 10L }, { id: "47C1010000050292", type: "random", table_id: 5170416046204596976L }]
 			tasks: [
 				{ id: "47C1010000050210", type: "item", item: { count: 1, id: "malum:spirit_altar" }, consume_items: false }
 			]
@@ -142,7 +142,7 @@
 			dependencies: ["47C1010000050200"]
 			x: 0.10d
 			y: 2.10d
-			rewards: [{ id: "47C1010000051291", type: "currency", amount: 6L }, { id: "47C1010000051292", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000051291", type: "currency", amount: 6L }, { id: "47C1010000051292", type: "random", table_id: 5170416046204568048L }]
 			quest_enhance_minimum_tasks: 1
 			tasks: [
 				{ id: "47C1010000051210", type: "item", item: { count: 1, id: "malum:runewood_item_pedestal" }, consume_items: false }
@@ -156,7 +156,7 @@
 			dependencies: ["47C1010000051200", "47C101222AF0D600", "47C101C1E74A6000", "47C1010000010600"]
 			x: -4.30d
 			y: 10.35d
-			rewards: [{ id: "47C1010000050391", type: "currency", amount: 10L }, { id: "47C1010000050392", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C1010000050391", type: "currency", amount: 10L }, { id: "47C1010000050392", type: "random", table_id: 5170416046204568304L }]
 			tasks: [
 				{ id: "47C1010000050310", type: "item", item: { count: 1, id: "malum:hallowed_gold_ingot" }, consume_items: false }
 			]
@@ -168,7 +168,7 @@
 			dependencies: ["47C1010000051200", "47C1019A3C61FE00", "47C1017ABC14CB00", "47C101C1E74A6000", "47C1010000101000"]
 			x: 0.10d
 			y: 8.25d
-			rewards: [{ id: "47C1010000050491", type: "currency", amount: 10L }, { id: "47C1010000050492", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C1010000050491", type: "currency", amount: 10L }, { id: "47C1010000050492", type: "random", table_id: 5170416046204658416L }]
 			tasks: [
 				{ id: "47C1010000050410", type: "item", item: { count: 1, id: "malum:soul_stained_steel_ingot" }, consume_items: false }
 			]
@@ -180,7 +180,7 @@
 			dependencies: ["47C1010000051200", "47C101C1E74A6000"]
 			x: 4.60d
 			y: 16.50d
-			rewards: [{ id: "47C1010000051391", type: "currency", amount: 4L }, { id: "47C1010000051392", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C1010000051391", type: "currency", amount: 4L }, { id: "47C1010000051392", type: "random", table_id: 5170416046204596976L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000051310", type: "item", item: { count: 1, id: "malum:hex_ash" }, consume_items: false }
@@ -193,7 +193,7 @@
 			dependencies: ["47C1010000050400", "47C1010000051300", "47C1010000050100"]
 			x: 6.80d
 			y: 16.50d
-			rewards: [{ id: "47C1010000050591", type: "currency", amount: 4L }, { id: "47C1010000050592", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C1010000050591", type: "currency", amount: 4L }, { id: "47C1010000050592", type: "random", table_id: 5170416046204637936L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000050510", type: "item", item: { count: 1, id: "malum:soul_stained_steel_scythe" }, consume_items: false }
@@ -206,7 +206,7 @@
 			dependencies: ["47C1010000050300"]
 			x: 6.80d
 			y: 14.40d
-			rewards: [{ id: "47C1010000051491", type: "currency", amount: 2L }, { id: "47C1010000051492", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000051491", type: "currency", amount: 2L }, { id: "47C1010000051492", type: "random", table_id: 5170416046204625392L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000051410", type: "item", item: { count: 1, id: "malum:spirit_jar" }, consume_items: false }
@@ -219,7 +219,7 @@
 			dependencies: ["47C1010000050300"]
 			x: 13.40d
 			y: 14.40d
-			rewards: [{ id: "47C1010000051591", type: "currency", amount: 2L }, { id: "47C1010000051592", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010000051591", type: "currency", amount: 2L }, { id: "47C1010000051592", type: "random", table_id: 5170416046204625392L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000051510", type: "item", item: { count: 1, id: "malum:runewood_obelisk" }, consume_items: false }
@@ -232,7 +232,7 @@
 			dependencies: ["47C1010000051300", "47C10195E75D3E00", "47C10138EA7EF000", "47C1014D350D9000"]
 			x: 4.60d
 			y: 14.40d
-			rewards: [{ id: "47C1010000051691", type: "currency", amount: 4L }, { id: "47C1010000051692", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C1010000051691", type: "currency", amount: 4L }, { id: "47C1010000051692", type: "random", table_id: 5170416046204596976L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010000051610", type: "item", item: { count: 1, id: "malum:spirit_crucible" }, consume_items: false }
@@ -245,7 +245,7 @@
 			dependencies: ["47C1010000051100", "47C1010000061500"]
 			x: 17.91d
 			y: 2.10d
-			rewards: [{ id: "47C101F0CB797200", type: "currency", amount: 4L }, { id: "47C1019E31B20B92", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C101F0CB797200", type: "currency", amount: 4L }, { id: "47C1019E31B20B92", type: "random", table_id: 5170416046204642032L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010D6E457600", type: "item", item: { count: 1, id: "malum:arcane_charcoal" }, consume_items: false }
@@ -258,7 +258,7 @@
 			dependencies: ["47C1010000050900"]
 			x: 20.11d
 			y: 2.10d
-			rewards: [{ id: "47C1013DB03BC600", type: "currency", amount: 6L }, { id: "47C101222AF0D692", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1013DB03BC600", type: "currency", amount: 6L }, { id: "47C101222AF0D692", type: "random", table_id: 5170416046204604912L }]
 			tasks: [
 				{ id: "47C101C57EDB2500", type: "item", item: { count: 1, id: "malum:sacred_spirit" }, consume_items: false, count: 2L }
 			]
@@ -270,7 +270,7 @@
 			dependencies: ["47C1010000050900"]
 			x: 22.31d
 			y: 2.10d
-			rewards: [{ id: "47C101079C41B800", type: "currency", amount: 6L }, { id: "47C101C1E74A6092", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C101079C41B800", type: "currency", amount: 6L }, { id: "47C101C1E74A6092", type: "random", table_id: 5170416046204604912L }]
 			tasks: [
 				{ id: "47C101E8C5531000", type: "item", item: { count: 1, id: "malum:arcane_spirit" }, consume_items: false, count: 2L }
 			]
@@ -282,7 +282,7 @@
 			dependencies: ["47C1010000050900"]
 			x: 24.51d
 			y: 2.10d
-			rewards: [{ id: "47C1019760222C00", type: "currency", amount: 6L }, { id: "47C1019A3C61FE92", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1019760222C00", type: "currency", amount: 6L }, { id: "47C1019A3C61FE92", type: "random", table_id: 5170416046204604912L }]
 			tasks: [
 				{ id: "47C101D8706D6F00", type: "item", item: { count: 1, id: "malum:wicked_spirit" }, consume_items: false, count: 3L }
 			]
@@ -294,7 +294,7 @@
 			dependencies: ["47C1010000050900"]
 			x: 26.71d
 			y: 2.10d
-			rewards: [{ id: "47C1010A300B2400", type: "currency", amount: 6L }, { id: "47C1017ABC14CB92", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1010A300B2400", type: "currency", amount: 6L }, { id: "47C1017ABC14CB92", type: "random", table_id: 5170416046204604912L }]
 			tasks: [
 				{ id: "47C1011E5D8A4200", type: "item", item: { count: 1, id: "malum:earthen_spirit" }, consume_items: false }
 			]
@@ -306,7 +306,7 @@
 			dependencies: ["47C1010000050300"]
 			x: -2.10d
 			y: 10.35d
-			rewards: [{ id: "47C1012856D0D400", type: "currency", amount: 6L }, { id: "47C101279D6A6E92", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1012856D0D400", type: "currency", amount: 6L }, { id: "47C101279D6A6E92", type: "random", table_id: 5170416046204625392L }]
 			tasks: [
 				{ id: "47C101FF20CBF100", type: "item", item: { count: 1, id: "malum:hallowed_gold_nugget" }, consume_items: false, count: 2L }
 			]
@@ -318,7 +318,7 @@
 			dependencies: ["47C1010000050400"]
 			x: 2.30d
 			y: 8.25d
-			rewards: [{ id: "47C101CDFA723B00", type: "currency", amount: 6L }, { id: "47C101C798CE1192", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C101CDFA723B00", type: "currency", amount: 6L }, { id: "47C101C798CE1192", type: "random", table_id: 5170416046204600816L }]
 			tasks: [
 				{ id: "47C1017912F68300", type: "item", item: { count: 1, id: "malum:soul_stained_steel_plating" }, consume_items: false, count: 2L }
 			]
@@ -330,7 +330,7 @@
 			dependencies: ["47C1010000050400"]
 			x: 0.10d
 			y: 10.35d
-			rewards: [{ id: "47C1016F83419500", type: "currency", amount: 6L }, { id: "47C101803A367992", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C1016F83419500", type: "currency", amount: 6L }, { id: "47C101803A367992", type: "random", table_id: 5170416046204600816L }]
 			tasks: [
 				{ id: "47C10134AEC30700", type: "item", item: { count: 1, id: "malum:soul_stained_steel_nugget" }, consume_items: false }
 			]
@@ -342,7 +342,7 @@
 			dependencies: ["47C1010000012500", "47C1019E31B20B00", "47C1010000101000"]
 			x: 20.11d
 			y: 8.25d
-			rewards: [{ id: "47C1011F51FAA000", type: "currency", amount: 4L }, { id: "47C101FD304F2A92", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C1011F51FAA000", type: "currency", amount: 4L }, { id: "47C101FD304F2A92", type: "random", table_id: 5170416046204621552L }]
 			optional: true
 			tasks: [
 				{ id: "47C101D95B0CC400", type: "item", item: { count: 1, id: "malum:arcane_spirit" }, consume_items: false, count: 6L }
@@ -355,7 +355,7 @@
 			dependencies: ["47C1010000050900"]
 			x: 24.51d
 			y: 8.25d
-			rewards: [{ id: "47C10165BD58DE00", type: "currency", amount: 2L }, { id: "47C1014D350D9092", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C10165BD58DE00", type: "currency", amount: 2L }, { id: "47C1014D350D9092", type: "random", table_id: 5170416046204604912L }]
 			optional: true
 			tasks: [
 				{ id: "47C101CA5C76A700", type: "item", item: { count: 1, id: "malum:aqueous_spirit" }, consume_items: false }
@@ -368,7 +368,7 @@
 			dependencies: ["47C1010000050900"]
 			x: 22.31d
 			y: 8.25d
-			rewards: [{ id: "47C10135332DFF00", type: "currency", amount: 2L }, { id: "47C1013899526492", type: "random", table_id: 5170416046204518896L }]
+			rewards: [{ id: "47C10135332DFF00", type: "currency", amount: 2L }, { id: "47C1013899526492", type: "random", table_id: 5170416046204604912L }]
 			optional: true
 			tasks: [
 				{ id: "47C1014E83F07600", type: "item", item: { count: 1, id: "malum:aerial_spirit" }, consume_items: false }
@@ -381,7 +381,7 @@
 			dependencies: ["47C1010000050900", "47C1010000100500"]
 			x: 20.11d
 			y: 10.35d
-			rewards: [{ id: "47C1013F1476FB00", type: "currency", amount: 4L }, { id: "47C10138EA7EF092", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C1013F1476FB00", type: "currency", amount: 4L }, { id: "47C10138EA7EF092", type: "random", table_id: 5170416046204617456L }]
 			optional: true
 			tasks: [
 				{ id: "47C1019B18FD0B00", type: "item", item: { count: 1, id: "malum:infernal_spirit" }, consume_items: false }
@@ -394,7 +394,7 @@
 			dependencies: ["47C1010000051200", "47C101222AF0D600", "47C1019A3C61FE00", "47C101C1E74A6000"]
 			x: 26.71d
 			y: 8.25d
-			rewards: [{ id: "47C101643DC6C000", type: "currency", amount: 4L }, { id: "47C10195E75D3E92", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C101643DC6C000", type: "currency", amount: 4L }, { id: "47C10195E75D3E92", type: "random", table_id: 5170416046204596976L }]
 			optional: true
 			tasks: [
 				{ id: "47C101C1936B2C00", type: "item", item: { count: 1, id: "malum:tainted_rock" }, consume_items: false, count: 8L }
@@ -408,7 +408,7 @@
 			dependencies: ["47C1010000051200", "47C101C1E74A6000", "47C1017ABC14CB00", "47C1014D350D9000"]
 			x: 15.60d
 			y: 14.40d
-			rewards: [{ id: "47C102ED0269D800", type: "currency", amount: 4L }, { id: "47C10227759B3092", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C102ED0269D800", type: "currency", amount: 4L }, { id: "47C10227759B3092", type: "random", table_id: 5170416046204596976L }]
 			optional: true
 			tasks: [
 				{ id: "47C1024AA01FB900", type: "item", item: { count: 1, id: "malum:alchemical_calx" }, consume_items: false }
@@ -421,7 +421,7 @@
 			dependencies: ["47C1010000051200", "47C1017ABC14CB00", "47C1013899526400"]
 			x: 9.00d
 			y: 16.50d
-			rewards: [{ id: "47C10224238F0A00", type: "currency", amount: 4L }, { id: "47C102FDC1DCC992", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C10224238F0A00", type: "currency", amount: 4L }, { id: "47C102FDC1DCC992", type: "random", table_id: 5170416046204596976L }]
 			optional: true
 			tasks: [
 				{ id: "47C10205B5AD4E00", type: "item", item: { count: 1, id: "malum:soulwoven_silk" }, consume_items: false }
@@ -434,7 +434,7 @@
 			dependencies: ["47C102FDC1DCC900", "47C1010000051300", "47C1010000010600"]
 			x: 9.00d
 			y: 14.40d
-			rewards: [{ id: "47C102CB2F1CBD00", type: "currency", amount: 4L }, { id: "47C1023F781A7E92", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C102CB2F1CBD00", type: "currency", amount: 4L }, { id: "47C1023F781A7E92", type: "random", table_id: 5170416046204568304L }]
 			optional: true
 			tasks: [
 				{ id: "47C102E6456D2100", type: "item", item: { count: 1, id: "malum:esoteric_spool" }, consume_items: false }
@@ -447,7 +447,7 @@
 			dependencies: ["47C102FDC1DCC900", "47C1010000050300", "47C1010000011100", "47C1014D350D9000"]
 			x: 11.20d
 			y: 16.50d
-			rewards: [{ id: "47C102CF16379200", type: "currency", amount: 4L }, { id: "47C102AF25E2C392", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C102CF16379200", type: "currency", amount: 4L }, { id: "47C102AF25E2C392", type: "random", table_id: 5170416046204543728L }]
 			optional: true
 			tasks: [
 				{ id: "47C10223E532EB00", type: "item", item: { count: 1, id: "malum:runic_workbench" }, consume_items: false }

@@ -5,7 +5,7 @@
     "subtitle": "线圈、机架与管道",
     "icon": "oritech:magnetic_coil",
     "quests": [
-      {"id": "arc_coil", "x": 0, "y": 0, "needs": ["l_frame"], "items": [["oritech:magnetic_coil", 4]], "text": ["先拿两只电磁线圈做四台马达。余下两只可以做伺服执行器，或留给充能台做一对末影核心。"]},
+      {"id": "arc_coil", "x": 0, "y": 0, "needs": ["l_frame"], "items": [["oritech:magnetic_coil", 4]], "text": ["先拿两只电磁线圈做四台马达。想再添一台装配器和一台离心机，就把余下两只留给第二批马达。暂时不扩建，也可以拿它们做伺服执行器，或留给充能台做一对末影核心。"]},
       {"id": "arc_support", "x": 2, "y": 0, "needs": ["arc_coil"], "items": ["oritech:machine_frame_block"]},
       {"id": "arc_plating", "x": 4, "y": 0, "needs": ["arc_support"], "items": ["oritech:machine_plating_block"]},
       {"id": "arc_itempipe", "x": 4, "y": -2, "needs": ["arc_support"], "items": ["oritech:item_pipe"]},

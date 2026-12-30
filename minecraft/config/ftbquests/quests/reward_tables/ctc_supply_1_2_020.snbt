@@ -1,0 +1,12 @@
+{
+	id: "47C101FFFF0202F0"
+	order_index: 191
+	icon: { id: "cyclic:dice", count: 1, components: {"minecraft:custom_name": "{\"text\": \"地面进阶·33补给（随机一份）\", \"italic\": false}", "minecraft:lore": ["{\"text\": \"骰子仅作标记，领奖时按权重随机抽取一份补给。\", \"color\": \"gray\", \"italic\": false}"], "minecraft:hide_additional_tooltip": {}} }
+	use_title: true
+	loot_size: 1
+	rewards: [
+		{ id: "47C101FFFF0202F1", type: "item", item: { id: "immersiveengineering:component_iron", count: 1 }, count: 2, weight: 1 }
+		{ id: "47C101FFFF0202F2", type: "item", item: { id: "immersiveengineering:plate_iron", count: 1 }, count: 4, weight: 1 }
+		{ id: "47C101FFFF0202F3", type: "item", item: { id: "immersiveengineering:stick_treated", count: 1 }, count: 8, weight: 1 }
+	]
+}

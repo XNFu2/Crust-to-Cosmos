@@ -1,16 +1,34 @@
-// 木石工具已由 Flint Tools Reworked 禁用。仅替换需要新制工具的配方，保留战利品的修复、回收和锻造。
-// 本版燧石刀属 minecraft:swords，斧、镐也有对应工具；锹和锄只改用铁制品。
+// 替换需要新制工具的配方，保留战利品的修复、回收和锻造。
 ServerEvents.generateData('after_mods', event => {
-    let knife = {item:'flint_tools_reworked:flint_knife'}
-    let axe = {item:'flint_tools_reworked:flint_axe'}
-    let pick = {item:'flint_tools_reworked:flint_pickaxe'}
+    // 斧和镐在背包制作，其余三件用工作台。完整燧石留给刀、耐火黏土等配方。
+    let patterns = {
+        axe:['FF',' S'], pickaxe:['FF','SS'], hoe:['FF',' S',' S'],
+        shovel:['F','S','S'], sword:['F','F','S']
+    }
+    for (let tool of Object.keys(patterns)) {
+        let name = 'flint_' + tool
+        event.json('crust_to_cosmos:recipe/' + name, {
+            type:'minecraft:crafting_shaped', category:'equipment', pattern:patterns[tool],
+            key:{F:{item:'crust_to_cosmos:flint_shard'}, S:{item:'minecraft:stick'}},
+            result:{id:'crust_to_cosmos:' + name}
+        })
+        for (let tier of ['wooden','stone']) {
+            event.json('minecraft:recipe/' + tier + '_' + tool, {
+                type:'minecraft:crafting_shaped', 'neoforge:conditions':[{type:'neoforge:false'}]
+            })
+        }
+    }
+
+    let sword = {item:'crust_to_cosmos:flint_sword'}
+    let axe = {item:'crust_to_cosmos:flint_axe'}
+    let pick = {item:'crust_to_cosmos:flint_pickaxe'}
     let hoe = {item:'minecraft:iron_hoe'}
     let shovel = {item:'minecraft:iron_shovel'}
 
     // 仅替换原本消耗木剑的 16 种蜂巢。铁剑、钻石剑的蜂巢与清空配方不变。
     let nest = (name, material) => event.json('productivebees:recipe/nests/' + name + '_nest', {
         type:'minecraft:crafting_shapeless',
-        ingredients:[knife, {item:'minecraft:' + material}],
+        ingredients:[sword, {item:'minecraft:' + material}],
         result:{id:'productivebees:' + name + '_nest'}
     })
     for (let wood of ['acacia','birch','cherry','dark_oak','jungle','mangrove','oak','spruce']) {
@@ -45,15 +63,15 @@ ServerEvents.generateData('after_mods', event => {
         'neoforge:conditions':[{type:'sophisticatedcore:item_enabled', itemRegistryName:swapper}],
         type:shaped, category:'misc', pattern:['RWR','PBA','ISI'],
         key:{A:axe, B:{item:'sophisticatedbackpacks:upgrade_base'}, I:{tag:'c:ingots/iron'},
-            P:pick, R:{tag:'c:dusts/redstone'}, S:shovel, W:knife},
+            P:pick, R:{tag:'c:dusts/redstone'}, S:shovel, W:sword},
         result:{id:swapper, count:1}
     })
     event.json('unusualend:recipe/moult_dagger_recipe', {
         type:shaped, category:'misc', pattern:['aba','bcb','aba'],
-        key:{a:{item:'unusualend:end_blob'}, b:{item:'unusualend:enderblob_block'}, c:knife},
+        key:{a:{item:'unusualend:end_blob'}, b:{item:'unusualend:enderblob_block'}, c:sword},
         result:{id:'unusualend:bouncy_dagger', count:1}
     })
-    for (let row of [['dig_slowdown',pick], ['melee_decrease',knife]]) {
+    for (let row of [['dig_slowdown',pick], ['melee_decrease',sword]]) {
         event.json('neovitae:recipe/downgrade/' + row[0], {
             type:'neovitae:sentient_downgrade', input:row[1], sentient_upgrade:'neovitae:' + row[0]
         })

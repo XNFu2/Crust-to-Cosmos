@@ -56,6 +56,99 @@ element {
   stay_on_screen = true
 }
 
+element {
+  element_type = image
+  instance_identifier = ctc-loading-rule
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-loading-rule
+  [loading_requirement_container_meta:ctc-req-ctc-loading-rule] = [groups:][instances:]
+  source = [source:local]/config/fancymenu/assets/ctc/loading_rule.png
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -102
+  y = 51
+  width = 204
+  height = 9
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-startup
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-startup
+  [loading_requirement_container_meta:ctc-req-ctc-startup] = [groups:][instances:show-ctc-startup;]
+  [loading_requirement:drippy_is_game_startup_loading][requirement_mode:if][req_id:show-ctc-startup] =
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.startup"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.0
+  base_color = #E7FAFFFF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -75
+  y = 48
+  width = 150
+  height = 14
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = ctc-reload
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-reload
+  [loading_requirement_container_meta:ctc-req-ctc-reload] = [groups:][instances:show-ctc-reload;]
+  [loading_requirement:drippy_is_game_startup_loading][requirement_mode:if_not][req_id:show-ctc-reload] =
+  source = ^^^%n%{"placeholder":"local","values":{"key":"ctc.menu.reload"}}%n%^^^
+  source_mode = direct
+  shadow = true
+  scale = 1.0
+  base_color = #E7FAFFFF
+  text_border = 0
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = true
+  interactable = false
+  anchor_point = mid-centered
+  sticky_anchor = false
+  x = -75
+  y = 48
+  width = 150
+  height = 14
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
 vanilla_button {
   element_type = vanilla_button
   instance_identifier = mojang_logo

@@ -2,13 +2,17 @@
 
 python -B tools/menu_motion.py --write   # stage in outputs/brand-v4
 python -B tools/menu_motion.py           # check installed assets
+Use --out DIR with brand_art.py and this script to stage or audit a separate set.
 """
 import argparse
 from io import BytesIO
 from pathlib import Path
 from ctc_paths import outputs
 
+import numpy as np
 from PIL import Image, ImageChops, ImageDraw
+from brand_art import landscape, shade_loading
+from ctc_early_loading import native_bar_bounds
 
 ROOT = Path(__file__).resolve().parents[1]
 LIVE = ROOT / "minecraft/config/fancymenu/assets/ctc"
@@ -80,9 +84,36 @@ def frames(base):
         yield im, STEP
 
 
-def render(base):
+def check_contrast(apng):
+    """Sample nearest cover-cropped pixels under the full white bar in GUI space."""
+    sizes = [(320,240), (427,240), (480,270), (534,300), (640,360), (800,450),
+             (854,480), (960,540), (1147,480), (1280,720), (1920,1080), (2560,1080)]
+    samples = []
+    for w, h in sizes:
+        l, t, r, b = native_bar_bounds(w, h)
+        scale = max(w/apng.width, h/apng.height)
+        x = np.floor((np.arange(l,r)+.5-w/2)/scale+apng.width/2).astype(int)
+        y = np.floor((np.arange(t,b)+.5-h/2)/scale+apng.height/2).astype(int)
+        samples.append((y[:,None], x[None,:]))
+    srgb = np.arange(256)/255
+    linear = np.where(srgb <= .04045, srgb/12.92, ((srgb+.055)/1.055)**2.4)
+    ratios = np.empty((apng.n_frames, len(samples)))
+    for i in range(apng.n_frames):
+        apng.seek(i)
+        pixels = np.asarray(apng.convert("RGB"))
+        for j, sample in enumerate(samples):
+            luminance = linear[pixels[sample]] @ [.2126,.7152,.0722]
+            ratios[i,j] = 1.05 / (.05 + luminance.max())
+    i, j = np.unravel_index(ratios.argmin(), ratios.shape)
+    print(f"White bar: {ratios.size} checks, minimum {ratios[i,j]:.4f}:1 at {sizes[j]} "
+          f"frame {i} (zero-based), 800x450 minimum {ratios[:,sizes.index((800,450))].min():.4f}:1")
+    if ratios.min() < 4.5:
+        raise ValueError("Loading contrast below 4.5:1")
+
+
+def render(base, loading=False):
     sequence = list(frames(base))
-    images = [frame.convert("RGBA") for frame, _ in sequence]
+    images = [(shade_loading(frame) if loading else frame).convert("RGBA") for frame, _ in sequence]
     delays = [ms for _, ms in sequence]
     output = BytesIO()
     images[0].save(output, "PNG", save_all=True, append_images=images[1:], duration=delays,
@@ -90,21 +121,27 @@ def render(base):
     return output.getvalue(), images, delays
 
 
-def run(name, write):
-    original = Image.open(LIVE / (name + ".png")).convert("RGB")
+def run(name, write, out=None):
+    original = Image.open((out or LIVE) / (name + ".png")).convert("RGB")
     base = original.resize(SIZE, Image.Resampling.NEAREST)
     if ImageChops.difference(original, base.resize(original.size, Image.Resampling.NEAREST)).getbbox():
         raise ValueError(f"{name}: source is no longer aligned with the pixel grid")
-    expected, images, delays = render(base)
-    path = (STAGE if write else LIVE) / (name + ".apng")
+    loading = name == "loading"
+    # Reconstruct the unshaded layer so sparks and scenery receive the same pass.
+    expected, images, delays = render(landscape()[1] if loading else base, loading)
+    if images[0].convert("RGB").tobytes() != base.tobytes():
+        raise ValueError(f"{name}: static PNG differs from frame zero, regenerate with brand_art.py")
+    path = (out or (STAGE if write else LIVE)) / (name + ".apng")
     data = expected if write else path.read_bytes()
     with Image.open(BytesIO(data)) as apng:
-        if apng.n_frames != len(images) or apng.info.get("loop") != 0:
+        if apng.size != SIZE or apng.n_frames != len(images) or apng.info.get("loop") != 0:
             raise ValueError(f"{name}: incorrect frame count or loop")
         for i, ref in enumerate(images):
             apng.seek(i)
             if apng.tobytes() != ref.tobytes() or apng.info["duration"] != delays[i]:
                 raise ValueError(f"{name}: frame {i} differs from the generator")
+        if loading:
+            check_contrast(apng)
     if write:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
@@ -113,7 +150,8 @@ def run(name, write):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, help="read PNGs and write/check animations in this folder")
     parser.add_argument("--write", action="store_true", help="stage the two animations only")
     args = parser.parse_args()
     for name in ("main", "loading"):
-        run(name, args.write)
+        run(name, args.write, args.out)

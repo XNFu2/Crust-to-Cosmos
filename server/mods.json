@@ -116,7 +116,6 @@
     "ferritecore",
     "flerovium",
     "flib",
-    "flint-tools-reworked",
     "flux-networks",
     "ftb-backups-3",
     "ftb-chunks-forge",
@@ -304,7 +303,6 @@
     "supermartijn642s-config-lib",
     "supermartijn642s-core-lib",
     "supplementaries",
-    "survivalist-essentials",
     "tectonic",
     "tempad",
     "terralith",
@@ -378,6 +376,7 @@
     "prism-lib",
     "searchables",
     "sodium",
+    "stellarview",
     "xaeroplus",
     "yeetusexperimentus"
   ],

@@ -1,6 +1,6 @@
 # Crust to Cosmos 启动窗口
 
-适用版本为 Minecraft 1.21.1、NeoForge 21.1.268、FML 4.0.45、Drippy Loading Screen 3.2.1 与 FancyMenu 3.11.2。以下依据本机 JAR 静态核对。旧启动日志可证明加载顺序，新配置的实际视觉效果尚未运行验证。
+适用版本为 Minecraft 1.21.1、NeoForge 21.1.268、FML 4.0.45、Drippy Loading Screen 3.2.1 与 FancyMenu 3.11.2。2026-12-30 日志确认早期提供者启动，中文客户端已观察到加载图局部压暗后的资源层与白条。早期窗口没有额外标题文字，资源层接手后才有[阶段提示](MENU_V4.md)。新版早期画面未另行截图。
 
 ## 窗口交接
 

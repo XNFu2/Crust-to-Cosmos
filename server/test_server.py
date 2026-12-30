@@ -13,8 +13,9 @@ class PlainServer(unittest.TestCase):
         self.assertEqual(build.beta_files("1.0.0", None), {})
         with self.assertRaises(ValueError):
             build.beta_files("1.0.0", Path("kit.zip"))
-        with self.assertRaises(ValueError):
-            build.beta_files("1.0.0-beta.1", None)
+        for version in ("1.0.0-beta.1", "0.3.0-beta"):
+            with self.subTest(version=version), self.assertRaises(ValueError):
+                build.beta_files(version, None)
         with tempfile.TemporaryDirectory(dir=build.HERE) as root:
             kit = Path(root) / "kit.zip"
             with zipfile.ZipFile(kit, "w") as z:

@@ -81,15 +81,22 @@ def check_recipes():
     print('Processing:', ', '.join(sorted(processing)))
 
 
+def check_seam(seam):
+    config = seam['config']
+    require(seam['type'] == CT+'ig_associated_vein' and config['dimension'] == 'minecraft:the_end'
+            and config['density'] == 0.19 and config['hosts'] == [{
+                'host': 'minecraft:end_stone',
+                'ores': [{'block': 'rftoolsbase:dimensionalshard_end', 'weight': 21}],
+            }], 'Review astral_seam dimension, density, host and weighted ores')
+
+
 def check_world():
     pack = DATA / 'crust_to_cosmos'
     removed = json.loads((pack / 'neoforge/biome_modifier/remove_scattered_ores.json').read_text('utf8'))
     require(removed['type'] == 'neoforge:remove_features' and removed['biomes'] == {'type': 'neoforge:any'}
             and ORES - {DE+'deepslate_draconium_ore'} <= set(removed['features']), 'Check DE placed features')
     seam = json.loads((pack / 'worldgen/configured_feature/veins/astral_seam.json').read_text('utf8'))
-    target, = seam['config']['targets']
-    require(target['state']['Name'] == 'rftoolsbase:dimensionalshard_end'
-            and target['target']['probability'] == 0.21, 'Review retained End shard share')
+    check_seam(seam)
     reef = pack / 'adv_rocketry/asteroid/draconium_reef.json'
     spec = json.loads(reef.read_text('utf8'))
     require(spec['base'] == ROCK and spec['required_artifacts'] == [{'id': CT+'resonance_probe', 'count': 1}],

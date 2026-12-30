@@ -14,13 +14,13 @@
         "id": "finale_chamber", "x": 0, "y": -1, "needs": ["d_plate"],
         "title": "再开一炉推进室",
         "items": ["crust_to_cosmos:drive_chamber", ["crust_to_cosmos:field_coil", 4]],
-        "text": ["用陨铁复合板一炉出八个聚能线圈。先用两个做三个推进室，取一个推进室和四个线圈装转子。铸造核心另留一个线圈。"]
+        "text": ["用一块陨铁复合板能一次聚合八个线圈。若把板留给了奇点太阳能板，用普通配方做两批也能凑齐八个。", "先用两个线圈做三个推进室，取一个推进室和四个线圈装转子。铸造核心另留一个线圈。"]
       },
       {
         "id": "finale_arrays", "x": 0, "y": 1, "needs": ["astro_exit"],
         "title": "给转子留一份轨道实验样本",
         "items": [["crust_to_cosmos:guidance_array", 4], "crust_to_cosmos:orbital_sample"],
-        "text": ["双谱导航仪和转子各用一份样本。用星辉棱镜在 7×7 工作台做一批八个导航阵列，导航仪用一个，转子用四个。"]
+        "text": ["双谱导航仪和转子各用一份样本。在 7×7 工作台用星辉棱镜做八个导航阵列，导航仪用一个，转子用四个。若给奇点太阳能板做过这批阵列，直接用剩下的就够。"]
       },
       {
         "id": "finale_billets", "x": 0, "y": 3, "needs": ["d_probe2"],

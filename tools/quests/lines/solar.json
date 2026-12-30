@@ -116,14 +116,14 @@
     "subtitle": "从终极混合太阳能板到光子太阳能板",
     "icon": "ultimatesolarpanels:photonic_solar_panel",
     "quests": [
-      {"id": "solar_ultimate", "x": 0, "y": 0, "needs": ["solar_hybrid", "solar_niotic_cap", "l_board"], "items": ["ultimatesolarpanels:ultimate_hybrid_solar_panel"]},
+      {"id": "solar_ultimate", "x": 0, "y": 0, "needs": ["solar_hybrid", "solar_niotic_cap", "l_board"], "items": ["ultimatesolarpanels:ultimate_hybrid_solar_panel"], "text": ["首航前就能做。每块要用 6 份铱，升级量子太阳能板共要 7 块。可以先用下界的铱，把高级火箭的铱锭留给钛铱合金。"]},
       {"id": "solar_quantum_array", "x": 0, "y": -2, "needs": ["s_parallel", "solar_spirit", "arc_film"], "items": ["ultimatesolarpanels:quantum_solar_array"]},
       {"id": "solar_quantum", "x": 2, "y": 0, "needs": ["solar_ultimate", "solar_quantum_array"], "items": ["ultimatesolarpanels:quantum_solar_panel"], "text": ["一块量子太阳能板要七块终极混合太阳能板。前四种阵列各备二十一块。升级到光子太阳能板时，每步都能沿用上一块板。"]},
-      {"id": "solar_quantum_part", "x": 2, "y": 2, "needs": ["solar_ender_core", "arc_octadic", "solar_spirit"], "items": [["ultimatesolarpanels:ender_quantum_component", 2]]},
+      {"id": "solar_quantum_part", "x": 2, "y": 2, "needs": ["solar_ender_core", "arc_octadic", "solar_spirit"], "items": [["ultimatesolarpanels:ender_quantum_component", 2]], "text": ["两枚共用 8 份铱。光谱太阳能板用一枚，另一枚留给奇点太阳能板。"]},
       {"id": "solar_spectral", "x": 4, "y": 0, "needs": ["solar_quantum", "solar_quantum_part", "solar_nitro", "arc_bus"], "items": ["ultimatesolarpanels:spectral_solar_panel"]},
-      {"id": "solar_singular", "x": 6, "y": 0, "needs": ["solar_spectral", "d_plate"], "items": ["ultimatesolarpanels:singular_solar_panel"]},
-      {"id": "solar_light", "x": 8, "y": 0, "needs": ["solar_singular", "d_prism"], "items": ["ultimatesolarpanels:light_absorbing_solar_panel"]},
-      {"id": "solar_photonic", "x": 10, "y": 0, "needs": ["solar_light", "d_paired"], "items": ["ultimatesolarpanels:photonic_solar_panel"]}
+      {"id": "solar_singular", "x": 6, "y": 0, "needs": ["solar_spectral", "d_plate"], "items": ["ultimatesolarpanels:singular_solar_panel"], "text": ["先留两块陨铁复合板和两个聚能线圈。可以等棱光带回货，用一枚星辉棱镜做八个导航阵列，取一个来升级。", "若做完远征核心还剩一个线圈，再做八个就够升级和通关。用普通配方聚合两次，各用一个低温集流器。比用陨铁增产多做一次，多耗 400 万 FE，却能省一块复合板。铁礁带回八块坯就够了。"]},
+      {"id": "solar_light", "x": 8, "y": 0, "needs": ["solar_singular", "d_prism"], "items": ["ultimatesolarpanels:light_absorbing_solar_panel"], "text": ["升级另用两块陨铁复合板和两枚星辉棱镜。按首船八块陨铁坯算，连同通关用料，普通线圈路线共缺两块坯，增产路线共缺三块。还没补采就再去一趟铁礁。"]},
+      {"id": "solar_photonic", "x": 10, "y": 0, "needs": ["solar_light", "d_paired"], "items": ["ultimatesolarpanels:photonic_solar_panel"], "text": ["升级另用三枚星辉棱镜和两块双相星岩。若首船有八块辉光晶洞，用一枚棱镜增产导航阵列，算上通关和前一级升级，还差两块辉光晶洞。记得回棱光带补采。"]}
     ]
   }
 ]

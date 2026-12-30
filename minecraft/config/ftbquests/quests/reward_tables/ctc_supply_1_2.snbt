@@ -1,13 +1,16 @@
 {
 	id: "47C101FFFF0002F0"
 	order_index: 1
-	icon: { id: "cyclic:dice", count: 1, components: {"minecraft:custom_name": "{\"text\": \"矿场进阶补给（随机一份）\", \"italic\": false}", "minecraft:lore": ["{\"text\": \"骰子仅作标记，领奖时从四种补给中随机抽取一份。\", \"color\": \"gray\", \"italic\": false}"], "minecraft:hide_additional_tooltip": {}} }
+	icon: { id: "cyclic:dice", count: 1, components: {"minecraft:custom_name": "{\"text\": \"地面进阶补给（随机一份）\", \"italic\": false}", "minecraft:lore": ["{\"text\": \"骰子仅作标记，领奖时按权重随机抽取一份补给。\", \"color\": \"gray\", \"italic\": false}"], "minecraft:hide_additional_tooltip": {}} }
 	use_title: true
 	loot_size: 1
 	rewards: [
-		{ id: "47C101FFFF0002F1", type: "item", item: { id: "minecraft:torch", count: 1 }, count: 4, weight: 35 }
-		{ id: "47C101FFFF0002F2", type: "item", item: { id: "farmersdelight:egg_sandwich", count: 1 }, count: 2, weight: 20 }
-		{ id: "47C101FFFF0002F3", type: "item", item: { id: "factory_blocks:hazard", count: 1 }, count: 4, weight: 30 }
-		{ id: "47C101FFFF0002F4", type: "item", item: { id: "factory_blocks:gears", count: 1 }, count: 4, weight: 15 }
+		{ id: "47C101FFFF0002F1", type: "item", item: { id: "farmersdelight:canvas", count: 1 }, count: 2, weight: 3 }
+		{ id: "47C101FFFF0002F2", type: "item", item: { id: "immersiveengineering:ingot_electrum", count: 1 }, count: 2, weight: 2 }
+		{ id: "47C101FFFF0002F3", type: "item", item: { id: "immersiveengineering:ingot_steel", count: 1 }, count: 4, weight: 2 }
+		{ id: "47C101FFFF0002F4", type: "item", item: { id: "immersiveengineering:sheetmetal_steel", count: 1 }, count: 2, weight: 2 }
+		{ id: "47C101FFFF0002F5", type: "item", item: { id: "malum:hallowed_gold_ingot", count: 1 }, count: 1, weight: 2 }
+		{ id: "47C101FFFF0002F6", type: "item", item: { id: "malum:soul_stained_steel_ingot", count: 1 }, count: 1, weight: 2 }
+		{ id: "47C101FFFF0002F7", type: "item", item: { id: "minecraft:gold_ingot", count: 1 }, count: 2, weight: 2 }
 	]
 }

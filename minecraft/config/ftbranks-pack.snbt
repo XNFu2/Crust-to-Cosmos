@@ -1,0 +1,44 @@
+{
+  ctc_ftbe_defaults: {
+    name: "CTC Essentials",
+    power: 0,
+    condition: "always_active",
+
+    "ftbessentials.back.cooldown": 30,
+    "ftbessentials.back.warmup": 0,
+    "ftbessentials.back.max": 10,
+
+    "ftbessentials.home.cooldown": 10,
+    "ftbessentials.home.warmup": 0,
+    "ftbessentials.home.max": 1,
+
+    "ftbessentials.playerspawn.cooldown": 10,
+    "ftbessentials.playerspawn.warmup": 0,
+    "ftbessentials.spawn.cooldown": 10,
+    "ftbessentials.spawn.warmup": 0,
+
+    "ftbessentials.rtp.cooldown": 600,
+    "ftbessentials.rtp.warmup": 0,
+    "ftbessentials.rtp.custom_max": false,
+    "ftbessentials.rtp.custom_min_max": false,
+
+    "ftbessentials.tpa.cooldown": 10,
+    "ftbessentials.tpa.warmup": 0,
+    "ftbessentials.warp.cooldown": 10,
+    "ftbessentials.warp.warmup": 0,
+
+    "ftbessentials.near.max_radius": 16,
+    "ftbessentials.give_me_kit": false
+  },
+
+  ctc_ftbu_defaults: {
+    name: "CTC Ultimine",
+    power: 0,
+    condition: "always_active",
+
+    "ftbultimine.max_blocks": 64,
+    "ftbultimine.ultimine_cooldown": 0L,
+    "ftbultimine.exhaustion_per_block": 20.0d,
+    "ftbultimine.experience_per_block": 0.0d
+  }
+}

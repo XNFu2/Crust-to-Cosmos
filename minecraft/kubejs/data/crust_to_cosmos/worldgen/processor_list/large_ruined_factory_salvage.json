@@ -1,0 +1,273 @@
+{
+  "processors": [
+    {
+      "processor_type": "minecraft:rule",
+      "rules": [
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:block_match",
+            "block": "immersiveengineering:storage_steel"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "immersivegeology:storage_block_rusty_metal"
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:block_match",
+            "block": "immersiveengineering:coke"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "minecraft:polished_blackstone"
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:block_match",
+            "block": "immersivegeology:storage_block_tungsten"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "minecraft:polished_blackstone_bricks"
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:block_match",
+            "block": "immersiveengineering:blastbrick"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "minecraft:cracked_stone_bricks"
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:block_match",
+            "block": "immersivegeology:storage_block_refractory_brick"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "minecraft:mud_bricks"
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Properties": {
+                "half": "bottom",
+                "waterlogged": "false",
+                "shape": "outer_left",
+                "facing": "south"
+              },
+              "Name": "immersivegeology:stairs_refractory_brick"
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Properties": {
+              "half": "bottom",
+              "waterlogged": "false",
+              "shape": "outer_left",
+              "facing": "south"
+            },
+            "Name": "minecraft:mud_brick_stairs"
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Properties": {
+                "half": "bottom",
+                "waterlogged": "false",
+                "shape": "straight",
+                "facing": "east"
+              },
+              "Name": "immersivegeology:stairs_refractory_brick"
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Properties": {
+              "half": "bottom",
+              "waterlogged": "false",
+              "shape": "straight",
+              "facing": "east"
+            },
+            "Name": "minecraft:mud_brick_stairs"
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Properties": {
+                "half": "bottom",
+                "waterlogged": "false",
+                "shape": "outer_left",
+                "facing": "east"
+              },
+              "Name": "immersivegeology:stairs_refractory_brick"
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Properties": {
+              "half": "bottom",
+              "waterlogged": "false",
+              "shape": "outer_left",
+              "facing": "east"
+            },
+            "Name": "minecraft:mud_brick_stairs"
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Properties": {
+                "half": "bottom",
+                "waterlogged": "false",
+                "shape": "straight",
+                "facing": "south"
+              },
+              "Name": "immersivegeology:stairs_refractory_brick"
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Properties": {
+              "half": "bottom",
+              "waterlogged": "false",
+              "shape": "straight",
+              "facing": "south"
+            },
+            "Name": "minecraft:mud_brick_stairs"
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Properties": {
+                "half": "bottom",
+                "waterlogged": "false",
+                "shape": "straight",
+                "facing": "north"
+              },
+              "Name": "immersivegeology:stairs_refractory_brick"
+            }
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Properties": {
+              "half": "bottom",
+              "waterlogged": "false",
+              "shape": "straight",
+              "facing": "north"
+            },
+            "Name": "minecraft:mud_brick_stairs"
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:block_match",
+            "block": "immersivegeology:crate_rusty_metal"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "immersivegeology:crate_rusty_metal"
+          },
+          "block_entity_modifier": {
+            "type": "minecraft:append_loot",
+            "loot_table": "crust_to_cosmos:ruined_factory/salvage"
+          }
+        },
+        {
+          "input_predicate": {
+            "predicate_type": "minecraft:block_match",
+            "block": "immersivegeology:crate_stainless_steel"
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "immersivegeology:crate_stainless_steel"
+          },
+          "block_entity_modifier": {
+            "type": "minecraft:append_loot",
+            "loot_table": "crust_to_cosmos:ruined_factory/press_salvage"
+          }
+        }
+      ]
+    },
+    {
+      "processor_type": "minecraft:capped",
+      "limit": 12,
+      "delegate": {
+        "processor_type": "minecraft:rule",
+        "rules": [
+          {
+            "input_predicate": {
+              "predicate_type": "minecraft:block_match",
+              "block": "minecraft:cracked_stone_bricks"
+            },
+            "location_predicate": {
+              "predicate_type": "minecraft:always_true"
+            },
+            "output_state": {
+              "Name": "immersiveengineering:blastbrick"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "processor_type": "minecraft:capped",
+      "limit": 4,
+      "delegate": {
+        "processor_type": "minecraft:rule",
+        "rules": [
+          {
+            "input_predicate": {
+              "predicate_type": "minecraft:block_match",
+              "block": "minecraft:mud_bricks"
+            },
+            "location_predicate": {
+              "predicate_type": "minecraft:always_true"
+            },
+            "output_state": {
+              "Name": "immersivegeology:storage_block_refractory_brick"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

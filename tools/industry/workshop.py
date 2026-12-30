@@ -1,7 +1,7 @@
 """地面作坊。木料、绑绳和铁杆从开局一直用到元件蓝图。
 
-工作台、劈木、手磨、砧板、草纤维和燧石刀保留原入口。第一批耐火黏土球
-一半砌熔炉，另一半烧砖。剪树叶前就能用燧石碎片做剪刀，草纤维可用普通线
+工作台、劈木、手磨、砧板、草秆和燧石刀保留原入口。第一批耐火黏土球
+一半砌熔炉，另一半烧砖。剪树叶前就能用燧石碎片做剪刀，草秆可用普通线
 替代。压榨机、畜力和蜂场均不挡第一件工具。
 手工铁漏斗吃一个木漏斗，循环和马力的都行。四个共用 8 铁板、8 铁杆和 4 铜粒。
 工程师装配台用 4 个木漏斗、8 铁板、4 铁杆、2 铜粒，省 4 杆和 2 粒。
@@ -23,8 +23,8 @@ def build(jar, existing):
     rod, plate, rivet = "#c:rods/iron", "#c:plates/iron", "#c:nuggets/copper"
     treated, grip = "#immersiveengineering:treated_wood", ie + "wooden_grip"
     straw, cord, canvas = fd + "straw", fd + "rope", fd + "canvas"
-    fiber, flake = "flint_tools_reworked:grass_fiber", "flint_tools_reworked:flint_pieces"
-    tie, leather = (fiber, "string"), "#c:leathers"
+    flake = "crust_to_cosmos:flint_shard"
+    tie, leather = (straw, "string"), "#c:leathers"
     hopper = (cy + "hopper", hp + "wooden_hopper")
     firebrick = "immersivegeology:refractory_brick"
     stone, clay = "#minecraft:stone_crafting_materials", "immersivegeology:raw_fire_clay"

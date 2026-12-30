@@ -14,7 +14,11 @@ from quests import campaign
 from route_scan import ends, index_jars
 
 
-def required_items(part):
+ITEM_ID = r'(?:id:\s*"|item\()([a-z0-9_.-]+:[a-z0-9_./-]+)'
+ITEM_TAG = r'"ftbfiltersystem:filter":\s*"item_tag\(([a-z0-9_.-]+:[a-z0-9_./-]+)\)"'
+
+
+def required_items(part, pattern=ITEM_ID):
     """Read top-level elements of tasks, including FTB's multi-line save format."""
     items = set()
     body = part.split('tasks: [', 1)[1]
@@ -33,11 +37,12 @@ def required_items(part):
             if not level:
                 task = body[start:token.end()]
                 if not re.search(r'\boptional_task:\s*true\b', task):
-                    items.update(re.findall(r'(?:id:\s*"|item\()([a-z0-9_.-]+:[a-z0-9_./-]+)', task))
+                    items.update(re.findall(pattern, task))
     raise ValueError('Unclosed quest tasks list')
 
 
-def catalog():
+def catalog(*, tag_targets=None):
+    """Optionally collect simple required item_tag filters separately from exact IDs."""
     # Use the written SNBT as the authority. This reader only handles CTC's two
     # chapter formats. The independent FTB Library audit remains authoritative.
     lang = (campaign.BOOK / 'lang/zh_cn.snbt').read_text('utf8')
@@ -64,6 +69,10 @@ def catalog():
             items = required_items(part)
             source = sources[key]
             tasks[key] = (code,title,source,items,[aliases.get(d,d) for d in deps])
+            if tag_targets is not None and 'item_tag(' in part:
+                tags = required_items(part, ITEM_TAG)
+                if tags:
+                    tag_targets[key] = tags
     if set(aliases.values()) - tasks.keys():
         raise ValueError('Missing quests. Regenerate with tools/quests/campaign.py --write')
     return lang,tasks
@@ -92,7 +101,10 @@ SUPPLY = {
     "l_engine": "l_servo",
     "l_nav": "l_inertial l_logic",
     "l_tanks": "l_hose",
-    "l_oxygen": "l_hose l_tanks",
+    "l_oxygen": {
+        "adv_rocketry:oxygen_charger": "l_hose l_tanks l_seal cargo_panel l_board l_frame",
+        "adv_rocketry:suit_workstation": "l_board l_frame",
+    },
     "s_contact": "forge_graphite",
     "s_manifold": "s_contact",
     "c_programmer": "c_flash cargo_cpu",
@@ -114,26 +126,34 @@ def upstream(tasks, key):
     return seen
 
 
+def verify_supply(tasks, made, routes, supply):
+    """A supplier is required for every recipe of the stated product, including batches."""
+    checks = 0
+    for consumer, inputs in supply.items():
+        parents = upstream(tasks, consumer) - {consumer}
+        targets = tasks[consumer][3]
+        if isinstance(inputs, str) and len(targets) == 1:
+            inputs = {next(iter(targets)): inputs}
+        if not targets or not isinstance(inputs, dict) or set(inputs) != targets:
+            raise ValueError(f'Review products for {consumer}: {sorted(targets)}')
+        for product, suppliers in inputs.items():
+            producers = made.get(product)
+            if not producers or not suppliers.split():
+                raise ValueError(f'No edited recipe or suppliers for {consumer} / {product}')
+            for supplier in suppliers.split():
+                if supplier not in parents:
+                    raise ValueError(f'Missing prerequisite {supplier} -> {consumer}')
+                for rid in sorted(producers):
+                    if not tasks[supplier][3].intersection(routes[rid][0]):
+                        raise ValueError(f'Review {supplier} -> {consumer} / {product} at {rid}')
+                    checks += 1
+    return checks
+
+
 def verify_links(tasks, made, routes):
     from graphlib import TopologicalSorter
     tuple(TopologicalSorter({k:t[-1] for k,t in tasks.items()}).static_order())
-    checks = 0
-    for consumer,inputs in SUPPLY.items():
-        parents = upstream(tasks,consumer)
-        # This two-item objective also asks for a suit workstation.
-        targets = {"adv_rocketry:oxygen_charger"} if consumer == "l_oxygen" else tasks[consumer][3]
-        if not targets <= tasks[consumer][3]:
-            raise ValueError('Missing task output ' + consumer)
-        producers = {rid for it in targets for rid in made[it]}
-        if not producers:
-            raise ValueError('No edited recipe for ' + consumer)
-        for supplier in inputs.split():
-            if supplier not in parents:
-                raise ValueError(f'Missing prerequisite {supplier} -> {consumer}')
-            for rid in producers:
-                if not tasks[supplier][3].intersection(routes[rid][0]):
-                    raise ValueError(f'Review {supplier} -> {consumer} at {rid}')
-                checks += 1
+    checks = verify_supply(tasks, made, routes, SUPPLY)
     # The lunar batch saves the hand sequencer, but still takes one collision per pair.
     bulk = "crust_to_cosmos:launch/guidance_run"
     gyro = {rid for it in tasks["l_inertial"][3] for rid in made[it]}

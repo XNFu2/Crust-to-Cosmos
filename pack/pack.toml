@@ -1,6 +1,6 @@
 name = "Crust to Cosmos"
 author = "XNFu"
-version = "0.2.0-beta.2"
+version = "0.3.0-beta"
 pack-format = "packwiz:1.1.0"
 
 [index]

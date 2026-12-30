@@ -57,7 +57,7 @@ class InstallFlowTest(unittest.TestCase):
         self.java.assert_not_called()
         with patch("builtins.input", return_value="Y"):
             done = self.invoke(interactive=True)
-        self.assertEqual(self.loader.call_args.args[-1], "new")
+        self.assertEqual(self.loader.call_args.args[-1], "retry")
         self.assertEqual((self.root / "config/ctc.toml").read_bytes(), b"1")
         for word in ("run.bat", "sh run.sh", "user_jvm_args.txt", "The first launch creates eula.txt", "eula=true"):
             self.assertIn(word, done)
@@ -73,6 +73,33 @@ class InstallFlowTest(unittest.TestCase):
             done = self.invoke(interactive=True)
         self.assertIn("Resume installation", done)
         self.assertEqual(self.loader.call_args.args[-1], "retry")
+
+    def test_interrupted_after_java_requires_correct_platform_and_version(self):
+        release(self.source, {"config/ctc.toml": b"1"})
+        self.java.side_effect = update.Error("no java")
+        with self.assertRaisesRegex(update.Error, "retained"):
+            self.invoke(install_neoforge=True, apply=True)
+        self.java.reset_mock()
+        marker = self.root / update.LOADER_PENDING
+        script, args = ("run.bat", "win_args.txt") if update.os.name == "nt" else ("run.sh", "unix_args.txt")
+        rel = f"libraries/net/neoforged/neoforge/21.1.268/{args}"
+        path = self.root / rel
+        path.parent.mkdir(parents=True)
+        (self.root / script).write_text("java @user_jvm_args.txt @" + rel + " nogui", encoding="utf-8")
+        (self.root / "user_jvm_args.txt").write_bytes(b"owner settings")
+        params = "--launchTarget forgeserver\n--fml.mcVersion 1.21.1\n--fml.neoForgeVersion "
+        path.write_text(params + "21.1.260", encoding="utf-8")
+        with self.assertRaisesRegex(update.Error, "Existing server files"):
+            self.invoke(install_neoforge=True, apply=True)
+        self.assertTrue(marker.exists())
+        path.write_text(params + "21.1.268", encoding="utf-8")
+        self.assertIn("Only the pending marker", self.invoke())
+        self.assertTrue(marker.exists())
+        self.assertIn("No files downloaded", self.invoke(install_neoforge=True, apply=True))
+        self.assertFalse(marker.exists())
+        self.assertEqual((self.root / "user_jvm_args.txt").read_bytes(), b"owner settings")
+        self.loader.assert_not_called()
+        self.java.assert_not_called()
 
     def test_existing_server_confirmation_keeps_owner_files(self):
         release(self.source, {"config/ctc.toml": b"1"})

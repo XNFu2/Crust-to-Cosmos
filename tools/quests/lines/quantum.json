@@ -6,8 +6,8 @@
     "icon": "advanced_ae:quantum_alloy",
     "quests": [
       {"id":"quantum_balls","x":0,"y":-2,"needs":["aether_condenser","s_parallel"],"items":[["ae2:matter_ball",64]],"text":["一组物质球折合 16,384 件废料或 2,048 桶水。废料不足时，可给物质聚合器单接水管。"]},
-      {"id":"quantum_sing","x":0,"y":0,"needs":["aether_reactor","s_parallel"],"items":["ae2:singularity"],"text":["反应仓用一组物质球制一颗奇点，消耗 100 万 AE。物质聚合器直接制奇点要 256,000 点，装 64k 组件才够，16k 放不下。"]},
-      {"id":"quantum_shard","x":2,"y":0,"needs":["quantum_sing"],"items":[["advanced_ae:shattered_singularity",2]]},
+      {"id":"quantum_sing","x":0,"y":0,"needs":["aether_condenser","s_parallel"],"items":["ae2:singularity"],"text":["物质聚合器装上 64k 组件就能直接制奇点。每颗要攒 256,000 点，16k 组件装不下。也可以在反应仓里用一组物质球和 100 万 AE 制一颗。"]},
+      {"id":"quantum_shard","x":2,"y":0,"needs":["quantum_sing","aether_reactor"],"items":[["advanced_ae:shattered_singularity",2]],"text":["两种破碎配方都要用反应仓。"]},
       {"id":"quantum_dust","x":4,"y":0,"needs":["quantum_shard"],"items":["advanced_ae:quantum_infused_dust"]},
       {"id":"quantum_bronze","x":2,"y":2,"needs":["s_parallel","aether_charge"],"items":[["megacells:sky_bronze_ingot",4]],"text":["初次用熔岩转化就能得到陨青铜。量产时改用水晶装配器，接管道持续供熔岩。"]},
       {"id":"quantum_alloy","x":6,"y":0,"needs":["quantum_dust","quantum_bronze"],"items":["advanced_ae:quantum_alloy"],"text":["首批三份合金，两份留给聚合，一份拿去压印。连同压印模板，常规做法需二十颗奇点，十二颗保持完整，八颗破碎。高速装配线能省六颗。"]},

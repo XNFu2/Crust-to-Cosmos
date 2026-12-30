@@ -96,6 +96,18 @@
 			]
 		}
 		{
+			id: "47C101AECD421800"
+			icon: { id: "minecraft:filled_map" }
+			shape: "rsquare"
+			dependencies: []
+			x: -12.00d
+			y: -5.64d
+			optional: true
+			tasks: [
+				{ id: "47C10133259FC100", type: "checkmark" }
+			]
+		}
+		{
 			id: "47C101A503220500"
 			icon: { id: "minecraft:chest" }
 			shape: "rsquare"

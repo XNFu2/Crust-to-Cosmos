@@ -1,0 +1,15 @@
+{
+	id: "47C101FFFF0102F0"
+	order_index: 108
+	icon: { id: "cyclic:dice", count: 1, components: {"minecraft:custom_name": "{\"text\": \"地面进阶·17补给（随机一份）\", \"italic\": false}", "minecraft:lore": ["{\"text\": \"骰子仅作标记，领奖时按权重随机抽取一份补给。\", \"color\": \"gray\", \"italic\": false}"], "minecraft:hide_additional_tooltip": {}} }
+	use_title: true
+	loot_size: 1
+	rewards: [
+		{ id: "47C101FFFF0102F1", type: "item", item: { id: "immersiveengineering:component_iron", count: 1 }, count: 2, weight: 1 }
+		{ id: "47C101FFFF0102F2", type: "item", item: { id: "immersiveengineering:ingot_steel", count: 1 }, count: 4, weight: 1 }
+		{ id: "47C101FFFF0102F3", type: "item", item: { id: "immersiveengineering:plate_iron", count: 1 }, count: 4, weight: 1 }
+		{ id: "47C101FFFF0102F4", type: "item", item: { id: "malum:soul_stained_steel_ingot", count: 1 }, count: 1, weight: 1 }
+		{ id: "47C101FFFF0102F5", type: "item", item: { id: "minecraft:copper_ingot", count: 1 }, count: 4, weight: 1 }
+		{ id: "47C101FFFF0102F6", type: "item", item: { id: "minecraft:gold_ingot", count: 1 }, count: 2, weight: 1 }
+	]
+}

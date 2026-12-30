@@ -32,7 +32,7 @@
     "quests": [
       {"id": "astro_orbit", "x": 0, "y": 0, "title": "观察空间站高度控制器", "needs": ["orbital_exit"], "items": [{"observe": "adv_rocketry:station_altitude_controller"}], "text": ["若刚完成地月跃迁，先选地球返航并等空间站停稳。把高度调到 177 至 181 档。若界面显示公里数，调到 35,500 至 36,300 公里。"], "icon": "adv_rocketry:station_altitude_controller"},
       {"id": "astro_level", "x": 2, "y": 0, "title": "观察空间站姿态控制器", "needs": ["astro_orbit"], "items": [{"observe": "adv_rocketry:station_orientation_controller"}], "text": ["把 X、Z 两轴调到水平附近，偏差各不超过 10.8°。三个轴的转速都要归零，再连接电梯。"], "icon": "adv_rocketry:station_orientation_controller"},
-      {"id": "astro_pairchip", "x": 4, "y": 0, "needs": ["orbital_board"], "items": [["adv_rocketry:elevator_chip",2]], "text": ["配对电梯前仍要乘火箭登站。收好写入站号的空间站 ID 芯片。"]},
+      {"id": "astro_pairchip", "x": 4, "y": 0, "needs": ["orbital_board"], "items": [["adv_rocketry:elevator_chip",2]], "text": ["两张芯片和跃迁控制器共需 4 个惯性制导组件。用精密装配机做两批，备 6 块追踪电路、6 枚琥珀金触片、2 枚束流晶片和 2 份月壤精矿。", "配对电梯前仍要乘火箭登站。收好写入站号的空间站 ID 芯片。"]},
       {"id": "astro_liftkit", "x": 6, "y": 0, "needs": ["astro_pairchip"], "items": [["adv_rocketry:space_elevator",2]], "text": ["地面和空间站各放一台。地面端放在发射场外，避免被火箭一起打包。"]},
       {"id": "astro_base", "x": 8, "y": 0, "title": "太空电梯的承重件", "needs": ["astro_liftkit"], "items": [["adv_rocketry:block_advanced_structure_block",32],["adv_rocketry:block_energy_input_block",4],["adv_rocketry:block_motor_block",2]], "text": ["两端各用十六块高级机器结构、两个能源输入口、一个马达和四个钢块。按投影搭两座 9×10 的底座，标空的位置不要封死。"]},
       {"id": "astro_steps", "x": 10, "y": 0, "needs": ["astro_liftkit"], "items": [["minecraft:smooth_stone_slab",44]], "text": ["每端四十四块，共八十八块。海晶石台阶不能替代平滑石台阶。"]},
@@ -83,8 +83,8 @@
       {"id": "astro_seed", "x": 4, "y": 0, "needs": ["orbital_board"], "items": ["crust_to_cosmos:lunar_concentrate"], "text": ["常温和低温结晶每批都要一份月壤精矿。给采样盒另留一份。"]},
       {"id": "astro_ruby", "x": 6, "y": 0, "needs": ["astro_oxide", "astro_chrome", "astro_seed"], "items": [["adv_rocketry:ruby_crystal_block",8]], "text": ["四十八台机身用真空激光器需要三十六块红宝石晶体块，采样盒另用一块。常温做五批，或低温做三批就够。"]},
       {"id": "astro_glass", "x": 8, "y": 0, "title": "透镜块的批量装配", "needs": ["orbital_board", "cargo_lensblock"], "items": [["adv_rocketry:basic_lens",8],["minecraft:glass",8],["immersiveengineering:plate_silver",2], "crust_to_cosmos:servo_actuator"]},
-      {"id": "astro_optics", "x": 10, "y": 0, "needs": ["astro_glass"], "items": [["adv_rocketry:lens_block",14]], "text": ["机身用十四块透镜块，六批发射器用三十六块，控制器和采样盒的备用发射器各用一块。合计五十二块，按每批四块备十三批。"]},
-      {"id": "astro_banks", "x": 12, "y": 0, "needs": ["astro_ruby", "astro_glass"], "items": [["adv_rocketry:vacuum_laser",8]]},
+      {"id": "astro_optics", "x": 10, "y": 0, "needs": ["astro_glass"], "items": [["adv_rocketry:lens_block",14]], "text": ["机身用十四块透镜块，六批发射器用三十六块，控制器和采样盒的备用发射器各用一块。合计五十二块，按每批四块备十三批。", "做第二只采样盒再加一块，升级吸光太阳能板另加一块。差得少可以单做。"]},
+      {"id": "astro_banks", "x": 12, "y": 0, "needs": ["astro_ruby", "astro_glass"], "items": [["adv_rocketry:vacuum_laser",8]], "text": ["机身共用 48 台真空激光器，这 8 台也算在内。采样盒另做 1 台。"]},
       {"id": "astro_emitters", "x": 14, "y": 0, "needs": ["astro_banks"], "items": [["adv_rocketry:vacuum_laser",48]], "text": ["机身两层各用二十四台。采样盒另需一台，记得保留材料单做。"]},
       {"id": "astro_frame", "x": 16, "y": 0, "title": "轨道激光器的支架", "needs": ["orbital_board"], "items": [["adv_rocketry:block_advanced_structure_block",36],["adv_rocketry:block_structure_block",13]], "text": ["给轨道激光器在站外留 11×3×9 的空间。按投影搭好支撑框架，下面不要横穿气密舱或运输管线，给光束留通道。"]},
       {"id": "astro_ports", "x": 18, "y": 0, "title": "轨道激光器的供电与出料", "needs": ["astro_frame"], "items": [["adv_rocketry:block_energy_input_block",8],["adv_rocketry:block_item_output_block",2]], "text": ["两组发射器旁共八个能源输入口，控制器两旁各一个物品输出舱。每次作业预留 10,000 FE，给供氧设备另留备用电源。"]},
@@ -102,12 +102,12 @@
     "quests": [
       {"id": "astro_stock", "x": 0, "y": 0, "title": "采样盒的远征材料", "needs": ["d_prism"], "items": ["crust_to_cosmos:meteoric_laminate", "crust_to_cosmos:spectral_prism"], "text": ["给采样盒留一块陨铁复合板和一枚星辉棱镜。双谱导航仪另需两块板和两枚棱镜，星海铸造核心还要各一件。"]},
       {"id": "astro_spare", "x": 2, "y": 0, "title": "采样盒的备用发射器", "needs": ["astro_banks"], "items": ["adv_rocketry:vacuum_laser", "crust_to_cosmos:lunar_concentrate"], "text": ["保留机身上的四十八台真空激光器。拿余下的晶体块和一块透镜块，在工作台单做一台。"]},
-      {"id": "astro_cartridge", "x": 4, "y": 0, "needs": ["astro_stock", "astro_spare"], "items": ["crust_to_cosmos:orbital_cartridge"], "text": ["先把采样盒放进物品栏，再乘梯上站或用货运线送盒。完成乘梯、启动激光器和封盒任务后，再把四份样本一起放进物品栏。"]},
-      {"id": "astro_sample", "x": 6, "y": 0, "needs": ["astro_firstlight", "astro_cartridge", "astro_ride"], "items": [["crust_to_cosmos:orbital_sample",4]], "text": ["确认轨道激光器已启动且未堵塞，关闭界面。物品栏留一个空格，主手拿采样盒，松开潜行键，右击控制器一次。", "一只盒换四份轨道实验样本。若提前取过样，把四份重新放在一起，再分给队友。"]},
-      {"id": "astro_return", "x": 8, "y": 0, "title": "携轨道样本返回主世界", "needs": ["astro_sample"], "items": [{"advancement": "crust_to_cosmos:astro/home"}], "text": ["至少留一份样本在快捷栏或主物品栏，从空间站直接回主世界。可从锚定地球的电梯下行，也可等空间站回到地球上空，再用站卡乘火箭下降。", "提前把样本发回仓库的队伍，可以把一份样本带上站再返航。经其他维度中转不会留下这趟记录。"], "icon": "crust_to_cosmos:orbital_sample"},
-      {"id": "astro_exit", "x": 10, "y": 0, "needs": ["astro_return"], "items": ["crust_to_cosmos:orbital_sample"], "text": ["双谱导航仪和星海铸造转子各留一份样本。余下两份可以用来补充卫星设备或制作双相嵌片。需要补样时，另做采样盒回站取样。"]},
+      {"id": "astro_cartridge", "x": 4, "y": 0, "needs": ["astro_stock", "astro_spare"], "items": ["crust_to_cosmos:orbital_cartridge"], "text": ["每补一盒，再用一块陨铁复合板、一枚星辉棱镜、一份月壤精矿和一台真空激光器。", "先把采样盒放进物品栏，再乘梯上站或用货运线送盒。完成乘梯、启动激光器和封盒任务后，再把四份样本一起放进物品栏。"]},
+      {"id": "astro_sample", "x": 6, "y": 0, "needs": ["astro_firstlight", "astro_cartridge", "astro_ride"], "items": [["crust_to_cosmos:orbital_sample",4]], "text": ["确认轨道激光器已启动且未堵塞，关闭界面。物品栏留一个空格，主手拿采样盒，松开潜行键，右击控制器一次。", "一只盒换四份轨道实验样本。即使打开了界面，也先看盒子是否已经换成样本，再决定要不要重试。", "若提前取过样，把四份重新放在一起，再分给队友。"]},
+      {"id": "astro_return", "x": 8, "y": 0, "title": "携轨道样本返回主世界", "needs": ["astro_sample"], "items": [{"advancement": "crust_to_cosmos:astro/home"}], "text": ["至少留一份样本在快捷栏或主物品栏，从空间站直接回主世界。可从锚定地球的电梯下行，也可等空间站回到地球上空，再用站卡乘火箭下降。", "提前把样本发回仓库的队伍，可以把一份样本带上站再返航。经其他维度中转不会留下这趟记录。", "如果你亲自参加过跃迁，把望远镜也放进快捷栏或主物品栏，再留一格空位。这趟携样返航还能带回跃迁观测记录。"], "icon": "crust_to_cosmos:orbital_sample"},
+      {"id": "astro_exit", "x": 10, "y": 0, "needs": ["astro_return"], "items": ["crust_to_cosmos:orbital_sample"], "text": ["双谱导航仪和星海铸造转子各留一份样本。大型卫星太阳能板、精英马达和批量双相嵌片各做一批，各用一份。", "余下两份只够选两项。三项都做要再采一盒，嵌片等双生矿脉回货后再做。"]},
       {"id": "astro_constellation", "x": 12, "y": 0, "title": "卫星太阳能板的批量装配", "needs": ["astro_exit"], "items": ["crust_to_cosmos:orbital_sample",["adv_rocketry:solar_cell",4],["adv_rocketry:control_circuit_board",2],["immersiveengineering:wire_electrum",4]], "text": ["保留原来的光学卫星。新做的四块大型卫星太阳能板，成分卫星、质量卫星和发电卫星各用一块，余下一块留作替换。"]},
-      {"id": "astro_drive", "x": 14, "y": 0, "needs": ["astro_exit"], "items": [["adv_rocketry:elite_motor",2]], "text": ["按投影检查马达位置。每台精英马达给天文台增加 175 的观测距离，探头和研究数据仍要照常准备。"]}
+      {"id": "astro_drive", "x": 14, "y": 0, "needs": ["astro_exit"], "items": [["adv_rocketry:elite_motor",2]], "text": ["一座天文台只装一台马达，第二台留作备用。装普通马达就有 35 的观测距离，足够观测本章四处矿带。", "换上精英马达可在基础距离上增加 175。仍要备好对应的探头和研究数据。"]}
     ]
   }
 ]

@@ -29,10 +29,9 @@ class QuestCheck {
     static final String WARP_FLIGHT = "adv_rocketry:normal/givingitallshesgot";
     static final Set<String> advancementRefs = new HashSet<>(), formationFiles = new HashSet<>();
     static final Set<String> tables = new TreeSet<>(), usedTables = new TreeSet<>(), prizes = new HashSet<>();
-    static final Map<Integer, List<String>> supplies = Map.of(
-        1, List.of("minecraft:torch", "farmersdelight:egg_sandwich", "factory_blocks:hazard", "factory_blocks:gears"),
-        2, List.of("minecraft:shroomlight", "farmersdelight:chicken_sandwich", "factory_blocks:hazardo", "factory_blocks:vent"),
-        3, List.of("minecraft:pearlescent_froglight", "farmersdelight:hamburger", "factory_blocks:large_plating", "factory_blocks:pgcircuit"));
+    static final Map<String, Integer> tableOrder = new TreeMap<>();
+    static final Map<String, Set<String>> tableItems = new HashMap<>();
+    static final String ZOOM = "47C101AECD421800";
     static long coins;
     static String companion;
     static boolean economy, economyProvider;
@@ -98,7 +97,6 @@ class QuestCheck {
         while (m.find()) {
             found++;
             if (m.group(1).equals("item")) {
-                require(!prizes.contains(m.group(2)), "Supply matches an explicit item in filter " + filter);
                 items.add(m.group(2));
             } else require(hasResource(file("data", "tags/item", m.group(2))), "Missing tag " + m.group(2));
         }
@@ -149,11 +147,13 @@ class QuestCheck {
     }
     static void rewardTable(Path path, CompoundTag table) {
         String key = id(table);
-        require(key.matches("47C10[123]FFFF000[123]F0"), "Unexpected reward table " + key);
+        require(key.matches("47C10[123]FFFF[0-9A-F]{3}[123]F0"), "Unexpected reward table " + key);
         int stage = key.charAt(5) - '0', tier = key.charAt(13) - '0';
-        require(path.getFileName().toString().equals("ctc_supply_" + stage + "_" + tier + ".snbt")
-            && table.contains("order_index", Tag.TAG_INT) && table.getInt("order_index") == 3 * (stage - 1) + tier - 1,
-            "Wrong table filename or order " + path);
+        String variant = key.substring(10, 13);
+        String suffix = variant.equals("000") ? "" : "_" + variant.toLowerCase(Locale.ROOT);
+        require(path.getFileName().toString().equals("ctc_supply_" + stage + "_" + tier + suffix + ".snbt")
+            && table.contains("order_index", Tag.TAG_INT), "Wrong table filename or order " + path);
+        tableOrder.put(variant + stage + tier, table.getInt("order_index"));
         require(table.getAllKeys().equals(Set.of("id", "order_index", "icon", "use_title", "loot_size", "rewards"))
             && table.contains("loot_size", Tag.TAG_INT) && table.getInt("loot_size") == 1
             && table.contains("use_title", Tag.TAG_BYTE) && table.getBoolean("use_title"),
@@ -177,34 +177,31 @@ class QuestCheck {
             && new JsonPrimitive("gray").equals(description.get("color")), "Unexpected supply icon style in " + key);
         var hint = description.get("text").getAsString();
         require(name.endsWith("补给（随机一份）") && name.equals(marker.get("text").getAsString())
-            && hint.contains("骰子仅作标记") && hint.contains("随机抽取一份"), "Misleading supply icon in " + key);
+            && hint.equals("骰子仅作标记，领奖时按权重随机抽取一份补给。"), "Misleading supply icon in " + key);
         var entries = table.getList("rewards", Tag.TAG_COMPOUND);
-        require(entries.size() == 4, "Expected four supplies in " + key);
-        int total = 0;
+        require(!entries.isEmpty() && entries.size() <= 254, "Invalid prize pool size in " + key);
+        var stacks = new HashSet<String>();
         for (int slot = 0; slot < entries.size(); slot++) {
             var entry = entries.getCompound(slot);
             String reward = id(entry);
-            require(reward.equals(key.substring(0, 15) + (slot + 1)) && entry.getString("type").equals("item")
+            int code = slot < 15 ? 0xF1 + slot : slot - 14;
+            require(reward.equals(key.substring(0, 14) + "%02X".formatted(code)) && entry.getString("type").equals("item")
                 && entry.getAllKeys().equals(Set.of("id", "type", "item", "count", "weight")),
                 "Invalid pool entry or extra reward behavior " + reward);
             var stack = entry.getCompound("item");
             item(stack);
             String it = stack.getString("id");
             require(stack.getAllKeys().equals(Set.of("id", "count")) && stack.contains("count", Tag.TAG_INT)
-                && stack.getInt("count") == 1 && it.equals(supplies.get(stage).get(slot)), "Unexpected supply " + stack);
-            int count = switch (tier) {
-                case 1 -> slot < 2 ? 1 : 2;
-                case 2 -> slot < 2 ? 2 : 4;
-                default -> slot == 0 ? 8 : slot == 1 ? 6 : 16;
-            };
-            if (it.equals("minecraft:torch")) count *= 2;
-            require(entry.contains("count", Tag.TAG_INT) && entry.getInt("count") == count
-                && entry.contains("weight", Tag.TAG_INT) && entry.getInt("weight") > 0 && entry.getInt("weight") <= 100,
-                "Invalid prize count or weight " + reward);
-            total += entry.getInt("weight");
+                && stack.getInt("count") == 1 && !it.startsWith("factory_blocks:")
+                && !Set.of("minecraft:air", "cyclic:dice", "ftbfiltersystem:smart_filter").contains(it),
+                "Unexpected supply " + stack);
+            int count = entry.getInt("count");
+            require(entry.contains("count", Tag.TAG_INT) && count >= 1 && count <= 16
+                && entry.contains("weight", Tag.TAG_INT) && entry.getInt("weight") > 0
+                && stacks.add(it + "/" + count), "Duplicate prize or invalid count/weight " + reward);
             prizes.add(it);
+            tableItems.computeIfAbsent(key, ignored -> new HashSet<>()).add(it);
         }
-        require(total == 100, "Supply weights must total 100 for " + key);
         tables.add(key);
     }
     static void questRewards(CompoundTag q, String n, String group, ListTag tasks, boolean market) {
@@ -240,14 +237,24 @@ class QuestCheck {
         require(stage >= 1 && stage <= 3, "Unexpected reward stage " + n);
         long needed = q.contains("quest_enhance_minimum_tasks") ? q.getInt("quest_enhance_minimum_tasks")
             : tasks.stream().filter(t -> !((CompoundTag)t).getBoolean("optional_task")).count();
-        boolean advanced = needed > 1 || graph.get(n).size() > 1 || tasks.stream().map(t -> ((CompoundTag)t).getString("type"))
+        // The two new ordering constraints must not increase the previous payout or draw tier.
+        String guidance = switch (n) {
+            case "47C1034E5D826900" -> LAUNCH_EXIT;
+            case "47C1038AEEA8A700" -> "47C102DAEA882100";
+            default -> "";
+        };
+        long priced = graph.get(n).stream().filter(dep -> !dep.equals(guidance)).count();
+        boolean advanced = needed > 1 || priced > 1 || tasks.stream().map(t -> ((CompoundTag)t).getString("type"))
             .anyMatch(type -> type.equals("observation") || type.equals("advancement"));
         int tier = q.getString("shape").equals("diamond") ? 3 : advanced ? 2 : 1;
+        // Keep the original prices and tiers after the flint route split.
+        boolean legacy = n.matches("47C1010000060[4-8]00");
+        if (legacy) tier = n.equals("47C1010000060400") ? 2 : 1;
         String table = "%016X".formatted(draw.getLong("table_id"));
-        require(tables.contains(table) && table.equals("47C10" + stage + "FFFF000" + tier + "F0"),
+        require(tables.contains(table) && table.matches("47C10" + stage + "FFFF[0-9A-F]{3}" + tier + "F0"),
             "Wrong or missing reward table " + table + " for " + n);
         usedTables.add(table);
-        int base = tier == 3 ? 50 : mandatory.contains(n) ? (tier == 2 ? 10 : 6) : (tier == 2 ? 4 : 2);
+        int base = tier == 3 ? 50 : (legacy || mandatory.contains(n)) ? (tier == 2 ? 10 : 6) : (tier == 2 ? 4 : 2);
         long amount = n.equals(FINAL_EXIT) ? 500 : base << (stage - 1);
         require(money.getLong("amount") == amount, "Expected " + amount + " coins for " + n);
         coins += amount;
@@ -265,6 +272,9 @@ class QuestCheck {
         item(q.getCompound("icon"));
         dependencies(q, n);
         ListTag tasks = q.getList("tasks", Tag.TAG_COMPOUND);
+        if (n.equals(ZOOM)) require(home && graph.get(n).isEmpty() && tasks.size() == 1
+            && tasks.getCompound(0).getString("type").equals("checkmark") && !q.contains("rewards"),
+            "Expected independent zoom guide on welcome page");
         require(!tasks.isEmpty(), "Empty quest " + n);
         // FTBQ displays the single item's own name if the translation is omitted.
         if (tasks.size() > 1 || !tasks.getCompound(0).getString("type").equals("item") ||
@@ -293,7 +303,6 @@ class QuestCheck {
             }
             switch(task.getString("type")) {
                 case "item" -> {
-                    require(!prizes.contains(task.getCompound("item").getString("id")), "Supply matches a quest target " + n);
                     if (task.getCompound("item").getString("id").equals("immersiveengineering:blueprint")) {
                         String category = task.getCompound("item").getCompound("components").getString("immersiveengineering:blueprint");
                         require(task.getString("match_components").equals("strict") &&
@@ -449,10 +458,13 @@ class QuestCheck {
         require(arrivals == 1, "Expected one Overworld arrival");
     }
     static void visit(String n, Set<String> done, LinkedHashSet<String> stack) {
+        visit(graph, n, done, stack);
+    }
+    static void visit(Map<String, List<String>> edges, String n, Set<String> done, LinkedHashSet<String> stack) {
         if (done.contains(n)) return;
-        require(graph.containsKey(n), "Unknown dependency " + n);
+        require(edges.containsKey(n), "Unknown dependency " + n);
         require(stack.add(n), "Cycle " + stack + " -> " + n);
-        for (String dep : graph.get(n)) visit(dep, done, stack);
+        for (String dep : edges.get(n)) visit(edges, dep, done, stack);
         stack.remove(n);
         done.add(n);
     }
@@ -628,8 +640,93 @@ class QuestCheck {
         }
         return result;
     }
+    // Opt-in, one-way migration. No allowance for another parent, reordering or partial migration.
+    record GateChange(List<String> before, List<String> after) {}
+    static final Map<String, GateChange> FLOW_CHANGES = Map.of(
+        "47C1034E5D826900", new GateChange(List.of("47C102AC47A38200"),                // orbital_dilithium
+            List.of(LAUNCH_EXIT, "47C1022F351BFE00")),
+        "47C1036F8CA94A00", new GateChange(List.of("47C102DAEA882100", "47C1035C8534D200"), // quantum_sing
+            List.of("47C102AD6CE0DD00", "47C1035C8534D200")),
+        "47C1038AEEA8A700", new GateChange(List.of("47C1036F8CA94A00"),                // quantum_shard
+            List.of("47C1036F8CA94A00", "47C102DAEA882100"))
+    );
+    static String start(int i) { return "47C1010000060" + i + "00"; }
+    static final Map<String, GateChange> START_GATES = Map.of(
+        start(2), new GateChange(List.of(start(1)), List.of(start(0))),
+        start(4), new GateChange(List.of(start(2), start(3)), List.of(start(1), start(3))),
+        start(7), new GateChange(List.of(start(6)), List.of(start(2), start(3))),
+        start(8), new GateChange(List.of(start(6)), List.of(start(2), start(3))));
+    record ItemChange(String before, String after) {}
+    static final Map<String, ItemChange> START_ITEMS = Map.of(
+        start(2), new ItemChange("flint_pieces", "crust_to_cosmos:flint_shard"),
+        start(4), new ItemChange("flint_knife", "farmersdelight:flint_knife"),
+        start(5), new ItemChange("grass_pieces", "minecraft:packed_mud"),
+        start(6), new ItemChange("grass_fiber", "minecraft:mud_bricks"),
+        start(7), new ItemChange("flint_axe", "crust_to_cosmos:flint_axe"),
+        start(8), new ItemChange("flint_pickaxe", "crust_to_cosmos:flint_pickaxe"));
+    static void migrateStart(String n, CompoundTag old) {
+        var change = START_ITEMS.get(n);
+        if (change == null) return;
+        var stack = old.getList("tasks", Tag.TAG_COMPOUND).getCompound(0).getCompound("item");
+        if (stack.getString("id").equals("flint_tools_reworked:" + change.before()))
+            stack.putString("id", change.after());
+    }
+    static void checkFlow(Map<String, List<String>> prior) {
+        prior.putIfAbsent(ZOOM, List.of());
+        require(prior.keySet().equals(graph.keySet()), "Quest set changed");
+        var changes = new TreeMap<String, GateChange>();
+        prior.forEach((q, old) -> {
+            if (!old.equals(graph.get(q))) changes.put(q, new GateChange(old, graph.get(q)));
+        });
+        require(changes.equals(FLOW_CHANGES), "Unexpected dependency migration " + changes);
+        var stops = List.of(GROUND_EXIT, "47C102FF8E059500", LAUNCH_EXIT, FINAL_EXIT);
+        var counts = new ArrayList<Integer>();
+        for (String stop : stops) {
+            var before = new TreeSet<String>();
+            var after = new TreeSet<String>();
+            visit(prior, stop, before, new LinkedHashSet<>());
+            visit(stop, after, new LinkedHashSet<>());
+            require(before.equals(after), "Changed prerequisites of " + stop);
+            counts.add(after.size());
+        }
+        require(counts.equals(List.of(89, 221, 225, 491)), "Unexpected milestone sizes " + counts);
+        System.out.println("Quest flow: 3 exact gate changes, identical milestone sets " + counts);
+    }
     // Also accepts chapters written back by FTBQ (field and whitespace order may differ).
-    static void checkMigration(Path previous) throws IOException {
+    static void checkSupplyGates(Map<String, List<String>> edges) {
+        // A completed but unclaimed quest can use its new table. Check the real
+        // pre-migration edges as well as the new ones, before normalizing changes.
+        var gates = new HashMap<String, String>();
+        for (var entry : quests.entrySet()) {
+            var q = entry.getValue();
+            var tasks = q.getList("tasks", Tag.TAG_COMPOUND);
+            for (Tag t : tasks) {
+                var task = (CompoundTag)t;
+                String item = task.getCompound("item").getString("id");
+                if (!prizes.contains(item)) continue;
+                require(!task.getBoolean("optional_task") && task.getString("type").equals("item")
+                        && (!q.contains("quest_enhance_minimum_tasks")
+                            || q.getInt("quest_enhance_minimum_tasks") == tasks.size())
+                        && gates.putIfAbsent(item, entry.getKey()) == null,
+                        "Ambiguous supply objective " + item);
+            }
+        }
+        for (String n : edges.keySet()) {
+            var paid = quests.get(n).getList("rewards", Tag.TAG_COMPOUND);
+            if (paid.isEmpty()) continue;
+            String code = "%016X".formatted(paid.getCompound(1).getLong("table_id"));
+            var before = new HashSet<String>();
+            for (String parent : edges.get(n)) visit(edges, parent, before, new LinkedHashSet<>());
+            for (String item : tableItems.get(code)) {
+                require(!gates.containsKey(item) || before.contains(gates.get(item)),
+                    "Premature supply " + item + " on " + n + " before " + gates.get(item));
+            }
+        }
+        System.out.printf("Supply gates: %d prerequisites checked against %d quests%n", gates.size(), edges.size());
+    }
+    static void checkMigration(Path previous, boolean flow) throws IOException {
+        var prior = new TreeMap<String, List<String>>();
+        var originalEdges = new TreeMap<String, List<String>>();
         int count = 0, taskIds = 0, rewardIds = 0;
         try (var pages = Files.newDirectoryStream(previous.resolve("chapters"), "*.snbt")) {
             for (Path page : pages) {
@@ -640,26 +737,42 @@ class QuestCheck {
                     String n = old.getString("id");
                     var current = quests.get(n);
                     require(current != null, "Lost quest " + n);
-                    require(old.getBoolean("optional") == current.getBoolean("optional")
+                    var deps = old.getList("dependencies", Tag.TAG_STRING).stream().map(Tag::getAsString).toList();
+                    originalEdges.put(n, deps);
+                    if (new GateChange(deps, graph.get(n)).equals(START_GATES.get(n))) deps = graph.get(n);
+                    require(prior.put(n, deps) == null, "Duplicate previous quest " + n);
+                    require((old.getBoolean("optional") == current.getBoolean("optional")
+                        || n.matches("47C1010000060[456]00") && current.getBoolean("optional"))
                         && old.getInt("quest_enhance_minimum_tasks") == current.getInt("quest_enhance_minimum_tasks")
-                        && old.getList("dependencies", Tag.TAG_STRING).equals(current.getList("dependencies", Tag.TAG_STRING)),
+                        && (flow || deps.equals(graph.get(n))),
                         "Changed gates " + n);
                     var tasks = normalizedTasks(current);
+                    migrateStart(n, old);
                     var previousTasks = normalizedTasks(old);
-                    for (var target : previousTasks) {
-                        require(tasks.contains(target), "Lost or changed task " + target);
-                        taskIds++;
-                    }
-                    for (var target : tasks) require(previousTasks.contains(target) || target.getBoolean("optional_task"),
-                        "Added required task to existing quest " + n);
+                    require(tasks.equals(previousTasks), "Changed objective set " + n);
+                    taskIds += previousTasks.size();
                     var paid = old.getList("rewards", Tag.TAG_COMPOUND);
-                    require(paid.equals(current.getList("rewards", Tag.TAG_COMPOUND)), "Changed reward slots " + n);
+                    var now = current.getList("rewards", Tag.TAG_COMPOUND);
+                    if (paid.size() == 2 && now.size() == 2) {
+                        var draw = paid.getCompound(1);
+                        String table = "%016X".formatted(draw.getLong("table_id"));
+                        String next = "%016X".formatted(now.getCompound(1).getLong("table_id"));
+                        if (draw.contains("table_id", Tag.TAG_LONG) && table.matches("47C10[123]FFFF[0-9A-F]{3}[123]F0")
+                            && table.regionMatches(0, next, 0, 10) && table.substring(13).equals(next.substring(13)))
+                            draw.putLong("table_id", now.getCompound(1).getLong("table_id"));
+                    }
+                    require(paid.equals(now), "Changed reward slots " + n);
                     rewardIds += paid.size();
                     count++;
                 }
             }
         }
         require(count > 0, "Empty comparison book " + previous);
+        checkSupplyGates(originalEdges);
+        var added = new TreeSet<>(quests.keySet());
+        added.removeAll(prior.keySet());
+        require(Set.of(ZOOM).containsAll(added), "Unexpected new quests " + added);
+        if (flow) checkFlow(prior);
         System.out.printf("Retained: quests=%d tasks=%d rewards=%d%n", count, taskIds, rewardIds);
     }
     public static void main(String[] args) throws Exception {
@@ -692,7 +805,9 @@ class QuestCheck {
         try (var pools = Files.newDirectoryStream(tableDir, "*.snbt")) {
             for (Path pool : pools) rewardTable(pool, read(pool));
         }
-        require(tables.size() == 9, "Expected three reward tables per stage");
+        int order = 0;
+        for (var entry : tableOrder.entrySet())
+            require(entry.getValue() == order++, "Wrong supply order for variant/stage/tier " + entry.getKey());
         item(data.getCompound("icon"));
         var groups = new ArrayList<String>();
         for (Tag g : read(dir.resolve("chapter_groups.snbt")).getList("chapter_groups", Tag.TAG_COMPOUND)) {
@@ -705,15 +820,18 @@ class QuestCheck {
         try (var pages = Files.newDirectoryStream(dir.resolve("chapters"), "*.snbt")) {
             for (Path file : pages) chapter(game, file);
         }
+        require(quests.containsKey(ZOOM), "Missing zoom guide");
         require(usedTables.equals(tables), "Unused supply table(s), referenced: " + usedTables);
         checkNavigation();
         int ground = checkRoutes();
+        checkSupplyGates(graph);
         for (String a : LAUNCH_OBJECTIVES) require(advancementRefs.contains(a), "Missing launch objective " + a);
         require(requiresWarpFlight, "Final route does not require station warp flight " + WARP_FLIGHT);
         var unused = new TreeSet<>(locale.getAllKeys());
         unused.removeAll(translated);
         require(unused.isEmpty(), "Unused locale keys " + unused);
-        if (args.length > 3) checkMigration(Path.of(args[3]));
+        if (args.length > 3) checkMigration(Path.of(args[3]),
+            args.length == 5 && args[4].equals("--quest-flow-migration"));
         checkItems(game.resolve("kubejs"));
         System.out.printf("OK: files=%d quests=%d main=%d objectives=%d advancements=%d rewards=%d uniqueIDs=%d itemRefs=%d%n",
             files, graph.size(), mandatory.size(), objectives, milestones, rewards, ids.size(), items.size());

@@ -129,8 +129,7 @@ def server_config(name, data):
 
 def beta_files(version, kit):
     """Only beta builds include the reviewed receiver and KubeJS adapter."""
-    beta = re.fullmatch(r"\d+\.\d+\.\d+-beta\.\d+", version)
-    if not beta:
+    if not update.is_beta(version):
         if kit is not None:
             raise ValueError("--bridge-kit is only valid for beta builds")
         return {}
@@ -174,7 +173,8 @@ def prepare(instance, kit):
     pack = instance / "pack"
     settings = tomllib.loads((pack / "pack.toml").read_text(encoding="utf-8-sig"))
     version = settings["version"]
-    if not re.fullmatch(r"\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?", version):
+    if not (update.PACK_RELEASE.fullmatch(version)
+            or re.fullmatch(r"\d+\.\d+\.\d+-(?:alpha|rc)\.\d+", version)):
         raise ValueError(f"Unexpected pack version {version}")
     extras = beta_files(version, kit)
     sync = load_json(pack / "sync-manifest.json")

@@ -1,6 +1,6 @@
 """CTC pack version: preview by default. --write syncs pack.toml and the title.
 Examples: python -B tools/pack_version.py --bump patch [--write]
-          python -B tools/pack_version.py --set 0.2.0-rc.1 [--write]
+          python -B tools/pack_version.py --set 0.3.0-beta [--write]
           python -B tools/pack_version.py --verify <project>/dist/<version>/<archive>.zip
 """
 import argparse
@@ -31,12 +31,18 @@ def validate_version(value: str) -> str:
     if not match or len(value) > 20 or any(
         p.isdecimal() and len(p) > 1 and p[0] == "0" for p in (match[4] or "").split(".")
     ):
-        raise ValueError("版本应为 0.1.0 或 0.2.0-rc.1，至多 20 位小写 ASCII 字符，数字段不带前导零")
+        raise ValueError("版本应为 0.3.0 或 0.3.0-beta，至多 20 位小写 ASCII 字符，数字段不带前导零")
     return value
 
 
 def read_version(root: Path = ROOT) -> str:
     return validate_version(tomllib.loads((root / TOML).read_text("utf-8-sig")).get("version"))
+
+
+def is_beta(version):
+    """Numbered Betas remain readable for historical builds and upgrades."""
+    suffix = VERSION.fullmatch(validate_version(version))[4]
+    return suffix is not None and re.fullmatch(r"beta(?:\.[0-9]+)?", suffix) is not None
 
 
 def version_key(value):
@@ -47,11 +53,13 @@ def version_key(value):
 
 def next_version(current, bump):
     major, minor, patch, stable, _ = version_key(current)
+    beta = is_beta(current)
+    suffix = "-beta" if beta else ""
     if bump == "patch":
-        return f"{major}.{minor}.{patch + int(stable)}"
+        return f"{major}.{minor}.{patch + int(stable or beta)}{suffix}"
     if bump == "minor":
-        return f"{major}.{minor + 1}.0"
-    return f"{major + 1}.0.0"
+        return f"{major}.{minor + 1}.0{suffix}"
+    return f"{major + 1}.0.0{suffix}"
 
 
 def caption_span(text):
@@ -98,6 +106,10 @@ def sync(root, requested=None, bump=None, write=False):
     pack, title = (data.decode("utf-8") for data in before)
     old = validate_version(tomllib.loads(pack.removeprefix("\ufeff")).get("version"))
     target = validate_version(next_version(old, bump) if bump else (old if requested is None else requested))
+    if target != old:
+        match = VERSION.fullmatch(target)
+        if match[4] not in (None, "beta") or any(len(n) > 9 for n in match.groups()[:3]):
+            raise ValueError("新版本仅使用 X.Y.Z 或 X.Y.Z-beta，每段最多 9 位。旧版 -beta.N 仅供读取")
     if version_key(target) < version_key(old):
         raise ValueError(f"拒绝从 {old} 降版到 {target}，回滚时请恢复上一份完整备份")
     matches = list(ASSIGN.finditer(pack))

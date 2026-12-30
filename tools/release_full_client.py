@@ -1,6 +1,7 @@
 """Embed local JARs in a checked CTC client ZIP. Preview by default.
 
-python -B tools/release_full_client.py <project>/dist/<version>/<client>.zip [--write NEW_DIR]
+python -B tools/release_full_client.py CLIENT.zip [--format prism|curseforge|both] [--write NEW_DIR]
+Use Prism-Full for fresh Prism imports and the ordinary ZIP for future updates.
 """
 import argparse
 import hashlib
@@ -11,6 +12,7 @@ from tempfile import TemporaryDirectory
 from zipfile import BadZipFile, ZipFile, ZIP_DEFLATED
 
 import pack_version
+import prism_full
 from release_check import _entries, _inventory, _require, _same
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,6 +51,8 @@ def build(source, target, manifest, additions):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("client", type=Path, help="original ZIP beside SHA256SUMS.txt")
+    parser.add_argument("--format", choices=("prism", "curseforge", "both"), default="prism",
+                        help="Prism instance (default), legacy CurseForge Full or both")
     parser.add_argument("--write", type=Path, help="create a new output directory")
     args = parser.parse_args()
     client = args.client.resolve(strict=True)
@@ -69,9 +73,15 @@ def main():
         for name, path in raw.items():
             _require(source.read("overrides/" + name) == path.read_bytes(), f"Wrong local JAR: {name}")
         additions = {"overrides/mods/" + name: jars[name] for name in indexed}
-        manifest["files"] = []
+        index_dir = ROOT / "minecraft/mods/.index"
         print(f"{len(indexed)} verified imports + {len(raw)} embedded = {len(jars)} JARs")
+        if args.format in ("prism", "both"):
+            print(f"Prism-Full: preserve {len(files)} CurseForge references and include their indexes")
+        if args.format in ("curseforge", "both"):
+            print("Client-Full: legacy CurseForge format without download references")
         if not args.write:
+            if args.format in ("prism", "both"):
+                prism_full.layout(source, manifest, additions, index_dir)
             return
         output = args.write.resolve()
         if output.exists() or args.write.is_symlink() or output.is_relative_to(ROOT / "minecraft"):
@@ -80,16 +90,18 @@ def main():
         with TemporaryDirectory(dir=output.parent, prefix=".ctc-full-") as temp:
             stage = Path(temp) / "result"
             stage.mkdir()
-            target = stage / f"{client.stem}-Client-Full.zip"
-            build(source, target, manifest, additions)
-            checksum = f"{sha256(target)}  {target.name}"
-            (stage / "SHA256SUMS.txt").write_text(checksum + "\n", "utf-8", newline="\n")
+            if args.format in ("prism", "both"):
+                prism_full.build(source, stage / f"{client.stem}-Prism-Full.zip", manifest, additions, index_dir)
+            if args.format in ("curseforge", "both"):
+                build(source, stage / f"{client.stem}-Client-Full.zip", dict(manifest, files=[]), additions)
+            checksums = "".join(f"{sha256(p)}  {p.name}\n" for p in sorted(stage.glob("*.zip")))
+            (stage / "SHA256SUMS.txt").write_text(checksums, "utf-8", newline="\n")
             stage.rename(output)
-            print(f"Verified {output / target.name}\n{checksum}")
+            print(f"Verified {output}\n{checksums}", end="")
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (ValueError, KeyError, OSError, BadZipFile) as error:
+    except (ValueError, KeyError, TypeError, OSError, BadZipFile) as error:
         sys.exit(f"Full client failed: {error}")

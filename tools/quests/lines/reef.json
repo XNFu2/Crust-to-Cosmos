@@ -10,7 +10,7 @@
       {"id": "reef_acid", "x": 2, "y": -2, "needs": ["reef_probe"], "items": ["oritech:still_sulfuric_acid_bucket"], "text": ["Oritech 精炼厂顶部装一个罐室模块，五桶熔岩能炼一桶硫酸。硫酸从模块收，蒸汽从底部排。不装模块只能收到蒸汽。"]},
       {"id": "reef_concentrate", "x": 4, "y": 0, "needs": ["reef_ore"], "items": [["crust_to_cosmos:dragon_concentrate", 2]], "text": ["Oritech 离心机要装流体处理插件。头两块角砾岩用半桶 Oritech 硫酸，沉浸地质学的硫酸不能替代。", "别把整船矿都酸洗掉。电磁分离阵列投产后，同样的矿能多收一半精矿。"]},
       {"id": "reef_dust", "x": 6, "y": 0, "needs": ["reef_concentrate"], "items": [["draconicevolution:draconium_dust", 4]], "text": ["高级火箭结晶器的物品输入舱里要留一个低温集流器，可以反复用。水接流体入口。"]},
-      {"id": "reef_exit", "x": 8, "y": 0, "needs": ["reef_dust"], "items": [["draconicevolution:draconium_ingot", 4]], "text": ["首批六枚龙芯中，聚合核心用一枚，八个基础注入器用两枚，剩下三枚做十二个聚能线圈。"]},
+      {"id": "reef_exit", "x": 8, "y": 0, "needs": ["reef_dust"], "items": [["draconicevolution:draconium_ingot", 4]], "text": ["想完成备料支线，先留着这 4 锭。凑齐 24 锭一起放进物品栏，再做龙芯。", "首批六枚龙芯中，聚合核心用一枚，八个基础注入器用两枚，剩下三枚做十二个聚能线圈。"]},
       {"id": "reef_stock", "x": 8, "y": 2, "needs": ["reef_exit"], "items": [["draconicevolution:draconium_ingot", 24]], "text": ["首批二十四锭包括刚才的四锭，共需十二块含龙角砾岩、三桶硫酸和三桶水。", "先建电磁分离阵列会用掉两个聚能线圈，投产后再补一批，给 5×5 工作台留够两个。"]},
       {"id": "reef_second", "x": 4, "y": 2, "needs": ["reef_ore"], "items": [["crust_to_cosmos:dragon_breccia", 40], ["crust_to_cosmos:iridium_nodule", 10]], "title": "成分与质量研究", "text": ["只做满距离研究，每趟有三十二块角砾岩和八个结核。再做满成分或质量研究，可收四十块和十个。三路都满可收五十块和十二个。", "探头留在天文台，船上木桶留两个空格。普通货舱卸货器取不到这两种矿。"]}
     ]

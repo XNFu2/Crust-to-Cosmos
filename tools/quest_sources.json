@@ -1,0 +1,2047 @@
+{
+  "actuallyadditions:black_quartz": {
+    "main": [
+      "g_0452"
+    ],
+    "sources": [
+      "actuallyadditions-1.3.26+mc1.21.1.jar data/actuallyadditions/loot_table/engineer_house.json"
+    ]
+  },
+  "actuallyadditions:drill_core": {
+    "main": [],
+    "sources": [
+      "actuallyadditions-1.3.26+mc1.21.1.jar data/actuallyadditions/loot_table/engineer_house.json"
+    ]
+  },
+  "actuallyadditions:iron_casing": {
+    "main": [
+      "g_1013"
+    ],
+    "sources": [
+      "actuallyadditions-1.3.26+mc1.21.1.jar data/actuallyadditions/loot_table/engineer_house.json"
+    ]
+  },
+  "ae2:fluix_crystal": {
+    "main": [
+      "aether_fluix"
+    ],
+    "sources": [
+      "appliedenergistics2-19.2.20.jar data/ae2/loot_table/gameplay/hero_of_the_village/fluix_researcher_gifts.json"
+    ]
+  },
+  "enderio:conductive_alloy_ingot": {
+    "main": [
+      "arc_conductive"
+    ],
+    "sources": [
+      "enderio-8.2.15-beta.jar data/enderio/loot_table/chests/alloy_loot.json"
+    ]
+  },
+  "enderio:pulsating_alloy_ingot": {
+    "main": [
+      "arc_pulsating"
+    ],
+    "sources": [
+      "enderio-8.2.15-beta.jar data/enderio/loot_table/chests/alloy_loot.json"
+    ]
+  },
+  "enderio:redstone_alloy_ingot": {
+    "main": [
+      "l_red"
+    ],
+    "sources": [
+      "enderio-8.2.15-beta.jar data/enderio/loot_table/chests/alloy_loot.json"
+    ]
+  },
+  "farmersdelight:cooking_pot": {
+    "main": [],
+    "sources": [
+      "FarmersDelight-1.21.1-1.3.4.jar data/farmersdelight/loot_table/chests/fd_abandoned_mineshaft.json"
+    ]
+  },
+  "farmersdelight:flint_knife": {
+    "main": [],
+    "sources": [
+      "FarmersDelight-1.21.1-1.3.4.jar data/farmersdelight/loot_table/chests/fd_village_butcher.json"
+    ]
+  },
+  "farmersdelight:rope": {
+    "main": [],
+    "sources": [
+      "FarmersDelight-1.21.1-1.3.4.jar data/farmersdelight/loot_table/chests/fd_abandoned_mineshaft.json",
+      "FarmersDelight-1.21.1-1.3.4.jar data/farmersdelight/loot_table/chests/fd_shipwreck_supply.json",
+      "FarmersDelight-1.21.1-1.3.4.jar data/farmersdelight/loot_table/chests/fd_simple_dungeon.json"
+    ]
+  },
+  "immersiveengineering:armor_faraday_boots": {
+    "main": [],
+    "sources": [
+      "ImmersiveEngineering-1.21.1-12.4.2-194.jar data/immersiveengineering/loot_table/gameplay/hero_of_the_village/electrician.json"
+    ]
+  },
+  "immersiveengineering:armor_faraday_chestplate": {
+    "main": [],
+    "sources": [
+      "ImmersiveEngineering-1.21.1-12.4.2-194.jar data/immersiveengineering/loot_table/gameplay/hero_of_the_village/electrician.json"
+    ]
+  },
+  "immersiveengineering:armor_faraday_helmet": {
+    "main": [],
+    "sources": [
+      "ImmersiveEngineering-1.21.1-12.4.2-194.jar data/immersiveengineering/loot_table/gameplay/hero_of_the_village/electrician.json"
+    ]
+  },
+  "immersiveengineering:armor_faraday_leggings": {
+    "main": [],
+    "sources": [
+      "ImmersiveEngineering-1.21.1-12.4.2-194.jar data/immersiveengineering/loot_table/gameplay/hero_of_the_village/electrician.json"
+    ]
+  },
+  "immersiveengineering:blueprint": {
+    "main": [
+      "g_0126",
+      "ground_components",
+      "s_plan"
+    ],
+    "sources": [
+      "ImmersiveEngineering-1.21.1-12.4.2-194.jar data/immersiveengineering/loot_table/chests/engineers_house.json"
+    ]
+  },
+  "immersiveengineering:coal_coke": {
+    "main": [
+      "g_0107"
+    ],
+    "sources": [
+      "ImmersiveEngineering-1.21.1-12.4.2-194.jar data/immersiveengineering/loot_table/chests/engineers_house.json"
+    ]
+  },
+  "immersiveengineering:component_iron": {
+    "main": [
+      "g_0122"
+    ],
+    "sources": [
+      "ImmersiveEngineering-1.21.1-12.4.2-194.jar data/immersiveengineering/loot_table/chests/engineers_house.json",
+      "ImmersiveEngineering-1.21.1-12.4.2-194.jar data/immersiveengineering/loot_table/gameplay/hero_of_the_village/machinist.json"
+    ]
+  },
+  "immersiveengineering:component_steel": {
+    "main": [
+      "g_0111"
+    ],
+    "sources": [
+      "ImmersiveEngineering-1.21.1-12.4.2-194.jar data/immersiveengineering/loot_table/chests/engineers_house.json",
+      "ImmersiveEngineering-1.21.1-12.4.2-194.jar data/immersiveengineering/loot_table/gameplay/hero_of_the_village/machinist.json"
+    ]
+  },
+  "immersiveengineering:hemp_fabric": {
+    "main": [],
+    "sources": [
+      "ImmersiveEngineering-1.21.1-12.4.2-194.jar data/immersiveengineering/loot_table/chests/engineers_house.json"
+    ]
+  },
+  "immersiveengineering:ingot_lead": {
+    "main": [],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/blast_furnace_output.json",
+      "kubejs data/crust_to_cosmos/loot_table/ruined_factory/salvage.json"
+    ]
+  },
+  "immersiveengineering:plate_steel": {
+    "main": [
+      "l_stock"
+    ],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_crate/ruined_mining_outpost.json",
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/press_loot.json",
+      "kubejs data/crust_to_cosmos/loot_table/ruined_factory/press_salvage.json"
+    ]
+  },
+  "immersiveengineering:stick_treated": {
+    "main": [
+      "g_1023"
+    ],
+    "sources": [
+      "ImmersiveEngineering-1.21.1-12.4.2-194.jar data/immersiveengineering/loot_table/chests/engineers_house.json",
+      "ImmersiveEngineering-1.21.1-12.4.2-194.jar data/immersiveengineering/loot_table/gameplay/hero_of_the_village/engineer.json"
+    ]
+  },
+  "immersiveengineering:wire_electrum": {
+    "main": [],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/press_loot.json",
+      "kubejs data/crust_to_cosmos/loot_table/ruined_factory/press_salvage.json"
+    ]
+  },
+  "immersivegeology:dirty_crushed_ore_cuprite": {
+    "main": [
+      "g_0135"
+    ],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_crate/crusher.json"
+    ]
+  },
+  "immersivegeology:dirty_crushed_ore_hematite": {
+    "main": [
+      "g_0116"
+    ],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_crate/crusher.json",
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_crate/ruined_mining_outpost.json"
+    ]
+  },
+  "immersivegeology:drill_head_tungsten_carbide": {
+    "main": [],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_crate/elevator.json"
+    ]
+  },
+  "immersivegeology:normal_ore_anthracite": {
+    "main": [],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_crate/ruined_mining_outpost.json",
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/crate_coal.json",
+      "kubejs data/crust_to_cosmos/loot_table/ruined_factory/salvage.json"
+    ]
+  },
+  "immersivegeology:normal_ore_bituminous": {
+    "main": [],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_crate/ruined_mining_outpost.json",
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/crate_coal.json",
+      "kubejs data/crust_to_cosmos/loot_table/ruined_factory/salvage.json"
+    ]
+  },
+  "immersivegeology:normal_ore_cuprite": {
+    "main": [
+      "g_0102"
+    ],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_crate/elevator.json"
+    ]
+  },
+  "immersivegeology:normal_ore_hematite": {
+    "main": [
+      "g_0101"
+    ],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/storage_chest.json",
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/storage_crate.json",
+      "kubejs data/crust_to_cosmos/loot_table/ruined_factory/salvage.json"
+    ]
+  },
+  "immersivegeology:normal_ore_lignite": {
+    "main": [],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/crate_coal.json",
+      "kubejs data/crust_to_cosmos/loot_table/ruined_factory/salvage.json"
+    ]
+  },
+  "immersivegeology:normal_ore_magnetite": {
+    "main": [
+      "g_0101"
+    ],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/storage_chest.json",
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/storage_crate.json",
+      "kubejs data/crust_to_cosmos/loot_table/ruined_factory/salvage.json"
+    ]
+  },
+  "immersivegeology:poor_ore_cuprite": {
+    "main": [
+      "g_0102"
+    ],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_crate/elevator.json"
+    ]
+  },
+  "immersivegeology:poor_ore_hematite": {
+    "main": [
+      "g_0101"
+    ],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/storage_chest.json",
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/storage_crate.json"
+    ]
+  },
+  "immersivegeology:poor_ore_lead": {
+    "main": [],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/storage_crate.json"
+    ]
+  },
+  "immersivegeology:poor_ore_magnetite": {
+    "main": [
+      "g_0101"
+    ],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/storage_chest.json",
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/storage_crate.json"
+    ]
+  },
+  "immersivegeology:prospector_kit_steel": {
+    "main": [],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/skin_loot.json"
+    ]
+  },
+  "immersivegeology:rich_ore_cuprite": {
+    "main": [
+      "g_0102"
+    ],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_crate/elevator.json"
+    ]
+  },
+  "immersivegeology:rich_ore_hematite": {
+    "main": [
+      "g_0101"
+    ],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/storage_crate.json"
+    ]
+  },
+  "immersivegeology:rich_ore_magnetite": {
+    "main": [
+      "g_0101"
+    ],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/storage_chest.json",
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/storage_crate.json"
+    ]
+  },
+  "immersivegeology:scaffolding_stainless_steel_standard": {
+    "main": [],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/skin_loot.json"
+    ]
+  },
+  "immersivegeology:storage_block_srconcrete": {
+    "main": [],
+    "sources": [
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/skin_loot.json"
+    ]
+  },
+  "matteroverdrive:battery_highcapacity": {
+    "main": [],
+    "sources": [
+      "kubejs data/matteroverdrive/loot_table/chests/crashed_ship.json"
+    ]
+  },
+  "matteroverdrive:dilithium_crystal": {
+    "main": [
+      "matter_crystal",
+      "orbital_dilithium"
+    ],
+    "sources": [
+      "kubejs data/matteroverdrive/loot_table/chests/crashed_ship.json"
+    ]
+  },
+  "matteroverdrive:industrial_glass": {
+    "main": [
+      "matter_glass"
+    ],
+    "sources": [
+      "kubejs data/matteroverdrive/loot_table/chests/crashed_ship.json"
+    ]
+  },
+  "matteroverdrive:matter_container_regular": {
+    "main": [],
+    "sources": [
+      "kubejs data/matteroverdrive/loot_table/chests/crashed_ship.json"
+    ]
+  },
+  "matteroverdrive:phaser": {
+    "main": [],
+    "sources": [
+      "kubejs data/matteroverdrive/loot_table/chests/crashed_ship.json"
+    ]
+  },
+  "matteroverdrive:rogue_android_arms": {
+    "main": [],
+    "sources": [
+      "kubejs data/matteroverdrive/loot_table/chests/crashed_ship.json"
+    ]
+  },
+  "matteroverdrive:rogue_android_chest": {
+    "main": [],
+    "sources": [
+      "kubejs data/matteroverdrive/loot_table/chests/crashed_ship.json"
+    ]
+  },
+  "matteroverdrive:rogue_android_head": {
+    "main": [],
+    "sources": [
+      "kubejs data/matteroverdrive/loot_table/chests/crashed_ship.json"
+    ]
+  },
+  "matteroverdrive:tritanium_plate": {
+    "main": [
+      "matter_plate"
+    ],
+    "sources": [
+      "kubejs data/matteroverdrive/loot_table/chests/crashed_ship.json"
+    ]
+  },
+  "matteroverdrive:vent_closed": {
+    "main": [
+      "matter_vent"
+    ],
+    "sources": [
+      "kubejs data/matteroverdrive/loot_table/chests/crashed_ship.json"
+    ]
+  },
+  "minecraft:barrel": {
+    "main": [],
+    "sources": [
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/docked_cargo.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_fisher.json"
+    ]
+  },
+  "minecraft:bucket": {
+    "main": [
+      "g_1004"
+    ],
+    "sources": [
+      "Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/box.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/banners.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/brewery.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/common_loot.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_corridor.json",
+      "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/end_house_2chests.json",
+      "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/end_pyramid.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/simple_dungeon.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/trial_chambers/intersection_barrel.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_savanna_house.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/woodland_mansion.json",
+      "supplementaries-1.21.1-4.1.10-neoforge.jar data/supplementaries/loot_table/loot/galleon/chest.json"
+    ]
+  },
+  "minecraft:charcoal": {
+    "main": [
+      "g_0616"
+    ],
+    "sources": [
+      "Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/box.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/houses/ruined_furnace.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/butcher.json"
+    ]
+  },
+  "minecraft:clay_ball": {
+    "main": [
+      "g_1001"
+    ],
+    "sources": [
+      "Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/box.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_dark_oak_stonecutter.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/decor/ruined_wall_gravel.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/underground/chest.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/junk.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/fisherman.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/mason.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_desert_house.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_mason.json"
+    ]
+  },
+  "minecraft:coal": {
+    "main": [
+      "g_1003"
+    ],
+    "sources": [
+      "Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/box.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/cvill/blacksmith.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/entity/withered_skeleton.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/lab/junk.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/junk_loot.json",
+      "MekanismAdditions-1.21.1-10.7.20.86.jar data/mekanismadditions/loot_table/entities/baby_wither_skeleton.json",
+      "MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/bloody_mary_barrel.json",
+      "MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/bloody_mary_crew.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_jungle_butcher.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_jungle_toolsmith.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_swamp_butcher.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/houses/ruined_furnace.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ruins/castle_common.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/docked_cargo.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/small_ship_stores.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/sunken_hold.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/travel_ship_hold.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/badlands_temple_common.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_corridor.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_common.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_library_chest.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_library_trapped_chest.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/mage/treasure.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/smith/expert.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/smith/novice.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/smith/expert.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/smith/novice.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/treasure.json",
+      "YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar data/betterfortresses/loot_table/chests/keep.json",
+      "artifacts-neoforge-13.2.5.jar data/artifacts/loot_table/chests/campsite_barrel.json",
+      "artifacts-neoforge-13.2.5.jar data/artifacts/loot_table/chests/campsite_chest.json",
+      "environmental-1.21.1-5.1.2.jar data/environmental/loot_table/chests/log_cabin.json",
+      "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/end_house_2chests.json",
+      "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/end_pyramid.json",
+      "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/ship_barrier.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/archaeology/ocean_ruin_cold.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/archaeology/ocean_ruin_warm.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/archaeology/trail_ruins_common.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/abandoned_mineshaft.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/ancient_city.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/igloo_chest.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/shipwreck_supply.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/simple_dungeon.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/stronghold_crossing.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/underwater_ruin_big.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/underwater_ruin_small.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_butcher.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_fisher.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_snowy_house.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_toolsmith.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/woodland_mansion.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/wither_skeleton.json",
+      "neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/mines/decent_loot.json",
+      "neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/mines/mine_key_loot.json",
+      "neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/mines/ore_loot.json",
+      "neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/mines/smithy_loot.json",
+      "neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/simple_dungeon/simple_blacksmith.json",
+      "neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/standard_dungeon/decent_smithy.json",
+      "neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/standard_dungeon/poor_loot.json",
+      "supplementaries-1.21.1-4.1.10-neoforge.jar data/supplementaries/loot_table/loot/galleon/chest.json"
+    ]
+  },
+  "minecraft:coal_block": {
+    "main": [
+      "g_1003"
+    ],
+    "sources": [
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/lab/treasure.json"
+    ]
+  },
+  "minecraft:cobblestone": {
+    "main": [],
+    "sources": [
+      "Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/box.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_crypt_barrel_empty.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_barracks_barrel.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_barracks_chest.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_common.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_empty.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_rare.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_uncommon.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_library_chest.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_library_trapped_chest.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_mossy_special.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/smith/novice.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/junk.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/smith/novice.json",
+      "artifacts-neoforge-13.2.5.jar data/artifacts/loot_table/chests/campsite_barrel/cobblestone.json",
+      "deeperdarker-neoforge-1.21.1-1.4.1.jar data/deeperdarker/loot_table/chests/ancient_temple_fountain.json",
+      "deeperdarker-neoforge-1.21.1-1.4.1.jar data/deeperdarker/loot_table/chests/ancient_temple_storage.json"
+    ]
+  },
+  "minecraft:comparator": {
+    "main": [
+      "arc_comparator",
+      "arc_sensor"
+    ],
+    "sources": [
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/base/common.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/base/uncommon.json"
+    ]
+  },
+  "minecraft:diamond_pickaxe": {
+    "main": [],
+    "sources": [
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/artifact/tool/hefty_pickaxe.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/generic.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/ice.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/king_statue.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/treasure/quartz.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/base/rare.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/reactor/office_treasure.json",
+      "MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/end_rare.json",
+      "MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/end_uncommon.json",
+      "MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/mega_ship_treasure.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_puzzle_treasure.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_upper_double.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/nether_temple_uncommon.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_rare.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_uncommon.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/spire/treasure.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/underground/chest.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/smith/expert.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/smith/expert.json",
+      "artifacts-neoforge-13.2.5.jar data/artifacts/loot_table/chests/campsite_chest.json",
+      "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/end_castle.json",
+      "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/ship_chests_under_the_stairs.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/bastion_hoglin_stable.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/bastion_other.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/end_city_treasure.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/trial_chambers/intersection.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/trial_chambers/intersection_barrel.json",
+      "neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/mines/ore_loot.json",
+      "neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/mines/smithy_loot.json",
+      "neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/standard_dungeon/great_loot.json",
+      "unusualend-2.3.1b.jar data/minecraft/loot_table/chests/ancient_end_city.json"
+    ]
+  },
+  "minecraft:fishing_rod": {
+    "main": [],
+    "sources": [
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/houses/ruined_common.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/shipwreck_oak.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/small_ship_stores.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/underwater_ruin_big.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/underwater_ruin_small.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/gameplay/fishing/junk.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/gameplay/fishing/treasure.json",
+      "supplementaries-1.21.1-4.1.10-neoforge.jar data/supplementaries/loot_table/loot/galleon/chest.json",
+      "unusualend-2.3.1b.jar data/unusualend/loot_table/chests/warped_ship.json"
+    ]
+  },
+  "minecraft:flint": {
+    "main": [
+      "g_0601",
+      "g_1001"
+    ],
+    "sources": [
+      "Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/box.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/barracks.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/cvill/blacksmith.json",
+      "MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/archaeology/end_sand.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_dark_oak_archer.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_jungle_fletcher.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/decor/ruined_wall_gravel.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/travel_ship_cannon.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/traps/dispenser_trap.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_suspicious_gravel.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/archer.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/archer.json",
+      "YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar data/betterfortresses/loot_table/chests/keep.json",
+      "artifacts-neoforge-13.2.5.jar data/artifacts/loot_table/chests/campsite_chest.json",
+      "deeperdarker-neoforge-1.21.1-1.4.1.jar data/deeperdarker/loot_table/chests/ancient_temple_apex.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/ruined_portal.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_fletcher.json"
+    ]
+  },
+  "minecraft:furnace": {
+    "main": [
+      "g_0615"
+    ],
+    "sources": [
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_snowy_house.json"
+    ]
+  },
+  "minecraft:hopper_minecart": {
+    "main": [],
+    "sources": [
+      "artifacts-neoforge-13.2.5.jar data/artifacts/loot_table/chests/campsite_barrel/minecarts.json"
+    ]
+  },
+  "minecraft:iron_ingot": {
+    "main": [
+      "g_0105"
+    ],
+    "sources": [
+      "Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/lockbox.json",
+      "Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/treasure_chest.json",
+      "ImmersiveEngineering-1.21.1-12.4.2-194.jar data/immersiveengineering/loot_table/chests/engineers_house.json",
+      "ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/blast_furnace_output.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/barracks.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/blacksmith.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/generic.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/ice.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/entity/knight.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/king_statue.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/cvill/blacksmith.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/cvill/medium.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/lab/junk.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/base/treasure.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/treasure.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/quartz_flats/kitchen_basic.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/quartz_flats/kitchen_extra_treasure.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/quartz_flats/kitchen_treasure.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/reactor/treasure.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/reactor/waste.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/banners.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/coffin.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/common_loot.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/lower_loot.json",
+      "MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/bloody_mary_plunder.json",
+      "MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/end_common.json",
+      "MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/end_uncommon.json",
+      "MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/mega_ship_barrel.json",
+      "MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/mega_ship_barrel_empty_rare.json",
+      "MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/mega_ship_crate.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_dark_oak_blacksmith.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_jungle_toolsmith.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_jungle_weaponsmith.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_swamp_armorer.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_swamp_weaponsmith.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/houses/ruined_rare.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/portal_archway/wreck_hold.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ruins/castle_common.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/docked_cargo.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/shipwreck_dark_oak.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/shipwreck_oak.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/shipwreck_spruce.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/small_ship_stores.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/sunken_hold.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/travel_ship_hold.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/temple/ocean_temple_common.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/treasure/buried_treasure_1.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/badlands_temple_common.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/desert_temple_lower_chamber.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/desert_temple_suspicious_sand.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/desert_temple_wall_chest.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_corridor.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_crypt_barrel_full.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_crypt_chest.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_main_common.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/nether_temple_common.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/nether_temple_rare.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/nether_temple_uncommon.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_barracks_barrel.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_barracks_chest.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_common.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_rare.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_uncommon.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_decorated_pot.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_library_chest.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_library_trapped_chest.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_mossy_special.json",
+      "SkyVillages-1.0.6-1.21.x-neoforge-release.jar data/skyvillages/loot_table/chests/supplementaries/sky_village_supplementaries_urn.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/desert_outpost.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/spire/common.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/underground/chest.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/smith/expert.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/smith/novice.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/smith/expert.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/smith/novice.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/treasure.json",
+      "YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar data/betterfortresses/loot_table/chests/extra.json",
+      "YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar data/betterfortresses/loot_table/chests/hall.json",
+      "YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar data/betterfortresses/loot_table/chests/puzzle.json",
+      "YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar data/betterfortresses/loot_table/chests/quarters.json",
+      "YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar data/betterfortresses/loot_table/chests/worship.json",
+      "artifacts-neoforge-13.2.5.jar data/artifacts/loot_table/chests/campsite_barrel/ingots.json",
+      "deeperdarker-neoforge-1.21.1-1.4.1.jar data/deeperdarker/loot_table/chests/ancient_temple_apex.json",
+      "deeperdarker-neoforge-1.21.1-1.4.1.jar data/deeperdarker/loot_table/chests/ancient_temple_basement.json",
+      "deeperdarker-neoforge-1.21.1-1.4.1.jar data/deeperdarker/loot_table/chests/ancient_temple_fountain.json",
+      "deeperdarker-neoforge-1.21.1-1.4.1.jar data/deeperdarker/loot_table/chests/crystallized_amber.json",
+      "kubejs data/crust_to_cosmos/loot_table/ruined_factory/salvage.json",
+      "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/end_castle_barrer.json",
+      "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/end_house_2chests.json",
+      "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/end_pyramid.json",
+      "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/end_pyramid_chests.json",
+      "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/ship_chests_superiors.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/abandoned_mineshaft.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/bastion_bridge.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/bastion_other.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/bastion_treasure.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/buried_treasure.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/desert_pyramid.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/end_city_treasure.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/jungle_temple.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/nether_bridge.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/pillager_outpost.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/shipwreck_treasure.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/simple_dungeon.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/stronghold_corridor.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/stronghold_crossing.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/trial_chambers/reward_common.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_armorer.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_toolsmith.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_weaponsmith.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/woodland_mansion.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/husk.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/iron_golem.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/zombie.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/zombie_villager.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/pots/trial_chambers/corridor.json",
+      "neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/simple_dungeon/simple_armoury.json",
+      "neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/simple_dungeon/simple_blacksmith.json",
+      "neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/standard_dungeon/decent_smithy.json",
+      "neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/standard_dungeon/poor_loot.json",
+      "unusualend-2.3.1b.jar data/minecraft/loot_table/chests/ancient_end_city.json",
+      "unusualend-2.3.1b.jar data/minecraft/loot_table/end_house_loot.json",
+      "unusualend-2.3.1b.jar data/unusualend/loot_table/chests/flying_ship.json",
+      "unusualend-2.3.1b.jar data/unusualend/loot_table/chests/warped_ship.json"
+    ]
+  },
+  "minecraft:magma_block": {
+    "main": [
+      "g_1005"
+    ],
+    "sources": [
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/lab/rare.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/nether_temple_uncommon.json"
+    ]
+  },
+  "minecraft:mud_bricks": {
+    "main": [],
+    "sources": [
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/rafts/mangrove.json"
+    ]
+  },
+  "minecraft:nether_brick": {
+    "main": [
+      "g_1005"
+    ],
+    "sources": [
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/cvill/blacksmith.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/reactor/office.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/reactor/office_treasure.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/reactor/waste.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/gameplay/piglin_bartering.json"
+    ]
+  },
+  "minecraft:packed_ice": {
+    "main": [],
+    "sources": [
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/ice.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/rafts/snow.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/spire/common.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/spire/rare.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/spire/treasure.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/ancient_city_ice_box.json"
+    ]
+  },
+  "minecraft:packed_mud": {
+    "main": [],
+    "sources": [
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/rafts/mangrove.json"
+    ]
+  },
+  "minecraft:paper": {
+    "main": [
+      "g_1009"
+    ],
+    "sources": [
+      "Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/lockbox.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/library.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/library_low.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/junk_loot.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/tax_collector.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_dark_oak_cartographer.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_dark_oak_librarian.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_jungle_cartographer.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_swamp_cartographer.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/church/church_scriptorium.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_common.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_decorated_pot.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_library_chest.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_library_trapped_chest.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/mage/treasure.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/spire/common.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/underground/chest.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/cartographer.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/cartographer.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/library.json",
+      "artifacts-neoforge-13.2.5.jar data/artifacts/loot_table/chests/campsite_barrel.json",
+      "artifacts-neoforge-13.2.5.jar data/artifacts/loot_table/chests/campsite_chest.json",
+      "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/ship_barrier.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/shipwreck_map.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/shipwreck_supply.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/stronghold_library.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_cartographer.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/gameplay/hero_of_the_village/cartographer_gift.json",
+      "neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/simple_dungeon/library.json",
+      "supplementaries-1.21.1-4.1.10-neoforge.jar data/supplementaries/loot_table/loot/galleon/chest.json",
+      "supplementaries-1.21.1-4.1.10-neoforge.jar data/supplementaries/loot_table/loot/galleon/safe.json",
+      "unusualend-2.3.1b.jar data/minecraft/loot_table/chests/end_house_library.json"
+    ]
+  },
+  "minecraft:rail": {
+    "main": [],
+    "sources": [
+      "artifacts-neoforge-13.2.5.jar data/artifacts/loot_table/chests/campsite_barrel/minecarts.json",
+      "artifacts-neoforge-13.2.5.jar data/artifacts/loot_table/chests/campsite_barrel/rails.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/abandoned_mineshaft.json"
+    ]
+  },
+  "minecraft:redstone": {
+    "main": [
+      "g_0136",
+      "g_1007"
+    ],
+    "sources": [
+      "Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/lockbox.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/pigstep.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/entity/alchemist.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/entity/dune_blaze.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/lab/rare.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/lab/treasure.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/base/common.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/base/junk.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/base/rare.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/base/treasure.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/base/uncommon.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/treasure.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_jungle_temple.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_swamp_temple.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_corridor.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_common.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_library_chest.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_library_trapped_chest.json",
+      "SkyVillages-1.0.6-1.21.x-neoforge-release.jar data/skyvillages/loot_table/chests/supplementaries/sky_village_supplementaries_urn.json",
+      "deeperdarker-neoforge-1.21.1-1.4.1.jar data/deeperdarker/loot_table/chests/ancient_temple_apex.json",
+      "deeperdarker-neoforge-1.21.1-1.4.1.jar data/deeperdarker/loot_table/chests/ancient_temple_fountain.json",
+      "deeperdarker-neoforge-1.21.1-1.4.1.jar data/deeperdarker/loot_table/chests/ancient_temple_storage.json",
+      "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/end_house_2chests.json",
+      "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/end_pyramid.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/abandoned_mineshaft.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/simple_dungeon.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/stronghold_corridor.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/stronghold_crossing.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_temple.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/woodland_mansion.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/witch.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/gameplay/hero_of_the_village/cleric_gift.json",
+      "neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/mines/decent_loot.json",
+      "neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/mines/mine_key_loot.json",
+      "neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/mines/ore_loot.json",
+      "neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/simple_dungeon/potion_ingredients.json",
+      "neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/standard_dungeon/decent_alchemy.json"
+    ]
+  },
+  "minecraft:redstone_block": {
+    "main": [],
+    "sources": [
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/alchemist.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/pigstep.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/cvill/blacksmith.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/lab/treasure.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/base/rare.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/reactor/office.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/reactor/office_treasure.json"
+    ]
+  },
+  "minecraft:repeater": {
+    "main": [],
+    "sources": [
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/base/common.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/base/rare.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/base/uncommon.json"
+    ]
+  },
+  "minecraft:saddle": {
+    "main": [],
+    "sources": [
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/generic.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/king_statue.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_jungle_weaponsmith.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_swamp_weaponsmith.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/badlands_temple_rare.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/desert_temple_lower_chamber.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_crypt_chest.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_upper_chest.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/nether_temple_uncommon.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_rare.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/cartographer.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/cartographer.json",
+      "YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar data/betterfortresses/loot_table/chests/keep.json",
+      "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/end_castle.json",
+      "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/end_castle_barrer.json",
+      "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/end_house_2chests.json",
+      "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/ship_chests_under_the_stairs.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/ancient_city.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/bastion_hoglin_stable.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/desert_pyramid.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/end_city_treasure.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/jungle_temple.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/nether_bridge.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/simple_dungeon.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/stronghold_corridor.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_savanna_house.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_tannery.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_weaponsmith.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/ravager.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/gameplay/fishing/treasure.json"
+    ]
+  },
+  "minecraft:sand": {
+    "main": [
+      "g_1001"
+    ],
+    "sources": [
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/desert_temple_decorated_pot.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/desert_temple_lower_chamber.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/desert_temple_pillar_chest.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/desert_temple_wall_chest.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/junk.json",
+      "artifacts-neoforge-13.2.5.jar data/artifacts/loot_table/chests/campsite_barrel/tnt.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/desert_pyramid.json"
+    ]
+  },
+  "minecraft:sandstone": {
+    "main": [
+      "g_1002"
+    ],
+    "sources": [
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/desert_temple_pillar_chest.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/desert_outpost.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/junk.json"
+    ]
+  },
+  "minecraft:shears": {
+    "main": [],
+    "sources": [
+      "environmental-1.21.1-5.1.2.jar data/environmental/loot_table/chests/log_cabin.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_shepherd.json"
+    ]
+  },
+  "minecraft:spyglass": {
+    "main": [
+      "orbital_glass"
+    ],
+    "sources": [
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/tax_collector.json",
+      "MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/bloody_mary_crew.json",
+      "MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/bloody_mary_treasure.json",
+      "MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/royal_mega_ship_crew.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/sunken_cabin.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/travel_ship_quarters.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_upper_chest.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/cartographer.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/cartographer.json",
+      "supplementaries-1.21.1-4.1.10-neoforge.jar data/supplementaries/loot_table/entities/plunderer.json",
+      "supplementaries-1.21.1-4.1.10-neoforge.jar data/supplementaries/loot_table/loot/galleon/safe_tools.json"
+    ]
+  },
+  "minecraft:stick": {
+    "main": [
+      "g_0603"
+    ],
+    "sources": [
+      "Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/box.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/barracks.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/cvill/mob/lumberjack.json",
+      "Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/brewery.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_dark_oak_archer.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_jungle_cartographer.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_jungle_fletcher.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_jungle_toolsmith.json",
+      "MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_swamp_cartographer.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/decor/ruined_wall_gravel.json",
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/houses/ruined_junk.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/empty.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_crypt_barrel_empty.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_upper_double.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/archer.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/cartographer.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/junk.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/archer.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/cartographer.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/fisherman.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/food.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/junk.json",
+      "artifacts-neoforge-13.2.5.jar data/artifacts/loot_table/chests/campsite_chest.json",
+      "environmental-1.21.1-5.1.2.jar data/environmental/loot_table/chests/log_cabin.json",
+      "environmental-1.21.1-5.1.2.jar data/environmental/loot_table/chests/log_cabin_junk.json",
+      "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/end_castle_barrer.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/archaeology/desert_well.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/spawn_bonus_chest.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/trial_chambers/entrance.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_cartographer.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_fletcher.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_toolsmith.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/witch.json",
+      "minecraft-1.21.1-client.jar data/minecraft/loot_table/gameplay/fishing/junk.json",
+      "unusualend-2.3.1b.jar data/minecraft/loot_table/warped_reef_fishing.json",
+      "unusualend-2.3.1b.jar data/unusualend/loot_table/chests/warped_ship.json"
+    ]
+  },
+  "minecraft:terracotta": {
+    "main": [
+      "g_1028"
+    ],
+    "sources": [
+      "MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/rafts/acacia.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/badlands_temple_common.json",
+      "MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/badlands_temple_decorated_pot.json",
+      "Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/junk.json"
+    ]
+  },
+  "oritech:fluxite": {
+    "main": [],
+    "sources": [
+      "oritechthings-0.0.48.jar data/oritechthings/loot_table/entities/amethyst_fish.json"
+    ]
+  },
+  "pneumaticcraft:advanced_pressure_tube": {
+    "main": [],
+    "sources": [
+      "pneumaticcraft-repressurized-8.2.24-mc1.21.1.jar data/pneumaticcraft/loot_table/chests/mechanic_house.json"
+    ]
+  },
+  "pneumaticcraft:air_canister": {
+    "main": [],
+    "sources": [
+      "pneumaticcraft-repressurized-8.2.24-mc1.21.1.jar data/pneumaticcraft/loot_table/chests/mechanic_house.json"
+    ]
+  },
+  "pneumaticcraft:capacitor": {
+    "main": [
+      "press_capacitor"
+    ],
+    "sources": [
+      "pneumaticcraft-repressurized-8.2.24-mc1.21.1.jar data/pneumaticcraft/loot_table/chests/mechanic_house.json",
+      "pneumaticcraft-repressurized-8.2.24-mc1.21.1.jar data/pneumaticcraft/loot_table/custom/uncommon_dungeon_loot.json"
+    ]
+  },
+  "pneumaticcraft:heat_pipe": {
+    "main": [
+      "press_heat"
+    ],
+    "sources": [
+      "pneumaticcraft-repressurized-8.2.24-mc1.21.1.jar data/pneumaticcraft/loot_table/chests/mechanic_house.json"
+    ]
+  },
+  "pneumaticcraft:ingot_iron_compressed": {
+    "main": [
+      "press_compressed"
+    ],
+    "sources": [
+      "pneumaticcraft-repressurized-8.2.24-mc1.21.1.jar data/pneumaticcraft/loot_table/chests/mechanic_house.json",
+      "pneumaticcraft-repressurized-8.2.24-mc1.21.1.jar data/pneumaticcraft/loot_table/custom/common_dungeon_loot.json"
+    ]
+  },
+  "pneumaticcraft:pneumatic_cylinder": {
+    "main": [],
+    "sources": [
+      "pneumaticcraft-repressurized-8.2.24-mc1.21.1.jar data/pneumaticcraft/loot_table/chests/mechanic_house.json",
+      "pneumaticcraft-repressurized-8.2.24-mc1.21.1.jar data/pneumaticcraft/loot_table/custom/uncommon_dungeon_loot.json"
+    ]
+  },
+  "pneumaticcraft:pressure_tube": {
+    "main": [
+      "press_tube"
+    ],
+    "sources": [
+      "pneumaticcraft-repressurized-8.2.24-mc1.21.1.jar data/pneumaticcraft/loot_table/chests/mechanic_house.json",
+      "pneumaticcraft-repressurized-8.2.24-mc1.21.1.jar data/pneumaticcraft/loot_table/custom/common_dungeon_loot.json"
+    ]
+  },
+  "pneumaticcraft:transistor": {
+    "main": [
+      "press_transistor"
+    ],
+    "sources": [
+      "pneumaticcraft-repressurized-8.2.24-mc1.21.1.jar data/pneumaticcraft/loot_table/chests/mechanic_house.json",
+      "pneumaticcraft-repressurized-8.2.24-mc1.21.1.jar data/pneumaticcraft/loot_table/custom/uncommon_dungeon_loot.json"
+    ]
+  },
+  "pneumaticcraft:turbine_rotor": {
+    "main": [],
+    "sources": [
+      "pneumaticcraft-repressurized-8.2.24-mc1.21.1.jar data/pneumaticcraft/loot_table/chests/mechanic_house.json"
+    ]
+  },
+  "sophisticatedbackpacks:backpack": {
+    "main": [],
+    "sources": [
+      "sophisticatedbackpacks-1.21.1-3.26.30.2324.jar data/sophisticatedbackpacks/loot_table/inject/chests/abandoned_mineshaft.json",
+      "sophisticatedbackpacks-1.21.1-3.26.30.2324.jar data/sophisticatedbackpacks/loot_table/inject/chests/simple_dungeon.json",
+      "sophisticatedbackpacks-1.21.1-3.26.30.2324.jar data/sophisticatedbackpacks/loot_table/inject/chests/spawn_bonus_chest.json"
+    ]
+  },
+  "sophisticatedbackpacks:copper_backpack": {
+    "main": [],
+    "sources": [
+      "sophisticatedbackpacks-1.21.1-3.26.30.2324.jar data/sophisticatedbackpacks/loot_table/inject/chests/abandoned_mineshaft.json",
+      "sophisticatedbackpacks-1.21.1-3.26.30.2324.jar data/sophisticatedbackpacks/loot_table/inject/chests/desert_pyramid.json",
+      "sophisticatedbackpacks-1.21.1-3.26.30.2324.jar data/sophisticatedbackpacks/loot_table/inject/chests/simple_dungeon.json"
+    ]
+  },
+  "sophisticatedbackpacks:diamond_backpack": {
+    "main": [],
+    "sources": [
+      "sophisticatedbackpacks-1.21.1-3.26.30.2324.jar data/sophisticatedbackpacks/loot_table/inject/chests/end_city_treasure.json"
+    ]
+  },
+  "sophisticatedbackpacks:gold_backpack": {
+    "main": [],
+    "sources": [
+      "sophisticatedbackpacks-1.21.1-3.26.30.2324.jar data/sophisticatedbackpacks/loot_table/inject/chests/abandoned_mineshaft.json",
+      "sophisticatedbackpacks-1.21.1-3.26.30.2324.jar data/sophisticatedbackpacks/loot_table/inject/chests/bastion_treasure.json",
+      "sophisticatedbackpacks-1.21.1-3.26.30.2324.jar data/sophisticatedbackpacks/loot_table/inject/chests/desert_pyramid.json",
+      "sophisticatedbackpacks-1.21.1-3.26.30.2324.jar data/sophisticatedbackpacks/loot_table/inject/chests/end_city_treasure.json",
+      "sophisticatedbackpacks-1.21.1-3.26.30.2324.jar data/sophisticatedbackpacks/loot_table/inject/chests/nether_bridge.json",
+      "sophisticatedbackpacks-1.21.1-3.26.30.2324.jar data/sophisticatedbackpacks/loot_table/inject/chests/shipwreck_treasure.json",
+      "sophisticatedbackpacks-1.21.1-3.26.30.2324.jar data/sophisticatedbackpacks/loot_table/inject/chests/woodland_mansion.json"
+    ]
+  },
+  "sophisticatedbackpacks:iron_backpack": {
+    "main": [],
+    "sources": [
+      "sophisticatedbackpacks-1.21.1-3.26.30.2324.jar data/sophisticatedbackpacks/loot_table/inject/chests/abandoned_mineshaft.json",
+      "sophisticatedbackpacks-1.21.1-3.26.30.2324.jar data/sophisticatedbackpacks/loot_table/inject/chests/bastion_treasure.json",
+      "sophisticatedbackpacks-1.21.1-3.26.30.2324.jar data/sophisticatedbackpacks/loot_table/inject/chests/desert_pyramid.json",
+      "sophisticatedbackpacks-1.21.1-3.26.30.2324.jar data/sophisticatedbackpacks/loot_table/inject/chests/nether_bridge.json",
+      "sophisticatedbackpacks-1.21.1-3.26.30.2324.jar data/sophisticatedbackpacks/loot_table/inject/chests/shipwreck_treasure.json",
+      "sophisticatedbackpacks-1.21.1-3.26.30.2324.jar data/sophisticatedbackpacks/loot_table/inject/chests/woodland_mansion.json"
+    ]
+  },
+  "sophisticatedbackpacks:pickup_upgrade": {
+    "main": [],
+    "sources": [
+      "sophisticatedbackpacks-1.21.1-3.26.30.2324.jar data/sophisticatedbackpacks/loot_table/inject/chests/simple_dungeon.json"
+    ]
+  },
+  "#actuallyadditions:drills": {
+    "tasks": [
+      "g_0455"
+    ],
+    "main": [],
+    "members": [
+      "actuallyadditions:drill_black",
+      "actuallyadditions:drill_blue",
+      "actuallyadditions:drill_brown",
+      "actuallyadditions:drill_cyan",
+      "actuallyadditions:drill_gray",
+      "actuallyadditions:drill_green",
+      "actuallyadditions:drill_light_blue",
+      "actuallyadditions:drill_light_gray",
+      "actuallyadditions:drill_lime",
+      "actuallyadditions:drill_magenta",
+      "actuallyadditions:drill_orange",
+      "actuallyadditions:drill_pink",
+      "actuallyadditions:drill_purple",
+      "actuallyadditions:drill_red",
+      "actuallyadditions:drill_white",
+      "actuallyadditions:drill_yellow"
+    ],
+    "sources": []
+  },
+  "#c:cobblestones": {
+    "tasks": [
+      "g_0613"
+    ],
+    "main": [
+      "g_0613"
+    ],
+    "members": [
+      "minecraft:cobbled_deepslate",
+      "minecraft:cobblestone",
+      "minecraft:infested_cobblestone",
+      "minecraft:mossy_cobblestone"
+    ],
+    "sources": [
+      "minecraft:cobbled_deepslate Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/smith/expert.json",
+      "minecraft:cobbled_deepslate Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/smith/expert.json",
+      "minecraft:cobbled_deepslate Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/treasure.json",
+      "minecraft:cobbled_deepslate artifacts-neoforge-13.2.5.jar data/artifacts/loot_table/chests/campsite_barrel/cobblestone.json",
+      "minecraft:cobblestone Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/box.json",
+      "minecraft:cobblestone MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_crypt_barrel_empty.json",
+      "minecraft:cobblestone MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_barracks_barrel.json",
+      "minecraft:cobblestone MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_barracks_chest.json",
+      "minecraft:cobblestone MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_common.json",
+      "minecraft:cobblestone MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_empty.json",
+      "minecraft:cobblestone MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_rare.json",
+      "minecraft:cobblestone MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_uncommon.json",
+      "minecraft:cobblestone MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_library_chest.json",
+      "minecraft:cobblestone MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_library_trapped_chest.json",
+      "minecraft:cobblestone MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_mossy_special.json",
+      "minecraft:cobblestone Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/smith/novice.json",
+      "minecraft:cobblestone Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/junk.json",
+      "minecraft:cobblestone Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/smith/novice.json",
+      "minecraft:cobblestone artifacts-neoforge-13.2.5.jar data/artifacts/loot_table/chests/campsite_barrel/cobblestone.json",
+      "minecraft:cobblestone deeperdarker-neoforge-1.21.1-1.4.1.jar data/deeperdarker/loot_table/chests/ancient_temple_fountain.json",
+      "minecraft:cobblestone deeperdarker-neoforge-1.21.1-1.4.1.jar data/deeperdarker/loot_table/chests/ancient_temple_storage.json",
+      "minecraft:mossy_cobblestone MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_crypt_barrel_empty.json",
+      "minecraft:mossy_cobblestone MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_upper_double.json",
+      "minecraft:mossy_cobblestone MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_decorated_pot.json",
+      "minecraft:mossy_cobblestone Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/junk.json"
+    ]
+  },
+  "#c:dusts/sulfur": {
+    "tasks": [
+      "g_0312"
+    ],
+    "main": [],
+    "members": [
+      "immersiveengineering:dust_sulfur",
+      "mekanism:dust_sulfur",
+      "neovitae:sulfur"
+    ],
+    "sources": [
+      "neovitae:sulfur neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/standard_dungeon/decent_loot.json",
+      "neovitae:sulfur neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/standard_dungeon/poor_loot.json"
+    ]
+  },
+  "#c:dyes/blue": {
+    "tasks": [
+      "g_1009"
+    ],
+    "main": [
+      "g_1009"
+    ],
+    "members": [
+      "minecraft:blue_dye",
+      "woot_revived:blue_dye_plate"
+    ],
+    "sources": [
+      "minecraft:blue_dye Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/banners.json",
+      "minecraft:blue_dye MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/travel_ship_pot.json",
+      "minecraft:blue_dye minecraft-1.21.1-client.jar data/minecraft/loot_table/archaeology/trail_ruins_common.json"
+    ]
+  },
+  "#c:gears/gold": {
+    "tasks": [
+      "gearing_gold"
+    ],
+    "main": [],
+    "members": [
+      "immersivegeology:gear_gold",
+      "industrialforegoing:gold_gear"
+    ],
+    "sources": []
+  },
+  "#c:gears/iron": {
+    "tasks": [
+      "gearing_iron"
+    ],
+    "main": [
+      "gearing_iron"
+    ],
+    "members": [
+      "enderio:iron_gear",
+      "immersivegeology:gear_iron",
+      "industrialforegoing:iron_gear"
+    ],
+    "sources": [
+      "enderio:iron_gear enderio-8.2.15-beta.jar data/enderio/loot_table/chests/alloy_loot.json"
+    ]
+  },
+  "#c:gears/steel": {
+    "tasks": [
+      "gearing_steel"
+    ],
+    "main": [
+      "gearing_steel"
+    ],
+    "members": [
+      "adv_rocketry:steel_gear",
+      "immersivegeology:gear_steel"
+    ],
+    "sources": [
+      "immersivegeology:gear_steel ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/press_loot.json",
+      "immersivegeology:gear_steel kubejs data/crust_to_cosmos/loot_table/ruined_factory/press_salvage.json"
+    ]
+  },
+  "#c:gems/quartz": {
+    "tasks": [
+      "g_0136"
+    ],
+    "main": [
+      "g_0136"
+    ],
+    "members": [
+      "malum:natural_quartz",
+      "minecraft:quartz"
+    ],
+    "sources": [
+      "minecraft:quartz Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/lockbox.json",
+      "minecraft:quartz Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/ice.json",
+      "minecraft:quartz Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/treasure/quartz.json",
+      "minecraft:quartz Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/cvill/medium.json",
+      "minecraft:quartz Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/cvill/mob/miner.json",
+      "minecraft:quartz Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/base/rare.json",
+      "minecraft:quartz Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/base/treasure.json",
+      "minecraft:quartz Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/treasure.json",
+      "minecraft:quartz Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/quartz_flats/kitchen_basic.json",
+      "minecraft:quartz Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/junk_loot.json",
+      "minecraft:quartz Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/lower_loot.json",
+      "minecraft:quartz MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/portal_archway/portal_gold.json",
+      "minecraft:quartz MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/nether_temple_common.json",
+      "minecraft:quartz MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/nether_temple_rare.json",
+      "minecraft:quartz MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/nether_temple_uncommon.json",
+      "minecraft:quartz YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar data/betterfortresses/loot_table/chests/extra.json",
+      "minecraft:quartz YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar data/betterfortresses/loot_table/chests/storage.json",
+      "minecraft:quartz deeperdarker-neoforge-1.21.1-1.4.1.jar data/deeperdarker/loot_table/chests/ancient_temple_apex.json",
+      "minecraft:quartz deeperdarker-neoforge-1.21.1-1.4.1.jar data/deeperdarker/loot_table/chests/ancient_temple_fountain.json",
+      "minecraft:quartz deeperdarker-neoforge-1.21.1-1.4.1.jar data/deeperdarker/loot_table/chests/crystallized_amber.json",
+      "minecraft:quartz minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/bastion_treasure.json",
+      "minecraft:quartz minecraft-1.21.1-client.jar data/minecraft/loot_table/gameplay/piglin_bartering.json",
+      "minecraft:quartz neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/mines/decent_loot.json",
+      "minecraft:quartz neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/mines/mine_key_loot.json"
+    ]
+  },
+  "#c:ingots/bronze": {
+    "tasks": [
+      "g_0223"
+    ],
+    "main": [],
+    "members": [
+      "immersivegeology:ingot_bronze",
+      "mekanism:ingot_bronze"
+    ],
+    "sources": []
+  },
+  "#c:ingots/copper": {
+    "tasks": [
+      "ground_wire"
+    ],
+    "main": [
+      "ground_wire"
+    ],
+    "members": [
+      "minecraft:copper_ingot"
+    ],
+    "sources": [
+      "minecraft:copper_ingot ImmersiveEngineering-1.21.1-12.4.2-194.jar data/immersiveengineering/loot_table/chests/engineers_house.json",
+      "minecraft:copper_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/portal_archway/wreck_hold.json",
+      "minecraft:copper_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/docked_cargo.json",
+      "minecraft:copper_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/shipwreck_dark_oak.json",
+      "minecraft:copper_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/shipwreck_oak.json",
+      "minecraft:copper_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/shipwreck_spruce.json",
+      "minecraft:copper_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/small_ship_stores.json",
+      "minecraft:copper_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/sunken_hold.json",
+      "minecraft:copper_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/travel_ship_cargo.json",
+      "minecraft:copper_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/badlands_temple_common.json",
+      "minecraft:copper_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_corridor.json",
+      "minecraft:copper_ingot Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/spire/common.json",
+      "minecraft:copper_ingot Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/underground/chest.json",
+      "minecraft:copper_ingot Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/smith/novice.json",
+      "minecraft:copper_ingot Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/smith/novice.json",
+      "minecraft:copper_ingot artifacts-neoforge-13.2.5.jar data/artifacts/loot_table/chests/campsite_barrel/ingots.json",
+      "minecraft:copper_ingot minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/drowned.json",
+      "minecraft:copper_ingot neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/standard_dungeon/poor_loot.json"
+    ]
+  },
+  "#c:ingots/electrum": {
+    "tasks": [
+      "g_0130"
+    ],
+    "main": [
+      "g_0130"
+    ],
+    "members": [
+      "immersiveengineering:ingot_electrum",
+      "oritech:electrum_ingot"
+    ],
+    "sources": []
+  },
+  "#c:ingots/gold": {
+    "tasks": [
+      "g_0128"
+    ],
+    "main": [
+      "g_0128"
+    ],
+    "members": [
+      "minecraft:gold_ingot"
+    ],
+    "sources": [
+      "minecraft:gold_ingot Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/lockbox.json",
+      "minecraft:gold_ingot Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/treasure_chest.json",
+      "minecraft:gold_ingot ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/blast_furnace_output.json",
+      "minecraft:gold_ingot Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/barracks.json",
+      "minecraft:gold_ingot Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/blacksmith.json",
+      "minecraft:gold_ingot Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/generic_big.json",
+      "minecraft:gold_ingot Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/ice.json",
+      "minecraft:gold_ingot Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/monument.json",
+      "minecraft:gold_ingot Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/entity/knight.json",
+      "minecraft:gold_ingot Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/cvill/blacksmith.json",
+      "minecraft:gold_ingot Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/cvill/butcher.json",
+      "minecraft:gold_ingot Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/cvill/medium.json",
+      "minecraft:gold_ingot Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/lab/piglin_loot.json",
+      "minecraft:gold_ingot Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/base/common.json",
+      "minecraft:gold_ingot Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/base/rare.json",
+      "minecraft:gold_ingot Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/base/uncommon.json",
+      "minecraft:gold_ingot Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/quartz_flats/kitchen_extra_treasure.json",
+      "minecraft:gold_ingot Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/quartz_flats/kitchen_treasure.json",
+      "minecraft:gold_ingot Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/reactor/office.json",
+      "minecraft:gold_ingot Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/reactor/office_treasure.json",
+      "minecraft:gold_ingot Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/reactor/treasure.json",
+      "minecraft:gold_ingot Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/coffin.json",
+      "minecraft:gold_ingot Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/common_loot.json",
+      "minecraft:gold_ingot Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/tax_collector.json",
+      "minecraft:gold_ingot MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/bloody_mary_plunder.json",
+      "minecraft:gold_ingot MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/bloody_mary_treasure.json",
+      "minecraft:gold_ingot MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/end_common.json",
+      "minecraft:gold_ingot MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/end_rare.json",
+      "minecraft:gold_ingot MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/end_uncommon.json",
+      "minecraft:gold_ingot MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/mega_ship_barrel.json",
+      "minecraft:gold_ingot MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/mega_ship_barrel_empty_rare.json",
+      "minecraft:gold_ingot MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/mega_ship_crate.json",
+      "minecraft:gold_ingot MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/royal_mega_ship_cargo.json",
+      "minecraft:gold_ingot MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/royal_mega_ship_treasure.json",
+      "minecraft:gold_ingot MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/royal_mega_ship_wreckage.json",
+      "minecraft:gold_ingot MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_jungle_temple.json",
+      "minecraft:gold_ingot MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_jungle_toolsmith.json",
+      "minecraft:gold_ingot MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_jungle_weaponsmith.json",
+      "minecraft:gold_ingot MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_swamp_temple.json",
+      "minecraft:gold_ingot MoogsMissingVillages-universal-1.21-2.3.1.jar data/mmv/loot_table/village_swamp_weaponsmith.json",
+      "minecraft:gold_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/church/church_alms.json",
+      "minecraft:gold_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/church/church_sacristy.json",
+      "minecraft:gold_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/decor/clam_shell.json",
+      "minecraft:gold_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/domes/pufferfish_dome.json",
+      "minecraft:gold_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/houses/atlantis_common.json",
+      "minecraft:gold_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/houses/ruined_rare.json",
+      "minecraft:gold_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/portal_archway/portal_gold.json",
+      "minecraft:gold_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/portal_archway/portal_treasure.json",
+      "minecraft:gold_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ruins/castle_treasure.json",
+      "minecraft:gold_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/shipwreck_spruce.json",
+      "minecraft:gold_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/sunken_cabin.json",
+      "minecraft:gold_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/travel_ship_quarters.json",
+      "minecraft:gold_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/skeleton/dragon_gravel.json",
+      "minecraft:gold_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/skeleton/dragon_hoard.json",
+      "minecraft:gold_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/spawners/atlantis_tribune/trial_reward.json",
+      "minecraft:gold_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/spawners/small_ocean_temple/trial_reward.json",
+      "minecraft:gold_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/temple/ocean_temple_common.json",
+      "minecraft:gold_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/temple/temple_inner.json",
+      "minecraft:gold_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/temple/temple_offering.json",
+      "minecraft:gold_ingot MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/treasure/buried_treasure_1.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/badlands_temple_decorated_pot.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/badlands_temple_rare.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/desert_temple_crypt_chest.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/desert_temple_decorated_pot.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/desert_temple_lower_chamber.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/desert_temple_pillar_chest.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/desert_temple_suspicious_sand.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/desert_temple_wall_chest.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_corridor.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_crypt_barrel_full.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_crypt_chest.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_lava_chamber.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_main_common.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_main_double.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_puzzle_treasure.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_upper_chest.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_upper_double.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/nether_temple_common.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/nether_temple_rare.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/nether_temple_uncommon.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_barracks_barrel.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_barracks_chest.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_common.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_rare.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_uncommon.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_library_chest.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_library_trapped_chest.json",
+      "minecraft:gold_ingot MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_mossy_special.json",
+      "minecraft:gold_ingot SkyVillages-1.0.6-1.21.x-neoforge-release.jar data/skyvillages/loot_table/chests/supplementaries/sky_village_supplementaries_urn.json",
+      "minecraft:gold_ingot Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/spire/common.json",
+      "minecraft:gold_ingot Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/spire/rare.json",
+      "minecraft:gold_ingot Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/underground/chest.json",
+      "minecraft:gold_ingot Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/smith/novice.json",
+      "minecraft:gold_ingot Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/smith/novice.json",
+      "minecraft:gold_ingot Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/treasure.json",
+      "minecraft:gold_ingot YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar data/betterfortresses/loot_table/chests/extra.json",
+      "minecraft:gold_ingot YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar data/betterfortresses/loot_table/chests/hall.json",
+      "minecraft:gold_ingot YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar data/betterfortresses/loot_table/chests/puzzle.json",
+      "minecraft:gold_ingot YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar data/betterfortresses/loot_table/chests/quarters.json",
+      "minecraft:gold_ingot YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar data/betterfortresses/loot_table/chests/storage.json",
+      "minecraft:gold_ingot YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar data/betterfortresses/loot_table/chests/worship.json",
+      "minecraft:gold_ingot artifacts-neoforge-13.2.5.jar data/artifacts/loot_table/chests/campsite_barrel/ingots.json",
+      "minecraft:gold_ingot deeperdarker-neoforge-1.21.1-1.4.1.jar data/deeperdarker/loot_table/chests/ancient_temple_basement.json",
+      "minecraft:gold_ingot deeperdarker-neoforge-1.21.1-1.4.1.jar data/deeperdarker/loot_table/chests/ancient_temple_fountain.json",
+      "minecraft:gold_ingot deeperdarker-neoforge-1.21.1-1.4.1.jar data/deeperdarker/loot_table/chests/crystallized_amber.json",
+      "minecraft:gold_ingot irons_jewelry-1.21.1-2.0.3.jar data/irons_jewelry/loot_table/chests/village/village_jeweler.json",
+      "minecraft:gold_ingot kubejs data/crust_to_cosmos/loot_table/ruined_factory/salvage.json",
+      "minecraft:gold_ingot medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/end_castle.json",
+      "minecraft:gold_ingot medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/end_castle_barrer.json",
+      "minecraft:gold_ingot medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/end_house_2chests.json",
+      "minecraft:gold_ingot medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/end_pyramid.json",
+      "minecraft:gold_ingot medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/end_pyramid_chests.json",
+      "minecraft:gold_ingot medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/ship_chests_superiors.json",
+      "minecraft:gold_ingot medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/ship_chests_under_the_stairs.json",
+      "minecraft:gold_ingot minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/abandoned_mineshaft.json",
+      "minecraft:gold_ingot minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/bastion_bridge.json",
+      "minecraft:gold_ingot minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/bastion_other.json",
+      "minecraft:gold_ingot minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/bastion_treasure.json",
+      "minecraft:gold_ingot minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/buried_treasure.json",
+      "minecraft:gold_ingot minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/desert_pyramid.json",
+      "minecraft:gold_ingot minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/end_city_treasure.json",
+      "minecraft:gold_ingot minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/jungle_temple.json",
+      "minecraft:gold_ingot minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/nether_bridge.json",
+      "minecraft:gold_ingot minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/ruined_portal.json",
+      "minecraft:gold_ingot minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/shipwreck_treasure.json",
+      "minecraft:gold_ingot minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/simple_dungeon.json",
+      "minecraft:gold_ingot minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/stronghold_corridor.json",
+      "minecraft:gold_ingot minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/stronghold_crossing.json",
+      "minecraft:gold_ingot minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_temple.json",
+      "minecraft:gold_ingot minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_toolsmith.json",
+      "minecraft:gold_ingot minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_weaponsmith.json",
+      "minecraft:gold_ingot minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/woodland_mansion.json",
+      "minecraft:gold_ingot minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/zombified_piglin.json",
+      "minecraft:gold_ingot neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/simple_dungeon/nether.json",
+      "minecraft:gold_ingot neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/standard_dungeon/decent_smithy.json",
+      "minecraft:gold_ingot neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/entities/daemonium_fervidis.json",
+      "minecraft:gold_ingot supplementaries-1.21.1-4.1.10-neoforge.jar data/supplementaries/loot_table/loot/galleon/chest.json",
+      "minecraft:gold_ingot supplementaries-1.21.1-4.1.10-neoforge.jar data/supplementaries/loot_table/loot/galleon/safe.json",
+      "minecraft:gold_ingot unusualend-2.3.1b.jar data/minecraft/loot_table/end_house_loot.json",
+      "minecraft:gold_ingot unusualend-2.3.1b.jar data/unusualend/loot_table/chests/flying_ship.json",
+      "minecraft:gold_ingot unusualend-2.3.1b.jar data/unusualend/loot_table/chests/warped_ship.json"
+    ]
+  },
+  "#c:ingots/lead": {
+    "tasks": [
+      "g_0124"
+    ],
+    "main": [
+      "g_0124"
+    ],
+    "members": [
+      "immersiveengineering:ingot_lead",
+      "mekanism:ingot_lead"
+    ],
+    "sources": [
+      "immersiveengineering:ingot_lead ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/blast_furnace_output.json",
+      "immersiveengineering:ingot_lead kubejs data/crust_to_cosmos/loot_table/ruined_factory/salvage.json"
+    ]
+  },
+  "#c:ingots/nickel": {
+    "tasks": [
+      "g_0216"
+    ],
+    "main": [],
+    "members": [
+      "immersiveengineering:ingot_nickel",
+      "oritech:nickel_ingot"
+    ],
+    "sources": []
+  },
+  "#c:ingots/silver": {
+    "tasks": [
+      "g_0128"
+    ],
+    "main": [
+      "g_0128"
+    ],
+    "members": [
+      "enderio_evolution:silver_ingot",
+      "immersiveengineering:ingot_silver",
+      "mekmm:ingot_silver"
+    ],
+    "sources": []
+  },
+  "#c:ingots/steel": {
+    "tasks": [
+      "g_0108"
+    ],
+    "main": [
+      "g_0108"
+    ],
+    "members": [
+      "adv_rocketry:steel_ingot",
+      "immersiveengineering:ingot_steel",
+      "mekanism:ingot_steel",
+      "oritech:biosteel_ingot",
+      "oritech:steel_ingot"
+    ],
+    "sources": [
+      "immersiveengineering:ingot_steel ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/blast_furnace_output.json",
+      "immersiveengineering:ingot_steel kubejs data/crust_to_cosmos/loot_table/ruined_factory/salvage.json"
+    ]
+  },
+  "#c:ingots/tin": {
+    "tasks": [
+      "g_0222"
+    ],
+    "main": [],
+    "members": [
+      "adv_rocketry:tin_ingot",
+      "immersivegeology:ingot_tin",
+      "mekanism:ingot_tin"
+    ],
+    "sources": []
+  },
+  "#c:leathers": {
+    "tasks": [
+      "g_1017"
+    ],
+    "main": [
+      "g_1017"
+    ],
+    "members": [
+      "immersiveengineering:ersatz_leather",
+      "minecraft:leather"
+    ],
+    "sources": [
+      "minecraft:leather Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/box.json",
+      "minecraft:leather Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/generic.json",
+      "minecraft:leather Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/king_statue.json",
+      "minecraft:leather Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/cvill/low.json",
+      "minecraft:leather Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/brewery.json",
+      "minecraft:leather Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/common_loot.json",
+      "minecraft:leather Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/junk_loot.json",
+      "minecraft:leather MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/rafts/snow.json",
+      "minecraft:leather MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/docked_cargo.json",
+      "minecraft:leather MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/travel_ship_cargo.json",
+      "minecraft:leather MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/badlands_temple_common.json",
+      "minecraft:leather MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_barracks_barrel.json",
+      "minecraft:leather MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_barracks_chest.json",
+      "minecraft:leather MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_empty.json",
+      "minecraft:leather Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/mage/treasure.json",
+      "minecraft:leather Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/spire/common.json",
+      "minecraft:leather Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/butcher.json",
+      "minecraft:leather YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar data/betterfortresses/loot_table/chests/extra.json",
+      "minecraft:leather YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar data/betterfortresses/loot_table/chests/hall.json",
+      "minecraft:leather artifacts-neoforge-13.2.5.jar data/artifacts/loot_table/chests/campsite_chest.json",
+      "minecraft:leather environmental-1.21.1-5.1.2.jar data/environmental/loot_table/chests/log_cabin.json",
+      "minecraft:leather environmental-1.21.1-5.1.2.jar data/environmental/loot_table/entities/deer.json",
+      "minecraft:leather environmental-1.21.1-5.1.2.jar data/environmental/loot_table/entities/reindeer.json",
+      "minecraft:leather environmental-1.21.1-5.1.2.jar data/environmental/loot_table/entities/zebra.json",
+      "minecraft:leather environmental-1.21.1-5.1.2.jar data/environmental/loot_table/entities/zonkey.json",
+      "minecraft:leather environmental-1.21.1-5.1.2.jar data/environmental/loot_table/entities/zorse.json",
+      "minecraft:leather minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/bastion_bridge.json",
+      "minecraft:leather minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/bastion_hoglin_stable.json",
+      "minecraft:leather minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/village/village_tannery.json",
+      "minecraft:leather minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/cow.json",
+      "minecraft:leather minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/donkey.json",
+      "minecraft:leather minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/hoglin.json",
+      "minecraft:leather minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/horse.json",
+      "minecraft:leather minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/llama.json",
+      "minecraft:leather minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/mooshroom.json",
+      "minecraft:leather minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/mule.json",
+      "minecraft:leather minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/trader_llama.json",
+      "minecraft:leather minecraft-1.21.1-client.jar data/minecraft/loot_table/gameplay/fishing/junk.json",
+      "minecraft:leather minecraft-1.21.1-client.jar data/minecraft/loot_table/gameplay/hero_of_the_village/leatherworker_gift.json",
+      "minecraft:leather minecraft-1.21.1-client.jar data/minecraft/loot_table/gameplay/piglin_bartering.json",
+      "minecraft:leather neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/mines/food_loot.json",
+      "minecraft:leather neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/chests/simple_dungeon/simple_armoury.json",
+      "minecraft:leather neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/entities/daemonium_voraxis.json"
+    ]
+  },
+  "#c:plates/copper": {
+    "tasks": [
+      "g_1026"
+    ],
+    "main": [
+      "g_1026"
+    ],
+    "members": [
+      "adv_rocketry:copper_plate",
+      "immersiveengineering:plate_copper"
+    ],
+    "sources": []
+  },
+  "#c:plates/electrum": {
+    "tasks": [
+      "g_0136"
+    ],
+    "main": [
+      "g_0136"
+    ],
+    "members": [
+      "immersiveengineering:plate_electrum"
+    ],
+    "sources": []
+  },
+  "#c:plates/iron": {
+    "tasks": [
+      "g_1006"
+    ],
+    "main": [
+      "g_1006"
+    ],
+    "members": [
+      "adv_rocketry:iron_plate",
+      "immersiveengineering:plate_iron"
+    ],
+    "sources": [
+      "immersiveengineering:plate_iron ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/press_loot.json",
+      "immersiveengineering:plate_iron kubejs data/crust_to_cosmos/loot_table/ruined_factory/press_salvage.json"
+    ]
+  },
+  "#c:plates/steel": {
+    "tasks": [
+      "g_0111",
+      "g_0305"
+    ],
+    "main": [
+      "g_0111"
+    ],
+    "members": [
+      "adv_rocketry:steel_plate",
+      "immersiveengineering:plate_steel"
+    ],
+    "sources": [
+      "immersiveengineering:plate_steel ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_crate/ruined_mining_outpost.json",
+      "immersiveengineering:plate_steel ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/press_loot.json",
+      "immersiveengineering:plate_steel kubejs data/crust_to_cosmos/loot_table/ruined_factory/press_salvage.json"
+    ]
+  },
+  "#c:rods/steel": {
+    "tasks": [
+      "g_1020"
+    ],
+    "main": [
+      "g_1020"
+    ],
+    "members": [
+      "adv_rocketry:steel_rod",
+      "immersiveengineering:stick_steel"
+    ],
+    "sources": [
+      "immersiveengineering:stick_steel ImmersiveEngineering-1.21.1-12.4.2-194.jar data/immersiveengineering/loot_table/chests/engineers_house.json",
+      "immersiveengineering:stick_steel ImmersiveEngineering-1.21.1-12.4.2-194.jar data/immersiveengineering/loot_table/entities/fusilier.json",
+      "immersiveengineering:stick_steel ImmersiveEngineering-1.21.1-12.4.2-194.jar data/immersiveengineering/loot_table/gameplay/hero_of_the_village/engineer.json",
+      "immersiveengineering:stick_steel ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/press_loot.json",
+      "immersiveengineering:stick_steel kubejs data/crust_to_cosmos/loot_table/ruined_factory/press_salvage.json"
+    ]
+  },
+  "#c:slag": {
+    "tasks": [
+      "g_1010"
+    ],
+    "main": [
+      "g_1010"
+    ],
+    "members": [
+      "immersiveengineering:slag",
+      "immersivegeology:slag_acanthite",
+      "immersivegeology:slag_calcium",
+      "immersivegeology:slag_chalcocite",
+      "immersivegeology:slag_chalcopyrite",
+      "immersivegeology:slag_cobaltite",
+      "immersivegeology:slag_galena",
+      "immersivegeology:slag_ilmenite",
+      "immersivegeology:slag_millerite",
+      "immersivegeology:slag_molybdenite",
+      "immersivegeology:slag_pyrite",
+      "immersivegeology:slag_silicon",
+      "immersivegeology:slag_smithsonite",
+      "immersivegeology:slag_sphalerite",
+      "immersivegeology:slag_vanadinite"
+    ],
+    "sources": []
+  },
+  "#c:strings": {
+    "tasks": [
+      "g_0613"
+    ],
+    "main": [
+      "g_0613"
+    ],
+    "members": [
+      "minecraft:string"
+    ],
+    "sources": [
+      "minecraft:string Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/box.json",
+      "minecraft:string Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/generic.json",
+      "minecraft:string Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/king_statue.json",
+      "minecraft:string Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/cvill/butcher.json",
+      "minecraft:string Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/cvill/low.json",
+      "minecraft:string Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/cvill/medium.json",
+      "minecraft:string Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/lab/junk.json",
+      "minecraft:string Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/pipeline/base/junk.json",
+      "minecraft:string Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/banners.json",
+      "minecraft:string Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/brewery.json",
+      "minecraft:string Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/junk_loot.json",
+      "minecraft:string MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/bloody_mary_crew.json",
+      "minecraft:string MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/mega_ship_barrel_empty.json",
+      "minecraft:string MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/mega_ship_barrel_empty_rare.json",
+      "minecraft:string MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/royal_mega_ship_crew.json",
+      "minecraft:string MoogsEndStructures-universal-1.21-2.2.1.jar data/mes/loot_table/royal_mega_ship_wreckage.json",
+      "minecraft:string MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/decor/ruined_wall_gravel.json",
+      "minecraft:string MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/houses/ruined_junk.json",
+      "minecraft:string MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/small_ship_stores.json",
+      "minecraft:string MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/sunken_hold.json",
+      "minecraft:string MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/travel_ship_hold.json",
+      "minecraft:string MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/desert_temple_lower_chamber.json",
+      "minecraft:string MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/desert_temple_wall_chest.json",
+      "minecraft:string MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/empty.json",
+      "minecraft:string MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_corridor.json",
+      "minecraft:string MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_main_common.json",
+      "minecraft:string MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/jungle_temple_upper_double.json",
+      "minecraft:string MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_barracks_barrel.json",
+      "minecraft:string MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_barracks_chest.json",
+      "minecraft:string MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_common.json",
+      "minecraft:string MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_empty.json",
+      "minecraft:string MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_rare.json",
+      "minecraft:string MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_corridor_uncommon.json",
+      "minecraft:string MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_decorated_pot.json",
+      "minecraft:string MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_library_chest.json",
+      "minecraft:string MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_library_trapped_chest.json",
+      "minecraft:string MoogsTemplesReimagined-universal-1.21-2.1.1.jar data/mtr/loot_table/stronghold_mossy_special.json",
+      "minecraft:string Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/desert_outpost.json",
+      "minecraft:string Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/mage/treasure.json",
+      "minecraft:string Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/spire/junk.json",
+      "minecraft:string Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/desert/archer.json",
+      "minecraft:string Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/archer.json",
+      "minecraft:string Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/village/fortified/fisherman.json",
+      "minecraft:string Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/witch_hut.json",
+      "minecraft:string YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar data/betterfortresses/loot_table/chests/extra.json",
+      "minecraft:string YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar data/betterfortresses/loot_table/chests/hall.json",
+      "minecraft:string YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar data/betterfortresses/loot_table/chests/keep.json",
+      "minecraft:string artifacts-neoforge-13.2.5.jar data/artifacts/loot_table/chests/campsite_barrel/cobwebs.json",
+      "minecraft:string artifacts-neoforge-13.2.5.jar data/artifacts/loot_table/chests/campsite_chest.json",
+      "minecraft:string deeperdarker-neoforge-1.21.1-1.4.1.jar data/deeperdarker/loot_table/chests/ancient_temple_basement.json",
+      "minecraft:string deeperdarker-neoforge-1.21.1-1.4.1.jar data/deeperdarker/loot_table/chests/ancient_temple_fountain.json",
+      "minecraft:string deeperdarker-neoforge-1.21.1-1.4.1.jar data/deeperdarker/loot_table/entities/sculk_centipede.json",
+      "minecraft:string medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar data/medievalend/loot_table/end_pyramid.json",
+      "minecraft:string minecraft-1.21.1-client.jar data/minecraft/loot_table/archaeology/trail_ruins_common.json",
+      "minecraft:string minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/bastion_bridge.json",
+      "minecraft:string minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/bastion_hoglin_stable.json",
+      "minecraft:string minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/bastion_other.json",
+      "minecraft:string minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/desert_pyramid.json",
+      "minecraft:string minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/pillager_outpost.json",
+      "minecraft:string minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/simple_dungeon.json",
+      "minecraft:string minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/woodland_mansion.json",
+      "minecraft:string minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/cat.json",
+      "minecraft:string minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/cave_spider.json",
+      "minecraft:string minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/spider.json",
+      "minecraft:string minecraft-1.21.1-client.jar data/minecraft/loot_table/entities/strider.json",
+      "minecraft:string minecraft-1.21.1-client.jar data/minecraft/loot_table/gameplay/cat_morning_gift.json",
+      "minecraft:string minecraft-1.21.1-client.jar data/minecraft/loot_table/gameplay/fishing/junk.json",
+      "minecraft:string minecraft-1.21.1-client.jar data/minecraft/loot_table/gameplay/piglin_bartering.json",
+      "minecraft:string neovitae-1.21.1-1.1.62.jar data/neovitae/loot_table/entities/daemonium_pestis.json",
+      "minecraft:string supplementaries-1.21.1-4.1.10-neoforge.jar data/supplementaries/loot_table/loot/galleon/chest.json",
+      "minecraft:string supplementaries-1.21.1-4.1.10-neoforge.jar data/supplementaries/loot_table/loot/galleon/key.json",
+      "minecraft:string unusualend-2.3.1b.jar data/minecraft/loot_table/chests/end_house_library.json",
+      "minecraft:string unusualend-2.3.1b.jar data/minecraft/loot_table/warped_reef_fishing.json"
+    ]
+  },
+  "#c:wires/copper": {
+    "tasks": [
+      "g_0305",
+      "ground_wire"
+    ],
+    "main": [
+      "ground_wire"
+    ],
+    "members": [
+      "immersiveengineering:wire_copper"
+    ],
+    "sources": [
+      "immersiveengineering:wire_copper ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/press_loot.json",
+      "immersiveengineering:wire_copper kubejs data/crust_to_cosmos/loot_table/ruined_factory/press_salvage.json"
+    ]
+  },
+  "#c:wires/electrum": {
+    "tasks": [
+      "g_0131"
+    ],
+    "main": [
+      "g_0131"
+    ],
+    "members": [
+      "immersiveengineering:wire_electrum"
+    ],
+    "sources": [
+      "immersiveengineering:wire_electrum ImmersiveGeology-0.9.1-b5526.jar data/immersivegeology/loot_table/ruined_factory/press_loot.json",
+      "immersiveengineering:wire_electrum kubejs data/crust_to_cosmos/loot_table/ruined_factory/press_salvage.json"
+    ]
+  },
+  "#immersiveengineering:treated_wood_slab": {
+    "tasks": [
+      "g_1023"
+    ],
+    "main": [
+      "g_1023"
+    ],
+    "members": [
+      "immersiveengineering:slab_treated_wood_horizontal",
+      "immersiveengineering:slab_treated_wood_packaged",
+      "immersiveengineering:slab_treated_wood_vertical"
+    ],
+    "sources": []
+  },
+  "#malum:aspected_spirits": {
+    "tasks": [
+      "g_0501"
+    ],
+    "main": [],
+    "members": [
+      "malum:aerial_spirit",
+      "malum:aqueous_spirit",
+      "malum:arcane_spirit",
+      "malum:earthen_spirit",
+      "malum:eldritch_spirit",
+      "malum:infernal_spirit",
+      "malum:sacred_spirit",
+      "malum:wicked_spirit"
+    ],
+    "sources": []
+  },
+  "#minecraft:planks": {
+    "tasks": [
+      "g_0610"
+    ],
+    "main": [
+      "g_0610"
+    ],
+    "members": [
+      "adv_rocketry:alien_planks",
+      "adv_rocketry:rootwood_planks",
+      "deeperdarker:bloom_planks",
+      "deeperdarker:echo_planks",
+      "environmental:pine_planks",
+      "environmental:plum_planks",
+      "environmental:willow_planks",
+      "environmental:wisteria_planks",
+      "ifeu:rubber_planks",
+      "immersiveengineering:fiberboard",
+      "integrateddynamics:menril_planks",
+      "malum:cut_runewood_planks",
+      "malum:cut_soulwood_planks",
+      "malum:runewood_boards",
+      "malum:runewood_planks",
+      "malum:runewood_tiles",
+      "malum:rustic_runewood_planks",
+      "malum:rustic_runewood_tiles",
+      "malum:rustic_soulwood_planks",
+      "malum:rustic_soulwood_tiles",
+      "malum:soulwood_boards",
+      "malum:soulwood_planks",
+      "malum:soulwood_tiles",
+      "malum:vertical_runewood_boards",
+      "malum:vertical_runewood_planks",
+      "malum:vertical_rustic_runewood_planks",
+      "malum:vertical_rustic_soulwood_planks",
+      "malum:vertical_soulwood_boards",
+      "malum:vertical_soulwood_planks",
+      "minecraft:acacia_planks",
+      "minecraft:bamboo_planks",
+      "minecraft:birch_planks",
+      "minecraft:cherry_planks",
+      "minecraft:crimson_planks",
+      "minecraft:dark_oak_planks",
+      "minecraft:jungle_planks",
+      "minecraft:mangrove_planks",
+      "minecraft:oak_planks",
+      "minecraft:spruce_planks",
+      "minecraft:warped_planks",
+      "unusualend:chorus_nest_planks",
+      "unusualend:stripped_chorus_nest_planks"
+    ],
+    "sources": [
+      "environmental:pine_planks environmental-1.21.1-5.1.2.jar data/environmental/loot_table/chests/log_cabin_junk.json",
+      "minecraft:acacia_planks Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/box.json",
+      "minecraft:acacia_planks MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/rafts/acacia.json",
+      "minecraft:acacia_planks MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/small_ship_stores.json",
+      "minecraft:acacia_planks minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/trial_chambers/supply.json",
+      "minecraft:bamboo_planks minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/trial_chambers/corridor.json",
+      "minecraft:bamboo_planks minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/trial_chambers/intersection_barrel.json",
+      "minecraft:birch_planks Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/box.json",
+      "minecraft:birch_planks MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/rafts/birch.json",
+      "minecraft:cherry_planks MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/rafts/cherry.json",
+      "minecraft:crimson_planks Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/greenhouse_secret.json",
+      "minecraft:crimson_planks Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/lumber_big.json",
+      "minecraft:crimson_planks Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/cvill/lumberjack.json",
+      "minecraft:dark_oak_planks Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/box.json",
+      "minecraft:dark_oak_planks MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/rafts/dark_oak.json",
+      "minecraft:dark_oak_planks MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/shipwreck_dark_oak.json",
+      "minecraft:jungle_planks Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/box.json",
+      "minecraft:oak_planks Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/box.json",
+      "minecraft:oak_planks MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/rafts/oak.json",
+      "minecraft:oak_planks MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/shipwreck_oak.json",
+      "minecraft:oak_planks minecraft-1.21.1-client.jar data/minecraft/loot_table/chests/spawn_bonus_chest.json",
+      "minecraft:spruce_planks Aquaculture-1.21.1-2.7.22.jar data/aquaculture/loot_table/box/box.json",
+      "minecraft:spruce_planks MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/portal_archway/wreck_hold.json",
+      "minecraft:spruce_planks MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/rafts/spruce.json",
+      "minecraft:spruce_planks MoogsOceanStructures-universal-1.21-1.2.1.jar data/mos/loot_table/ships/docked_cargo.json",
+      "minecraft:warped_planks Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/greenhouse_secret.json",
+      "minecraft:warped_planks Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/castle/barrel/lumber_big.json",
+      "minecraft:warped_planks Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/cvill/lumberjack.json",
+      "minecraft:warped_planks Incendium_1.21.x_v5.4.4.jar data/incendium/loot_table/sanctum/junk_loot.json",
+      "minecraft:warped_planks Terralith_1.21.x_v2.6.2.jar data/terralith/loot_table/mage/treasure.json",
+      "minecraft:warped_planks unusualend-2.3.1b.jar data/unusualend/loot_table/chests/warped_ship.json",
+      "unusualend:chorus_nest_planks unusualend-2.3.1b.jar data/unusualend/loot_table/chests/flying_ship.json"
+    ]
+  }
+}

@@ -57,7 +57,7 @@
     "icon": "fluxnetworks:flux_configurator",
     "quests": [
       {"id": "grid_config", "reward_stage": 2, "x": 0, "y": 0, "needs": ["l_flux"], "items": ["fluxnetworks:flux_configurator"], "text": ["先接一台机器试供电，再复制配置。整网断电查电源旁的输入点，单台停机查机器旁的接入点。核对两端网络、传输上限和机器进出面。"]},
-      {"id": "grid_controller", "reward_stage": 2, "x": 2, "y": 0, "needs": ["l_flux"], "items": ["fluxnetworks:flux_controller"], "text": ["只给固定机器供电，有输入点和接入点就够了。给随身装备无线充电才需要控制器。", "回厂后机器突然变慢，先暂停随身充电，看看耗电是否回落。"]}
+      {"id": "grid_controller", "reward_stage": 2, "x": 2, "y": 0, "needs": ["l_flux"], "items": ["fluxnetworks:flux_controller"], "text": ["用通量网络给固定机器供电，有输入点和接入点就够了。想让这张网络也给随身装备充电，再加控制器。", "回厂后机器突然变慢，先暂停随身充电，看看耗电是否回落。"]}
     ]
   },
   {

@@ -4,7 +4,6 @@ import fnmatch
 import hashlib
 import io
 import json
-import re
 from pathlib import Path
 import struct
 import sys
@@ -208,7 +207,7 @@ def _verify(root, client, server, bridge_kit, rules, installer):
     adapter = "kubejs/server_scripts/mcdb_recipes.js"
     _require(adapter not in expected and not any("mc_dev_bridge" in n for n in expected),
              "Bridge files must never enter the client")
-    beta = bool(re.fullmatch(r"\d+\.\d+\.\d+-beta\.\d+", pack["version"]))
+    beta = pack_version.is_beta(pack["version"])
     _require(beta == (bridge_kit is not None), "Bridge kit selection does not match the pack version")
     extra = {}
     if beta:
@@ -265,6 +264,31 @@ def verify(root: Path, client: Path, server: Path, bridge_kit: Path | None = Non
         raise ValueError(f"Missing or malformed release input ({type(exc).__name__})") from None
 
 
+def verify_native(folder: Path, installer: Path):
+    """Check a local, unexecuted pair of binaries and their feed against the checked ZIP."""
+    files = {"CTC-Server-Installer-Windows-x64.exe": b"MZ", "CTC-Server-Installer-Linux-x64": b"\x7fELF"}
+    feed = {"server-manifest.json", "server-overrides.zip", "ctc-companion.jar"}
+    _require(folder.resolve() == folder.absolute(), "Unexpected native folder redirection")
+    _same({p.name for p in folder.iterdir()}, set(files) | {"feed", "SHA256SUMS.txt"}, "Native output")
+    _require((folder / "feed").resolve() == (folder / "feed").absolute(), "Unexpected feed redirection")
+    _same({p.name for p in (folder / "feed").iterdir()}, feed, "Server update folder")
+    def read(name):
+        path = folder / name
+        _require(path.resolve() == path.absolute() and path.is_file(), "Unexpected native output path")
+        return path.read_bytes()
+    sums = []
+    with ZipFile(installer) as z:
+        for name in sorted(set(files) | {"feed/" + n for n in feed}):
+            data = read(name)
+            if name in files:
+                _require(data.startswith(files[name]), f"Wrong binary format: {name}")
+            else:
+                _require(data == z.read(name[5:]), f"Update file differs: {name}")
+            sums.append(hashlib.sha256(data).hexdigest() + "  " + name)
+    _require(read("SHA256SUMS.txt").decode("ascii").splitlines() == sums, "Native SHA256SUMS mismatch")
+    print("Verified: Windows/Linux file signatures and hashes, 3 update assets match the installer ZIP")
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("bundle", type=Path)
@@ -287,6 +311,9 @@ def main():
     recorded = (args.bundle / "SHA256SUMS.txt").read_text("utf-8-sig").splitlines()
     _same(set(recorded), set(sums), "SHA256SUMS")
     _require(len(recorded) == len(sums), "Duplicate checksums")
+    native = args.bundle / "server-installer"
+    if native.exists() or native.is_symlink():
+        verify_native(native, installer)
 
 
 if __name__ == "__main__":

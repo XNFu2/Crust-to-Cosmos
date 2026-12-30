@@ -54,6 +54,15 @@ class ReleaseSelectionTest(unittest.TestCase):
         self.assertEqual(args.source, self.latest)
         self.assertIsNone(args.expect_version)
 
+    def test_pending_prefers_installed_record_over_bootstrap_pin(self):
+        marker = self.root / update.LOADER_PENDING
+        marker.parent.mkdir(parents=True)
+        marker.write_bytes(update.loader_record(self.root, "21.1.268"))
+        (marker.parent / update.MANIFEST).touch()
+        self.assertEqual(self.parse().source, str(marker.parent))
+        self.assertEqual(self.parse("--latest").source, self.latest)
+        self.assertEqual(self.parse("--source", str(self.local)).source, str(self.local))
+
     def test_bootstrap_metadata(self):
         local = build.scripts("1.2.3")
         self.assertEqual(set(local), {"install.bat", "install.sh", "update.py", "README.md", "quest-writebacks.json"})
@@ -92,12 +101,23 @@ class ReleaseSelectionTest(unittest.TestCase):
             self.invoke("--apply")
         self.assertEqual((self.root / "config/a.json").read_bytes(), b"two")
 
+    def test_upgrade_to_unnumbered_beta(self):
+        release(self.local, {"config/a.json": b"one"}, "0.2.0-beta.2")
+        self.invoke("--source", str(self.local), "--apply")
+        new = self.local.parent / "new"
+        release(new, {"config/a.json": b"two"}, "0.3.0-beta")
+        self.invoke("--source", str(new), "--apply")
+        saved = json.loads((self.root / ".ctc" / update.MANIFEST).read_bytes())
+        self.assertEqual(saved["version"], "0.3.0-beta")
+        self.assertEqual((self.root / update.RECEIVER).read_bytes(), b"receiver")
+        self.assertEqual((self.root / update.ADAPTER).read_bytes(), b"adapter")
+
     def test_incomplete_beta_source_cannot_remove_pair(self):
         manifest = release(self.local, {"config/a.json": b"one"}, "0.2.0-beta.1")
         self.invoke("--source", str(self.local), "--apply")
         for missing in ((update.RECEIVER,), (update.ADAPTER,), (update.RECEIVER, update.ADAPTER)):
             files = {k: v for k, v in manifest["files"].items() if k not in missing}
-            changed = manifest | {"files": files, "version": "0.2.0-beta.2"}
+            changed = manifest | {"files": files, "version": "0.3.0-beta"}
             (self.local / update.MANIFEST).write_text(json.dumps(changed), "utf-8")
             with self.subTest(missing=missing), self.assertRaisesRegex(SystemExit, "receiver"):
                 self.invoke("--source", str(self.local), "--apply")

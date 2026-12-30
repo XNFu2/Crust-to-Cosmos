@@ -1,13 +1,16 @@
 {
 	id: "47C101FFFF0001F0"
 	order_index: 0
-	icon: { id: "cyclic:dice", count: 1, components: {"minecraft:custom_name": "{\"text\": \"矿场日常补给（随机一份）\", \"italic\": false}", "minecraft:lore": ["{\"text\": \"骰子仅作标记，领奖时从四种补给中随机抽取一份。\", \"color\": \"gray\", \"italic\": false}"], "minecraft:hide_additional_tooltip": {}} }
+	icon: { id: "cyclic:dice", count: 1, components: {"minecraft:custom_name": "{\"text\": \"地面日常补给（随机一份）\", \"italic\": false}", "minecraft:lore": ["{\"text\": \"骰子仅作标记，领奖时按权重随机抽取一份补给。\", \"color\": \"gray\", \"italic\": false}"], "minecraft:hide_additional_tooltip": {}} }
 	use_title: true
 	loot_size: 1
 	rewards: [
-		{ id: "47C101FFFF0001F1", type: "item", item: { id: "minecraft:torch", count: 1 }, count: 2, weight: 40 }
-		{ id: "47C101FFFF0001F2", type: "item", item: { id: "farmersdelight:egg_sandwich", count: 1 }, count: 1, weight: 25 }
-		{ id: "47C101FFFF0001F3", type: "item", item: { id: "factory_blocks:hazard", count: 1 }, count: 2, weight: 25 }
-		{ id: "47C101FFFF0001F4", type: "item", item: { id: "factory_blocks:gears", count: 1 }, count: 2, weight: 10 }
+		{ id: "47C101FFFF0001F1", type: "item", item: { id: "immersiveengineering:component_iron", count: 1 }, count: 1, weight: 1 }
+		{ id: "47C101FFFF0001F2", type: "item", item: { id: "immersiveengineering:ingot_electrum", count: 1 }, count: 1, weight: 1 }
+		{ id: "47C101FFFF0001F3", type: "item", item: { id: "immersiveengineering:ingot_steel", count: 1 }, count: 2, weight: 1 }
+		{ id: "47C101FFFF0001F4", type: "item", item: { id: "immersiveengineering:plate_iron", count: 1 }, count: 2, weight: 1 }
+		{ id: "47C101FFFF0001F5", type: "item", item: { id: "immersiveengineering:sheetmetal_steel", count: 1 }, count: 1, weight: 1 }
+		{ id: "47C101FFFF0001F6", type: "item", item: { id: "minecraft:copper_ingot", count: 1 }, count: 2, weight: 1 }
+		{ id: "47C101FFFF0001F7", type: "item", item: { id: "minecraft:gold_ingot", count: 1 }, count: 1, weight: 1 }
 	]
 }

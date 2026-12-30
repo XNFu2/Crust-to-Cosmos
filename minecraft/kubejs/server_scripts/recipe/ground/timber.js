@@ -1,5 +1,5 @@
-// 燧石斧与马力砧板。砧板原配方只用两根原木，燧石工具都能在背包中制作。
-// Flint Tools 自行按配置关闭木、石工具。锯木厂、回收旧家具和木板改色不受此处影响。
+// 燧石斧与马力砧板。砧板原配方只用两根原木，燧石斧和镐能在背包中制作。
+// 锯木厂、回收旧家具和木板改色不受此处影响。
 ServerEvents.generateData('after_mods', event => {
     let put = (id, recipe) => event.json(id.replace(':', ':recipe/'), recipe)
     let stop = id => put(id, {type:'minecraft:crafting_shapeless', 'neoforge:conditions':[{type:'neoforge:false'}]})
@@ -7,10 +7,9 @@ ServerEvents.generateData('after_mods', event => {
         type:'horsepowered:chopping', ingredient:input, result:{id:output, count:count}, time:1
     })
 
-    // 原版十一组已有马力配方。Survivalist 的粗锯复用原版 ID，高级锯另占一个 ID。
+    // 原版十一组已有马力配方。
     for (let wood of ['oak','spruce','birch','jungle','acacia','dark_oak','mangrove','cherry','crimson','warped','bamboo']) {
         stop('minecraft:' + wood + '_planks')
-        stop('survivalistessentials:minecraft_' + wood + '_planks')
     }
 
     // 保留原木、去皮及全树皮变体的原生标签，沿用普通木每根四块的出板率。
@@ -21,7 +20,6 @@ ServerEvents.generateData('after_mods', event => {
     for (let wood of ['runewood','soulwood']) {
         let planks = 'malum:' + wood + '_planks'
         stop(planks)
-        stop('survivalistessentials:malum_' + wood + '_planks')
         chop(wood, {tag:'malum:' + wood + '_logs'}, planks, 4)
         // Malum 的 boards 也算木板。改为成材后等量拼花，避免与十字形粗制板配方重叠。
         let boards = 'malum:' + wood + '_boards'
@@ -38,7 +36,6 @@ ServerEvents.generateData('after_mods', event => {
     chop('bloom', {tag:'deeperdarker:bloom_stems'}, 'deeperdarker:bloom_planks', 4)
 
     stop('aquaculture:planks_from_driftwood')
-    stop('survivalistessentials:planks_from_driftwood')
     chop('driftwood', {item:'aquaculture:driftwood'}, 'minecraft:oak_planks', 4)
 
     // 特殊木材保留各自出板率。紫颂甘蔗先压块，切去皮块得到对应的去皮板。

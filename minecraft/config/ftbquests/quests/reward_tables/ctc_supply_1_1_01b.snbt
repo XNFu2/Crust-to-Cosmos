@@ -1,0 +1,11 @@
+{
+	id: "47C101FFFF01B1F0"
+	order_index: 169
+	icon: { id: "cyclic:dice", count: 1, components: {"minecraft:custom_name": "{\"text\": \"地面日常·28补给（随机一份）\", \"italic\": false}", "minecraft:lore": ["{\"text\": \"骰子仅作标记，领奖时按权重随机抽取一份补给。\", \"color\": \"gray\", \"italic\": false}"], "minecraft:hide_additional_tooltip": {}} }
+	use_title: true
+	loot_size: 1
+	rewards: [
+		{ id: "47C101FFFF01B1F1", type: "item", item: { id: "farmersdelight:egg_sandwich", count: 1 }, count: 2, weight: 1 }
+		{ id: "47C101FFFF01B1F2", type: "item", item: { id: "minecraft:wheat", count: 1 }, count: 4, weight: 1 }
+	]
+}

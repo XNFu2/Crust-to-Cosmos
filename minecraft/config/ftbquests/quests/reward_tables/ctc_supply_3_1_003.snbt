@@ -1,0 +1,17 @@
+{
+	id: "47C103FFFF0031F0"
+	order_index: 27
+	icon: { id: "cyclic:dice", count: 1, components: {"minecraft:custom_name": "{\"text\": \"深空日常·4补给（随机一份）\", \"italic\": false}", "minecraft:lore": ["{\"text\": \"骰子仅作标记，领奖时按权重随机抽取一份补给。\", \"color\": \"gray\", \"italic\": false}"], "minecraft:hide_additional_tooltip": {}} }
+	use_title: true
+	loot_size: 1
+	rewards: [
+		{ id: "47C103FFFF0031F1", type: "item", item: { id: "actuallyadditions:advanced_coil", count: 1 }, count: 1, weight: 1 }
+		{ id: "47C103FFFF0031F2", type: "item", item: { id: "adv_rocketry:copper_coil", count: 1 }, count: 1, weight: 1 }
+		{ id: "47C103FFFF0031F3", type: "item", item: { id: "adv_rocketry:fluid_io_circuit_board", count: 1 }, count: 1, weight: 1 }
+		{ id: "47C103FFFF0031F4", type: "item", item: { id: "adv_rocketry:item_io_circuit_board", count: 1 }, count: 1, weight: 1 }
+		{ id: "47C103FFFF0031F5", type: "item", item: { id: "ae2:printed_silicon", count: 1 }, count: 2, weight: 1 }
+		{ id: "47C103FFFF0031F6", type: "item", item: { id: "enderio:double_layer_capacitor", count: 1 }, count: 1, weight: 1 }
+		{ id: "47C103FFFF0031F7", type: "item", item: { id: "enderio:pulsating_alloy_ingot", count: 1 }, count: 1, weight: 1 }
+		{ id: "47C103FFFF0031F8", type: "item", item: { id: "oritech:adamant_ingot", count: 1 }, count: 1, weight: 1 }
+	]
+}

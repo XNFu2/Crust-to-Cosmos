@@ -26,14 +26,14 @@ def spec(data, file_id=10144002):
 def release(dest, files, version="1"):
     dest.mkdir()
     content = {k: v for k, v in files.items() if not k.startswith("mods/")}
-    if "-beta." in version:
+    if version.endswith("-beta") or "-beta." in version:
         content.update({update.RECEIVER: b"receiver", update.ADAPTER: b"adapter"})
     bundle = build.archive(content)
     (dest / update.OVERRIDES).write_bytes(bundle)
     m = {"format": 1, "pack": "crust_to_cosmos", "version": version,
          "minecraft": "1.21.1", "neoforge": "21.1.268", "overrides": build.describe(bundle),
          "files": {k: spec(v) if k.startswith("mods/") else build.describe(v) for k, v in files.items()}}
-    if "-beta." in version:
+    if version.endswith("-beta") or "-beta." in version:
         m["files"][update.RECEIVER] = dict(build.describe(b"receiver"), archive=True,
                                           sha1=hashlib.sha1(b"receiver").hexdigest())
         m["files"][update.ADAPTER] = build.describe(b"adapter")
@@ -95,6 +95,95 @@ class ServerTest(unittest.TestCase):
         release(v, self.old | {"config/ctc.toml": b"v3"}, "3")
         self.invoke(v)
         self.assertEqual((self.root / "config/ctc.toml").read_bytes(), b"v3")
+
+    def test_beta1_exact_writebacks(self):
+        self.assertEqual(len(update.BETA1_WRITEBACKS), 2)
+        for name, before, actual, after in update.BETA1_WRITEBACKS:
+            old = {name: {"sha256": before}} if before else {}
+            new = {name: {"sha256": after}}
+            snapshot = {}
+            with self.subTest(name=name), patch.object(update, "local_hash", return_value=actual) as local:
+                self.assertEqual(update.plan(self.root, old, new, snapshot, writebacks=update.BETA1_WRITEBACKS), ([name], []))
+                self.assertEqual(snapshot, {name: actual})
+                other = "config/other.toml"
+                changed = {name: {"sha256": "0" * 64}}
+                for prior, target in [(changed, new), (old, changed),
+                                      ({other: old[name]} if old else {}, {other: new[name]})]:
+                    with self.assertRaisesRegex(update.Error, "conflicts"):
+                        update.plan(self.root, prior, target, writebacks=update.BETA1_WRITEBACKS)
+                local.return_value = "1" * 64
+                with self.assertRaisesRegex(update.Error, "conflicts"):
+                    update.plan(self.root, old, new, writebacks=update.BETA1_WRITEBACKS)
+
+    def test_030_defaults_only_on_reviewed_upgrades(self):
+        for source, count in (("0.2.0-beta.1", 3), ("0.2.0-beta.2", 2)):
+            rules = update.managed_writebacks(source, "0.3.0-beta")
+            self.assertEqual(len(rules), count)
+            for name, before, actual, after in rules:
+                self.assertIsNone(before)
+                target = {name: {"sha256": after}}
+                with self.subTest(source=source, path=name), patch.object(update, "local_hash", return_value=actual) as local:
+                    self.assertEqual(update.plan(self.root, {}, target, writebacks=rules), ([name], []))
+                    with self.assertRaisesRegex(update.Error, "conflicts"):
+                        update.plan(self.root, {}, target)
+                    with self.assertRaisesRegex(update.Error, "conflicts"):
+                        update.plan(self.root, {}, {name: {"sha256": "1" * 64}}, writebacks=rules)
+                    local.return_value = "2" * 64
+                    with self.assertRaisesRegex(update.Error, "conflicts"):
+                        update.plan(self.root, {}, target, writebacks=rules)
+            self.assertFalse(update.managed_writebacks(source, "0.3.1-beta"))
+        self.assertFalse(update.managed_writebacks("0.2.0-beta.3", "0.3.0-beta"))
+
+    def test_beta1_requires_managed_upgrade_and_backs_up_generated_files(self):
+        a = "config/servercore/optimizations.yml"
+        b = update.QUEST_PREFIX + "chapters/ctc_welcome.snbt"
+        first, second = self.base / "first", self.base / "second"
+        release(first, {b: b"original"}, "0.2.0-beta.1")
+        release(second, {a: b"enabled", b: b"updated"}, "0.2.0-beta.2")
+        self.invoke(first)
+        (self.root / a).parent.mkdir()
+        for path in (a, b):
+            (self.root / path).write_bytes(b"saved")
+        digest = update.digest
+        fixtures = {(a, None, digest(b"saved"), digest(b"enabled")),
+                    (b, digest(b"original"), digest(b"saved"), digest(b"updated"))}
+        labels = {key[0]: label for key, label in update.BETA1_WRITEBACKS.items()}
+        with patch.object(update, "BETA1_WRITEBACKS", {key: labels[key[0]] for key in fixtures}):
+            with self.assertRaisesRegex(update.Error, "conflicts"):
+                self.invoke(second, adopt=True)
+            self.state.unlink()
+            with self.assertRaisesRegex(update.Error, "conflicts"):
+                self.invoke(second, previous=first / update.MANIFEST)
+            self.state.write_bytes((first / update.MANIFEST).read_bytes())
+            prior = json.loads(self.state.read_bytes())
+            prior["version"] = "0.2.0-beta.0"
+            self.state.write_text(json.dumps(prior))
+            with self.assertRaisesRegex(update.Error, "conflicts"):
+                self.invoke(second)
+            self.state.write_bytes((first / update.MANIFEST).read_bytes())
+            later = self.base / "later"
+            release(later, {a: b"enabled", b: b"updated"}, "0.2.0-beta.3")
+            with self.assertRaisesRegex(update.Error, "conflicts"):
+                self.invoke(later)
+            with contextlib.redirect_stdout(io.StringIO()) as preview:
+                self.invoke(second, apply=False)
+            self.assertIn("optimize-command-blocks: false -> true", preview.getvalue())
+            for path in (a, b):
+                self.assertIn("Will back up and replace " + path, preview.getvalue())
+            prepare = update.prepare
+
+            def edit_during_download(*args, **kwargs):
+                prepare(*args, **kwargs)
+                (self.root / b).write_bytes(b"original")  # Same fetch plan, different snapshot.
+
+            with patch.object(update, "prepare", side_effect=edit_during_download):
+                with self.assertRaisesRegex(update.Error, "Local file changed"):
+                    self.invoke(second)
+            self.assertEqual((self.root / b).read_bytes(), b"original")
+            (self.root / b).write_bytes(b"saved")
+            self.invoke(second)
+            for path in (a, b):
+                self.assertEqual(next(self.state.parent.glob("backup-*/" + path)).read_bytes(), b"saved")
 
     def test_reviewed_quests_unchanged_update_and_remove_with_backups(self):
         a = update.QUEST_PREFIX + "chapters/a.snbt"
@@ -396,7 +485,7 @@ class ServerTest(unittest.TestCase):
             self.install(self.v1, self.old, install_neoforge=True)
         self.assertFalse((self.root / ".ctc/updating").exists())
         self.assertEqual(update.loader_status(self.root, "21.1.268"), "retry")
-        self.assertFalse(self.state.exists())
+        self.assertTrue(self.state.exists())
 
     def test_own_failed_loader_retries_reusing_downloads(self):
         marker = self.root / update.LOADER_PENDING
@@ -432,8 +521,8 @@ class ServerTest(unittest.TestCase):
             with self.assertRaisesRegex(update.Error, "retry"):
                 self.install(self.v1, self.old, install_neoforge=True)
             self.assertTrue(marker.exists())
-            self.assertFalse(self.state.exists())
-            self.assertFalse((self.root / "mods").exists())
+            self.assertTrue(self.state.exists())
+            self.assertEqual((self.root / "mods/a1.jar").read_bytes(), b"A")
             self.assertFalse((self.root / ".ctc/updating").exists())
             with self.assertRaisesRegex(update.Error, "installation is incomplete"):
                 self.invoke(self.v1)
@@ -470,6 +559,66 @@ class ServerTest(unittest.TestCase):
         self.assertTrue(marker.exists())
         self.assertFalse(self.state.exists())
 
+    def test_pending_rejects_owner_changes_and_other_releases(self):
+        with patch.object(update.shutil, "which", return_value=None), self.assertRaisesRegex(update.Error, "retained"):
+            self.install(self.v1, self.old, install_neoforge=True)
+        marker = self.root / update.LOADER_PENDING
+        marker.write_text(json.dumps(json.loads(marker.read_bytes()), sort_keys=True, separators=(",", ":")))
+        with patch.object(update, "java21", side_effect=AssertionError("unexpected Java")):
+            with self.assertRaisesRegex(update.Error, "original release"):
+                self.invoke(self.v2, install_neoforge=True)
+            for name in ("mods/new.jar", "config/new.toml", "run.sh", "world", "custom/level.dat",
+                         "config/ctc.toml", "mods/a1.jar", "kubejs/data/a.json"):
+                path = self.root / name
+                path.parent.mkdir(exist_ok=True)
+                path.write_bytes(b"owner")
+                with self.assertRaises(update.Error):
+                    self.invoke(self.v1, install_neoforge=True)
+                self.assertEqual(path.read_bytes(), b"owner")
+                if name in self.old:
+                    path.write_bytes(self.old[name])
+                else:
+                    path.unlink()
+        self.assertEqual(update.loader_status(self.root, "21.1.268"), "retry")
+
+    def test_network_errors_keep_state_and_hide_proxy(self):
+        self.http.side_effect = [TimeoutError("user:secret@proxy"), b"checksum", OSError("secret")]
+        with patch.object(update, "java21", return_value="java"):
+            for phase in ("checksum", "installer JAR"):
+                with self.assertRaisesRegex(update.Error, f"retained.*{phase}.*maven.neoforged.net.*retry") as err:
+                    self.install(self.v1, self.old, install_neoforge=True)
+                self.assertNotIn("secret", str(err.exception))
+                self.assertTrue(self.state.is_file())
+                self.assertEqual((self.root / "mods/a1.jar").read_bytes(), b"A")
+        self.assertEqual(len(list(self.state.parent.glob("backup-*"))), 1)
+
+    def test_tunnel_error_reports_only_the_status_code(self):
+        failure = update.urllib.error.URLError(OSError("Tunnel connection failed: 403 private details"))
+        with patch.object(update.urllib.request, "urlopen", side_effect=failure) as request:
+            with self.assertRaisesRegex(update.Error, "Proxy rejected tunnel.*403") as err:
+                update.request("https://example.org/", 256, None, False)
+            self.assertNotIsInstance(err.exception, update.TransportError)
+            self.assertNotIn("private", str(err.exception))
+            request.assert_called_once()
+
+    def test_empty_launch_script_blocks_success_and_automatic_retry(self):
+        body = b"installer"
+        self.http.side_effect = [update.digest(body).encode(), body]
+
+        def incomplete(*args, **kwargs):
+            (self.root / "libraries/net/neoforged/neoforge/21.1.268").mkdir(parents=True)
+            (self.root / "run.sh").touch()
+
+        with patch.object(update, "java21", return_value="java"), patch.object(
+                update.subprocess, "run", side_effect=incomplete):
+            with self.assertRaisesRegex(update.Error, "Missing NeoForge") as failure:
+                self.install(self.v1, self.old, install_neoforge=True)
+            self.assertNotIn("--install-neoforge", str(failure.exception))
+            with self.assertRaisesRegex(update.Error, "Existing server files"):
+                self.invoke(self.v1, install_neoforge=True)
+        self.assertTrue(self.state.is_file())
+        self.assertTrue((self.root / update.LOADER_PENDING).is_file())
+
     def test_loader_zero_exit_without_start_script_is_incomplete(self):
         body = b"installer"
         self.http.side_effect = [update.digest(body).encode(), body]
@@ -477,25 +626,27 @@ class ServerTest(unittest.TestCase):
             with self.assertRaisesRegex(update.Error, "Missing NeoForge libraries or launch script"):
                 self.install(self.v1, self.old, install_neoforge=True)
         self.assertTrue((self.root / update.LOADER_PENDING).exists())
-        self.assertFalse(self.state.exists())
+        self.assertTrue(self.state.exists())
 
-    def test_loader_java_preflight_before_download(self):
+    def test_loader_java_check_after_commit(self):
         with patch.object(update.shutil, "which", return_value=None):
             with self.assertRaisesRegex(update.Error, "Java 21"):
-                self.invoke(self.v1, install_neoforge=True)
+                self.install(self.v1, self.old, install_neoforge=True)
         result = SimpleNamespace(returncode=0, stdout="", stderr="")
         with patch.object(update.shutil, "which", return_value="path/to/java"), \
                 patch.object(update.subprocess, "run", return_value=result) as execute:
-            for version, bits in [(17, 64), (21, 32), (210, 64)]:
+            for version, bits in [(17, 64), (21, 32), (20, 64)]:
                 result.stderr = f" java.specification.version = {version}\n sun.arch.data.model = {bits}\n"
                 with self.assertRaisesRegex(update.Error, "Java 21"):
                     self.invoke(self.v1, install_neoforge=True)
             result.stderr = " java.specification.version = 21\n sun.arch.data.model = 64\n"
             self.assertEqual(update.java21(), "path/to/java")
+            result.stderr = " java.specification.version = 25\n sun.arch.data.model = 64\n"
+            self.assertEqual(update.java21(), "path/to/java")
             for call in execute.call_args_list:
                 self.assertNotIn("-jar", call.args[0])
         self.http.assert_not_called()
-        self.assertFalse(self.state.exists())
+        self.assertTrue(self.state.exists())
 
     def test_partial_loader_is_not_treated_as_installed(self):
         (self.root / "libraries/net/neoforged/neoforge/21.1.268").mkdir(parents=True)

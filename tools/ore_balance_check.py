@@ -14,7 +14,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1] / "minecraft"
 SCRIPTS = ROOT / "kubejs/server_scripts/recipe/ore_balance"
 MODS = ("oritech", "mekanism", "mekmm", "actuallyadditions", "cyclic",
-        "enderio", "enderio_evolution", "productivebees", "immersiveengineering", "immersivegeology")
+        "enderio", "enderio_evolution", "productivebees", "immersiveengineering", "immersivegeology", "neovitae")
 FALSE = [{"type": "neoforge:false"}]
 EVENTS = """
 let rows = Object.create(null);
@@ -78,8 +78,11 @@ def check_replication():
     maps = json.loads(subprocess.check_output(["node", "-e", EVENTS, str(script)]))
     require(maps.keys() == expected, "Missing or extra MekMM overrides")
     prices = dict(sealed_circuit=3, industrial_control_unit=4, pressure_seal=3, servo_actuator=5,
-                  orbital_frame=5, avionics_board=6, osmium_contact=8, cryogenic_manifold=10, parallel_processor=15)
+                  orbital_frame=5, avionics_board=6, osmium_contact=8, cryogenic_manifold=10, parallel_processor=15,
+                  field_coil=100, guidance_array=125, isotope_matrix=250, plasma_billet=500)
     parts = {"crust_to_cosmos:" + name: {"uu_amount": price} for name, price in prices.items()}
+    parts["advanced_ae:quantum_alloy"] = {"uu_amount": 250}
+    parts["advanced_ae:quantum_alloy_plate"] = {"uu_amount": 750}
     for key, data in maps.items():
         allowed = parts if key == "mekmm:data_maps/item/item_replicator" else {}
         require(data == {"replace": True, "values": allowed} and data["replace"] is True,

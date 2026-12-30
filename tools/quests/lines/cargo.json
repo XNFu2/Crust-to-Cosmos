@@ -25,12 +25,12 @@
       {"id": "cargo_panel", "x": 0, "y": 0, "needs": ["press_board"], "items": ["adv_rocketry:user_interface"]},
       {"id": "cargo_control", "x": 2, "y": 0, "needs": ["cargo_panel"], "items": ["adv_rocketry:control_circuit_board"]},
       {"id": "cargo_cell", "x": 2, "y": -4, "needs": ["cargo_control"], "items": ["adv_rocketry:battery"], "text": ["六个能源输入口共要二十四节电池。先手做八节，给精密装配机和轧机各留四节。等轧机出了铁薄板，再用精密装配机做电池。", "同样用两个基础电容（中型），手工做四节，精密装配机能做十二节。各补一批就能凑齐余下的十六节。"]},
-      {"id": "cargo_cable", "x": 4, "y": -2, "needs": ["cargo_control"], "items": ["adv_rocketry:energy_cable"]},
+      {"id": "cargo_cable", "x": 4, "y": -2, "needs": ["cargo_control"], "items": ["adv_rocketry:energy_cable"], "text": ["一批 12 根电缆，正好装 6 个能源输入口。用精密装配机补电池还要电缆，记得多备 6 片工业先锋塑料再做一批。", "缺塑料时可以全程手做这 24 节电池，多用 4 个基础电容（中型）。"]},
       {"id": "cargo_power", "x": 6, "y": -4, "needs": ["cargo_cell", "cargo_cable"], "items": ["adv_rocketry:block_energy_input_block"]},
       {"id": "cargo_sort", "x": 4, "y": 0, "needs": ["cargo_control"], "items": ["adv_rocketry:item_io_circuit_board"], "text": ["用全新的过滤模块，别改名或设置筛选条件。每个模块手工做两块板，精密装配机能做四块。", "先手做两批，三块板用来装精密装配机的进出舱，余下一块留着补货。"]},
       {"id": "cargo_items", "x": 6, "y": 0, "needs": ["cargo_sort"], "items": [["adv_rocketry:block_item_input_block", 2], "adv_rocketry:block_item_output_block"], "text": ["每个输入舱有四格。同一批原料要送到同一台精密装配机的输入舱。"], "title": "物品进出舱"},
-      {"id": "cargo_valve", "x": 4, "y": 2, "needs": ["cargo_control"], "items": ["adv_rocketry:fluid_io_circuit_board"], "text": ["流体板要用气动工艺的压力表。等精密装配机开工后再做，同样一只表能出四块板，手工只能做两块。"]},
-      {"id": "cargo_fluids", "x": 6, "y": 2, "needs": ["cargo_valve"], "items": ["adv_rocketry:block_fluid_input_block", "adv_rocketry:block_fluid_output_block"], "text": ["氢和氧分接两个输出舱，任一侧积满都会停产。"], "title": "流体进出舱"},
+      {"id": "cargo_valve", "x": 4, "y": 2, "needs": ["cargo_control"], "items": ["adv_rocketry:fluid_io_circuit_board"], "text": ["一只气动工艺的压力表，配沉浸工程的流体管道能手做 2 块流体板。精密装配机开工后改用高级火箭的流体管道，每只表能做 4 块。", "轧机、电解机和化学反应器各建一座，共备 8 块流体板。每个舱还要 2 根沉浸工程的流体管道。"]},
+      {"id": "cargo_fluids", "x": 6, "y": 2, "needs": ["cargo_valve"], "items": ["adv_rocketry:block_fluid_input_block", "adv_rocketry:block_fluid_output_block"], "text": ["先备一进一出。整条线共用四进四出。轧机一进，电解机一进两出，化学反应器两进两出。", "电解机的氢和氧分接两个输出舱，任一侧积满都会停产。"], "title": "流体进出舱"},
       {"id": "cargo_lathe", "x": 8, "y": 0, "needs": ["cargo_items"], "items": ["adv_rocketry:lathe"]}
     ]
   },
@@ -65,7 +65,7 @@
     "quests": [
       {"id": "cargo_access", "x": 0, "y": 0, "needs": ["l_track"], "items": ["adv_rocketry:guidance_access_hatch"], "text": ["火箭组装后仍可从这里换目的地。装入写好目标的行星芯片。"]},
       {"id": "cargo_load", "x": 2, "y": -2, "needs": ["cargo_access"], "items": ["adv_rocketry:rocket_item_loader"], "text": ["在火箭上预留货舱。停靠后用物品导管连接地面的装卸设备。"]},
-      {"id": "cargo_liquid", "x": 2, "y": 0, "needs": ["cargo_access"], "items": ["adv_rocketry:rocket_fluid_loader"]},
+      {"id": "cargo_liquid", "x": 2, "y": 0, "needs": ["cargo_access"], "items": ["adv_rocketry:rocket_fluid_loader"], "text": ["另做一块流体板装进流体输入舱。还没有精密装配机时，用压力表在工作台做板。", "装载器还要 2 根高级火箭的流体管道。用 1 根沉浸工程的流体管道、6 块钢板和 2 块绝缘玻璃能做 12 根。"]},
       {"id": "cargo_land", "x": 2, "y": 2, "needs": ["cargo_access"], "items": ["adv_rocketry:landing_pad"]},
       {"id": "cargo_seal", "x": 4, "y": 0, "needs": ["cargo_liquid"], "items": ["adv_rocketry:pipe_sealer"], "text": ["在墙上留一格孔，孔的上、下、左、右各放一只密封件。管道穿过中间。"]},
       {"id": "cargo_lock", "x": 6, "y": -2, "needs": ["cargo_seal"], "items": ["adv_rocketry:airlock_door"]},

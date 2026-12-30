@@ -1,0 +1,14 @@
+{
+	id: "47C101FFFF00D1F0"
+	order_index: 89
+	icon: { id: "cyclic:dice", count: 1, components: {"minecraft:custom_name": "{\"text\": \"地面日常·14补给（随机一份）\", \"italic\": false}", "minecraft:lore": ["{\"text\": \"骰子仅作标记，领奖时按权重随机抽取一份补给。\", \"color\": \"gray\", \"italic\": false}"], "minecraft:hide_additional_tooltip": {}} }
+	use_title: true
+	loot_size: 1
+	rewards: [
+		{ id: "47C101FFFF00D1F1", type: "item", item: { id: "farmersdelight:canvas", count: 1 }, count: 1, weight: 3 }
+		{ id: "47C101FFFF00D1F2", type: "item", item: { id: "immersivegeology:raw_fire_clay", count: 1 }, count: 2, weight: 2 }
+		{ id: "47C101FFFF00D1F3", type: "item", item: { id: "minecraft:clay_ball", count: 1 }, count: 2, weight: 2 }
+		{ id: "47C101FFFF00D1F4", type: "item", item: { id: "minecraft:oak_planks", count: 1 }, count: 2, weight: 2 }
+		{ id: "47C101FFFF00D1F5", type: "item", item: { id: "minecraft:sand", count: 1 }, count: 2, weight: 2 }
+	]
+}

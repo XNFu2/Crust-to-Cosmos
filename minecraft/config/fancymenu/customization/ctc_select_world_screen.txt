@@ -1,0 +1,22 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = select_world_screen
+  is_enabled = true
+  widget_identifier_revision = 2
+  render_custom_elements_behind_vanilla = true
+  randommode = false
+  layout_index = 0
+  last_edited_time = 1798416000000
+  [loading_requirement_container_meta:ctc-select_world_screen] = [groups:][instances:]
+}
+
+scroll_list_customization {
+  preserve_scroll_list_header_footer_aspect_ratio = false
+  scroll_list_header_texture = [source:local]/config/fancymenu/assets/ctc/list_mine.png
+  scroll_list_footer_texture = [source:local]/config/fancymenu/assets/ctc/list_foot.png
+  repeat_scroll_list_header_texture = false
+  repeat_scroll_list_footer_texture = false
+  render_scroll_list_header_shadow = true
+  render_scroll_list_footer_shadow = true
+}

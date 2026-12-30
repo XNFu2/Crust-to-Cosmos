@@ -70,7 +70,7 @@
 			dependencies: ["47C1010000014700", "47C1010000010700"]
 			x: -11.00d
 			y: 3.15d
-			rewards: [{ id: "47C1015E227E7300", type: "currency", amount: 4L }, { id: "47C101C7D221B692", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C1015E227E7300", type: "currency", amount: 4L }, { id: "47C101C7D221B692", type: "random", table_id: 5170416046204613360L }]
 			optional: true
 			tasks: [
 				{ id: "47C1010E4FF2DC00", type: "item", item: { count: 1, id: "immersiveengineering:windmill_sail" }, consume_items: false }
@@ -83,7 +83,7 @@
 			dependencies: ["47C1010000032200", "47C101D879E0CC00"]
 			x: -6.60d
 			y: 3.15d
-			rewards: [{ id: "47C1013386C80C00", type: "currency", amount: 4L }, { id: "47C101558CD12B92", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C1013386C80C00", type: "currency", amount: 4L }, { id: "47C101558CD12B92", type: "random", table_id: 5170416046204527344L }]
 			optional: true
 			tasks: [
 				{ id: "47C10105A8A4BC00", type: "item", item: { count: 1, id: "rftoolspower:coalgenerator" }, consume_items: false }
@@ -96,7 +96,7 @@
 			dependencies: ["47C1010000010900", "47C1010000010700"]
 			x: -11.00d
 			y: 10.35d
-			rewards: [{ id: "47C10194A10F8500", type: "currency", amount: 4L }, { id: "47C101D879E0CC92", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C10194A10F8500", type: "currency", amount: 4L }, { id: "47C101D879E0CC92", type: "random", table_id: 5170416046204564208L }]
 			optional: true
 			tasks: [
 				{ id: "47C101936E59E600", type: "item", item: { count: 1, id: "immersiveengineering:connector_lv_relay" }, consume_items: false }
@@ -109,7 +109,7 @@
 			dependencies: ["47C101D879E0CC00", "47C1010000032200"]
 			x: -8.80d
 			y: 10.35d
-			rewards: [{ id: "47C1016A8D2FDB00", type: "currency", amount: 4L }, { id: "47C101EDB52AB092", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C1016A8D2FDB00", type: "currency", amount: 4L }, { id: "47C101EDB52AB092", type: "random", table_id: 5170416046204527344L }]
 			optional: true
 			tasks: [
 				{ id: "47C101E3C5D32200", type: "item", item: { count: 1, id: "rftoolspower:cell1" }, consume_items: false }
@@ -122,7 +122,7 @@
 			dependencies: ["47C1010000010900", "47C1010000011100"]
 			x: -11.00d
 			y: 17.55d
-			rewards: [{ id: "47C1016697017D00", type: "currency", amount: 4L }, { id: "47C1015915E12992", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C1016697017D00", type: "currency", amount: 4L }, { id: "47C1015915E12992", type: "random", table_id: 5170416046204609264L }]
 			optional: true
 			tasks: [
 				{ id: "47C101008D48E100", type: "item", item: { count: 1, id: "immersiveengineering:electric_lantern" }, consume_items: false }
@@ -135,7 +135,7 @@
 			dependencies: ["47C101C236105C00"]
 			x: -6.60d
 			y: 17.55d
-			rewards: [{ id: "47C101BD3EDF0100", type: "currency", amount: 4L }, { id: "47C101108DC0C992", type: "random", table_id: 5170416046204519152L }]
+			rewards: [{ id: "47C101BD3EDF0100", type: "currency", amount: 4L }, { id: "47C101108DC0C992", type: "random", table_id: 5170416046204596976L }]
 			optional: true
 			tasks: [
 				{ id: "47C101C8B7430300", type: "item", item: { count: 1, id: "immersiveengineering:armor_faraday_chestplate" }, consume_items: false }
@@ -150,7 +150,7 @@
 			dependencies: ["47C102724E58F500", "47C1025AFE563800"]
 			x: 11.20d
 			y: 1.05d
-			rewards: [{ id: "47C1027416182900", type: "currency", amount: 8L }, { id: "47C102AECB033B92", type: "random", table_id: 5170417145716146928L }]
+			rewards: [{ id: "47C1027416182900", type: "currency", amount: 8L }, { id: "47C102AECB033B92", type: "random", table_id: 5170417145716269808L }]
 			optional: true
 			tasks: [
 				{ id: "47C102863490A900", type: "item", item: { count: 1, id: "powah:furnator_starter" }, consume_items: false }
@@ -163,7 +163,7 @@
 			dependencies: ["47C102724E58F500", "47C1025AFE563800"]
 			x: 11.20d
 			y: 3.15d
-			rewards: [{ id: "47C10211AABE2200", type: "currency", amount: 8L }, { id: "47C102748B4E4892", type: "random", table_id: 5170417145716146928L }]
+			rewards: [{ id: "47C10211AABE2200", type: "currency", amount: 8L }, { id: "47C102748B4E4892", type: "random", table_id: 5170417145716269808L }]
 			optional: true
 			tasks: [
 				{ id: "47C102F968421900", type: "item", item: { count: 1, id: "powah:magmator_starter" }, consume_items: false }
@@ -176,7 +176,7 @@
 			dependencies: ["47C102724E58F500", "47C1025AFE563800"]
 			x: 9.00d
 			y: 3.15d
-			rewards: [{ id: "47C1025246708B00", type: "currency", amount: 8L }, { id: "47C10235A3706192", type: "random", table_id: 5170417145716146928L }]
+			rewards: [{ id: "47C1025246708B00", type: "currency", amount: 8L }, { id: "47C10235A3706192", type: "random", table_id: 5170417145716269808L }]
 			optional: true
 			tasks: [
 				{ id: "47C1024F24031600", type: "item", item: { count: 1, id: "powah:thermo_generator_starter" }, consume_items: false }
@@ -189,7 +189,7 @@
 			dependencies: ["47C102EE59409F00"]
 			x: 9.00d
 			y: 10.35d
-			rewards: [{ id: "47C10208AA57C500", type: "currency", amount: 4L }, { id: "47C102A1AAC6A192", type: "random", table_id: 5170417145716146672L }]
+			rewards: [{ id: "47C10208AA57C500", type: "currency", amount: 4L }, { id: "47C102A1AAC6A192", type: "random", table_id: 5170417145716208112L }]
 			optional: true
 			tasks: [
 				{ id: "47C1027098787700", type: "item", item: { count: 1, id: "powah:energy_cable_basic" }, consume_items: false }
@@ -202,7 +202,7 @@
 			dependencies: ["47C102724E58F500", "47C102DF5C513F00"]
 			x: 13.40d
 			y: 10.35d
-			rewards: [{ id: "47C102B07C0DA000", type: "currency", amount: 8L }, { id: "47C102FE52122892", type: "random", table_id: 5170417145716146928L }]
+			rewards: [{ id: "47C102B07C0DA000", type: "currency", amount: 8L }, { id: "47C102FE52122892", type: "random", table_id: 5170417145716269808L }]
 			optional: true
 			tasks: [
 				{ id: "47C1020F938D0700", type: "item", item: { count: 1, id: "powah:energy_cell_basic" }, consume_items: false }
@@ -215,7 +215,7 @@
 			dependencies: ["47C10227A1D8BE00"]
 			x: 9.00d
 			y: 16.50d
-			rewards: [{ id: "47C10220CA761700", type: "currency", amount: 4L }, { id: "47C102F460E9CD92", type: "random", table_id: 5170417145716146672L }]
+			rewards: [{ id: "47C10220CA761700", type: "currency", amount: 4L }, { id: "47C102F460E9CD92", type: "random", table_id: 5170417145716208112L }]
 			optional: true
 			tasks: [
 				{ id: "47C1029502E6EF00", type: "item", item: { count: 1, id: "fluxnetworks:flux_configurator" }, consume_items: false }
@@ -228,7 +228,7 @@
 			dependencies: ["47C10227A1D8BE00"]
 			x: 6.80d
 			y: 18.60d
-			rewards: [{ id: "47C10268C6F18B00", type: "currency", amount: 4L }, { id: "47C102E3E19E3992", type: "random", table_id: 5170417145716146672L }]
+			rewards: [{ id: "47C10268C6F18B00", type: "currency", amount: 4L }, { id: "47C102E3E19E3992", type: "random", table_id: 5170417145716208112L }]
 			optional: true
 			tasks: [
 				{ id: "47C102525C335800", type: "item", item: { count: 1, id: "fluxnetworks:flux_controller" }, consume_items: false }
@@ -241,7 +241,7 @@
 			dependencies: ["47C103C180532100", "47C103B337899600"]
 			x: 29.01d
 			y: 2.10d
-			rewards: [{ id: "47C10331AA2CF200", type: "currency", amount: 16L }, { id: "47C1030739F9AC92", type: "random", table_id: 5170418245227774704L }]
+			rewards: [{ id: "47C10331AA2CF200", type: "currency", amount: 16L }, { id: "47C1030739F9AC92", type: "random", table_id: 5170418245227848432L }]
 			optional: true
 			tasks: [
 				{ id: "47C1031AC5B7D600", type: "item", item: { count: 1, id: "mekanismgenerators:wind_generator" }, consume_items: false }
@@ -254,7 +254,7 @@
 			dependencies: ["47C1030AA3BCB600", "47C1034BE6919700"]
 			x: 33.41d
 			y: 0.00d
-			rewards: [{ id: "47C103DDF38A6000", type: "currency", amount: 16L }, { id: "47C103ECAE80E792", type: "random", table_id: 5170418245227774704L }]
+			rewards: [{ id: "47C103DDF38A6000", type: "currency", amount: 16L }, { id: "47C103ECAE80E792", type: "random", table_id: 5170418245227918064L }]
 			optional: true
 			tasks: [
 				{ id: "47C10312BCF76500", type: "item", item: { count: 1, id: "mekanismgenerators:gas_burning_generator" }, consume_items: false }
@@ -267,7 +267,7 @@
 			dependencies: ["47C1030739F9AC00", "47C103B01E439D00", "47C103709B390800", "47C103815343FF00"]
 			x: 31.21d
 			y: 2.10d
-			rewards: [{ id: "47C103B428875700", type: "currency", amount: 16L }, { id: "47C1038E0B485B92", type: "random", table_id: 5170418245227774704L }]
+			rewards: [{ id: "47C103B428875700", type: "currency", amount: 16L }, { id: "47C1038E0B485B92", type: "random", table_id: 5170418245227856624L }]
 			optional: true
 			tasks: [
 				{ id: "47C103213A610600", type: "item", item: { count: 1, id: "mekmm:large_wind_generator" }, consume_items: false }
@@ -280,7 +280,7 @@
 			dependencies: ["47C10325A2218D00", "47C1032F1F8AF900", "47C103E766081500"]
 			x: 29.01d
 			y: 10.35d
-			rewards: [{ id: "47C1039545130200", type: "currency", amount: 16L }, { id: "47C10352CE9C6492", type: "random", table_id: 5170418245227774704L }]
+			rewards: [{ id: "47C1039545130200", type: "currency", amount: 16L }, { id: "47C10352CE9C6492", type: "random", table_id: 5170418245227856624L }]
 			optional: true
 			tasks: [
 				{ id: "47C103BBC98B0E00", type: "item", item: { count: 1, id: "mekanism:elite_induction_cell" }, consume_items: false }
@@ -293,7 +293,7 @@
 			dependencies: ["47C10352CE9C6400", "47C1031E54159E00"]
 			x: 31.21d
 			y: 10.35d
-			rewards: [{ id: "47C103AF2350BB00", type: "currency", amount: 16L }, { id: "47C103B01E439D92", type: "random", table_id: 5170418245227774704L }]
+			rewards: [{ id: "47C103AF2350BB00", type: "currency", amount: 16L }, { id: "47C103B01E439D92", type: "random", table_id: 5170418245227856624L }]
 			optional: true
 			tasks: [
 				{ id: "47C1035CC4AC1400", type: "item", item: { count: 1, id: "mekanism:ultimate_induction_cell" }, consume_items: false }
@@ -306,7 +306,7 @@
 			dependencies: ["47C103B337899600", "47C10222C371C300", "47C103C180532100"]
 			x: 31.21d
 			y: 16.50d
-			rewards: [{ id: "47C1031306A7A300", type: "currency", amount: 16L }, { id: "47C103ECD54F8D92", type: "random", table_id: 5170418245227774704L }]
+			rewards: [{ id: "47C1031306A7A300", type: "currency", amount: 16L }, { id: "47C103ECD54F8D92", type: "random", table_id: 5170418245227848432L }]
 			optional: true
 			tasks: [
 				{ id: "47C10353C6997100", type: "item", item: { count: 1, id: "mekanism:network_reader" }, consume_items: false }
@@ -319,7 +319,7 @@
 			dependencies: ["47C103AFAFEF5A00", "47C10222C371C300"]
 			x: 29.01d
 			y: 18.60d
-			rewards: [{ id: "47C103B7A842DA00", type: "currency", amount: 16L }, { id: "47C103F1DC44A892", type: "random", table_id: 5170418245227774704L }]
+			rewards: [{ id: "47C103B7A842DA00", type: "currency", amount: 16L }, { id: "47C103F1DC44A892", type: "random", table_id: 5170418245227918064L }]
 			optional: true
 			tasks: [
 				{ id: "47C1030BE792BA00", type: "item", item: { count: 1, id: "mekanism:industrial_alarm" }, consume_items: false }

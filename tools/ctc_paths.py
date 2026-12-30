@@ -5,6 +5,11 @@ Exported source trees and isolated Packwiz staging roots need no local file.
 import json
 from pathlib import Path
 
+if __package__:
+    from .pack_version import is_beta
+else:
+    from pack_version import is_beta
+
 
 def local(root):
     path = root / ".ctc-local.json"
@@ -27,7 +32,7 @@ def outputs(root):
 
 def data_kit(root, version, supplied=None):
     kit = supplied
-    if "-beta." in version:
+    if is_beta(version):
         kit = kit or local(root).get("bridgeKit")
         if not kit:
             raise ValueError("Beta requires a local bridgeKit or --bridge-kit")

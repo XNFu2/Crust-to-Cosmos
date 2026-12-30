@@ -75,6 +75,31 @@ class ParallelDownloadTest(unittest.TestCase):
                                        previous=None, adopt=False, install_neoforge=False, **options))
         return self.output.getvalue()[start:]
 
+    def test_waiting_notice_is_rate_limited(self):
+        release(self.source, {"mods/last.jar": b"x"})
+        started = threading.Event()
+        finish = threading.Event()
+        real_wait = update.wait
+
+        def download(name, spec, source, transfer):
+            transfer.attempt = 2
+            transfer.last_byte -= 8
+            started.set()
+            self.assertTrue(finish.wait(5))
+            return b"x"
+
+        def poll(pending, **kwargs):
+            self.assertTrue(started.wait(5))
+            if waiting.call_count <= 4:
+                return set(), pending
+            finish.set()
+            return real_wait(pending, **kwargs)
+
+        with patch.object(update, "wait", side_effect=poll) as waiting:
+            result = self.invoke(download)
+        self.assertEqual(result.count("Waiting "), 1)
+        self.assertIn("s without data (attempt 2/2) last.jar", result)
+
     def check_concurrency(self, limit, **options):
         files = {f"mods/m{i}.jar": bytes([i]) for i in range(16)}
         release(self.source, files)

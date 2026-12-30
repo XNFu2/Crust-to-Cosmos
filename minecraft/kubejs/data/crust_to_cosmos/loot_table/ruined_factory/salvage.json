@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {"type": "minecraft:item", "name": "immersiveengineering:ingot_steel", "weight": 2},
+        {"type": "minecraft:item", "name": "immersiveengineering:ingot_lead", "weight": 1, "functions": [{"function": "minecraft:set_count", "count": 2}]},
+        {"type": "minecraft:item", "name": "minecraft:iron_ingot", "weight": 3, "functions": [{"function": "minecraft:set_count", "count": 3}]},
+        {"type": "minecraft:item", "name": "minecraft:gold_ingot", "weight": 1},
+        {"type": "minecraft:item", "name": "immersivegeology:normal_ore_bituminous", "weight": 2, "functions": [{"function": "minecraft:set_count", "count": 6}]},
+        {"type": "minecraft:item", "name": "immersivegeology:normal_ore_lignite", "weight": 1, "functions": [{"function": "minecraft:set_count", "count": 6}]},
+        {"type": "minecraft:item", "name": "immersivegeology:normal_ore_anthracite", "weight": 1, "functions": [{"function": "minecraft:set_count", "count": 6}]},
+        {"type": "minecraft:item", "name": "immersivegeology:normal_ore_hematite", "weight": 2, "functions": [{"function": "minecraft:set_count", "count": 6}]},
+        {"type": "minecraft:item", "name": "immersivegeology:normal_ore_magnetite", "weight": 2, "functions": [{"function": "minecraft:set_count", "count": 6}]},
+        {"type": "minecraft:item", "name": "immersivegeology:normal_ore_vanadinite", "weight": 1, "functions": [{"function": "minecraft:set_count", "count": 3}]},
+        {"type": "minecraft:item", "name": "immersivegeology:normal_ore_gold", "weight": 1, "functions": [{"function": "minecraft:set_count", "count": 3}]},
+        {"type": "minecraft:item", "name": "immersivegeology:normal_ore_pyrite", "weight": 1, "functions": [{"function": "minecraft:set_count", "count": 4}]},
+        {"type": "minecraft:item", "name": "immersivegeology:normal_ore_lead", "weight": 1, "functions": [{"function": "minecraft:set_count", "count": 4}]}
+      ]
+    }
+  ]
+}

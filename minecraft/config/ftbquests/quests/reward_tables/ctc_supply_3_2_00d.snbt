@@ -1,0 +1,17 @@
+{
+	id: "47C103FFFF00D2F0"
+	order_index: 94
+	icon: { id: "cyclic:dice", count: 1, components: {"minecraft:custom_name": "{\"text\": \"深空进阶·14补给（随机一份）\", \"italic\": false}", "minecraft:lore": ["{\"text\": \"骰子仅作标记，领奖时按权重随机抽取一份补给。\", \"color\": \"gray\", \"italic\": false}"], "minecraft:hide_additional_tooltip": {}} }
+	use_title: true
+	loot_size: 1
+	rewards: [
+		{ id: "47C103FFFF00D2F1", type: "item", item: { id: "adv_rocketry:copper_coil", count: 1 }, count: 2, weight: 1 }
+		{ id: "47C103FFFF00D2F2", type: "item", item: { id: "adv_rocketry:fluid_io_circuit_board", count: 1 }, count: 1, weight: 1 }
+		{ id: "47C103FFFF00D2F3", type: "item", item: { id: "adv_rocketry:item_io_circuit_board", count: 1 }, count: 1, weight: 1 }
+		{ id: "47C103FFFF00D2F4", type: "item", item: { id: "ae2:calculation_processor", count: 1 }, count: 2, weight: 1 }
+		{ id: "47C103FFFF00D2F5", type: "item", item: { id: "ae2:engineering_processor", count: 1 }, count: 2, weight: 1 }
+		{ id: "47C103FFFF00D2F6", type: "item", item: { id: "mekanism:alloy_infused", count: 1 }, count: 4, weight: 1 }
+		{ id: "47C103FFFF00D2F7", type: "item", item: { id: "mekanism:basic_control_circuit", count: 1 }, count: 2, weight: 1 }
+		{ id: "47C103FFFF00D2F8", type: "item", item: { id: "oritech:silicon_wafer", count: 1 }, count: 4, weight: 1 }
+	]
+}

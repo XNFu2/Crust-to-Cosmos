@@ -7,7 +7,7 @@
     "quests": [
       {"id": "forge_mw", "x": 0, "y": 0, "needs": ["l_motor"], "items": ["immersiveengineering:wirecoil_electrum"]},
       {"id": "forge_jack", "x": 2, "y": -2, "needs": ["forge_mw"], "items": ["immersiveengineering:connector_mv", "immersiveengineering:connector_lv_relay"], "title": "中压接线器与低压继电器"},
-      {"id": "forge_core", "x": 2, "y": 0, "needs": ["forge_mw"], "items": ["immersiveengineering:coil_mv"]},
+      {"id": "forge_core", "x": 2, "y": 0, "needs": ["forge_mw"], "items": ["immersiveengineering:coil_mv"], "text": ["想在车间给随身装备充电，可以另留一个中压线圈和一个工业控制单元。再备末影珍珠、红石块、金锭和两锭铁，做 Wireless Chargers 的基础无线玩家充电器。"]},
       {"id": "forge_step", "x": 4, "y": 0, "needs": ["forge_jack", "forge_core"], "items": ["immersiveengineering:transformer"]},
       {"id": "forge_meter", "x": 4, "y": -2, "needs": ["forge_jack"], "items": ["immersiveengineering:current_transformer"], "text": ["把电流互感器串在线路中，右击查看平均输电量。底座旁的比较器能读出线路负载。"]},
       {"id": "forge_shield", "x": 2, "y": 2, "needs": ["forge_mw"], "items": ["immersiveengineering:wirecoil_electrum_ins"]},

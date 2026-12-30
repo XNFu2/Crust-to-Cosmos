@@ -11,6 +11,8 @@ import os
 from pathlib import Path
 import re
 import shutil
+import socket
+import ssl
 import subprocess
 import sys
 import tempfile
@@ -29,6 +31,29 @@ ADAPTER = "kubejs/server_scripts/mcdb_recipes.js"
 LOADER_PENDING = ".ctc/neoforge-installing.json"
 QUEST_REVIEW = "quest-writebacks.json"
 QUEST_PREFIX = "config/ftbquests/quests/"
+RELEASE_NUMBER = r"(?:0|[1-9][0-9]{0,8})"
+PACK_RELEASE = re.compile(
+    rf"{RELEASE_NUMBER}\.{RELEASE_NUMBER}\.{RELEASE_NUMBER}(?:-(?P<beta>beta)(?:\.{RELEASE_NUMBER})?)?"
+)
+# Exact (path, prior manifest, local writeback, target manifest) for managed Beta.1 servers.
+BETA1_WRITEBACKS = {
+    ("config/servercore/optimizations.yml", None,
+     "63ba7034fdf1f45f1b40798d3212f8d838f7c299fbe5795075fbafe1e2265192",
+     "9c180e9183325985ecc65030b0dbc4681a14b45298e30282ab0b79d6412bff7c"):
+        "ServerCore (optimize-command-blocks: false -> true)",
+    (QUEST_PREFIX + "chapters/ctc_welcome.snbt",
+     "469364fb982dabdeadc2f140b272fbc26703adc2dc426ad91b4edbb3e089e01b",
+     "f76bc59c8edf184d79b840bc36bde3eac41e1213557b34ec854ee5fa6184040e",
+     "777e8cebdbb2a36accbe8fb469e982e18ed8d1447fef92e5a1f14734592c56f9"):
+        "FTB Quests welcome chapter",
+}
+PNEUMATIC_030 = {
+    ("config/pneumaticcraft-common.toml", None, saved,
+     "03f3a8ecbb624ec9991e50ae466c1f83a01d575e42c32de7fe2f357a2772727c"):
+        "PneumaticCraft (mechanic_trades: ALL -> PCB_BLUEPRINT)"
+    for saved in ("a95f8156d513a8f47720e87e081d7af5719d1c818f0424b818960c8c030ee73e",
+                  "59362ec7337aed6ed3188dcdfc3f1157a31ded799316350ac6e91eda87ceab76")
+}
 USER_AGENT = "XNFu2/CTC-Server/1.0"
 MAX_JSON = 8 * 1024 * 1024
 MAX_FILE = 512 * 1024 * 1024
@@ -50,14 +75,42 @@ def get(url, limit, key=None, *, head=False, transfer=None, stop=None):
         stop = transfer.stop
     if stop is not None and stop.is_set():
         raise InterruptedError("Download cancelled.")
+    if transfer is not None:
+        transfer.attempt = 1
     try:
         return request(url, limit, key, head, transfer)
     except TransportError as exc:
+        if transfer is not None:
+            transfer.attempt = 2
         if stop is None:
             time.sleep(exc.delay)
         elif stop.wait(exc.delay):
             raise InterruptedError("Download cancelled.")
         return request(url, limit, key, head, transfer)
+
+
+def tunnel_status(exc):
+    # urllib wraps a refused HTTPS tunnel in an OSError. Report only the
+    # status number, never the proxy's status text or its address.
+    rejected = re.match(r"Tunnel connection failed:\s+([1-5]\d\d)\b", str(getattr(exc, "reason", exc)))
+    return int(rejected[1]) if rejected else 0
+
+
+def connection_failure(exc):
+    reason = getattr(exc, "reason", exc)
+    if status := tunnel_status(exc):
+        return f"Proxy rejected tunnel (HTTP {status}). Check HTTPS_PROXY and proxy access."
+    if isinstance(reason, socket.gaierror):
+        return "DNS lookup failed. Check DNS or the proxy host."
+    if isinstance(reason, ssl.SSLError):
+        return "TLS negotiation failed. Check system time and trusted certificates."
+    if isinstance(reason, TimeoutError):
+        return "Connection timed out. Check outbound HTTPS and the proxy."
+    if isinstance(reason, ConnectionRefusedError):
+        return "Connection refused. Check firewall rules and the proxy port."
+    if isinstance(reason, ConnectionResetError):
+        return "Connection reset. Check network or proxy stability."
+    return "Connection failed. Check network and proxy settings."
 
 
 def request(url, limit, key, head, transfer=None):
@@ -67,7 +120,7 @@ def request(url, limit, key, head, transfer=None):
     if key:
         req.add_unredirected_header("x-api-key", key)
     try:
-        response = urllib.request.urlopen(req, timeout=45)
+        response = urllib.request.urlopen(req, timeout=20)
     except urllib.error.HTTPError as exc:
         exc.close()
         if exc.code in (429, 502, 503, 504):
@@ -76,7 +129,11 @@ def request(url, limit, key, head, transfer=None):
                 raise TransportError(f"HTTP {exc.code}", max(1, int(retry))) from None
         raise Error(f"HTTP {exc.code}") from None
     except (OSError, ValueError, http.client.HTTPException) as exc:
-        raise TransportError(f"Connection failed ({type(exc).__name__}).") from None
+        message = connection_failure(exc)
+        status = tunnel_status(exc)
+        if 400 <= status < 500 and status != 429:
+            raise Error(message) from None
+        raise TransportError(message) from None
     with response:
         if not response.url.startswith("https://"):
             raise Error("Refusing a redirect to a non-HTTPS URL.")
@@ -97,7 +154,7 @@ def read_response(read, size):
     try:
         return read(size)
     except (OSError, ValueError, http.client.HTTPException) as exc:
-        raise TransportError(f"Connection failed ({type(exc).__name__}).") from None
+        raise TransportError(connection_failure(exc)) from None
 
 
 def asset(source, name, limit):
@@ -192,6 +249,12 @@ def check_spec(spec):
         raise Error("Invalid file hash or size.")
 
 
+def is_beta(version):
+    """Only the unnumbered and legacy numbered Beta channels include the data kit."""
+    match = PACK_RELEASE.fullmatch(version)
+    return match is not None and match["beta"] is not None
+
+
 def validate(data):
     if (not isinstance(data, dict) or data.get("format") != 1 or data.get("pack") != "crust_to_cosmos"
             or not isinstance(data.get("files"), dict) or not data["files"]
@@ -220,7 +283,7 @@ def validate(data):
     files = data["files"]
     if RECEIVER in files or ADAPTER in files:
         if (not files.get(RECEIVER, {}).get("archive") or ADAPTER not in files
-                or not re.fullmatch(r"\d+\.\d+\.\d+-beta\.\d+", data["version"])):
+                or not is_beta(data["version"])):
             raise Error("The beta data receiver and adapter must be installed together.")
     return data
 
@@ -259,7 +322,20 @@ def quest_reviews(path):
     return result
 
 
-def plan(root, old, new, snapshot=None, reviewed=frozenset(), verbose=False):
+def managed_writebacks(source, target):
+    """Match known first-boot defaults only on reviewed upgrade paths."""
+    if source == "0.2.0-beta.1" and target == "0.2.0-beta.2":
+        return BETA1_WRITEBACKS
+    if target == "0.3.0-beta" and source in ("0.2.0-beta.1", "0.2.0-beta.2"):
+        allowed = PNEUMATIC_030.copy()
+        if source == "0.2.0-beta.1":
+            allowed.update((key, label) for key, label in BETA1_WRITEBACKS.items()
+                           if key[0] == "config/servercore/optimizations.yml")
+        return allowed
+    return {}
+
+
+def plan(root, old, new, snapshot=None, reviewed=frozenset(), verbose=False, *, writebacks=None):
     """Only delete files owned by the previous release, and only when unmodified."""
     if len({p.casefold() for p in old.keys() | new.keys()}) != len(old.keys() | new.keys()):
         raise Error("Paths differ only in case between releases. Use the same spelling in both.")
@@ -272,7 +348,11 @@ def plan(root, old, new, snapshot=None, reviewed=frozenset(), verbose=False):
         after = new.get(name, {}).get("sha256")
         if actual == after:
             continue
-        if (name, before, actual) in reviewed:
+        if writebacks and (name, before, actual, after) in writebacks:
+            if snapshot is not None:
+                label = writebacks[name, before, actual, after]
+                print(f"Will back up and replace {name} - {label}")
+        elif (name, before, actual) in reviewed:
             if before == after:
                 continue
             if verbose:
@@ -322,6 +402,8 @@ class Transfer:
         self.stop = stop
         self.active = False
         self.received = 0
+        self.last_byte = time.monotonic()
+        self.attempt = 1
 
     def save(self, response):
         expected = self.spec["size"]
@@ -334,6 +416,7 @@ class Transfer:
                     break
                 size += len(chunk)
                 self.received += len(chunk)
+                self.last_byte = time.monotonic()
                 if size > expected:
                     raise Error("Download exceeds the expected size.")
                 out.write(chunk)
@@ -435,9 +518,20 @@ def prepare_mods(root, stage, source, files, mods, known, verbose, threads):
     terminal = sys.stdout.isatty()
     inline = terminal and not verbose
 
+    next_notice = 0
+
     def progress(filename=""):
-        nonlocal width
+        nonlocal width, next_notice
         now = time.monotonic()
+        waiting = [(now - t.last_byte, Path(name).name, t.attempt)
+                   for name, t in pending.values() if t.active and now - t.last_byte >= 5]
+        notice = ""
+        if waiting and (inline or now >= next_notice):
+            seconds, name, attempt = max(waiting)
+            notice = f"Waiting {int(seconds)}s without data (attempt {attempt}/2) {name}"
+            next_notice = now + 10
+        if not inline and not filename and pending and not notice:
+            return
         total = received + sum(t.received for _, t in pending.values())
         samples.append((now, total))
         while len(samples) > 2 and samples[1][0] <= now - 2:
@@ -457,11 +551,13 @@ def prepare_mods(root, stage, source, files, mods, known, verbose, threads):
                 filled = 12 * ready // len(mods)
                 line += "  [" + "#" * filled + "-" * (12 - filled) + "]"
             line = (line + "  " + status)[:cols]
+            if notice:
+                line = f"[{ready}/{len(mods)}] {notice}"[:cols]
             width = max(width, len(line))
             print("\r" + line.ljust(width)[:cols], end="\n" if done else "", flush=True)
         else:
             label = "  " + filename if filename and (verbose or filename in failed) else ""
-            print(line + "  " + status + label, flush=True)
+            print(line + "  " + status + label + ("  " + notice if notice else ""), flush=True)
 
     threads = min(threads, len(groups))
     limit = "one download at a time" if threads == 1 else f"up to {threads} concurrent downloads"
@@ -477,7 +573,7 @@ def prepare_mods(root, stage, source, files, mods, known, verbose, threads):
                     job = pool.submit(stage_mod, root, stage, source, name, known.get(key), transfer)
                     pending[job] = (name, transfer)
                 finished, _ = wait(pending, timeout=0.25, return_when=FIRST_COMPLETED)
-                if not finished and terminal:
+                if not finished:
                     progress()
                 for job in finished:
                     name, transfer = pending.pop(job)
@@ -538,13 +634,14 @@ def apply_files(root, stage, fetch, remove, snapshot, staged_hashes):
 def java21():
     java = shutil.which("java")
     if not java:
-        raise Error("Java was not found. Install 64-bit Java 21 and add it to PATH.")
+        raise Error("Java was not found. Install 64-bit Java 21 or newer and add it to PATH.")
     result = subprocess.run([java, "-XshowSettings:properties", "-version"], capture_output=True,
                             timeout=30, text=True, errors="replace")
     settings = result.stdout + result.stderr
-    if (result.returncode or not re.search(r"(?m)^\s*java\.specification\.version\s*=\s*21\s*$", settings)
+    major = re.search(r"(?m)^\s*java\.specification\.version\s*=\s*([0-9]+)\s*$", settings)
+    if (result.returncode or not major or int(major[1]) < 21
             or not re.search(r"(?m)^\s*sun\.arch\.data\.model\s*=\s*64\s*$", settings)):
-        raise Error("Set java on PATH to 64-bit Java 21 before installing NeoForge.")
+        raise Error("Set java on PATH to 64-bit Java 21 or newer before installing NeoForge.")
     return java
 
 
@@ -555,26 +652,95 @@ def loader_record(root, version):
 
 
 def loader_installed(root, version):
-    return (safe_path(root, f"libraries/net/neoforged/neoforge/{version}").is_dir()
-            and any(safe_path(root, name).is_file() for name in ("run.bat", "run.sh")))
+    if not safe_path(root, f"libraries/net/neoforged/neoforge/{version}").is_dir():
+        return False
+    scripts = [safe_path(root, name) for name in ("run.bat", "run.sh")]
+    present = [path for path in scripts if path.exists()]
+    return bool(present) and all(path.is_file() and path.stat().st_size > 0 for path in present)
+
+
+def completed_launch(root, version):
+    """Only clear an interrupted install when the platform's real launch target matches."""
+    script, args = ("run.bat", "win_args.txt") if os.name == "nt" else ("run.sh", "unix_args.txt")
+    rel = f"libraries/net/neoforged/neoforge/{version}/{args}"
+    launcher, arguments = safe_path(root, script), safe_path(root, rel)
+    if any(not p.is_file() or p.stat().st_size > 1024 * 1024 for p in (launcher, arguments)):
+        return False
+    for line in launcher.read_text("utf-8", errors="replace").splitlines():
+        words = line.partition("#")[0].split()
+        if words and words[0].lower().removeprefix("@") == "java" and any(
+                word.strip('"').replace("\\", "/") == "@" + rel for word in words[1:]):
+            break
+    else:
+        return False
+    flags = {}
+    for line in arguments.read_text("utf-8", errors="replace").splitlines():
+        fields = line.split()
+        if len(fields) == 2 and fields[0].startswith("--"):
+            flags[fields[0]] = fields[1]
+    return (flags.get("--launchTarget") == "forgeserver" and flags.get("--fml.mcVersion") == "1.21.1"
+            and flags.get("--fml.neoForgeVersion") == version)
+
+
+def marker_matches(marker, root, version):
+    try:
+        if not marker.is_file() or marker.stat().st_size > 4096:
+            return False
+        data = json.loads(marker.read_bytes())
+        return data == json.loads(loader_record(root, version)) and type(data["format"]) is int
+    except ValueError:
+        return False
+
+
+def verify_pending_files(root, state, version):
+    manifest = validate(json.loads(state.read_bytes()))
+    if manifest["neoforge"] != version:
+        raise Error("The pending NeoForge version differs from the installation record.")
+    allowed = set()
+    for name, spec in manifest["files"].items():
+        path = safe_path(root, name)
+        if not path.is_file() or path.stat().st_size != spec["size"] or local_hash(path) != spec["sha256"]:
+            raise Error(f"Pending installation has missing or modified files: {name}")
+        allowed.add(path)
+        allowed.update(path.parents)
+    for folder in ("mods", "config", "kubejs"):
+        stack = [safe_path(root, folder)]
+        while stack:
+            path = stack.pop()
+            if path.is_symlink() or (path.exists() and path not in allowed):
+                raise Error(f"Unexpected file or directory in pending installation: {path}")
+            if path.is_dir():
+                stack.extend(path.iterdir())
 
 
 def loader_status(root, version):
     marker = safe_path(root, LOADER_PENDING)
     pending = marker.exists()
-    if pending and local_hash(marker) != digest(loader_record(root, version)):
+    if pending and not marker_matches(marker, root, version):
         raise Error("The NeoForge installation marker does not match this directory or version. "
                     "Check the installation manually.")
     if not pending and loader_installed(root, version):
         return "installed"
     protected = ("run.bat", "run.sh", "server.properties", "user_jvm_args.txt", "eula.txt",
-                 "world", "ops.json", "whitelist.json", "mods", "config", "kubejs", ".ctc/" + MANIFEST)
+                 "world", "ops.json", "whitelist.json", "banned-ips.json", "banned-players.json")
+    state = safe_path(root, ".ctc/" + MANIFEST)
+    if pending and state.is_file() and completed_launch(root, version):
+        verify_pending_files(root, state, version)
+        return "finalize"
+    if not pending or not state.is_file():
+        protected += ("mods", "config", "kubejs", ".ctc/" + MANIFEST)
+    if root.is_dir() and any((p / "level.dat").exists() for p in root.iterdir()
+                             if not p.is_symlink() and p.is_dir()):
+        raise Error("Existing server files include a world. Check the directory manually.")
     if any(safe_path(root, name).exists() for name in protected):
         raise Error("Existing server files prevent automatic NeoForge installation. Check the directory manually.")
     versions = safe_path(root, "libraries/net/neoforged/neoforge")
     if pending:
+        safe_path(root, f"libraries/net/neoforged/neoforge/{version}")
         if versions.is_dir() and any(p.name != version for p in versions.iterdir()):
             raise Error("Another NeoForge version is present. Cannot retry the installation here.")
+        if state.is_file():
+            verify_pending_files(root, state, version)
         return "retry"
     if (root / "libraries").exists():
         raise Error("Found libraries but no matching installation marker or launch script. Check NeoForge manually.")
@@ -583,9 +749,10 @@ def loader_status(root, version):
 
 def loader_recovery(root, version):
     try:
-        if loader_status(root, version) == "retry":
-            return "Check your connection, then retry in the original directory with --install-neoforge --apply."
-    except Error:
+        if loader_status(root, version) in ("retry", "finalize"):
+            return ("Fix the cause, then retry the same installer in the original directory with "
+                    "--install-neoforge --apply (keep any source and target options).")
+    except (Error, OSError, ValueError):
         pass
     return ("Keep this directory and review the installation log and existing files. "
             "If needed, install in a new empty directory.")
@@ -639,31 +806,43 @@ def java_proxy_options():
 
 
 def install_loader(root, stage, version, java, expected_status):
+    state = safe_path(root, ".ctc/" + MANIFEST)
+    state_hash = local_hash(state)
     options = java_proxy_options()
     installer = stage / "neoforge-installer.jar"
     url = f"https://maven.neoforged.net/releases/net/neoforged/neoforge/{version}/neoforge-{version}-installer.jar"
-    checksum = get(url + ".sha256", 256).decode("ascii").strip()
-    data = get(url, MAX_FILE)
+    for suffix, label in ((".sha256", "checksum"), ("", "installer JAR")):
+        try:
+            if suffix:
+                checksum = get(url + suffix, 256).decode("ascii").strip()
+            else:
+                data = get(url, MAX_FILE)
+        except (Error, ValueError, OSError) as exc:
+            reason = str(exc) if isinstance(exc, Error) else connection_failure(exc)
+            raise Error(f"Downloading {label} from maven.neoforged.net failed. {reason.rstrip('.')}.") from None
     if digest(data) != checksum:
         raise Error("NeoForge installer SHA-256 mismatch.")
     installer.write_bytes(data)
-    if loader_status(root, version) != expected_status or expected_status not in ("new", "retry"):
+    if (expected_status != "retry" or state_hash is None or local_hash(state) != state_hash
+            or loader_status(root, version) != expected_status):
         raise Error("NeoForge installation status changed during preparation. Check the installation and try again.")
     marker = safe_path(root, LOADER_PENDING)
-    if expected_status == "new":
-        with marker.open("xb") as out:
-            out.write(loader_record(root, version))
+    print("Running NeoForge installer. Downloading Minecraft and library dependencies...", flush=True)
     try:
         subprocess.run([java, *options, "-jar", str(installer), "--installServer"],
                        cwd=root, check=True)
     except KeyboardInterrupt:
-        raise Error(f"NeoForge installation interrupted. {loader_recovery(root, version)}") from None
+        raise Error("NeoForge installation interrupted.") from None
     except subprocess.CalledProcessError as exc:
-        raise Error(f"NeoForge installer exit code {exc.returncode}. {loader_recovery(root, version)}") from None
+        raise Error(f"NeoForge installer exit code {exc.returncode}. Check the installer log for the failing "
+                    "host, DNS, HTTPS access to libraries.minecraft.net and maven.neoforged.net, "
+                    "and Java proxy settings.") from None
+    if local_hash(state) != state_hash:
+        raise Error("The installation record changed during NeoForge setup.")
     if not loader_installed(root, version):
         raise Error("Missing NeoForge libraries or launch script for the target version. "
-                    f"The installation marker was kept. {loader_recovery(root, version)}")
-    if local_hash(marker) != digest(loader_record(root, version)):
+                    "The installation marker was kept.")
+    if not marker_matches(marker, root, version):
         raise Error("The NeoForge installation marker changed. Check the installation manually.")
     marker.unlink()
 
@@ -727,6 +906,8 @@ def run(args):
     if not old and any((root / "mods").glob("*.jar")) and not args.adopt:
         raise Error("Found mods without an installation record. Supply the old manifest with --previous "
                     "or review the JARs and use --adopt to keep unknown files.")
+    managed = initial_hash is not None and not args.previous and not args.adopt
+    writebacks = managed_writebacks(old.get("version"), manifest["version"]) if managed else {}
     previous_files = old.get("files", {})
     snapshot = {".ctc/" + MANIFEST: initial_hash}
     review = safe_path(Path(__file__).resolve().parent, QUEST_REVIEW)
@@ -741,12 +922,19 @@ def run(args):
         if args.install_neoforge or pending:
             raise
         status = "manual"
-    if old and status in ("new", "retry"):
+    resume = pending and state.is_file()
+    if resume and manifest != old:
+        raise Error("Finish the pending NeoForge installation with the original release before updating.")
+    if old and not resume and status in ("new", "retry"):
         if args.install_neoforge:
             raise Error("Cannot automatically reinstall NeoForge on a managed server.")
         status = "manual"
-    fresh = status in ("new", "retry")
-    if state.exists():
+    fresh = status in ("new", "retry", "finalize")
+    if status == "finalize":
+        action = "Finish installation (launch files verified)"
+    elif resume:
+        action = "Resume installation (NeoForge only)"
+    elif state.exists():
         action = "Check for updates" if old == manifest else "Update modpack"
     elif not fresh:
         action = "Adopt existing server directory"
@@ -763,6 +951,8 @@ def run(args):
     print(f"Runtime       Minecraft {manifest['minecraft']}  |  NeoForge {version}")
     if status == "installed":
         print("NeoForge      Found the requested libraries and a launch script. Keeping the existing installation.")
+    elif status == "finalize":
+        print("NeoForge      Launch script and arguments verified. Only the pending marker will be cleared.")
     elif status == "retry":
         print("NeoForge      A previous installation was interrupted. You can resume in this directory.")
     elif status == "new" and install:
@@ -772,7 +962,7 @@ def run(args):
         print("              After a files-only install, you must install NeoForge manually in this directory.")
     else:
         print("NeoForge      Cannot verify this version and its launch scripts. Skipping automatic installation.")
-    fetch, remove = plan(root, previous_files, manifest["files"], snapshot, reviewed, verbose)
+    fetch, remove = plan(root, previous_files, manifest["files"], snapshot, reviewed, verbose, writebacks=writebacks)
     show_changes(previous_files, manifest["files"], snapshot, reviewed, fetch, remove, verbose)
     if not fetch and not remove and state.exists() and manifest == old and not pending:
         print("Already at the target version. No changes needed.")
@@ -780,13 +970,17 @@ def run(args):
         return
     if not fresh:
         print("Stop the server and back up the entire world first.")
-        print("Automatic backups cover only replaced or removed managed files and the previous manifest.")
+        print("Automatic backups cover only files replaced or removed by this update and the previous manifest.")
     if not args.apply:
         if not interactive:
             options = "--install-neoforge --apply" if fresh and not args.install_neoforge else "--apply"
             print(f"Preview complete. No files written. Add {options} to proceed.")
             return
-        if fresh:
+        if status == "finalize":
+            prompt = "Finish setup by clearing the verified NeoForge marker?"
+        elif resume:
+            prompt = "Files verified. Resume NeoForge installation only?"
+        elif fresh:
             prompt = "Install NeoForge and the modpack? Declining leaves this directory unchanged."
         else:
             prompt = "Server stopped and world fully backed up? Proceed with the update?"
@@ -808,31 +1002,56 @@ def run(args):
             raise Error("NeoForge installation is incomplete. Retry with --install-neoforge --apply.")
         if install and loader_status(root, version) != status:
             raise Error("NeoForge installation status changed after the preview. Run the installer again.")
-        java = java21() if install and fresh else None
+        need_loader = install and fresh
         with tempfile.TemporaryDirectory(dir=state.parent, prefix="stage-") as temp:
             stage = Path(temp)
-            prepare(root, stage, args.source, manifest, fetch, previous_files, verbose,
-                    getattr(args, "threads", DEFAULT_THREADS))
-            if java:
-                print(f"Installing NeoForge {version}...", flush=True)
-                install_loader(root, stage, version, java, status)
-            if local_hash(state) != initial_hash:
-                raise Error("The installation record changed during preparation. Try again.")
-            if plan(root, previous_files, manifest["files"], reviewed=reviewed) != (fetch, remove):
-                raise Error("Local files changed during preparation. Run the installer again.")
-            (stage / ".ctc").mkdir()
-            record = json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8")
-            (stage / ".ctc" / MANIFEST).write_bytes(record)
-            staged_hashes = {name: manifest["files"][name]["sha256"] for name in fetch}
-            staged_hashes[".ctc/" + MANIFEST] = digest(record)
-            apply_files(root, stage, fetch, remove, snapshot, staged_hashes)
-            for name in fetch:
-                if name.startswith("mods/"):
-                    cached = safe_path(root, ".ctc/downloads/" + manifest["files"][name]["sha256"])
-                    try:
-                        cached.unlink(missing_ok=True)
-                    except OSError:
-                        print(f"Update complete, but the cached file could not be removed: {cached}")
+            if not resume:
+                prepare(root, stage, args.source, manifest, fetch, previous_files, verbose,
+                        getattr(args, "threads", DEFAULT_THREADS))
+                if local_hash(state) != initial_hash:
+                    raise Error("The installation record changed during preparation. Try again.")
+                if plan(root, previous_files, manifest["files"], reviewed=reviewed, writebacks=writebacks) != (fetch, remove):
+                    raise Error("Local files changed during preparation. Run the installer again.")
+                (stage / ".ctc").mkdir()
+                record = json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8")
+                (stage / ".ctc" / MANIFEST).write_bytes(record)
+                staged_hashes = {name: manifest["files"][name]["sha256"] for name in fetch}
+                staged_hashes[".ctc/" + MANIFEST] = digest(record)
+                if need_loader and loader_status(root, version) != status:
+                    raise Error("NeoForge installation status changed during preparation.")
+                if need_loader and not pending:
+                    marker = loader_record(root, version)
+                    (stage / LOADER_PENDING).write_bytes(marker)
+                    staged_hashes[LOADER_PENDING] = digest(marker)
+                    snapshot[LOADER_PENDING] = None
+                    fetch = [LOADER_PENDING, *fetch]
+                apply_files(root, stage, fetch, remove, snapshot, staged_hashes)
+                for name in fetch:
+                    if name.startswith("mods/"):
+                        cached = safe_path(root, ".ctc/downloads/" + manifest["files"][name]["sha256"])
+                        try:
+                            cached.unlink(missing_ok=True)
+                        except OSError:
+                            print(f"Update complete, but the cached file could not be removed: {cached}")
+            if need_loader and status == "finalize":
+                if local_hash(state) != initial_hash or loader_status(root, version) != "finalize":
+                    raise Error("Launch files or installation record changed. Check the directory and try again.")
+                safe_path(root, LOADER_PENDING).unlink()
+                print("Finished the previous NeoForge setup. No files downloaded.")
+            elif need_loader:
+                print("Modpack files verified and saved. Checking Java for NeoForge...", flush=True)
+                phase = "Java check (64-bit Java 21 or newer on PATH)"
+                try:
+                    java = java21()
+                    phase = "setup"
+                    if local_hash(state) != (initial_hash if resume else digest(record)):
+                        raise Error("The installation record changed before NeoForge setup.")
+                    print(f"Installing NeoForge {version} from maven.neoforged.net...", flush=True)
+                    install_loader(root, stage, version, java, "retry")
+                except (Error, OSError, ValueError, KeyboardInterrupt, subprocess.SubprocessError) as exc:
+                    reason = str(exc) if isinstance(exc, Error) else type(exc).__name__
+                    raise Error(f"Modpack files and installation record retained. NeoForge {phase} failed: "
+                                f"{reason} {loader_recovery(root, version)}") from None
     finally:
         lock.rmdir()
     print(f"\nFinished syncing files for Crust to Cosmos {manifest['version']}.")
@@ -855,7 +1074,7 @@ def release_order(version):
 
 def check_target(args, manifest, old):
     # Retain support for reading old installation records. New beta targets must be complete.
-    if (re.fullmatch(r"\d+\.\d+\.\d+-beta\.\d+", manifest["version"])
+    if (is_beta(manifest["version"])
             and not {RECEIVER, ADAPTER} <= manifest["files"].keys()):
         raise Error("The target beta manifest is missing the data receiver or adapter.")
     expected = getattr(args, "expect_version", None)
@@ -882,9 +1101,18 @@ def select_source(args, here):
             raise Error("--source cannot be empty.")
         args.follow_latest = bool(re.fullmatch(latest, args.source, re.ASCII))
         return
+    target = args.target.resolve()
+    state = safe_path(target, ".ctc/" + MANIFEST)
+    if (args.tag is None and not args.latest and not args.previous and not args.adopt
+            and state.is_file() and safe_path(target, LOADER_PENDING).is_file()):
+        # A loader-only retry must not depend on an online channel or silently
+        # advance to a different pack version if the default changed.
+        args.source = str(state.parent)
+        args.follow_latest = False
+        print("Source        Saved pack record (NeoForge setup only).")
+        return
     source_file = here / "source.txt"
     source = source_file.read_text(encoding="utf-8-sig").strip() if source_file.is_file() else ""
-    state = args.target.resolve() / ".ctc" / MANIFEST
     pin = here / RELEASE_PIN
     tag = args.tag
     if (tag is None and not args.latest and not args.previous and not args.adopt
@@ -928,7 +1156,7 @@ def main():
         if isinstance(stream, io.TextIOWrapper) and not stream.isatty():
             stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     print("Crust to Cosmos  |  Server installer and updater  |  Minecraft 1.21.1")
-    print("Use 64-bit Java 21 to install NeoForge. Adjust JVM options in user_jvm_args.txt.")
+    print("Use 64-bit Java 21 or newer to install NeoForge. Adjust JVM options in user_jvm_args.txt.")
     print("The installer leaves your JVM settings unchanged.\n", flush=True)
     if sys.version_info < (3, 11):
         sys.exit("Install Python 3.11 or newer.")
@@ -945,7 +1173,7 @@ def main():
     parser.add_argument("--adopt", action="store_true",
                         help="adopt matching files and keep unknown JARs without a previous manifest")
     parser.add_argument("--install-neoforge", action="store_true",
-                        help="install or resume NeoForge with Java 21 in the original directory "
+                        help="install or resume NeoForge with Java 21 or newer in the original directory "
                              "(HTTP_PROXY and HTTPS_PROXY support http://host:port)")
     parser.add_argument("--verbose", action="store_true", help="show all file changes and details for each mod")
     parser.add_argument("--threads", type=int, default=DEFAULT_THREADS, metavar="N",

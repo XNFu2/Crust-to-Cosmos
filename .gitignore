@@ -7,11 +7,12 @@
 !/minecraft/config/fml.toml
 !/minecraft/config/carryon-common.toml
 !/minecraft/config/ftbchunks-world.snbt
+!/minecraft/config/ftbranks-pack.snbt
 !/minecraft/config/immersiveengineering-startup.toml
 !/minecraft/config/toms_storage-server.toml
-!/minecraft/config/flint_tools_reworked-common.toml
 !/minecraft/config/cyclic-loot.toml
 !/minecraft/config/oritech-common.toml
+!/minecraft/config/pneumaticcraft-common.toml
 !/minecraft/config/immersivegeology-server.toml
 !/minecraft/config/mekanism_unleashed-startup.toml
 !/minecraft/config/matteroverdrive/
@@ -19,6 +20,9 @@
 !/minecraft/config/matteroverdrive/matteroverdrive.common.toml
 !/minecraft/config/crust_to_cosmos-server.toml
 !/minecraft/config/adv_rocketry-server.toml
+!/minecraft/config/servercore/
+/minecraft/config/servercore/*
+!/minecraft/config/servercore/optimizations.yml
 !/minecraft/config/almostunified/
 !/minecraft/config/drippyloadingscreen/
 /minecraft/config/drippyloadingscreen/*
@@ -29,6 +33,11 @@
 !/minecraft/config/fancymenu/customization/
 !/minecraft/config/fancymenu/options.txt
 !/minecraft/config/fancymenu/customizablemenus.txt
+!/minecraft/config/fancymenu/custom_gui_screens.txt
+!/minecraft/config/fancymenu/custom_locals/
+/minecraft/config/fancymenu/custom_locals/*
+!/minecraft/config/fancymenu/custom_locals/en_us.json
+!/minecraft/config/fancymenu/custom_locals/zh_cn.json
 !/minecraft/config/Mekanism/
 /minecraft/config/Mekanism/*
 !/minecraft/config/Mekanism/additions.toml

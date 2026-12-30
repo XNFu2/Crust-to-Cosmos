@@ -5,8 +5,8 @@
     "subtitle": "用星海铸造核心为电网、管道和气动设备持续供货",
     "icon": "enderio:creative_power",
     "quests": [
-      {"id": "infinity_injectors", "x": 0, "y": -2, "needs": ["deep_exit"], "items": ["draconicevolution:awakened_crafting_injector"]},
-      {"id": "infinity_core", "x": 0, "y": 0, "needs": ["infinity_injectors", "d_uu"], "items": ["draconicevolution:awakened_core"], "text": ["四种创造设备都要用八个神龙级注入器。星海铸造核心放在注入器上，聚合后可以取回。双相嵌片每次都要新备一枚。", "设备和存储元件都用新做的。查看星海铸造核心的用途，能找到四种聚合配方。"]},
+      {"id": "infinity_injectors", "x": 0, "y": -2, "needs": ["deep_exit"], "items": ["draconicevolution:awakened_crafting_injector"], "text": ["双足飞龙核心可以在工作台单做。想省下界之星，就趁八台飞龙聚合注入器都在，往聚合核心放六枚龙芯，摆满外围八槽。一批做两枚，比单做两次省一颗星。", "每次拆下两台飞龙聚合注入器，一台放进聚合核心，另一台放在剩下六台中的一台上。每批升级两台，装回去再拆下一对。"]},
+      {"id": "infinity_core", "x": 0, "y": 0, "needs": ["infinity_injectors", "d_uu"], "items": ["draconicevolution:awakened_core"], "text": ["每枚觉醒核心要用四枚双足飞龙核心，先做两批。四种创造设备都要用八个神龙级注入器。星海铸造核心放在注入器上，聚合后可以取回。双相嵌片每次都要新备一枚。", "要把四种设备各做一台，用一份轨道样本配四份双相星岩、两块精炼坯和一份集成矩阵，一批做齐四枚嵌片。", "设备和存储元件都用新做的。查看星海铸造核心的用途，能找到四种聚合配方。"]},
 
       {"id": "infinity_grid", "x": 4, "y": -6, "needs": ["infinity_core"], "items": ["mekanism:ultimate_induction_provider"]},
       {"id": "infinity_bank", "title": "振动电容库与能量单元（下界）", "x": 4, "y": -4, "needs": ["infinity_core"], "items": ["enderio:vibrant_capacitor_bank", "powah:energy_cell_nitro"]},

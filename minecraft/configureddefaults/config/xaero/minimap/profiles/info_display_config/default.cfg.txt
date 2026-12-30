@@ -1,0 +1,4 @@
+infoDisplayOrder:chunk_coords:time:real_time
+infoDisplay:chunk_coords:true:15:-1
+infoDisplay:time:1:15:-1
+infoDisplay:real_time:1:15:-1

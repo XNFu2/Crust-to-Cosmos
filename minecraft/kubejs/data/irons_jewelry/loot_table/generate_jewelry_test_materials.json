@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "rolls": { "type": "minecraft:uniform", "min": 2.0, "max": 6.0 },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "irons_jewelry:ring",
+          "functions": [
+            {
+              "function": "irons_jewelry:generate_jewelry",
+              "patterns": [
+                "irons_jewelry:simple_band",
+                "irons_jewelry:gemset_ring",
+                "irons_jewelry:improved_gemset_ring",
+                "irons_jewelry:superior_gemset_ring"
+              ],
+              "materials": {
+                "irons_jewelry:metal": "irons_jewelry:gold",
+                "irons_jewelry:gem": ["irons_jewelry:ruby", "irons_jewelry:diamond"]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

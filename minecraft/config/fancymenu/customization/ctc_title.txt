@@ -4,7 +4,7 @@ layout-meta {
   identifier = title_screen
   is_enabled = true
   widget_identifier_revision = 2
-  render_custom_elements_behind_vanilla = false
+  render_custom_elements_behind_vanilla = true
   randommode = false
   layout_index = 0
   last_edited_time = 1798416000000
@@ -33,16 +33,47 @@ scroll_list_customization {
   apply_vanilla_background_blur = false
 }
 
-customization {
-  action = setopenaudio
-  path = [source:location]minecraft:block/note_block/pling.ogg
+element {
+  element_type = fancymenu_customization_item_ticker
+  instance_identifier = ctc-startup-chime
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-startup-chime
+  [loading_requirement_container_meta:ctc-req-ctc-startup-chime] = [groups:][instances:]
+  tick_mode = once_per_session
+  is_async = false
+  tick_delay = 0
+  ticker_element_executable_block_identifier = ctc-chime
+  [executable_block:ctc-chime][type:generic] = [executables:ctc-play]
+  [executable_action_instance:ctc-play][action_type:play_audio] = {"audioSource":"[source:local]/config/fancymenu/assets/ctc/menu_enter_chime.wav","soundChannel":"master","baseVolume":0.55}
 }
 
-screen_audio_settings {
-  open_audio_volume = 0.75
-  open_audio_sound_channel = master
-  close_audio_volume = 1.0
-  close_audio_sound_channel = master
+element {
+  element_type = image
+  instance_identifier = ctc-panel
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-panel
+  [loading_requirement_container_meta:ctc-req-ctc-panel] = [groups:][instances:show-ctc-panel;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:show-ctc-panel] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"390"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"286"]$
+  source = [source:local]/config/fancymenu/assets/ctc/panel.png
+  advanced_posx = {"placeholder":"calc","values":{"expression":"{"placeholder":"guiwidth"} * 0.18 - 48 - 21","decimal":"false"}}
+  anchor_point = mid-left
+  sticky_anchor = false
+  x = 3
+  y = -137
+  width = 217
+  height = 274
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
 }
 
 element {
@@ -54,15 +85,66 @@ element {
   fade_out = no_fading
   base_opacity = 1.0
   element_loading_requirement_container_identifier = ctc-req-ctc-title
-  [loading_requirement_container_meta:ctc-req-ctc-title] = [groups:][instances:]
+  [loading_requirement_container_meta:ctc-req-ctc-title] = [groups:][instances:show-ctc-title;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:show-ctc-title] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"390"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"286"]$
+  source = [source:local]/config/fancymenu/assets/ctc/title.png
+  advanced_posx = {"placeholder":"calc","values":{"expression":"{"placeholder":"guiwidth"} * 0.18 - 48 - 11","decimal":"false"}}
+  anchor_point = mid-left
+  sticky_anchor = false
+  x = 13
+  y = -121
+  width = 197
+  height = 55
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = image
+  instance_identifier = ctc-title-small
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-title-small
+  [loading_requirement_container_meta:ctc-req-ctc-title-small] = [groups:][instances:show-ctc-title-small;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if_not][req_id:show-ctc-title-small] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"390"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"286"]$
   source = [source:local]/config/fancymenu/assets/ctc/title.png
   advanced_posx = {"placeholder":"calc","values":{"expression":"{"placeholder":"guiwidth"} * 0.18 - 48 + 0","decimal":"false"}}
   anchor_point = mid-left
   sticky_anchor = false
   x = 24
-  y = -94
+  y = -112
   width = 175
   height = 49
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = image
+  instance_identifier = ctc-version-rule
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-version-rule
+  [loading_requirement_container_meta:ctc-req-ctc-version-rule] = [groups:][instances:show-ctc-version-rule;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:show-ctc-version-rule] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"390"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"286"]$
+  source = [source:local]/config/fancymenu/assets/ctc/version_rule.png
+  advanced_posx = {"placeholder":"calc","values":{"expression":"{"placeholder":"guiwidth"} * 0.18 - 48 + 0","decimal":"false"}}
+  anchor_point = mid-left
+  sticky_anchor = false
+  x = 24
+  y = -55
+  width = 175
+  height = 9
   stretch_x = false
   stretch_y = false
   auto_sizing = false
@@ -79,7 +161,7 @@ element {
   base_opacity = 1.0
   element_loading_requirement_container_identifier = ctc-req-ctc-pack-version
   [loading_requirement_container_meta:ctc-req-ctc-pack-version] = [groups:][instances:]
-  source = ^^^%n%CTC v0.2.0-beta.2%n%^^^
+  source = ^^^%n%CTC v0.3.0-beta%n%^^^
   source_mode = direct
   shadow = true
   scale = 1.0
@@ -95,9 +177,34 @@ element {
   anchor_point = mid-left
   sticky_anchor = false
   x = 24
-  y = -44
+  y = -57
   width = 175
   height = 12
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = image
+  instance_identifier = ctc-toolbar
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-toolbar
+  [loading_requirement_container_meta:ctc-req-ctc-toolbar] = [groups:][instances:has-dungeonconfig;has-config;]
+  [loading_requirement:fancymenu_visibility_requirement_is_button_active][requirement_mode:if][req_id:has-dungeonconfig] = 604282
+  [loading_requirement:fancymenu_visibility_requirement_is_button_active][requirement_mode:if][req_id:has-config] = 604354
+  source = [source:local]/config/fancymenu/assets/ctc/toolbar.png
+  anchor_point = top-right
+  sticky_anchor = false
+  x = -107
+  y = 5
+  width = 102
+  height = 30
   stretch_x = false
   stretch_y = false
   auto_sizing = false
@@ -455,6 +562,45 @@ vanilla_button {
 }
 
 element {
+  element_type = custom_button
+  instance_identifier = ctc-route
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  base_opacity = 1.0
+  element_loading_requirement_container_identifier = ctc-req-ctc-route
+  [loading_requirement_container_meta:ctc-req-ctc-route] = [groups:][instances:]
+  label = {"placeholder":"local","values":{"key":"ctc.menu.journey"}}
+  label_scale = 1.0
+  button_element_executable_block_identifier = ctc-block-ctc-route
+  [executable_block:ctc-block-ctc-route][type:generic] = [executables:ctc-click-ctc-route]
+  [executable_action_instance:ctc-click-ctc-route][action_type:opengui] = ctc_journey
+  is_hidden = false
+  navigatable = true
+  automated_button_clicks = 0
+  transparent_background = false
+  nine_slice_custom_background = false
+  underline_label_on_hover = false
+  label_shadow = true
+  label_hover_color = #FFFFFFFF
+  backgroundnormal = [source:local]/config/fancymenu/assets/ctc/route_normal.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/ctc/route_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/ctc/route_inactive.png
+  advanced_posx = {"placeholder":"calc","values":{"expression":"{"placeholder":"guiwidth"} * 0.18 - 48 + 0","decimal":"false"}}
+  anchor_point = mid-left
+  sticky_anchor = false
+  x = 24
+  y = 81
+  width = 175
+  height = 24
+  stretch_x = false
+  stretch_y = false
+  auto_sizing = false
+  stay_on_screen = true
+}
+
+element {
   element_type = text_v2
   instance_identifier = ctc-version
   appearance_delay = no_delay
@@ -463,7 +609,8 @@ element {
   fade_out = no_fading
   base_opacity = 1.0
   element_loading_requirement_container_identifier = ctc-req-ctc-version
-  [loading_requirement_container_meta:ctc-req-ctc-version] = [groups:][instances:]
+  [loading_requirement_container_meta:ctc-req-ctc-version] = [groups:][instances:show-ctc-version;]
+  [loading_requirement:fancymenu_visibility_requirement_is_number][requirement_mode:if][req_id:show-ctc-version] = ["mode":"bigger-than-or-equals","number":"{"placeholder":"guiwidth"}","compare_with":"390"]$["mode":"bigger-than-or-equals","number":"{"placeholder":"guiheight"}","compare_with":"286"]$
   source = ^^^%n%Minecraft 1.21.1   /   NeoForge%n%^^^
   source_mode = direct
   shadow = true
@@ -480,9 +627,9 @@ element {
   anchor_point = mid-left
   sticky_anchor = false
   x = 24
-  y = 85
+  y = 111
   width = 175
-  height = 16
+  height = 14
   stretch_x = false
   stretch_y = false
   auto_sizing = false

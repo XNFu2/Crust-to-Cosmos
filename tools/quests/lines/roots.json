@@ -7,7 +7,7 @@
     "quests": [
       {"id": "roots_mill", "x": 0, "y": 0, "needs": ["ground_clay"], "items": ["horsepowered:hand_grindstone"]},
       {"id": "roots_horse", "x": 0, "y": -6, "needs": ["roots_mill", "roots_rope"], "items": ["horsepowered:grindstone"], "text": ["给牲畜留出 7×7 的工作区。绕行的路上最多容许两个障碍物，箱子和漏斗也算。铺成土径比直接踩泥土快。"]},
-      {"id": "roots_generator", "x": 4, "y": -6, "needs": ["roots_horse"], "items": ["horsepowered:generator"]},
+      {"id": "roots_generator", "x": 4, "y": -6, "needs": ["roots_horse"], "items": ["horsepowered:generator"], "text": ["合成会用掉一台畜力磨石。还要磨料就另做一台。给牲畜留出绕行的地方，把用电设备的输入面贴着发电机。", "这台能给车间补电。「选一台发电机」还要从那一页列出的三种设备里选一种。"]},
       {"id": "roots_cell", "x": 6, "y": -6, "needs": ["ground_wire"], "items": ["cyclic:battery_clay"]},
       {"id": "roots_accumulator", "x": 8, "y": -6, "needs": ["roots_cell"], "items": ["cyclic:battery"]},
       {"id": "roots_heater", "x": 10, "y": -6, "needs": ["roots_accumulator"], "items": ["ironfurnaces:heater"]},

@@ -429,6 +429,21 @@ def landscape():
     return raster(main),raster(loading)
 
 
+def shade_loading(frame):
+    """Apply once on the 640×360 grid, after compositing any animated sparks."""
+    def smooth(v):
+        v = v.clip(0, 1)
+        return v*v*(3-2*v)
+
+    pixels = np.asarray(frame, np.float32)
+    x, y = (X.astype(np.float32)+.5)/W, (Y.astype(np.float32)+.5)/H
+    # Feather across the foundry, fading back to warm iron near the bottom.
+    mask = smooth((y-.57)/.145)*smooth((.964-y)/.10)*smooth((.49-abs(x-.5))/.096)
+    strength = mask * (.16+.46*smooth((pixels.max(2)-48)/155))
+    tinted = pixels + (np.array([4,15,29], np.float32)-pixels)*strength[...,None]
+    return Image.fromarray(np.uint8(np.rint(tinted)))
+
+
 def letter(ch):
     """Original 17 x 29 cut-corner lettering, with a wider M."""
     w = 21 if ch == "M" else 17
@@ -594,6 +609,8 @@ def icon():
 def render(out):
     out.mkdir(parents=True,exist_ok=True)
     for name,art in zip(("main","loading"),landscape()):
+        if name == "loading":
+            art = shade_loading(art)
         art.resize((1920,1080),Image.Resampling.NEAREST).save(out/f"{name}.png")
     title().save(out/"title.png")
     mark = icon()

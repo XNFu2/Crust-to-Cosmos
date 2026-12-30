@@ -71,7 +71,7 @@ class ReleaseCheck(unittest.TestCase):
             self.put("minecraft/" + name, data)
             self.client["overrides/" + name] = data
         self.kit = None
-        if "-beta." in version:
+        if version.endswith("-beta") or "-beta." in version:
             self.kit = archive(self.root / "kit.zip", {"server/" + k: v for k, v in BRIDGE.items()})
             self.server.update(BRIDGE)
 
@@ -83,13 +83,28 @@ class ReleaseCheck(unittest.TestCase):
         release_check.verify(self.root, *self.archives(), self.kit, self.rules)
 
     def test_stable_and_beta(self):
-        for version in ("1.0.0", "1.0.1-beta.1"):
+        for version in ("1.0.0", "1.0.1-beta.1", "0.3.0-beta"):
             with self.subTest(version=version):
                 self.prepare(version)
                 self.assertEqual(pack_version.sync(self.root), version)
                 for path in self.archives():
                     pack_version.verify(path, self.root, version)
                 self.verify()
+
+    def test_pack_version_policy(self):
+        self.prepare("0.2.0-beta.2")
+        self.assertEqual(pack_version.sync(self.root, bump="minor", write=True), "0.3.0-beta")
+        self.assertEqual(pack_version.sync(self.root), "0.3.0-beta")
+        self.assertEqual(pack_version.sync(self.root, bump="patch"), "0.3.1-beta")
+        self.assertEqual(pack_version.sync(self.root, bump="major"), "1.0.0-beta")
+        self.assertEqual(pack_version.sync(self.root, requested="0.3.0"), "0.3.0")
+        self.assertEqual(pack_version.next_version("0.3.0", "patch"), "0.3.1")
+        for invalid in ("0.3.0-beta.", "0.3.0-beta.1", "0.3.00-beta", "0.2.0-beta.2"):
+            with self.subTest(version=invalid), self.assertRaises(ValueError):
+                pack_version.sync(self.root, requested=invalid)
+        self.assertEqual(release_check.data_kit(self.root, "0.3.0-beta", self.kit), self.kit.resolve())
+        with self.assertRaises(ValueError):
+            release_check.data_kit(self.root, "0.3.0", self.kit)
 
     def test_whitelist(self):
         self.sync["configInclude"].remove("servercore/optimizations.yml")
@@ -126,7 +141,7 @@ class ReleaseCheck(unittest.TestCase):
             self.verify()
 
     def test_beta_payload(self):
-        self.prepare("1.0.1-beta.1")
+        self.prepare("0.3.0-beta")
         for name, data in BRIDGE.items():
             with self.subTest(name=name):
                 with patch.dict(self.server), self.assertRaisesRegex(ValueError, "Server ZIP.*missing"):
@@ -182,7 +197,7 @@ class ReleaseCheck(unittest.TestCase):
         release_check.verify(self.root, *self.archives(), self.kit, self.rules, installer=path)
 
     def test_installer_and_full_agree(self):
-        for version in ("1.0.0", "1.0.1-beta.1"):
+        for version in ("1.0.0", "1.0.1-beta.1", "0.3.0-beta"):
             self.prepare(version)
             files = self.installer()
             self.check_installer(files)
