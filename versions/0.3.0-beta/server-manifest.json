@@ -720,8 +720,11 @@
       "sha256": "826a1fc8f27b5884c9a89ece50a82aa53ca306c780a8e4c80e4721792e23b7ab",
       "sha1": "f0e54818d8cf822c069a9d6e6ad4001d019054ed",
       "slug": "crust_to_cosmos",
-      "companion": true,
-      "version": "0.6.6"
+      "version": "0.6.6",
+      "curseforge": {
+        "project": 1918850,
+        "file": 10741410
+      }
     },
     "mods/cryonicconfig-neoforge-1.0.1-mc1.21.11.jar": {
       "size": 132340,
@@ -5038,22 +5041,10 @@
     "kubejs/startup_scripts/main.js": {
       "size": 1228,
       "sha256": "39b6268b8cd67c0e352dd12423708b9bd3505f1184b872a84417a1040243b59d"
-    },
-    "mods/mc_dev_bridge_data-0.3.1.jar": {
-      "size": 51642,
-      "sha256": "5771e3f56a24265ccc5b6030dfd32cfa6279ee467eb2211012c5dead8c10156b",
-      "slug": "mc_dev_bridge_data",
-      "version": "0.3.1",
-      "archive": true,
-      "sha1": "aef0983f7012d6cc34473f9fdcf990f4499bf5bb"
-    },
-    "kubejs/server_scripts/mcdb_recipes.js": {
-      "size": 1829,
-      "sha256": "b21fd31ba0ffd207f2f4941fe486cbe27a0b2cfbd1bfbd680133716a8b4c7bcd"
     }
   },
   "overrides": {
-    "size": 753761,
-    "sha256": "c89d4744787fa86eef04a2cea90118b080181d0211051658182af6ab4d5ad1d0"
+    "size": 703918,
+    "sha256": "09ecc0aca6df97cf1b18cd6e91fd3c1ba58f953f26a7d792aed778304c9c0394"
   }
 }
