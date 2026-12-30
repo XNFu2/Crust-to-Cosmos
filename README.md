@@ -2,7 +2,11 @@
 
 <img align="right" src="branding/ctc-icon-1024.png" width="128" alt="Crust to Cosmos 标志">
 
-**本项目主要由 AI 完成。** XNFu 负责设计方向、需求、评审和反馈。[gao918929](https://github.com/gao918929) 提供 ChatGPT 6.3 Astra 的使用额度。AI 参与流程推演、编程、任务编排、像素美术与测试。
+> [!WARNING]
+> **当前项目状态声明**
+>
+> - **全程由 AI 开发**：本整合包从流程推演、配方与任务编排、配套模组编程、像素美术到自动化检查，**全程由 AI 开发完成**。[XNFu](https://github.com/XNFu2) 负责提出方向与需求、审阅改动与提供反馈，[gao918929](https://github.com/gao918929) 提供 ChatGPT 6.3 Astra 使用额度支持。
+> - **暂无人实际游玩**：**目前暂无人进行游戏内实际游玩。** 现有版本仅完成静态校验、离线流程推演及局部启动与功能测试，尚未经过真实生存流程的完整游玩与平衡检验，实际体验中可能存在流程卡点、数值失衡、文本疏漏或兼容问题。欢迎尝鲜与反馈，游玩或升级前请务必备份存档。
 
 Minecraft 1.21.1 · NeoForge 21.1.268 · 专家向科技整合包
 
@@ -57,7 +61,7 @@ python -B tools/prepare_sources.py
 ## 贡献者
 
 - [XNFu](https://github.com/XNFu2) 负责项目设计、需求、评审和反馈。
-- [gao918929](https://github.com/gao918929) 提供 AI 使用额度。
+- [gao918929](https://github.com/gao918929) 提供 ChatGPT 6.3 Astra 使用额度支持。
 
 ## 许可
 
