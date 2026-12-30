@@ -1,6 +1,6 @@
 {
   "pack": "crust_to_cosmos",
-  "version": "0.3.0-beta",
+  "version": "0.3.1-beta",
   "minecraft": "1.21.1",
   "neoforge": "21.1.268",
   "format": 1,
@@ -3500,891 +3500,895 @@
     },
     "config/ftbquests/quests/data.snbt": {
       "size": 814,
-      "sha256": "650381b43ffd491a64e0c9a2e4ffa506c0ea580b048ae785e3a17680637208a2"
+      "sha256": "bd80bbcab46335ea1466774d07a33837151ba8fd49a2be607c8c76c26e7c9943"
+    },
+    "config/ftbquests/quests/lang/en_us.snbt": {
+      "size": 248901,
+      "sha256": "ca2e657906aeae8d025a8e4d37c19cc79bb6f9230a511cae0c66c073ed1163fe"
     },
     "config/ftbquests/quests/lang/zh_cn.snbt": {
       "size": 210981,
       "sha256": "fd51e0917eac14b3216ebb6ddc63a896f10324bf9c0f52a92be4fc00ec323d2f"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1.snbt": {
-      "size": 1286,
-      "sha256": "a0ba8344c50b806963ac131144a11f26c7a1a3f757a8fabce9f04e26eb82e105"
+      "size": 1366,
+      "sha256": "6caf44376de9d7143714d6acb302f011a029f7f3f018f440a9d9b00500096583"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_001.snbt": {
-      "size": 1291,
-      "sha256": "8441112adb332e691cee2a0fcc8c92a8dc781cfadbfad461509c0a4be6200a63"
+      "size": 1383,
+      "sha256": "c5872869ef6fec375426129ca3aca66d4db44c696a36addc699dbe529ad75032"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_002.snbt": {
-      "size": 1289,
-      "sha256": "7498cf872c90bf01b3ffd86c60876abcc21b527db568e571a4cc6f1d7ffdd203"
+      "size": 1381,
+      "sha256": "2f9d6e619a545c41edb421d179bf6e3c8cbfc6249ea354a5caee2a6d8c0ba8f4"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_003.snbt": {
-      "size": 1249,
-      "sha256": "e43dd07b6f099947601793369b26fe53d311e6b5a299396e4a545a128e226c69"
+      "size": 1341,
+      "sha256": "cd9b15ef32a01690039298baffd6a9105979ddee115cf2be6adcff184a3e68e2"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_004.snbt": {
-      "size": 1290,
-      "sha256": "fecbefc36f0aed8f0cfabbf999f6ef6e2c2d29fabf09192b3ec408a24eb4895c"
+      "size": 1382,
+      "sha256": "0080f6185d8539b175d4dea9e62b46c27c45567e6ed9490c277604b24803a6e8"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_005.snbt": {
-      "size": 1257,
-      "sha256": "80ef57bca3942ce90f90d623b607c1da6fa9e418abd5378ba51b2ff4fad19d48"
+      "size": 1349,
+      "sha256": "8ab563ed82ad398a28b8eb2301de952ffd18b7f1044bf963fbce0c75a7561664"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_006.snbt": {
-      "size": 1259,
-      "sha256": "e46b010e9cb1a7ca3a03f569fccab8f435a0eb7db57d3b9de8789521de6c43d0"
+      "size": 1351,
+      "sha256": "313b526e9fa7875102fcd9eb6f06e74c6b9f35d6d0c72e48dfe5324447c1ad20"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_007.snbt": {
-      "size": 1247,
-      "sha256": "09c14df8a0ee8ce2d1cf195c22d6c8fd65a91219969de27bdf8fff4e56b729c0"
+      "size": 1339,
+      "sha256": "9bfeaf280431730b30ef960fb1281850f190dcd6568557fd7a1f546a9f847072"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_008.snbt": {
-      "size": 1109,
-      "sha256": "f9058b3fcba669feb5c1f7d818393c5e834d64c38ab4deada9a6c6726da7c431"
+      "size": 1201,
+      "sha256": "b9388a068d00a06fbaa92fd633b01beed2ed6c857cd84b101132d5b2cf532f80"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_009.snbt": {
-      "size": 1157,
-      "sha256": "47c26c337a1041c8879e9a4cd934c63483906793e51b809d3a2b1fab35520ac8"
+      "size": 1249,
+      "sha256": "3befa626f7e58dd9dd74f93ce79b2e2f8bb77218172ac63a2628dbba31a217b8"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_00a.snbt": {
-      "size": 1134,
-      "sha256": "b479e7c5f40e70ec0dd6f1a1a3f5b26351481ad1c17b88ca768cae911ff78edd"
+      "size": 1226,
+      "sha256": "bb1e9bca1595bbf4c5a561c311da3aaf7224d72caf7859e6ee0fc2c1fb74d1cc"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_00b.snbt": {
-      "size": 1125,
-      "sha256": "c01630430346cb9978e50b4b21f5269e09ac661061e8a051e27e035d3c771c10"
+      "size": 1217,
+      "sha256": "7499ca4455c337e46226dd21ef23f370af696afdd104807f6c1acb3bd9bdea84"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_00c.snbt": {
-      "size": 1123,
-      "sha256": "33d6681ee4937820d9293c91bafe1557372fba3f2d937a2698c77a240c12d908"
+      "size": 1215,
+      "sha256": "0a785e20098a2adfb5c11f69de78d40d15f256f09f14e55602161fc9573add14"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_00d.snbt": {
-      "size": 999,
-      "sha256": "f1bb55feefdc97ef9a2df517ddf6a417e5726f22333433483c5decbc5169890a"
+      "size": 1091,
+      "sha256": "effc3cb65bedbf7db28860535a46ac14343e674a700e4f46413ea5cc095cc123"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_00e.snbt": {
-      "size": 997,
-      "sha256": "20f656dc70a3f50746edee5d9e7c22680374de32f11511e6dd5c1f3d94e6fecb"
+      "size": 1089,
+      "sha256": "6376bc07da28b340f3e02560fb421130aa2e4d2eefcd2e8203a5fceb5f0a380e"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_00f.snbt": {
-      "size": 998,
-      "sha256": "80372f5997fe0f42e53c0f8e058a0678aeac2141e20473af158afc33c9e0b88a"
+      "size": 1090,
+      "sha256": "70cd7cf871042b051c64f4967afc93745465bd049c1d74bec4d388d02e7463aa"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_010.snbt": {
-      "size": 1029,
-      "sha256": "7838d2e4ee503a5970892aa12233bf7362766f622133a42c0bb5da1a9d5b9724"
+      "size": 1121,
+      "sha256": "83c68f99d007c176e7776b7e8b28bd393a95e734f908765c665ba41b0d056ebc"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_011.snbt": {
-      "size": 1012,
-      "sha256": "0b7ec9b94c847f65b24786d257b23a94382667355b546a4f6da0caeb609914ea"
+      "size": 1104,
+      "sha256": "55c9da21bedde5251d5c6d2c79e8425eb8985fadc76d293551eb333ab7d1a456"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_012.snbt": {
-      "size": 936,
-      "sha256": "ea4fca5c4381f388d795c057124137bc2b2789929fefd63960f273f568c891bb"
+      "size": 1028,
+      "sha256": "98736c23c9bf33134c63c7da5f459fd0dad6add2c7290adec9821b12a6855a49"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_013.snbt": {
-      "size": 923,
-      "sha256": "51d8af80f825df2ba2971e259514b82bac66c556c8305a2dd0602fe55cbb8860"
+      "size": 1015,
+      "sha256": "6f37a4ee2d9ed53b3288b20b472608e26baca128c064e728d3022590126f34cf"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_014.snbt": {
-      "size": 917,
-      "sha256": "de74adf7bfa7614ceef16d1683c14569a9fa1803a17bd3ee8f80488927f7d7c4"
+      "size": 1009,
+      "sha256": "aef1c91f058d754969748d39bc86febe73b1684250380948bc769032d987d5ce"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_015.snbt": {
-      "size": 887,
-      "sha256": "39c6ebc58ad4f88407469136b78d6fd8e5901bea959b5146f608193be83fa6b3"
+      "size": 979,
+      "sha256": "1d5a984964f9915c6f6294ebf041553613634130b7eee1d0d28ba35f77e08431"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_016.snbt": {
-      "size": 774,
-      "sha256": "17590ff03235626548dd1843d2acbe67c3f8f054e8777756bc40d7400538c5fd"
+      "size": 866,
+      "sha256": "adf306ffa0adb641b3d234e46f3dc00a0af9bb68da37637684d317b5da574c56"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_017.snbt": {
-      "size": 812,
-      "sha256": "bb2eda4debc9756ad8e75358383fe80e631235ac482208ee1ae649f2af232477"
+      "size": 904,
+      "sha256": "29fe193e9e1057c80736eebf7432ab2b9e8aa5396c0b1858a425e2549858e1ad"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_018.snbt": {
-      "size": 800,
-      "sha256": "a2dea530dc2891adb5e81c228d0fb42c03b548714072a99e759baeb288870103"
+      "size": 892,
+      "sha256": "93c8e76ec2291d7a4351ccfa5922162e32b7367827dd3a741d9df9b021457659"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_019.snbt": {
-      "size": 779,
-      "sha256": "5817710d6d721e03d6b6611da294835abf5d1df0d65dcb5bdc4db72eaaa3b394"
+      "size": 871,
+      "sha256": "0c1b69671e30b98bc1ce2d174b9297dcb2dde875703ccd149329be676f69af5d"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_01a.snbt": {
-      "size": 779,
-      "sha256": "6c822bc077bf16829906777bcc45f553f8a5644b98a984654f0fa58c2a800909"
+      "size": 871,
+      "sha256": "948cf70c1c3aae2465e55826569d34d2d392ca7332c937fddf994f5a31a4e8b8"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_01b.snbt": {
-      "size": 662,
-      "sha256": "ed07d8d3629762e5de855ecb6806e393269b2a615a91b4343ada026c78490a65"
+      "size": 754,
+      "sha256": "233dde961d60114493c4093551f3b1c5578e33a5773675dee8c8c69fb9e7681a"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_1_01c.snbt": {
-      "size": 653,
-      "sha256": "d27930e7fd2b3bbc812a4ba075ec2421cf891ce87fb71cd3fd5691b809eaf49a"
+      "size": 745,
+      "sha256": "b4f7a63271c0e0ad23e818ca277b9c4f6f90af37184e1d815edacebd201a7421"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2.snbt": {
-      "size": 1274,
-      "sha256": "0ef0bbaf35bca7b95a6c263b785765daa0f22a882760687e06504bff869de6d2"
+      "size": 1354,
+      "sha256": "ad373b919a329670006306667a65edc9d218fc528e1c6a924f5b2d3098d8f7f5"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_001.snbt": {
-      "size": 1290,
-      "sha256": "f6a9167c637fbb86e28f6abeccf718ca64910d552b478858a6581566f1456f41"
+      "size": 1382,
+      "sha256": "c1a126361f779b59db06d2a93d95f8571a3e0428cb3d319f7dfc4a75feb0506e"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_002.snbt": {
-      "size": 1292,
-      "sha256": "78a7d2a2b3d9ac3ffea61378f15530e7b4635992bb699a0bcba50fa56e2e7ef1"
+      "size": 1384,
+      "sha256": "78b053d47b318d1363ae589e5b6491e82019219f6d993d1d2d77ce1af420c9b8"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_003.snbt": {
-      "size": 1289,
-      "sha256": "b56798e880854737d0b1c4493b39ee0a4ce64cf376151ea4ee4f6445a2ea27fb"
+      "size": 1381,
+      "sha256": "d506a6e61edfef1e1d2f962aacbe806f6c1f4edb95d09eaa0adeed79d74f37f9"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_004.snbt": {
-      "size": 1277,
-      "sha256": "70d4f6de1a8ed8035bc3538bf631caba570f9201dbbf6bc963e93ac0ba7f990e"
+      "size": 1369,
+      "sha256": "e8ad1a633c16f2f2a73be88328e15b2fcad3c76d73a69c5dd867b966269bf8fb"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_005.snbt": {
-      "size": 1260,
-      "sha256": "8817defbfb1b1b8946de20fd0b50a98d2d51576f51c44812aa301774c7166c29"
+      "size": 1352,
+      "sha256": "011c55387faca528a7de5de7363658d4c8f09dac3f7a2a0ab812b015982abc2d"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_006.snbt": {
-      "size": 1277,
-      "sha256": "015378e173901e2bf8705dc19122d53515cbcaec03d4f9592c24c327f5ad36bf"
+      "size": 1369,
+      "sha256": "43e97d7f7220c242c8571766975ede5db180712b807c43c41567fcc7e09c0ab3"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_007.snbt": {
-      "size": 1249,
-      "sha256": "a272363777fcbc9e5391869a2877d6667dac1c587119adae838ca09dcc830d27"
+      "size": 1341,
+      "sha256": "25804ff08add51fae07190d7eb6473d834d92a8269771dd69f2a1ac893f28b1c"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_008.snbt": {
-      "size": 1290,
-      "sha256": "2e59c0f4b583f1d1940e36b457979f102b2222b26e830c479ce3725d2322f459"
+      "size": 1382,
+      "sha256": "0211837090e11535e1b435ec1df1f81b733d7054c2165ad15c2977a56e75019b"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_009.snbt": {
-      "size": 1289,
-      "sha256": "3320f3d81d26cc9609d24dcb5b02c125667b8b771142e019cb40a8624e0c7516"
+      "size": 1381,
+      "sha256": "8dba19880cb2fbe401d40e3a015751aca327443ee63c86cf9d19d4ac2d0d9550"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_00a.snbt": {
-      "size": 1258,
-      "sha256": "6054ded18f18eb3eb80daefc274bd2e31e56c92d54100e570494264ad3b975ee"
+      "size": 1350,
+      "sha256": "3f664172ec459d37f02f66e5c682b750717f40b8e8334e5f28b9cfc052405649"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_00b.snbt": {
-      "size": 1248,
-      "sha256": "14d58c735fc86584d64ba4f42c98a36211d14a7c788e348e3b4429361883b540"
+      "size": 1340,
+      "sha256": "3894d2861fa0ea083f925e495c097adc56fa308392ecc9b59ccf3155388edf0f"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_00c.snbt": {
-      "size": 1237,
-      "sha256": "5f42b0b7eb071a586f3b46e561548302ff5551be8fd8d4f5e2dcf9b9a7a1946d"
+      "size": 1329,
+      "sha256": "e7560941077a8088ebfb458823ea039b580d6dced2bb735a9ae63dafd07caec4"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_00d.snbt": {
-      "size": 1110,
-      "sha256": "b2f74a1d391b9e364aade6266fc2b1e65f7c431bfeb4f2f227f14f3eb46cd69e"
+      "size": 1202,
+      "sha256": "a71c91ff3e488ec0fae17af92864ae3f4ec12ba88498d5ae9e5a9ee53d92fbf9"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_00e.snbt": {
-      "size": 1164,
-      "sha256": "19a3841514586edff9cc23776e7880d4de2799754e20baadbb2a62ce55c49440"
+      "size": 1256,
+      "sha256": "13919b2cab87f8d5dc19af6dd06ac5920de3b461f419273856a1dc713c7cffc0"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_00f.snbt": {
-      "size": 1170,
-      "sha256": "f851d3deef289bcfe66a530fcb3a8951720b36fe0e081de140c9961253127545"
+      "size": 1262,
+      "sha256": "b64a5d7b2099f32397398e8976febcdf72585a840697ee88fd14c026eb5d5637"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_010.snbt": {
-      "size": 1158,
-      "sha256": "3f6a507e5b53f0eaca8b46c1de0b5ab7002573d5e7e0adf9e912c86c982e9493"
+      "size": 1250,
+      "sha256": "d7e5472c3522853a25087d743ad06ee58e25021609b072379a142edc15e22360"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_011.snbt": {
-      "size": 1135,
-      "sha256": "730fa7b55c55ae79090033e7182ea32eadf2c66ca110d73071bc0b0b28b6a356"
+      "size": 1227,
+      "sha256": "73ff10c712fbbd7ecf6bf335edced2f19c1d02803ddd3385de7c10adfc56f888"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_012.snbt": {
-      "size": 1126,
-      "sha256": "9018b5db6e7cd245159e969dcdf6baeab993c277baaf1b01c62b1bc14c421f7b"
+      "size": 1218,
+      "sha256": "cd4be43adf66754153133449f67496506b4daf7452d3691d98febcc48f74a4b7"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_013.snbt": {
-      "size": 1124,
-      "sha256": "083060a1704f60277a5792763a1f46f01ad14ce87a7f76c9a1c5c9b7fcedbcbb"
+      "size": 1216,
+      "sha256": "dd97f14623a716349ba9773eb786e2a27bc77c5424c4773bd959e06027ebcea9"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_014.snbt": {
-      "size": 998,
-      "sha256": "c40664ba63d29b3ab94bcf51e38c481ee27590fd28cd58e6400be72f7efd41ba"
+      "size": 1090,
+      "sha256": "526a7fae53d7b3bf4de6bb8531dc6d9f86f180380bbbfa48d6c0f65f54ac887c"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_015.snbt": {
-      "size": 998,
-      "sha256": "040a3ecf0ad1e0d9a0d15343c1095d7af837403117e97c24556d1c4ca192c070"
+      "size": 1090,
+      "sha256": "094c6a0c4d18ef9e941cdddecfaab892dded231a41d1448a2332375243897429"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_016.snbt": {
-      "size": 1050,
-      "sha256": "eb9380831377bb486927c8183af5b042071d60a0997a309125f786c961c68a9d"
+      "size": 1142,
+      "sha256": "f72e98f69128b7e21361534e9bf17ed27e9016737994a071eab1c4af92abc473"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_017.snbt": {
-      "size": 1029,
-      "sha256": "d3c6f0c06f7f0e0dd709eb1ae9f70b08f40cb2a9fffdc095dcb1b635c24a50bf"
+      "size": 1121,
+      "sha256": "7c1077f43616036310ae5a19a0c774e252ceec498b0e685d7ddf05b716e95d5e"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_018.snbt": {
-      "size": 1012,
-      "sha256": "788fe6a93b1a86d192b9e27e74103315127086b7c5c5ea71f403ed8065c22883"
+      "size": 1104,
+      "sha256": "a801ceda1b2518f4a8de1c73aaa80d5afa19e408a509bf8b367f8fcf9e78e842"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_019.snbt": {
-      "size": 936,
-      "sha256": "2f9768cc076b56d1da93330ad8ff03114d78b045cfc6b17e9446265b221a7aee"
+      "size": 1028,
+      "sha256": "1784bf9211ea7e097a281438453c4997303a0d6fae5990529c052825385eb8d3"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_01a.snbt": {
-      "size": 926,
-      "sha256": "ab53854b120e892a80d08fcb5bf2fbf29e5da279824de90b20cf77356d0b1588"
+      "size": 1018,
+      "sha256": "636de104a30f7d7f14368f8a8c4566d5f901f41772e1b377fc9de5623e3be27a"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_01b.snbt": {
-      "size": 923,
-      "sha256": "79f33f10adc27b046049b3877905364401ce4b86cac4086ce13154207d932399"
+      "size": 1015,
+      "sha256": "f78d338ed0aac1f2c0c7d588ed4ad892ee2061e456f0839d2a56838da0202137"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_01c.snbt": {
-      "size": 917,
-      "sha256": "0b42781d756fa8bff6ae0ff0b014ce9088adfff5f4d53ccd1ada7987136a666b"
+      "size": 1009,
+      "sha256": "196a3b6b52cfa93e4201d133334ce2ac171ad7b7db17adeeaac7069fa0960816"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_01d.snbt": {
-      "size": 917,
-      "sha256": "f678b3f3b4b30a8e5d0a28a14e4edc90a395d97d62912f18bf0323b537beb580"
+      "size": 1009,
+      "sha256": "b77c89882f01acd9744382addbc3a8eb974e8f389d037646b35bda09af8b0fca"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_01e.snbt": {
-      "size": 887,
-      "sha256": "b4d9e039413f66c6d31ff7360d6db91aa98b96ae58ef1187fa841f38ff2ba6f2"
+      "size": 979,
+      "sha256": "84e5cab38bf939b2134f5d64ddd5af5e977a6a89438e7ff44298506c60201c48"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_01f.snbt": {
-      "size": 774,
-      "sha256": "cf52237c55fa39b1657d6b17bd58268e19346e423ab7615e01c98392097a1cd5"
+      "size": 866,
+      "sha256": "28d60fa27633072346c858d731ea0ba2ff09c939cb66397b5cfe4c871c2b472a"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_020.snbt": {
-      "size": 812,
-      "sha256": "8d18f8ff85c83caea74b03fd4829c1ea5635957791184f4898ab9703d4e5071c"
+      "size": 904,
+      "sha256": "7ea87d3ea7bfc091fcfcfec2220948e1122df55272aceb0a735c1da5967cc3d2"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_021.snbt": {
-      "size": 800,
-      "sha256": "3ba228f502bfe540cfb57078e553a76477f6ba9112fe6dbad31621df3cd86c5a"
+      "size": 892,
+      "sha256": "c70075838db30e9b3d03e8beea1f4280c5aa0cdf1f4906a89e8e58d1dbfcdeb5"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_022.snbt": {
-      "size": 795,
-      "sha256": "9926805ca7b3ac453399c16c178932f69f123ea368f9ecb1f5ee1d6d620a2efb"
+      "size": 887,
+      "sha256": "b225027c7b2265470b0296aa4d67a5065de6fbb4ddf122a33562489a313f49dc"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_023.snbt": {
-      "size": 765,
-      "sha256": "766e886926e1d960265afb9ebec0a4e78a05344f88e2fc6814e24bec495a6e90"
+      "size": 857,
+      "sha256": "a822444b7a3b68cc4f8304f50a6e1a95ee5cb9b41ebd09b37a8f2dde65099238"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_024.snbt": {
-      "size": 773,
-      "sha256": "9d6d9b3c5a806b5d1a69b4145b4bbc4abff613dbd8223da59c4024a9b7591860"
+      "size": 865,
+      "sha256": "24b89a9554d5240fb9569af2967fe0bb0d15163e086fb4c53c39fb84b43e896e"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_2_025.snbt": {
-      "size": 662,
-      "sha256": "39c80b6d74c0623fd3ae15b5434808b7aa59fd520d9d82c3a0e7cde3e1ec6c87"
+      "size": 754,
+      "sha256": "55f612cc887743dac9738a8786025644868779c25979b1a42907dc1388c1028d"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_1_3.snbt": {
-      "size": 1291,
-      "sha256": "5534257bf3e879bc889cf0ba13342935a71d8e7c4df85d8c10fe1828c7522e64"
+      "size": 1368,
+      "sha256": "4c2f867bde1ad7241d719dca455833927a38dde7da9fc59426656279542f7a75"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1.snbt": {
-      "size": 1395,
-      "sha256": "81bc0994ec7456d857a1dac99a88e3b36c265b09ff44c527778b75beeed8581e"
+      "size": 1475,
+      "sha256": "089e046ba824908f0c3b9d6e54e9c735e06f76b4879bc5b5a77c264703306f05"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_001.snbt": {
-      "size": 1407,
-      "sha256": "350d69530b008993695a87941e60e8e2fcb80ee986e9bd40c16792ae583cd6cc"
+      "size": 1499,
+      "sha256": "cfa9a00ccb89c7603b3be303e828a2a8b481fcc517193e271c9e217cf4df1b4e"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_002.snbt": {
-      "size": 1408,
-      "sha256": "2cc44405ad40572e98b7caa22ea614bd2930eac64c4ad85a11f145e7ec0a6edd"
+      "size": 1500,
+      "sha256": "504c8c399943a506ad08e8992350d61c399d0e40e6a07a6859015be5f325cbf4"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_003.snbt": {
-      "size": 1407,
-      "sha256": "15716a52c49141f3d8f8602c41b03b4404485122f23992b530c6997edf1fc09f"
+      "size": 1499,
+      "sha256": "ffd4c71d46781b70358308806961c295e224c5c536a47891382a06e29ece71b5"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_004.snbt": {
-      "size": 1408,
-      "sha256": "6043f45a3ea35cac0269aaaea2f145c17e8bc7253c88bb8c1b591caa962f210b"
+      "size": 1500,
+      "sha256": "31ee7cb0c9ade24b24e8db1243a5f7e07da28a47a1ac97bfdaf55d3b9d602b5f"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_005.snbt": {
-      "size": 1421,
-      "sha256": "93a57bd80beb71ec01725966593fe984e225fc9695ade65346c7786297155768"
+      "size": 1513,
+      "sha256": "6761a4e44b4b043afb75ace4e9ca3fc02ccff443ee70c7afc3a343d3949b611e"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_006.snbt": {
-      "size": 1418,
-      "sha256": "8906baae4a2d42d97e51bcb373baaf1dca7a002b8118fe1d9ab953308a7f0437"
+      "size": 1510,
+      "sha256": "df0ce61ae029afa520a397ce023de6c473add4ce18d02a137699650d6f177e17"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_007.snbt": {
-      "size": 1416,
-      "sha256": "216dca93a3000d9a8b590facbec62fed40ede590ad590fbe3226bc055eefaf2d"
+      "size": 1508,
+      "sha256": "473144709540a48330729a5943bf503434628c6bee788d4d6f756843efa08088"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_008.snbt": {
-      "size": 1384,
-      "sha256": "b83328074659464bf6194c51bd21050d949789b4754dd0d65cdf6076edf3b6f6"
+      "size": 1476,
+      "sha256": "963bb7bd1ff22f21e09e6167d773604b680c47fa61f7f032de61cbfa11354524"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_009.snbt": {
-      "size": 1404,
-      "sha256": "30525bb5a0079832c1f6665179f5fe6729e25b6a802d2b610d3bce8c0e5fb73a"
+      "size": 1496,
+      "sha256": "8997daed1980047497b0ddc3aa3cae27ffcd6ff8dd06297b1f90708f19f63b36"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_00a.snbt": {
-      "size": 1416,
-      "sha256": "2337c646d91ab649462d84509e569eba3ad33486549d4091449c18375a2d3ad7"
+      "size": 1508,
+      "sha256": "6468408299c9e642553d434ae8772374cd054538c9c6b0bec889ec95ea7cce20"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_00b.snbt": {
-      "size": 1408,
-      "sha256": "75ef22ed9c2ce9e27a49298aba4f436d1596384155bee398f27ef08c1e0efc2e"
+      "size": 1500,
+      "sha256": "96c484fc9f3a5ea39aa0baab5e571f3d72d85ff9c571f290e6af93c25a77ffb7"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_00c.snbt": {
-      "size": 1415,
-      "sha256": "d4a9694eb6d9d07e766bb385bc1bfe37aee831792be149cc07a26b2135d0993a"
+      "size": 1507,
+      "sha256": "0d15aa3c4d1b7d8d89437f64b8068401da7224c659961a5895b83847c7211511"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_00d.snbt": {
-      "size": 1408,
-      "sha256": "da0f0e477b373448545750692e1d9eb8c0bb5fbf2222d09bf34cec29a9356aa1"
+      "size": 1500,
+      "sha256": "7c0a1ddfd93a6fc6c75e44a2082c7d29acb9390ed2c85c1a360d6c96861e2cd6"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_00e.snbt": {
-      "size": 1414,
-      "sha256": "08094b04afdbdda04bd85ec8250cc506c5098594d31d41de29ce221fef21d0ed"
+      "size": 1506,
+      "sha256": "f313b93aeeeb05280d471e9300c12a31343ef7f7e65814960961e37d7b6eae0c"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_00f.snbt": {
-      "size": 1408,
-      "sha256": "7b126cbdc669bca3d12215bffeddf829f8d663b99931a1c7f9429278f5fdf44f"
+      "size": 1500,
+      "sha256": "d7e6b3b82eca96fcbed3a6106a1e8fc5ecd6d4c07945a8c2c4554de2e5c840a0"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_010.snbt": {
-      "size": 1422,
-      "sha256": "483072145cbd778daea6353daaf5d736f503a27dc0bb89f962d58a3bfa76dc44"
+      "size": 1514,
+      "sha256": "59df75e7f601a36a7e2197e665da9a05caeb108cedffc92f484b5b860260e412"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_011.snbt": {
-      "size": 1414,
-      "sha256": "60514fe1bb79b0c05a735861343ac29911eb1e8fc33869a739962df5811dbf28"
+      "size": 1506,
+      "sha256": "89a7f2008c42b5bc22c06a976ec555112e51fca28360c278eca56808f92f11be"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_012.snbt": {
-      "size": 1414,
-      "sha256": "deff828f6714d97b7381b5bbc8768908129c8bf6e421ff2e12b8f5ff95aed2c0"
+      "size": 1506,
+      "sha256": "d8baf776f683f67a40169b0624bda28f0bddd5785f9b12fc79ea1429fae692ae"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_013.snbt": {
-      "size": 1126,
-      "sha256": "32f25e82544d19f8f8f13773e9127e66cf18b835a8505d2662fd2351f2d51605"
+      "size": 1218,
+      "sha256": "0bbae21c7240b9ee7304e74680cb0b07a752accced46f31d309da7654478e11e"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_014.snbt": {
-      "size": 1124,
-      "sha256": "444699bf42e8f9006b2f6ab04f1a5563580a95f80b2440ef66ec4ab3e523f1a0"
+      "size": 1216,
+      "sha256": "096ddb6de91642ec6767e6a10387da59829d27ee2e3ee52805eda0ee4195f546"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_015.snbt": {
-      "size": 1012,
-      "sha256": "6cd8e7f67e680d9c483b1c6f57784f983100702577f95cb720f18e3dabaf0ae8"
+      "size": 1104,
+      "sha256": "d97ebfd186b4786f0ad6cde8ac0fa69e0ca54ef2c598ff3a963f87e19cdbd265"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_1_016.snbt": {
-      "size": 662,
-      "sha256": "ddd1fe7bc354574fada3b28c14375ed81d50718aff066be9d2ac007f2c7e33bf"
+      "size": 754,
+      "sha256": "31a51902368276347bf2f812c3a48ce58975a97c5d9aefab4a7c9473afd6f989"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2.snbt": {
-      "size": 1398,
-      "sha256": "166a2fed76b13aaa9d3cd4355b483ad7a2e7ed3448240ae9d10a8a7599efa4e7"
+      "size": 1478,
+      "sha256": "322a42e13134139213cf67cbfecbbd68ed942e327a2c87432645514dec92e6f0"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_001.snbt": {
-      "size": 1409,
-      "sha256": "e2c5ee94aa880e6cefdf8fad7149977e98bf7ff1e450fc569cb4f4548be90c5b"
+      "size": 1501,
+      "sha256": "d1924ba2a8e6ee1887d1928790f99fb5e5a9f84583a63fa0a692af46ee9b2a9b"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_002.snbt": {
-      "size": 1411,
-      "sha256": "f6b1d79bc314a273049f13e5b31f4c8c56997d24a1ec3ee0af9d00626656bf4d"
+      "size": 1503,
+      "sha256": "e56c89789833db30bbab7db8e536bfbf8f6cd513ed74d8cf40fd4c174dff8656"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_003.snbt": {
-      "size": 1408,
-      "sha256": "94231cf3813c3ff123d85454e28fd9057b2b852d388911cd45b7d505d7138a0b"
+      "size": 1500,
+      "sha256": "447734d4465ac6248c3ee23e539ea81b28bceeb79488bad6685fc7589a01c1b7"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_004.snbt": {
-      "size": 1399,
-      "sha256": "d28f2cbf5f4672c6c42e1718de8217fdf36e8e141380e0d7a517b3c7bcc123b0"
+      "size": 1491,
+      "sha256": "bdcacbbc667284ef91471ef7a65a0672db936cdb5d5e35dbfb58a403ed8a1748"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_005.snbt": {
-      "size": 1394,
-      "sha256": "e131376118a8421d13d82f94a684bff9bd440949eaee831e8b8582fa16ce28b4"
+      "size": 1486,
+      "sha256": "c2162ce6cc1708dbae7dbca9857f28f58ac107119a25c139861b33ab557ad6e2"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_006.snbt": {
-      "size": 1402,
-      "sha256": "1930084f37080f75af5822121dcb7cfcced5d9a932bfb7dcca870ac2e1358d2c"
+      "size": 1494,
+      "sha256": "62f4cde3bd3c5db75ce6e5d9c458ecdd5b0b33c5d14a89fb959bc240ece90428"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_007.snbt": {
-      "size": 1408,
-      "sha256": "6cbc52a71573cf250e8e87f01e564a69c5b92eea6fbe9f6fde3c1d7beb02987c"
+      "size": 1500,
+      "sha256": "76beb0244a7cfc96e72d221a103d99621be308fb34a62230d6db1aa90f4a91d0"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_008.snbt": {
-      "size": 1408,
-      "sha256": "5b25de7ada37388cc3ad14524566e4d9f5f04bfe717c88bc8b1baa11d0e941cd"
+      "size": 1500,
+      "sha256": "71aa6706555a811c2cba107e7315d0e4700251b3f4d01df3dfe0cd3a90909d7b"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_009.snbt": {
-      "size": 1410,
-      "sha256": "03553e8c875f3de6c526c6739ec4fb39d4dc9e679e2f8483c7ed31e3bf63939e"
+      "size": 1502,
+      "sha256": "32be0b4b40519932bd5f29f9b12337d8fe4e963423a13d7285fe2fc216d8185e"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_00a.snbt": {
-      "size": 1408,
-      "sha256": "6466a088f9a24001f48ae7fc4eb81270d2013f779753be35447e71a3b97c8da8"
+      "size": 1500,
+      "sha256": "5bff5ac8e86c7cfe637343086f8b6fb79db79f57d0e5f4ae9a09a875e7e59106"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_00b.snbt": {
-      "size": 1409,
-      "sha256": "f5ff7dd54f86f652515032d0e4bc5dac4b5f4033a2bb9fa6cf910ba67a77f5ff"
+      "size": 1501,
+      "sha256": "dd581a33a53b2f3b099d0d4e687ff9aebe8d8a17dc8b9c829eb27fdb710bbea9"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_00c.snbt": {
-      "size": 1422,
-      "sha256": "d11a00d068b7e0ba39c720e719dd8bd45baafbaad5f998b9b3cff786c872c885"
+      "size": 1514,
+      "sha256": "1ac5aa4c0731cf3559cfb32ee45b6776126dfc64c123f8453c12c3f34fb53eb0"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_00d.snbt": {
-      "size": 1408,
-      "sha256": "1ca137a270dd602d726d0fc351b576f0d828c67fa637e2b2d91ee336c3e3ef7f"
+      "size": 1500,
+      "sha256": "3e048bd5efd48a4d67f11121f3ed7cd98938ee97d6c44026b676cb83e8e52808"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_00e.snbt": {
-      "size": 1409,
-      "sha256": "6deb17a592a096eeb3606d24357c044f79abaf720ecc48725363eb4d5dcf68de"
+      "size": 1501,
+      "sha256": "d918b9d7d9ee56725d1404cae3800ed926882e3b0ef016b4d2d9106ff33c7524"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_00f.snbt": {
-      "size": 1424,
-      "sha256": "59d2ea77a40d7e8eb9128525d7481058e8876f0258b8e5b1433ef039736cfad5"
+      "size": 1516,
+      "sha256": "c95e3d726f25ff5b39aa2f5bfc6c4c177fde1b861c1ae7afee93ac7ea6042493"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_010.snbt": {
-      "size": 1423,
-      "sha256": "2c7e999077336a5b9a939bbebe8e440a5bc8d235717e37e276197af2b8bc86f5"
+      "size": 1515,
+      "sha256": "cf098f5e024ec09b7c1b140949f357e408302669818c0395264883bb6c2849e6"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_011.snbt": {
-      "size": 1420,
-      "sha256": "018a8389901c9438aba62ac51d5be4e862687821a891eeedf491dc51147b3837"
+      "size": 1512,
+      "sha256": "da9d9c956cf79c31ffa81c940e85eb781b616a2f072bdffea6933f80e0ac6980"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_012.snbt": {
-      "size": 1419,
-      "sha256": "7da634ebd5540086eeec044a1a35fe7e1bfeb405614ef718745013b26a042c8d"
+      "size": 1511,
+      "sha256": "74b3e7075ea0c401c599003c9cde798e08d8da45a1c583b4c901cd4933090a42"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_013.snbt": {
-      "size": 1418,
-      "sha256": "6bd608508188dcc7b4dcd85bf5b82644988deea8a91318f28f4ca16d14891635"
+      "size": 1510,
+      "sha256": "b4f64e77d36e58a9d98cc1f906ec6ad257879fe6ed001d3ea6eb42647c519582"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_014.snbt": {
-      "size": 1386,
-      "sha256": "28554672bc51fd784178ff19462d21d3dc361224315206ec0fdd67e8bfd34a34"
+      "size": 1478,
+      "sha256": "1751f3ef62dacc83fd1858e003d28060ddcb8d8c22252f680b12bdfc3f18ba47"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_015.snbt": {
-      "size": 1405,
-      "sha256": "2193bf715756c70c624ed9395201301938fc9be97af1fa98a26594fe9a3a0c4d"
+      "size": 1497,
+      "sha256": "93b5c2a9a7181ea163ac5c3de8138b363c88c26c51d9c125a82c6bb07fac2bba"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_016.snbt": {
-      "size": 1409,
-      "sha256": "a44342328b5aba95135a1bc6147e1e9c0dc76ac3f68dbe8d2fe157543d42414f"
+      "size": 1501,
+      "sha256": "79793d5373eaaa84976ffc488a9315d907816c1b70399bba45242851c1d50ce3"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_017.snbt": {
-      "size": 1408,
-      "sha256": "a8235127de687eec28049e006c32ad17f2b9c3870fffbe2e4a09521cead10c21"
+      "size": 1500,
+      "sha256": "0d89c3a0694682ece467067e17d361c806b1edaa34b7a52e3cb6c0ad33106c31"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_018.snbt": {
-      "size": 1417,
-      "sha256": "0af9d0b3451fa37984223d8ea223e9c56c512a9f8fedfd686825fb2b71f2430d"
+      "size": 1509,
+      "sha256": "788cde21cf5fda65b4c82eef824a4a4a45ee5449b7d34b8c841f61b271a4baa7"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_019.snbt": {
-      "size": 1409,
-      "sha256": "0ac52ec1866cfca846c1da8f4f2ec01afaf9d522c3df5fbcbe7399c98c86923c"
+      "size": 1501,
+      "sha256": "092eabfd4afdf3678bccfe06ef7daddf50bda42c6b0b7eecb2309a8ba3f82426"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_01a.snbt": {
-      "size": 1416,
-      "sha256": "e0247226825e6a205ce8759c1471d9caf5d02769a86a27054e1af9553ca6192f"
+      "size": 1508,
+      "sha256": "42dc326a2f474a5b5b0b7be7c77499e22359f5d9f73f77d7d37b0d9618881eb7"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_01b.snbt": {
-      "size": 1409,
-      "sha256": "fd34ee39c61b6855aa7a4344f6b194c63fceb188bd524bb03077e72d246bd7e1"
+      "size": 1501,
+      "sha256": "558e56cb8735d1d7f2c5142459f24244ec5290096452fb48639547efcc06d1e5"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_01c.snbt": {
-      "size": 1415,
-      "sha256": "f69b8a61f90ca852e16e1dfec0cad85f8df9a67b8f04b915f5efa5c98dc039c5"
+      "size": 1507,
+      "sha256": "c4c4c3653b632e716b32c4caaaba85f1fdb10d531f27266f353a687f4f0a37e1"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_01d.snbt": {
-      "size": 1401,
-      "sha256": "907585ec7bcfdf9869732f742ddbed1ac860256cb646578a761ebb99d866d090"
+      "size": 1493,
+      "sha256": "2688f3a165832f6661858bf81719a1219518ad64ab0c42fac2ed8d5fa84e57d6"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_01e.snbt": {
-      "size": 1408,
-      "sha256": "82f79e8df5f955e3fbb5d8e6e1879fac3975fbecf9813576e26660347ef90773"
+      "size": 1500,
+      "sha256": "8982cc89b2dea97f1943227d5cad677ad16959c8a0119adea0176e74c0ec77a3"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_01f.snbt": {
-      "size": 1422,
-      "sha256": "e2cd7e863f7a038aaf7b3dc43913f4d9caa179fa9bb2beb73c86fc2a6609f665"
+      "size": 1514,
+      "sha256": "ea90e9f7110be6d62aa32c5de64aed6d9cec49bd6fe1cc8b0a266f17f378f95c"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_020.snbt": {
-      "size": 1414,
-      "sha256": "a2a4f48807e865d893ef8fc9608283c0228d90f224f0e8da499f34e6bf2fc973"
+      "size": 1506,
+      "sha256": "5477b5ff43331ef3cea88c12e61c96ff7191b338853eb5340c043aa5b97969f6"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_021.snbt": {
-      "size": 1414,
-      "sha256": "34b8d49feab1b9c91f2981013ec515cbc86e003dec205470fcc3a4db2c5f439d"
+      "size": 1506,
+      "sha256": "29efd66eac3639c5388540d0ffcfb72f46709d03e4a50ff715d8193978045085"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_022.snbt": {
-      "size": 1124,
-      "sha256": "1bab3dad1aad06c3395331be0289e3ff136c39aa5ffb1de5fdd3a020277abb5e"
+      "size": 1216,
+      "sha256": "e2876f9531b7d278a82608ef53dc8d27027162e8a636b662fc7d2e4877cc32c8"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_023.snbt": {
-      "size": 1012,
-      "sha256": "6da7e2b6ddf7ec53c4ac6fdd476d5d6a5d8556a35c7d5149644bde1c194627c8"
+      "size": 1104,
+      "sha256": "200a76ee352900cda3adc02000ea99ef8b8aee26198c25b4458814915cff9f2b"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_2_024.snbt": {
-      "size": 662,
-      "sha256": "36730403e0466763647d723e1d54c630f477bbcfbe88692d7a54b339f4b51c15"
+      "size": 754,
+      "sha256": "269bca95fac853b429084625db495b727fc641e6fa74ac39d26d66c88288ef7f"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_2_3.snbt": {
-      "size": 1398,
-      "sha256": "6a752314dcc30cb4cb38e9d7f0696c8534c5e32c1988cd4dbb9d7b6b5ab2f498"
+      "size": 1475,
+      "sha256": "4f6a5a06456e4c424e4eb4d875872c6aac6dbc1c8803bc9a7f0451201f3dfae0"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1.snbt": {
-      "size": 1396,
-      "sha256": "e86755870c7097706e99254088083736e3f8203e3186d841a3c743e3d2297dcb"
+      "size": 1476,
+      "sha256": "a225116eb282101da619e82a3cbfe19cec629d9b33bf47934dbe4dde2745447d"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_001.snbt": {
-      "size": 1399,
-      "sha256": "f0fafa4595b863d108a603a0c3770e13929422f7d68d24e1f5c16c3416a1e5cb"
+      "size": 1491,
+      "sha256": "43d9274f7c61933e9ca5c7ce0eb3c4b165950ede9a9fb57d900908ae8e02a38a"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_002.snbt": {
-      "size": 1407,
-      "sha256": "ee276f5c05e06844d517415169b3c9e568d19ea9d3d2e109db6f02f3862b880e"
+      "size": 1499,
+      "sha256": "cb7f973d41711dd6057e21809b5dd475c7fb688aefbb3b320a9c6f64d4f8c6fa"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_003.snbt": {
-      "size": 1393,
-      "sha256": "922062eb1d6d13a3d62dbca54d13a1372c655ad0fa9232e69a973c022fade156"
+      "size": 1485,
+      "sha256": "e8f330a39d26db9077abcbbb00a3e2f0e37c82b358fc908cd158f3736daf687a"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_004.snbt": {
-      "size": 1407,
-      "sha256": "f08a4b7451ef8b8b8c882024738787b5ed353122b9db84a0ea24d9946754f60b"
+      "size": 1499,
+      "sha256": "5fdf186d163890c08707e78f264ef86f830e95c3db2579237b902499f4076b74"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_005.snbt": {
-      "size": 1430,
-      "sha256": "ca2d1e35dda8c7e9cd0d9053c8e3fa8fa15ab35d6ce7867ebf0eebefd39c1f85"
+      "size": 1522,
+      "sha256": "24f83101af93c97425e08421ebad10cca8fc8a45af023153b728ccf06aeda0d2"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_006.snbt": {
-      "size": 1400,
-      "sha256": "b0aeb8c527d87fadf93b0e1d594d96d55ef66152c633cf784c1214869e9a05ca"
+      "size": 1492,
+      "sha256": "90ed47f00f2ad3c311688e87a40af96df7e10ce4a8365f77ec53c1354d0e4675"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_007.snbt": {
-      "size": 1430,
-      "sha256": "4ce9c1eff24889ee8cc50de4472c5842af5e64685becf9a725b85dcbb98b9c25"
+      "size": 1522,
+      "sha256": "f9f0debadcd54db06061a648478a2a631623cbd6638d299de25ee9bf7c2c43d0"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_008.snbt": {
-      "size": 1386,
-      "sha256": "7be088355ac5f3067ac5aa2942b4deb7f960bf7bd439a1915f0c776e5e6f73b3"
+      "size": 1478,
+      "sha256": "efcc9b9ddfed4a2696a90279b7062cfed794bbd6aa26de92f659b896e8120143"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_009.snbt": {
-      "size": 1393,
-      "sha256": "10c9e16f4d7f014d5119c1590fa5357ec64b1851e62913f9d4408eeee48327b9"
+      "size": 1485,
+      "sha256": "e4074b8339c96b7282e5182d230786f4cdaf0cd9331c4a04a6f7b33579cb4bbd"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_00a.snbt": {
-      "size": 1384,
-      "sha256": "e1d8844e79af94bf525a82e473b08bdf63fb3d3bc030053f18b8ca3a69f27b6d"
+      "size": 1476,
+      "sha256": "844e2cfe2e64d92e43f995efc7fa57d764e9b5382f861ea9e57d76bd9b8082ea"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_00b.snbt": {
-      "size": 1413,
-      "sha256": "3eed72353f82a599fb42596cfa6b07b2c8ea4451aa0c155edcccc75cbe3fd9c9"
+      "size": 1505,
+      "sha256": "d0bc673ded93f18575d082508a7bd982d60fe56a9751fcdd876c9f756d674021"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_00c.snbt": {
-      "size": 1395,
-      "sha256": "3b208829eceb6780bd7b394952db01306d32cb5e83902343d2653bfb5e09536b"
+      "size": 1487,
+      "sha256": "848d2251eb92140d36c6c6ecc32fa1c379135f79800ed9e344f89492324c4dd9"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_00d.snbt": {
-      "size": 1387,
-      "sha256": "b4c313dc4329d59dae24e810dbab0f237e392d9bd38db4648fb0893d67ab7684"
+      "size": 1479,
+      "sha256": "227ea5afac77bf88d385af5186558df9bc0d1b08243e13807379c2f34b0ee8d4"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_00e.snbt": {
-      "size": 1391,
-      "sha256": "9f5c853db462fc7b5ec782c153374467ba003e26c0d54cc39aa91d228f0a810e"
+      "size": 1483,
+      "sha256": "ba917c7edead3c6afc79fa84544faab6545ad7860d42da1e9ae140373b577dbe"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_00f.snbt": {
-      "size": 1384,
-      "sha256": "093243f7fe7a506cf6f7d10c8a3d27c89cdb169703b6fab594311a436a24ca2f"
+      "size": 1476,
+      "sha256": "74500fca63ad101e5dbc50bb4d8b06e5debbc29e865b89dd80dd080c63ff4b48"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_010.snbt": {
-      "size": 1423,
-      "sha256": "553c457a1ba100510d57efcd33b748f00e88c5e22507377dfc11fa0566eecafb"
+      "size": 1515,
+      "sha256": "e07e94cccb1c51dbd4c5ac1b23ba9c9e4e99ef17fae1f86e75670a437705a738"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_011.snbt": {
-      "size": 1425,
-      "sha256": "92ab05a5d6b40c9cbd9de2b00f18b902541bbbdf1b00783756c558d3749debc3"
+      "size": 1517,
+      "sha256": "bc5f7a5cc2d5f1eba7e6c632c3520dd5e4316ee1af7d72f8324b1a33fc8d2501"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_012.snbt": {
-      "size": 1425,
-      "sha256": "a4968ff435cc9081a339387baec0cac88ad8e11faaee7be6a27f77872422b8e7"
+      "size": 1517,
+      "sha256": "0504846eb015b67d1cfca7a48015c1a5c5d1e3cd2e8ac787fe5e75d0a812e654"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_013.snbt": {
-      "size": 1432,
-      "sha256": "595c578c6dd1f23fc287f5b5b7b4a6ed3e4dc7934f4d323d81124937ba3aa2b2"
+      "size": 1524,
+      "sha256": "76d28c7074527976033744a5a599f6ecea43729d268d12f950dabff4e2a850c8"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_014.snbt": {
-      "size": 1388,
-      "sha256": "af547d51c11ac4414ecdfdcd463e37e957194085064718cbffed198854bef742"
+      "size": 1480,
+      "sha256": "0562b5c823fd137f2efe9d2d2e3dfbd0330e4c0d18b5705d4e33a0b0d8ea5fdf"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_015.snbt": {
-      "size": 1422,
-      "sha256": "fad0b82c20ae473ccfa0bec36155aa6741022f16e59a2572e3fd14c93b5b238d"
+      "size": 1514,
+      "sha256": "33b9ed0816fdb3e106f1d752c25b418158016c8f2dbe3277ddb090b14a596eaf"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_016.snbt": {
-      "size": 1399,
-      "sha256": "5d6b148e2835cf9950b68277da2bffa5374d5d0e812ed55b2ecc8e6c26a2160a"
+      "size": 1491,
+      "sha256": "2b93c37f3f8659831a94c9740a493125d95c0ff803f319710a7b0bd2b39c5b05"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_017.snbt": {
-      "size": 1422,
-      "sha256": "179a922780a17b28484a458fd8d5149cf2c1b323fda61f9e4c0e1eb39f66806b"
+      "size": 1514,
+      "sha256": "fcbad112cc53ac3a843acc170db2cbd6f4b3099936ee0923d635baf5cf8e38ae"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_018.snbt": {
-      "size": 1396,
-      "sha256": "8c96886bdbd29d80f583b188f8194e16938ac6b28950e160bbdf78f1498b6f6f"
+      "size": 1488,
+      "sha256": "653f01e2d39e1087c4d823b8e0d37de496791bd68a6a769ef890fdd3ed5a6e36"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_019.snbt": {
-      "size": 1383,
-      "sha256": "d90b4ff61e60c418ba960301838a57c35ebdd8571b5451a93593c710a2c9b2ea"
+      "size": 1475,
+      "sha256": "f694b3e30963fd8df7828665c5ebe1dee49a6f4f12498fb360904df43d357494"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_01a.snbt": {
-      "size": 1411,
-      "sha256": "4151b4427fc31abc09c73b94bf1ed15f7a8452f30280fe9b21ba791d277b15c0"
+      "size": 1503,
+      "sha256": "aff6f0dadf4a16be8a07b9703cd3ceadbb849c838453348de5421e9f144e1cf0"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_01b.snbt": {
-      "size": 1399,
-      "sha256": "f4743b321daf4d4f1f778bfb8cc76826b19e2da331593a57a7ea854b9e90815e"
+      "size": 1491,
+      "sha256": "cf60588f6a843b91f92f7cc3a210006578b5c90de29d4eb1f8a26003e99b3ac9"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_01c.snbt": {
-      "size": 1396,
-      "sha256": "593dbdd3b8464eb057cbe4c0775751289554d83049b09720d2847f183356c0be"
+      "size": 1488,
+      "sha256": "2f3f66df3b321c47f0347d6d81aa08444d4d20d50cc31100c32c9a8ff43bb4ca"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_01d.snbt": {
-      "size": 1427,
-      "sha256": "4f5d855f6ab02ceaee58761766ac4326a2115944ccc63a9d71aab41ed1d7d247"
+      "size": 1519,
+      "sha256": "f040276fcf8327f2165a97ebf7ee0275dba810998f3a65d535ebad7b032db5c7"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_01e.snbt": {
-      "size": 1388,
-      "sha256": "2f408e5582c60488edbe89f07a3c21f84a7bcf82ab18348733f757fbd800a62a"
+      "size": 1480,
+      "sha256": "3b3c7158b5253f82b3e9d81222610564c18f70f299b76a0e2e00bf7fc4a817fe"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_1_01f.snbt": {
-      "size": 1396,
-      "sha256": "634f074adab46dd90ac1f1c7765001b036a54d9e7e45b6d5413192034cf98d88"
+      "size": 1488,
+      "sha256": "c5f6b53684fe1855137feaf77923c9e7bd27525d455e93b03156beb21806dd83"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2.snbt": {
-      "size": 1396,
-      "sha256": "2147e2f295dfa0273b1c3321898795d55bd05036fb4345c8202abf2ba69264f5"
+      "size": 1476,
+      "sha256": "217224b40b342bf6e1f93622d706055ab71fabdba8484e3690628b0761fa9af9"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_001.snbt": {
-      "size": 1399,
-      "sha256": "a050ed02644643bd62c0889ec5ef93a0fd3bc8a4bce07781f0c171a47863efce"
+      "size": 1491,
+      "sha256": "83272739c3a3f415bbd7309c3186520a78f20a472184f9ed83dccc0f0b739f67"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_002.snbt": {
-      "size": 1418,
-      "sha256": "69cc8a1e1bc47be078e1e277c23591832f7e6b4a4b2fb0317d9a7819b659ef35"
+      "size": 1510,
+      "sha256": "56630ea19cc10e32d33a8df3f2d4c0dad006be125fdc55737e70303fc014574f"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_003.snbt": {
-      "size": 1409,
-      "sha256": "ba7eafc4eb4a29431f6f77205232b627f2777d8c12bbef769a1994ebe1b423f4"
+      "size": 1501,
+      "sha256": "92def795fd4f113c7ce1ea8404f0c44c8cf5b474de5a9b3c20923bfba1d451c9"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_004.snbt": {
-      "size": 1407,
-      "sha256": "9c91c7701fa234be55047a9d302ccf4ce521c3aa41a63ffba6d74238fab4615f"
+      "size": 1499,
+      "sha256": "8bfad712d0cc128a7ff05c8e9b57ce8af7ed8d155c37d98fab8bbb7378e457e7"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_005.snbt": {
-      "size": 1393,
-      "sha256": "927b937778f2b635a55401604b87098f3b8dbf2bd6b31b39d7ff3a7a434294d7"
+      "size": 1485,
+      "sha256": "926f70f1a09fc2a5a310b7c595cd74721b308223c0b5c93f93455396b803dfde"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_006.snbt": {
-      "size": 1407,
-      "sha256": "4923bdd6648d600e1d1dbc5c702eb5efd58b7ba40e24a1d342f0421b5f8b9dbc"
+      "size": 1499,
+      "sha256": "36d4a7225cb299ec99f7adf21622b1dfbc65c7d94b0b828e6614892292812996"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_007.snbt": {
-      "size": 1400,
-      "sha256": "456121fbf149f2b5e31a15eef6d8b1f8653d1bddc8acfc5d249a60519a866655"
+      "size": 1492,
+      "sha256": "2412d783a99ed48a3074b11e8b985f31a4f04034f74f91fa84d57f7a9d752250"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_008.snbt": {
-      "size": 1430,
-      "sha256": "b1e94472b208828c5485ca678c05c9a1089af42371e760b425256a14dfabd66a"
+      "size": 1522,
+      "sha256": "89c386288b1923cd0ca284cb2b9ce5f38882f79a7e6204f5a7c1756fce424469"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_009.snbt": {
-      "size": 1407,
-      "sha256": "ae2be17637fc6173cf9b7af15a8ba04c55014ace841d59bb519035fa5e767051"
+      "size": 1499,
+      "sha256": "ce4c2f4162b1e9c6163c98c066f82f08c2fab513cfa2b77db5041685cc178f9c"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_00a.snbt": {
-      "size": 1407,
-      "sha256": "049b1e73057cfdcf28572f56912da1b5173272bb3bcf296129ad3c557d2492ae"
+      "size": 1499,
+      "sha256": "6c77d14ab28d11744e3ddcbd4f7e8045b8b8d15ab284ed20225c6a3d5b8336c9"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_00b.snbt": {
-      "size": 1401,
-      "sha256": "09a927ab7a0254a4fbdb6db98d5a7305beb012122ccbd9931bb45866b1002182"
+      "size": 1493,
+      "sha256": "23669db2e8cc289deacfc7cb007d472b1036731a1f8e7364ff1fa1255e0c1ca6"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_00c.snbt": {
-      "size": 1431,
-      "sha256": "076e599132795a1d4db65c4a1c33217486e044b4a480d129a0c9028c5c28fc00"
+      "size": 1523,
+      "sha256": "7a9cf0a8efa354975bc0dd69f798ce46c71ad6bd17bf55a6debb05a0c24f5383"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_00d.snbt": {
-      "size": 1387,
-      "sha256": "bc0928de34dd3b658d5ec05637054612b74939cacd6da4569734831884d7d3f3"
+      "size": 1479,
+      "sha256": "884952710167d9b66e8c6c04bbe489f1d94554e5a166ab39379a8c79eec56ab1"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_00e.snbt": {
-      "size": 1394,
-      "sha256": "8b5c3de9fb3e1734adfe33478e84468b21646c838a9d14d3e8e34ff0bb6c7560"
+      "size": 1486,
+      "sha256": "5197aa734aaff32cb26c4612a5e152f4346246e41ea0475f218e34fb2b260c0a"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_00f.snbt": {
-      "size": 1385,
-      "sha256": "0a5a1346812d6aa409deb3edde4b26a11b896b1eff07d7c049c27f8026386256"
+      "size": 1477,
+      "sha256": "7b84d3f2abf16b5b01ecf82372a67503761d81eccfd74ea6215bb6af805e5cc7"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_010.snbt": {
-      "size": 1414,
-      "sha256": "4f7bcdb86802a219e61cc6e7480ff894aab92cadbec9629a3f8503047d4d06bf"
+      "size": 1506,
+      "sha256": "79f2ffdab3169553d743839173b0b097f182ff641e4cda431b9224c6c4d222f2"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_011.snbt": {
-      "size": 1396,
-      "sha256": "9caf250b0c0c6b5c961dc28c823d1e8a0b3b2b8238c1347fda53e9b38037f68a"
+      "size": 1488,
+      "sha256": "a651f90b0fe339ac879be6635436dbe8fe884a53433f152f5761a6b415f58351"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_012.snbt": {
-      "size": 1388,
-      "sha256": "1b63736fb5812d38935caf77daf34249dac55dd07ee599bb5a516a135f628d4a"
+      "size": 1480,
+      "sha256": "24c1ccb8e471b7ee234e4822456a1deba15640de2ee9ac5f9c090fd586b3e557"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_013.snbt": {
-      "size": 1410,
-      "sha256": "0b9dcba84f0e6c8df73b95a02f11d3a8ba706da1daa05658078407ec371f0759"
+      "size": 1502,
+      "sha256": "5af790c39633701836bd5c748b3691dfc9c9b5f783da0f55a1e6dd430179a93a"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_014.snbt": {
-      "size": 1396,
-      "sha256": "cbe51be71d7ae6f9374de5bfbd46debc913991491484a7459af1184d3916eb4d"
+      "size": 1488,
+      "sha256": "fe0b717a2335769172a87f30308339bd484c7cf0ac2abaa50eeb7a4daa10594d"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_015.snbt": {
-      "size": 1392,
-      "sha256": "9e750fcadd0c859a950bc9b1ce706a7cd9bff15ad63387f6d35126fc55ef4ce0"
+      "size": 1484,
+      "sha256": "79c8632396456e10102e4539ee8b49acc300765326c36d5e4a26293de093df12"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_016.snbt": {
-      "size": 1425,
-      "sha256": "da0595704194faa7297bcca2a76ffc857e2b1f427e441bfaaaf63a262290e54b"
+      "size": 1517,
+      "sha256": "d650ef2cb921c9fb78b79ae8a8182effa88a57794404bad2aa2f16ffc5959b65"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_017.snbt": {
-      "size": 1388,
-      "sha256": "8fb41b5d16c0c718b81ad0d7bc3233ee200e2c2f7e1806205ba2869904ee9060"
+      "size": 1480,
+      "sha256": "38d55665dd215082aa38eacfffae48feb807b9ab6cf40b75919996491d5d8985"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_018.snbt": {
-      "size": 1425,
-      "sha256": "21d94fcefd18f3a277e247ae2db28258f9fd9df48c05340c5e83819e0244504e"
+      "size": 1517,
+      "sha256": "224ccb1127d650991b0e2c015b6f31cb56721ed0d57e4c247e489f1c0de15927"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_019.snbt": {
-      "size": 1432,
-      "sha256": "846698ff076d6a451cb88d11ea3108ecb53f0fa4f5d319f25fbec45256d8c77f"
+      "size": 1524,
+      "sha256": "ee644324566699fad3b15c9c175d7903e4a043da8b4531b4155325e12c20279b"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_01a.snbt": {
-      "size": 1415,
-      "sha256": "81528d57eae33b29977c0859f8ce834f8d417fce9519ed82a199cf23cdb0e93c"
+      "size": 1507,
+      "sha256": "a4cdb42199fcc9863157fffa9d9df6ea78e5c090073f58c6ff72aec56467acff"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_01b.snbt": {
-      "size": 1395,
-      "sha256": "a6bfe37f031c94400d0bacd3a70615f5b0244ac102dc1c2b1e812b5e12457742"
+      "size": 1487,
+      "sha256": "f7e984f12902dbb4542d8a9fcfe97c073e12548b6f6fd21f290404c6838ac5e4"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_01c.snbt": {
-      "size": 1395,
-      "sha256": "ead2341055cc65e9e0fa5ad9bd9ea17f7016a7209b18c36005f4b2d4926f45d5"
+      "size": 1487,
+      "sha256": "3c0ceca666f196153f29bbc2d9c1641bf40d12572aedb2b50ce50ea5224cd99d"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_01d.snbt": {
-      "size": 1427,
-      "sha256": "896c2574bbdaf910efb93c61c0eb0c72a4f7e5f5c945c2cd2237ac60ad29da06"
+      "size": 1519,
+      "sha256": "b3d771f721f1a389f7eca0020422caadd366c676ca8ef9e1a9bad4eb07f63902"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_01e.snbt": {
-      "size": 1388,
-      "sha256": "428efe978c756d85a7f17f0fde206f68ea3331a795c96f8c9bc450112d4bf27a"
+      "size": 1480,
+      "sha256": "409bff68ccc6246cab4732c16440f03c4b6f8d9beb8834836b9de1041dc2d010"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_01f.snbt": {
-      "size": 1422,
-      "sha256": "b89015a875870e3374e09569c3661dd0126381c916b72a93bb7ab50dd697dfd2"
+      "size": 1514,
+      "sha256": "058bca38889e0b35743c6be2820d985ec5e66c9a1722647af364309c996ba64a"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_020.snbt": {
-      "size": 1416,
-      "sha256": "501bf40fed69cb800fa4f857fc7cbf8d427b1fe870558592f5d1f57484e6aabe"
+      "size": 1508,
+      "sha256": "c1760e9e9fcc0e0bf84b8ba2ce7f5e16b449196601c75d4ccc301fcdcab967c6"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_021.snbt": {
-      "size": 1399,
-      "sha256": "22fe2c2a8c204c636dce499b9de74896844c384c3a5fbc286cdc185be11a13fc"
+      "size": 1491,
+      "sha256": "e611852cffa7ebbb2c633346a059902a0a408a56ff339b6f854d4698bb1160e5"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_022.snbt": {
-      "size": 1422,
-      "sha256": "96a5ce8d23267d069bb33532d1561c679c0a919051fff345e58ff17f81ea2dff"
+      "size": 1514,
+      "sha256": "419485b87fdbda388a7520b56710cd09763de897ebc38066f845ca8dee40eaf2"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_023.snbt": {
-      "size": 1396,
-      "sha256": "f7ed5d44d44ea4f21e5ad2e9f5fdfdb57c3f58ca49c136f8320d8e290fb47147"
+      "size": 1488,
+      "sha256": "f8bfafecfc47df9655cc24dc72e3aecd5028a7d31a7f574c7407c6aa478be774"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_024.snbt": {
-      "size": 1427,
-      "sha256": "b23d7f1d4f21048b706881d1a94d17bfb3cf1cfb5f8b6a1db488555b30dc766f"
+      "size": 1519,
+      "sha256": "d894dc3d85f411cd882062e970f07c90a4f5a07079bcc9b403c83a7d1fb33703"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_025.snbt": {
-      "size": 1411,
-      "sha256": "c243b9e2ff756e8583095da46402fec69e8bf9abc522c9392fa039873d539ad4"
+      "size": 1503,
+      "sha256": "64a53772e0178b55ab4e075ad1b4421b421994f71c9105b922e275259d87c363"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_026.snbt": {
-      "size": 1399,
-      "sha256": "c2977b6eb6a26d9418660b40a0746fd5263e48106b7cdf6a3b963d85d1eb715b"
+      "size": 1491,
+      "sha256": "71593b77911778504e2fdcb0c714d0a325978eed32fddee5690c756fc43bd049"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_027.snbt": {
-      "size": 1428,
-      "sha256": "4f9e2c34f3f2ceb60aa2a016b2b11ecff152cc470a1e05305a993eb8134d784e"
+      "size": 1520,
+      "sha256": "1a29abd071b43565bb783f69b5fac02c170cc8afebbc0894ad612bc6c1d5ca3b"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_028.snbt": {
-      "size": 1396,
-      "sha256": "d0f90cf453e889219fa906629a1f82937d7f92e2166b6a3b33fa658b90b5247c"
+      "size": 1488,
+      "sha256": "dabf919e85e1af888200799771cc2b7de1da3702f882c5fdc78d6b7e7a2be62f"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_029.snbt": {
-      "size": 1427,
-      "sha256": "9e6cf1371cb3b4afcf89b842d8352b2718116af4d7711036b861b25835dc3d0b"
+      "size": 1519,
+      "sha256": "3c9ace6213e97fc4b69b75aae811bb395040612ee69627ddb618d80e366358ed"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_02a.snbt": {
-      "size": 1410,
-      "sha256": "65ee89ad10687aefe626fec27d9498f670b52ec91ebb3069df6813cf2daeed84"
+      "size": 1502,
+      "sha256": "b9669d9482c87ae6f609ee76306839d76859fd5215eea778b703cf66d1701a17"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_02b.snbt": {
-      "size": 1400,
-      "sha256": "d7215377427d30844ce965351cb1a9d89ad5122279fadcd1d7f9f3e1e26592c5"
+      "size": 1492,
+      "sha256": "caffc8cf579553e2f95a1855a885449c4271460221966bf72db6bc7d233f72ed"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_02c.snbt": {
-      "size": 1411,
-      "sha256": "6504c3d774d171b15cc19610a3077f53d1a2c95f889a94ee7b98d8940e034747"
+      "size": 1503,
+      "sha256": "0a55058833e97185351fb80a174015eb35bc1730c88c7e9865615e1904464bfb"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_02d.snbt": {
-      "size": 1388,
-      "sha256": "360ff02e9d67d01474032f24b129fb6350be44c3da35a5ac12d9ab5cab0a5e65"
+      "size": 1480,
+      "sha256": "8998a94c9462e09face05bb3e0b6410071445bbf70a0472a296aeeccae21b6ae"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_02e.snbt": {
-      "size": 1431,
-      "sha256": "6abf78cc8ab0874edf3e2bb71956f2cb39640d9478ac356f208e285cbf98a8ba"
+      "size": 1523,
+      "sha256": "7e8d9ed65b92a5b51517f26be4dfa15b1a687dbefe0ec35d229f588cd7bed128"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_02f.snbt": {
-      "size": 1411,
-      "sha256": "e7dbcd91ccf6dc2fba437d6a411bc8deebebc4b45a2ac29f88edaa030b3b9f68"
+      "size": 1503,
+      "sha256": "7788be0d003fbe055f56bb6edaab3de2e58ea372917aff7a07d66385b5885ce3"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_030.snbt": {
-      "size": 1399,
-      "sha256": "1aa83cae082fc768e84d7d82df66a836c49ab196ede9dfa7b9a079192c14f0c5"
+      "size": 1491,
+      "sha256": "5e51ae060055d874266f954ea9acaf83eb7aecb6341151306159d771cc4834b3"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_2_031.snbt": {
-      "size": 1396,
-      "sha256": "1dc3cf050ddd26b045f6d94c4cf1f5a558ebbc7f6c401f3fc1d21bdf674dbf65"
+      "size": 1488,
+      "sha256": "54a81ee1f5f207e5ec8a5b4948bcb5c8548272b9b4285e72f455269bb5c732cb"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_3.snbt": {
-      "size": 1399,
-      "sha256": "4b86f71b7dde6e342f82396f9da998b440ea96c1c9c5649043b7d2605db36d5d"
+      "size": 1476,
+      "sha256": "6060773c8b75ecd5ea9f8f90c88e9d3b4a1b0f7dfbafb718c3ccf48e20fdd257"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_3_001.snbt": {
-      "size": 1433,
-      "sha256": "6a3da0b43552a17ca149dc2bab3b43321c131bfbe45692c40a5804e112357a9a"
+      "size": 1522,
+      "sha256": "186fa25539630a417b6c61ef05ac99f65c03db69469cc905dca1341f520fcb0f"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_3_002.snbt": {
-      "size": 1433,
-      "sha256": "0078ea6993de4dd0391c2d6df05e25e7fe857cdf945e049d3ae2ac0aaf27c12d"
+      "size": 1522,
+      "sha256": "41e7b74975692b2e0b5b80010b86c335a78d89dc5b1e1141d015d9309a700042"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_3_003.snbt": {
-      "size": 1426,
-      "sha256": "673d76d38791a1bcef7163339034d07f50f3cf3082c0ec999a4b8599d7df41e2"
+      "size": 1515,
+      "sha256": "ddb2510f9a2ff75b8cfd222ade8b6ee0075e668f3cab857dc0f4ae7622197e3c"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_3_004.snbt": {
-      "size": 1428,
-      "sha256": "44603dcdfe833d4568f7fbeb36af1dbf7b50ca8f3cbc46a201f301f842d8fef3"
+      "size": 1517,
+      "sha256": "ac73d3a2daa2c855676703399b6992106afde0aeadf214553eb055da1c3a1af4"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_3_005.snbt": {
-      "size": 1397,
-      "sha256": "c404808899b0f63c78ce6e192b01fcd3b76654811edbfcd7ca4bb5fddc47cac8"
+      "size": 1486,
+      "sha256": "51ac579233e1bd9dbf6b4105248cbbc9a356729b4b61b511156d4bdd99833595"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_3_006.snbt": {
-      "size": 1432,
-      "sha256": "e23d0a8d2dec62f2bea6dd43386832b509b10b08bac080554149df548416e1c9"
+      "size": 1521,
+      "sha256": "ae14f3f3c2854577bf50ec07d050e0c05479da78c3344546b44b1b5c8da942c4"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_3_007.snbt": {
-      "size": 1397,
-      "sha256": "00d524a17aa92a1af68b865497675364134e306bd6b249db78c091fa27627fcb"
+      "size": 1486,
+      "sha256": "a055f71925d282a3a49fb74beacd9ff6e4fbefab345a4fa45f07f07df1c7e3e4"
     },
     "config/ftbquests/quests/reward_tables/ctc_supply_3_3_008.snbt": {
-      "size": 1407,
-      "sha256": "babc5b123ddc66603d9616b3fca6d2576c74e22d1dc5b0d5278fc09f89261458"
+      "size": 1496,
+      "sha256": "7f5cb11de36fedf5a72983eba57f26a2b366516bb4c6600dc78d10eac4b6b3d6"
     },
     "config/ftbranks-pack.snbt": {
       "size": 1155,
@@ -4807,8 +4811,8 @@
       "sha256": "51e0442e987b6699c93875d492ba1244215f9943d87b64eee2c26c4cd5bac94f"
     },
     "kubejs/server_scripts/field_events.js": {
-      "size": 14594,
-      "sha256": "aab23f3d6f06a0778814c37746389dc6564714f941042c4bb27c77204580b945"
+      "size": 15462,
+      "sha256": "1fae187592a3f120447ad04386b25b23bcabd6e6b6de2a2e9a06ccc7d5c48851"
     },
     "kubejs/server_scripts/fixes/ae2_researcher.js": {
       "size": 1444,
@@ -5044,7 +5048,7 @@
     }
   },
   "overrides": {
-    "size": 703918,
-    "sha256": "09ecc0aca6df97cf1b18cd6e91fd3c1ba58f953f26a7d792aed778304c9c0394"
+    "size": 763396,
+    "sha256": "2e0d0fb9216bdc7b6b110b482e9d003dee4b0d586600fd1c8b68970ea155c943"
   }
 }
