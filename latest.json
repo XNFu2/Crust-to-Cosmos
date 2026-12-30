@@ -1,18 +1,19 @@
 {
   "format": 1,
-  "version": "1.3.1",
+  "version": "1.3.2",
   "changes": [
-    "Stop the server and press C to move original Beta ZIP files into a recoverable cache.",
-    "Restore with C. Deletion requires at least 30 days and three explicit confirmations."
+    "Support 0.3.0-beta and direct upgrades from 0.2.0-beta.1 and 0.2.0-beta.2.",
+    "Back up recognized first-run defaults. Unrecognized edits still stop the upgrade.",
+    "Back up your world separately. Removed mods can leave missing items and loose rocks."
   ],
   "files": {
     "CTC-Server-Installer-Linux-x64": {
-      "size": 7766176,
-      "sha256": "4dae637c49967c216018138053a0caf7daba74b119b93e0bfcb906b500319802"
+      "size": 7778464,
+      "sha256": "9f60cb31ada82dba3216255543f007ee167f7d0b2ce2f5c5904aee3e533a2966"
     },
     "CTC-Server-Installer-Windows-x64.exe": {
-      "size": 8050176,
-      "sha256": "b150a9effefbd061d6442e957f95734a9aef5af31c66d98cc6a885f1c67061ee"
+      "size": 8064000,
+      "sha256": "f8e41bd31925cf892337f973288d08a73642ed6556b75f7dd3a6f033b50ee456"
     }
   }
 }
