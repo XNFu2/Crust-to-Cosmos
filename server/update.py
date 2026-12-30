@@ -273,6 +273,9 @@ def validate(data):
         if "archive" in spec and (name != RECEIVER or spec["archive"] is not True
                                   or "companion" in spec or "curseforge" in spec):
             raise Error(f"Invalid bundled mod source for {name}")
+        if "companion" in spec and (not name.startswith("mods/crust_to_cosmos-")
+                                    or spec["companion"] is not True or "curseforge" in spec):
+            raise Error(f"Invalid companion mod source for {name}")
         if name.startswith("mods/"):
             if not isinstance(spec.get("sha1"), str) or not re.fullmatch("[a-f0-9]{40}", spec["sha1"]):
                 raise Error(f"Missing SHA-1 for mod: {name}")
@@ -1073,10 +1076,6 @@ def release_order(version):
 
 
 def check_target(args, manifest, old):
-    # Retain support for reading old installation records. New beta targets must be complete.
-    if (is_beta(manifest["version"])
-            and not {RECEIVER, ADAPTER} <= manifest["files"].keys()):
-        raise Error("The target beta manifest is missing the data receiver or adapter.")
     expected = getattr(args, "expect_version", None)
     if expected is not None and expected != manifest["version"]:
         raise Error(f"Expected version {expected}, but the manifest specifies {manifest['version']}. "

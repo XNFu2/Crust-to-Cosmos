@@ -15,7 +15,7 @@ import tempfile
 import threading
 from zipfile import BadZipFile, ZipFile
 
-from rehearse_update import STATE, check, entries, installer, update, write
+from rehearse_update import STATE, check, entries, feed_files, installer, update, write
 
 
 class Deny(StreamRequestHandler):
@@ -39,7 +39,7 @@ def prepare(args, root):
             count += 1
         if args.script:
             # Only run the trusted sibling script. Do not execute code from the archives.
-            for name in (update.MANIFEST, update.OVERRIDES, update.COMPANION, update.QUEST_REVIEW):
+            for name in (*feed_files(manifest), update.QUEST_REVIEW):
                 write(root, name, light.read(name))
             for name in ("update.py", "install.sh", "install.bat"):
                 write(root, name, Path(__file__).with_name(name).read_bytes())

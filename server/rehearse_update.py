@@ -16,8 +16,19 @@ from zipfile import BadZipFile, ZipFile
 import update
 
 STATE = ".ctc/server-manifest.json"
-ASSETS = {"README.md", "install.bat", "install.sh", "quest-writebacks.json", "update.py",
-          "ctc-companion.jar", "server-manifest.json", "server-overrides.zip"}
+BASE_ASSETS = {"README.md", "install.bat", "install.sh", "quest-writebacks.json", "update.py",
+               "server-manifest.json", "server-overrides.zip"}
+ASSETS = BASE_ASSETS | {update.COMPANION}
+
+
+def has_companion(manifest):
+    return any(spec.get("companion") for spec in manifest["files"].values())
+
+
+def feed_files(manifest):
+    if has_companion(manifest):
+        return (update.MANIFEST, update.OVERRIDES, update.COMPANION)
+    return (update.MANIFEST, update.OVERRIDES)
 OWNER = ("server.properties", "ops.json", "user_jvm_args.txt", "world/marker.txt",
          "config/owner-only.txt", "mods/owner-only.jar")
 
@@ -41,8 +52,12 @@ def write(root, name, data):
 
 
 def installer(bundle, root):
-    check(entries(bundle) == ASSETS, f"Unexpected installer entries: {entries(bundle) ^ ASSETS}")
+    names = entries(bundle)
+    check(update.MANIFEST in names, f"Unexpected installer entries: {names ^ BASE_ASSETS}")
     manifest = update.validate(json.loads(bundle.read(update.MANIFEST)))
+    bundled_companion = has_companion(manifest)
+    expected_assets = ASSETS if bundled_companion else BASE_ASSETS
+    check(names == expected_assets, f"Unexpected installer entries: {names ^ expected_assets}")
     body = update.verified(bundle.read(update.OVERRIDES), manifest["overrides"])
     files = manifest["files"]
     expected = {n for n, s in files.items() if not n.startswith("mods/") or s.get("archive")}
@@ -52,10 +67,12 @@ def installer(bundle, root):
             data = update.verified(overrides.read(name), files[name])
             if root:
                 write(root, name, data)
-    companion, = (n for n, s in files.items() if s.get("companion"))
-    data = update.verified(bundle.read("ctc-companion.jar"), files[companion])
+    if bundled_companion:
+        companion, = (n for n, s in files.items() if s.get("companion"))
+        data = update.verified(bundle.read("ctc-companion.jar"), files[companion])
+        if root:
+            write(root, companion, data)
     if root:
-        write(root, companion, data)
         write(root, STATE, bundle.read(update.MANIFEST))
     return manifest
 
@@ -95,7 +112,7 @@ def rehearse(args, tmp):
             local = Path(__file__).with_name(name).read_text(encoding="utf-8")
             check(candidate.read(name).decode("utf-8").replace("\r\n", "\n") == local,
                   f"Installer differs from checkout: {name}")
-        for name in (update.MANIFEST, update.OVERRIDES, "ctc-companion.jar"):
+        for name in feed_files(new):
             write(source, name, candidate.read(name))
 
     before = {n: s["sha256"] for n, s in old["files"].items()}

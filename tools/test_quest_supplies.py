@@ -32,6 +32,13 @@ class SupplyTests(TestCase):
         self.assertIn('id: "47C101FFFF00A2F0"', content)
         self.assertIn('id: "47C101FFFF00A2F1"', content)
         self.assertIn("reward_table.47C101FFFF00A2F0.title", text)
+        self.assertIn("supply.crust_to_cosmos.title_variant", content)
+        self.assertIn("supply.crust_to_cosmos.stage.1", content)
+        self.assertIn("supply.crust_to_cosmos.tier.2", content)
+        self.assertIn("supply.crust_to_cosmos.lore", content)
+        base_content = files[Path("reward_tables/ctc_supply_1_2.snbt")]
+        self.assertIn("supply.crust_to_cosmos.title", base_content)
+        self.assertNotIn("supply.crust_to_cosmos.title_variant", base_content)
 
     def test_normalization_and_duplicate_stacks(self):
         pools = {"one": (("torch", 8, 1), ("meal", 2, 2)),

@@ -127,27 +127,35 @@ function ctcRadioIssue(server) {
         rush = Math.floor(Math.random() * ctcRadioPay.length)
         data.putInt('ctc_radio_rush', rush + 1)
     }
-    return { issue, theme: ctcRadio[index], rush, minutes: Math.ceil((ctcRadioPeriod - time % ctcRadioPeriod) / 1200) }
+    return { index, issue, theme: ctcRadio[index], rush, minutes: Math.ceil((ctcRadioPeriod - time % ctcRadioPeriod) / 1200) }
+}
+
+function ctcRadioThemeKey(radio, field) {
+    return 'radio.crust_to_cosmos.theme.' + (radio.index + 1) + '.' + field
+}
+
+function ctcRadioItem(radio, slot) {
+    return Text.translate('radio.crust_to_cosmos.item.' + (radio.index + 1) + '.' + (slot + 1))
 }
 
 // 只让独立的按钮组件响应点击，避免标题、物品名和相邻按钮继承交货事件。
-function ctcRadioButton(label, command, hint) {
-    let button = Text.literal('[' + label + ']').underlined().clickRunCommand(command).hover(Text.literal(hint))
-    return label === '提交' ? button.green() : button.aqua()
+function ctcRadioButton(kind, command, hint) {
+    let button = Text.translate('radio.crust_to_cosmos.btn.' + kind).underlined().clickRunCommand(command).hover(hint)
+    return kind === 'submit' ? button.green() : button.aqua()
 }
 
 function ctcRadioView() {
-    return ctcRadioButton('查看委托', '/ctcfield', '查看本期的三份委托和报酬')
+    return ctcRadioButton('view', '/ctcfield', Text.translate('radio.crust_to_cosmos.btn.view.hint'))
 }
 
 function ctcRadioSound(muted) {
     return muted
-        ? ctcRadioButton('恢复提醒', '/ctcfield unmute', '每期提醒一次')
-        : ctcRadioButton('静音', '/ctcfield mute', '关闭新委托提醒，仍可查看和交货')
+        ? ctcRadioButton('unmute', '/ctcfield unmute', Text.translate('radio.crust_to_cosmos.btn.unmute.hint'))
+        : ctcRadioButton('mute', '/ctcfield mute', Text.translate('radio.crust_to_cosmos.btn.mute.hint'))
 }
 
-function ctcRadioMessage(message) {
-    return Text.empty().append(Text.literal('[野外电台] ').gold()).append(Text.literal(message))
+function ctcRadioMessage(body) {
+    return Text.empty().append(Text.translate('radio.crust_to_cosmos.prefix').gold()).append(body)
 }
 
 function ctcRadioAlert(player) {
@@ -159,7 +167,11 @@ function ctcRadioAlert(player) {
     let radio = ctcRadioIssue(server)
     if (data.getInt(key + '_seen') >= radio.issue || data.getInt(key) >= radio.issue) return
     let row = radio.theme[2][radio.rush]
-    player.tell(ctcRadioMessage(radio.theme[0] + ' · 加急收' + row[1] + ' × ' + row[2] + '，付 ' + ctcRadioPrice(radio, radio.rush) + ' 币。')
+    player.tell(ctcRadioMessage(Text.translate('radio.crust_to_cosmos.alert',
+        Text.translate(ctcRadioThemeKey(radio, 'title')),
+        ctcRadioItem(radio, radio.rush),
+        String(row[2]),
+        String(ctcRadioPrice(radio, radio.rush))))
         .append(ctcRadioView()).append(Text.literal(' ')).append(ctcRadioSound(false)))
     data.putInt(key + '_seen', radio.issue)
 }
@@ -172,25 +184,30 @@ ServerEvents.tick(event => {
 })
 
 function ctcRadioShow(player, radio, delivered, muted) {
-    player.tell(Text.empty().append(Text.literal('[野外电台 · 第' + radio.issue + '期] ').gold())
-        .append(Text.literal(radio.theme[0])).append(Text.literal('（约余 ' + radio.minutes + ' 分钟）').gray()))
-    player.tell(Text.literal(radio.theme[1]))
+    player.tell(Text.empty()
+        .append(Text.translate('radio.crust_to_cosmos.header', String(radio.issue)).gold())
+        .append(Text.translate(ctcRadioThemeKey(radio, 'title')))
+        .append(Text.translate('radio.crust_to_cosmos.remaining', String(radio.minutes)).gray()))
+    player.tell(Text.translate(ctcRadioThemeKey(radio, 'desc')))
     radio.theme[2].forEach((row, i) => {
-        let price = ctcRadioPrice(radio, i) + ' 币'
-        let cargo = row[1] + ' × ' + row[2]
+        let price = Text.translate('radio.crust_to_cosmos.price', String(ctcRadioPrice(radio, i)))
+        let itemName = ctcRadioItem(radio, i)
+        let countText = String(row[2])
+        let cargo = Text.translate('radio.crust_to_cosmos.cargo', itemName, countText)
         let line = Text.empty()
         if (!delivered) {
-            let hint = '从主手交出' + cargo + '，获得 ' + price + '。本期只能交一单。\n' + row[0]
-            line.append(ctcRadioButton('提交', '/ctcfield send ' + radio.issue + ' ' + (i + 1), hint))
+            let hint = Text.translate('radio.crust_to_cosmos.btn.submit.hint', itemName, countText, price, row[0])
+            line.append(ctcRadioButton('submit', '/ctcfield send ' + radio.issue + ' ' + (i + 1), hint))
                 .append(Text.literal(' '))
         }
-        line.append(Text.literal(cargo).hover(Text.literal(row[0])))
-            .append(Text.literal('  ' + price).yellow())
-        if (i === radio.rush) line.append(Text.literal(' [加急]').gold())
+        line.append(cargo.hover(Text.literal(row[0])))
+            .append(Text.literal('  '))
+            .append(price.yellow())
+        if (i === radio.rush) line.append(Text.translate('radio.crust_to_cosmos.rush_tag').gold())
         player.tell(line)
     })
-    let note = delivered ? '本期已交货。' : '三选一。生存模式下主手拿足普通货物，点对应行提交。'
-    player.tell(Text.empty().append(Text.literal(note + ' ').gray()).append(ctcRadioSound(muted)))
+    let note = Text.translate(delivered ? 'radio.crust_to_cosmos.note.delivered' : 'radio.crust_to_cosmos.note.open')
+    player.tell(Text.empty().append(note.gray()).append(ctcRadioSound(muted)))
 }
 
 function ctcRadioCommand(player, action, number, choice) {
@@ -198,13 +215,13 @@ function ctcRadioCommand(player, action, number, choice) {
     let data = server.persistentData
     let key = 'ctc_radio_' + player.getStringUuid()
     let reject = message => {
-        player.tell(ctcRadioMessage(message + ' ').append(ctcRadioView()))
+        player.tell(ctcRadioMessage(message).append(ctcRadioView()))
         return 0
     }
     if (action === 'mute' || action === 'unmute') {
         let muted = action === 'mute'
         data.putBoolean(key + '_mute', muted)
-        player.tell(ctcRadioMessage(muted ? '已静音。' : '已恢复提醒。')
+        player.tell(ctcRadioMessage(Text.translate(muted ? 'radio.crust_to_cosmos.muted' : 'radio.crust_to_cosmos.unmuted'))
             .append(ctcRadioView()).append(Text.literal(' ')).append(ctcRadioSound(muted)))
         return 1
     }
@@ -216,18 +233,21 @@ function ctcRadioCommand(player, action, number, choice) {
         data.putInt(key + '_seen', radio.issue)
         return 1
     }
-    if (number !== radio.issue) return reject('委托已过期，未扣货。')
-    if (last >= radio.issue) return reject('本期已交货，下期再来。')
+    if (number !== radio.issue) return reject(Text.translate('radio.crust_to_cosmos.err.expired'))
+    if (last >= radio.issue) return reject(Text.translate('radio.crust_to_cosmos.err.already_delivered'))
     if (player.isFake() || !player.isAlive() || String(player.gameMode.getGameModeForPlayer().getName()) !== 'survival')
-        return reject('请在生存模式下交货。')
+        return reject(Text.translate('radio.crust_to_cosmos.err.survival_only'))
     let stack = player.getMainHandItem()
     // 旧命令省略行号时按主手匹配。聊天按钮必须严格对应所点的那一行。
     let slot = choice === undefined ? rows.findIndex(row => String(stack.id) === row[0]) : choice - 1
-    if (slot < 0 || slot >= rows.length) return reject('请核对本期委托和主手货物。')
+    if (slot < 0 || slot >= rows.length) return reject(Text.translate('radio.crust_to_cosmos.err.check_hand'))
     let row = rows[slot]
-    if (String(stack.id) !== row[0]) return reject('这单需要' + row[1] + ' × ' + row[2] + '。主手货物不符，未扣货。')
-    if (stack.getCount() < row[2] || !stack.equalsIgnoringCount(Item.of(row[0])))
-        return reject('请在主手放入至少 ' + row[2] + ' 个普通的' + row[1] + '，请勿改名或添加组件。')
+    if (String(stack.id) !== row[0]) {
+        return reject(Text.translate('radio.crust_to_cosmos.err.wrong_item', ctcRadioItem(radio, slot), String(row[2])))
+    }
+    if (stack.getCount() < row[2] || !stack.equalsIgnoringCount(Item.of(row[0]))) {
+        return reject(Text.translate('radio.crust_to_cosmos.err.invalid_stack', String(row[2]), ctcRadioItem(radio, slot)))
+    }
 
     // FTB Economy 21.1.1 余额变动后才同步客户端。同步异常时核对余额，避免重复支付。
     let amount = ctcRadioPrice(radio, slot)
@@ -236,7 +256,7 @@ function ctcRadioCommand(player, action, number, choice) {
         let api = Java.loadClass('dev.ftb.mods.ftbeconomy.api.FTBEconomyAPI').api()
         let account = api.getAccountManager().getOrCreatePlayerAccount(player)
         let before = account.getBalance()
-        if (!account.hasSpaceFor(amount)) return reject('账户已满，未扣货。')
+        if (!account.hasSpaceFor(amount)) return reject(Text.translate('radio.crust_to_cosmos.err.account_full'))
         data.putInt(key, radio.issue)
         try {
             paid = account.depositFunds(amount)
@@ -247,11 +267,11 @@ function ctcRadioCommand(player, action, number, choice) {
         if (!paid) data.putInt(key, last)
     } catch (error) {
         console.error('[ctcfield] ' + key + ' #' + radio.issue + ' ' + error)
-        return reject('结算异常，未扣货。请核对余额并联系管理员。')
+        return reject(Text.translate('radio.crust_to_cosmos.err.payment_error'))
     }
-    if (!paid) return reject('入账失败，未扣货，可重试。')
+    if (!paid) return reject(Text.translate('radio.crust_to_cosmos.err.deposit_failed'))
     stack.shrink(row[2])
-    player.tell(ctcRadioMessage('已收到' + row[1] + ' × ' + row[2] + '。个人账户到账 ' + amount + ' 币。'))
+    player.tell(ctcRadioMessage(Text.translate('radio.crust_to_cosmos.delivered', ctcRadioItem(radio, slot), String(row[2]), String(amount))))
     return 1
 }
 

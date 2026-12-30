@@ -1,7 +1,7 @@
 {
 	id: "47C103FFFF00A1F0"
 	order_index: 75
-	icon: { id: "cyclic:dice", count: 1, components: {"minecraft:custom_name": "{\"text\": \"深空日常·11补给（随机一份）\", \"italic\": false}", "minecraft:lore": ["{\"text\": \"骰子仅作标记，领奖时按权重随机抽取一份补给。\", \"color\": \"gray\", \"italic\": false}"], "minecraft:hide_additional_tooltip": {}} }
+	icon: { id: "cyclic:dice", count: 1, components: {"minecraft:custom_name": "{\"translate\": \"supply.crust_to_cosmos.title_variant\", \"with\": [{\"translate\": \"supply.crust_to_cosmos.stage.3\"}, {\"translate\": \"supply.crust_to_cosmos.tier.1\"}, \"11\"], \"italic\": false}", "minecraft:lore": ["{\"translate\": \"supply.crust_to_cosmos.lore\", \"color\": \"gray\", \"italic\": false}"], "minecraft:hide_additional_tooltip": {}} }
 	use_title: true
 	loot_size: 1
 	rewards: [

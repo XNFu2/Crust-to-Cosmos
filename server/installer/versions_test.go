@@ -99,8 +99,24 @@ func TestUnnumberedBetaUpgrade(t *testing.T) {
 	delete(m.Files, receiver)
 	raw, err := json.Marshal(m)
 	must(t, err)
+	if _, err := parseManifest(raw, true); err != nil {
+		t.Fatalf("rejected clean unnumbered beta without Data and adapter: %v", err)
+	}
+	for _, partial := range []string{adapter, receiver} {
+		bad := fixture(t, t.TempDir(), next)
+		delete(bad.Files, partial)
+		raw, err := json.Marshal(bad)
+		must(t, err)
+		if _, err := parseManifest(raw, true); err == nil {
+			t.Fatalf("accepted beta missing only %s", partial)
+		}
+	}
+	stable := fixture(t, t.TempDir(), next)
+	stable.Version = "0.3.0"
+	raw, err = json.Marshal(stable)
+	must(t, err)
 	if _, err := parseManifest(raw, true); err == nil {
-		t.Fatal("accepted unnumbered beta without Data and adapter")
+		t.Fatal("accepted stable release with Data and adapter")
 	}
 }
 

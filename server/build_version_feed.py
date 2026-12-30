@@ -24,20 +24,22 @@ def version_key(version):
     return update.release_order(version)
 
 
-def build(output, installers):
+def build(output, installers, feeds=()):
     output = Path(output).absolute()
     if os.path.lexists(output):
         raise FileExistsError(f"Output already exists: {output}")
-    if not 1 <= len(installers) <= 512:
-        raise ValueError("Expected 1 to 512 installers")
+    sources = [*(("installer", p) for p in installers), *(("feed", p) for p in feeds)]
+    if not 1 <= len(sources) <= 512:
+        raise ValueError("Expected 1 to 512 installers/feeds")
     with tempfile.TemporaryDirectory(dir=output.parent, prefix=".ctc-feed-") as temp:
         stage = Path(temp) / "feed"
         versions = stage / "versions"
         versions.mkdir(parents=True)
         entries = {}
         family = None
-        for installer in installers:
-            manifest, data = build_installer.assets(installer)
+        for kind, path in sources:
+            manifest, data = (build_installer.assets_from_feed(path)
+                              if kind == "feed" else build_installer.assets(path))
             version = manifest["version"]
             key = version_key(version)
             current = (manifest["pack"], manifest["minecraft"], update.is_beta(version))
@@ -48,16 +50,19 @@ def build(output, installers):
                 raise ValueError(f"Duplicate version: {version}")
             folder = versions / version
             folder.mkdir()
-            for name in build_installer.FEED:
-                (folder / name).write_bytes(data[name])
+            for name, body in data.items():
+                (folder / name).write_bytes(body)
             digest = hashlib.sha256(data[build_installer.update.MANIFEST]).hexdigest()
-            entries[key] = {"version": version, "sha256": digest}
+            entries[key] = {"version": version, "sha256": digest, "files": tuple(data)}
             del data
 
-        ordered = [entries[key] for key in sorted(entries, reverse=True)]
-        latest = versions / ordered[0]["version"]
-        for name in build_installer.FEED:
+        ordered_keys = sorted(entries, reverse=True)
+        latest_entry = entries[ordered_keys[0]]
+        latest = versions / latest_entry["version"]
+        for name in latest_entry["files"]:
             shutil.copyfile(latest / name, stage / name)
+        ordered = [{"version": entries[key]["version"], "sha256": entries[key]["sha256"]}
+                   for key in ordered_keys]
         index = {"format": 1, "versions": ordered}
         (stage / INDEX).write_bytes(json.dumps(index, separators=(",", ":")).encode("ascii"))
         if os.path.lexists(output):
@@ -68,11 +73,14 @@ def build(output, installers):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--installer", type=Path, required=True, action="append")
+    parser.add_argument("--installer", type=Path, action="append", default=[])
+    parser.add_argument("--feed", type=Path, action="append", default=[])
     parser.add_argument("--write", type=Path, required=True, metavar="NEW_DIRECTORY")
     args = parser.parse_args()
+    if not args.installer and not args.feed:
+        parser.error("Specify at least one --installer or --feed")
     try:
-        index = build(args.write, args.installer)
+        index = build(args.write, args.installer, args.feed)
     except (ValueError, OSError, BadZipFile, build_installer.update.Error) as exc:
         parser.exit(1, f"Build failed: {exc}\n")
     versions = index["versions"]

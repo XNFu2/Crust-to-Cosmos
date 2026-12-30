@@ -133,13 +133,24 @@ def quest_rewards(q, payout, legacy_id):
             f'{{ id: "{draw_id}", type: "random", table_id: {table_id}L }}]')
 
 
-def supply_icon(title: str) -> str:
+def supply_icon(stage: int, tier: int, variant: int) -> str:
     # FTB XMod Compat copies the table icon stack into JEI's output slot.
-    # Name and lore use the 1.21.1 text component codec (JSON inside SNBT strings).
+    # Name and lore use translatable 1.21.1 text components (JSON inside SNBT strings).
+    args = [
+        {"translate": f"supply.crust_to_cosmos.stage.{stage}"},
+        {"translate": f"supply.crust_to_cosmos.tier.{tier}"},
+    ]
+    if variant:
+        title_key = "supply.crust_to_cosmos.title_variant"
+        args.append(str(variant + 1))
+    else:
+        title_key = "supply.crust_to_cosmos.title"
     components = {
-        "minecraft:custom_name": json.dumps({"text": title, "italic": False}, ensure_ascii=False),
+        "minecraft:custom_name": json.dumps({
+            "translate": title_key, "with": args, "italic": False,
+        }, ensure_ascii=False),
         "minecraft:lore": [json.dumps({
-            "text": "骰子仅作标记，领奖时按权重随机抽取一份补给。", "color": "gray", "italic": False,
+            "translate": "supply.crust_to_cosmos.lore", "color": "gray", "italic": False,
         }, ensure_ascii=False)],
         "minecraft:hide_additional_tooltip": {},
     }
@@ -157,7 +168,7 @@ def reward_files(book: Path, text: dict, tables: dict) -> dict[Path, str]:
         text[f"reward_table.{code}.title"] = title
         lines = [
             "{", f'\tid: "{code}"', f"\torder_index: {len(files)}",
-            f"\ticon: {supply_icon(title)}",
+            f"\ticon: {supply_icon(stage, tier, variant)}",
             "\tuse_title: true", "\tloot_size: 1", "\trewards: [",
         ]
         for slot, (item, count, weight) in enumerate(tables[code], 1):

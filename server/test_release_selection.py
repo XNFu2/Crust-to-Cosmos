@@ -115,7 +115,7 @@ class ReleaseSelectionTest(unittest.TestCase):
     def test_incomplete_beta_source_cannot_remove_pair(self):
         manifest = release(self.local, {"config/a.json": b"one"}, "0.2.0-beta.1")
         self.invoke("--source", str(self.local), "--apply")
-        for missing in ((update.RECEIVER,), (update.ADAPTER,), (update.RECEIVER, update.ADAPTER)):
+        for missing in ((update.RECEIVER,), (update.ADAPTER,)):
             files = {k: v for k, v in manifest["files"].items() if k not in missing}
             changed = manifest | {"files": files, "version": "0.3.0-beta"}
             (self.local / update.MANIFEST).write_text(json.dumps(changed), "utf-8")
@@ -124,6 +124,30 @@ class ReleaseSelectionTest(unittest.TestCase):
             self.assertEqual((self.root / update.RECEIVER).read_bytes(), b"receiver")
             self.assertEqual((self.root / update.ADAPTER).read_bytes(), b"adapter")
             self.assertEqual(json.loads((self.root / ".ctc" / update.MANIFEST).read_bytes()), manifest)
+
+    def test_clean_beta_removes_bridge_pair_with_backup(self):
+        release(self.local, {"config/a.json": b"one"}, "0.2.0-beta.2")
+        self.invoke("--source", str(self.local), "--apply")
+        before_backups = set((self.root / ".ctc").glob("backup-*"))
+        clean = self.local.parent / "clean"
+        clean.mkdir()
+        bundle = build.archive({"config/a.json": b"two"})
+        (clean / update.OVERRIDES).write_bytes(bundle)
+        clean_manifest = {
+            "format": 1, "pack": "crust_to_cosmos", "version": "0.3.0-beta",
+            "minecraft": "1.21.1", "neoforge": "21.1.268", "overrides": build.describe(bundle),
+            "files": {"config/a.json": build.describe(b"two")},
+        }
+        (clean / update.MANIFEST).write_text(json.dumps(clean_manifest), "utf-8")
+        self.invoke("--source", str(clean), "--apply")
+        self.assertFalse((self.root / update.RECEIVER).exists())
+        self.assertFalse((self.root / update.ADAPTER).exists())
+        new_backups = set((self.root / ".ctc").glob("backup-*")) - before_backups
+        self.assertEqual(len(new_backups), 1)
+        backup = next(iter(new_backups))
+        self.assertEqual((backup / update.RECEIVER).read_bytes(), b"receiver")
+        self.assertEqual((backup / update.ADAPTER).read_bytes(), b"adapter")
+        self.assertEqual(json.loads((self.root / ".ctc" / update.MANIFEST).read_bytes())["version"], "0.3.0-beta")
 
     def test_conflicting_generated_yaml(self):
         name = "config/servercore/optimizations.yml"

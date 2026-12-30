@@ -1,0 +1,1051 @@
+{
+  "s_plan": {
+    "title": "Deep Space Components",
+    "text": [
+      "Insert the Deep Space Components blueprint into the Precision Blueprint Assembly Line as well. Standard crafting component blueprints cannot substitute for it."
+    ]
+  },
+  "s_ingot": {
+    "title": "Osmium Ingot",
+    "text": [
+      "During leaching, set aside one portion of Osmium Compound Dust for the Osmium Contact before smelting the rest into ingots. See \"Mineral Refining\" for where to source the dust."
+    ]
+  },
+  "s_laser": {
+    "title": "Enderic Laser & Target Designator",
+    "text": [
+      "Disable the laser with a redstone signal, then set its direction with a Target Designator. Turn the laser off before removing the target machine, or the beam will keep breaking blocks behind it."
+    ]
+  },
+  "s_gate": {
+    "title": "Duratium Ingot & Flux Gate",
+    "text": [
+      "Reserve 3 Platinum Ingots first. Run the Assembler twice for Flux Gates using 2 Platinum Ingots, 4 Fluxite, and 2 processors in total. Once you have a Parallel Processor, a single batch makes 6.",
+      "If you are short on Fluxite, aim an Enderic Laser at a mature Amethyst Cluster for 1 per cluster. Disable the laser with a redstone signal before aiming with the Target Designator, and shut it off promptly afterward so it does not break the blocks behind it.",
+      "Smelt the remaining 1 Platinum Ingot with 1 Netherite Ingot in a Foundry to make 1 Duratium Ingot."
+    ]
+  },
+  "s_forge": {
+    "text": [
+      "Place all 8 machine cores according to the outline. Connect cable to an Enderic Laser aimed at the Atomic Forge. It only outputs once it reaches the recipe's required charge."
+    ]
+  },
+  "s_wafer": {
+    "text": [
+      "During automated feeding, if all silicon piles into one slot, switch the Atomic Forge's input mode to \"Fill evenly\"."
+    ]
+  },
+  "s_basic": {
+    "text": [
+      "Your first Basic Control Circuit must be made in the Atomic Forge before you can craft the Metallurgic Infuser. Remember to keep one Stamped Electrum Contact after crafting the Osmium Contact."
+    ]
+  },
+  "s_reinforced": {
+    "text": [
+      "If you share a single Metallurgic Infuser, consume all redstone in the buffer before switching to diamond."
+    ]
+  },
+  "s_ae": {
+    "title": "Calculation & Engineering Processors"
+  },
+  "s_factory": {
+    "title": "Basic Tier Installer or Factory"
+  },
+  "s_upgrade": {
+    "title": "Energy or Speed Upgrade",
+    "text": [
+      "Machines that accept these upgrades can hold up to 16 of each. Higher speed raises FE usage per tick. Install Energy Upgrades first, then add Speed Upgrades gradually while checking that the machine's energy buffer does not steadily drain."
+    ]
+  },
+  "s_me_chemical": {
+    "text": [
+      "Store gaseous Ethene in a chemical storage cell. Once liquefied, switch to a fluid storage cell."
+    ]
+  },
+  "s_drill": {
+    "text": [
+      "The Bedrock Extractor only scans a 3×3 area, 3 blocks deep, directly beneath it. Right-click to inspect highlighted resource nodes. After placing all 26 machine cores, power it with an Enderic Laser."
+    ]
+  },
+  "aether_cutter": {
+    "text": [
+      "Make spare copies of your presses before starting. The Circuit Slicer consumes presses during assembly, so keep the originals for your standard Inscriber."
+    ]
+  },
+  "aether_matrix": {
+    "title": "Assembler Matrix Casing"
+  },
+  "aether_modules": {
+    "title": "Assembler Matrix Pattern & Craft Cores"
+  },
+  "arc_bus": {
+    "text": [
+      "Each batch crafts 4. Reserve 3 for the Precision Assembler to supply 48 guide rings for the accelerator loop."
+    ]
+  },
+  "atom_personal": {
+    "title": "Oxidizer Feed Storage"
+  },
+  "atom_press": {
+    "text": [
+      "Route the three input materials into their respective input slots."
+    ]
+  },
+  "atom_filter": {
+    "text": [
+      "Install the Filter Upgrade in the Electric Pump before checking the output tank. Keep Heavy Water separate from normal boiler water."
+    ]
+  },
+  "ref_sort": {
+    "title": "Hematite Cryogenic Sorting",
+    "text": [
+      "Keep the Cryogenic Manifold in the Advanced Rocketry Crystallizer's item input hatch, with water piped to the fluid input. To keep the full primary yield, use a Gravity Separator instead."
+    ]
+  },
+  "ref_chrome": {
+    "title": "Iron & Chromium from Hematite",
+    "text": [
+      "Reserve chromium from two sorted batches for Stainless Steel. If you need nickel, switch to Magnetite Powder."
+    ]
+  },
+  "ref_alloy": {
+    "title": "Stainless Steel Ingot",
+    "text": [
+      "Keep the Parallel Processor in the Advanced Rocketry Electric Arc Furnace's item input hatch. Two hematite batches also leave 8 Iron Oxide ready for pelletizing."
+    ]
+  },
+  "ref_tin": {
+    "title": "Tin & Tungsten from Cassiterite",
+    "text": [
+      "Byproduct tungsten is handy for topping off reserves. Continuous tungsten-steel production still needs a steady supply of Scheelite or Wolframite."
+    ]
+  },
+  "ref_lead": {
+    "title": "Lead & Silver from Galena Slag",
+    "text": [
+      "Note that this split happens after roasting and milling. For more silver and less lead, switch to Acanthite Slag Powder."
+    ]
+  },
+  "ref_liquor": {
+    "title": "Molybdenite Slag Powder & Cryogenic Manifold",
+    "text": [
+      "Set aside Osmium Compound Dust for contacts first. Attach a dedicated tank to the Immersive Geology centrifuge to collect mother liquor without mixing it with other waste fluids."
+    ]
+  },
+  "ref_ammonia": {
+    "title": "Molybdenum & Osmium from Mother Liquor",
+    "text": [
+      "Keep a Cryogenic Manifold in the Refinery or Universal High-Pressure Processor to recover one-third of the ammonia water. Bauxite mother liquor uses it too; monazite and uraninite require a Parallel Processor instead."
+    ]
+  },
+  "ref_lunar": {
+    "title": "Lunar Concentrate & Washed Platinum Ore",
+    "text": [
+      "Insert the Deep Space Components blueprint into the high-speed line. For small batches, you can still use the Immersive Geology Small Chemical Reactor and Crystallizer; remember to recover the aqua regia."
+    ]
+  },
+  "ref_split": {
+    "title": "Platinum Crystal & Osmium Compound Dust",
+    "text": [
+      "Reserve one portion of Osmium Compound Dust for contacts first. If you do not have enough left for a full batch, leach it one portion at a time in the Small Chemical Reactor."
+    ]
+  },
+  "ref_residue": {
+    "title": "Ammonia Leaching of Platinum & Osmium",
+    "text": [
+      "Drain any remaining aqua regia before switching the high-speed line to ammonia water. Save Osmium Grit for the Arc Furnace; Platinum Compound Dust needs one more purification pass."
+    ]
+  },
+  "ref_grit": {
+    "title": "Platinum Grit & Osmium Grit",
+    "text": [
+      "If the two grits are in unequal amounts, you can smelt them separately in the Immersive Engineering Arc Furnace."
+    ]
+  },
+  "ref_melt": {
+    "title": "Platinum Ingot",
+    "text": [
+      "The Immersive Engineering Arc Furnace smelts one ingot at a time. For full-batch smelting in the Advanced Rocketry Electric Arc Furnace, leave a Parallel Processor in its input hatch."
+    ]
+  },
+  "ref_carbon": {
+    "title": "Platinum Plate & Reinforced Carbon Sheet"
+  },
+  "ref_duratium": {
+    "text": [
+      "The high-speed line consumes a Parallel Processor. Craft an extra one so the processor inside your Arc Furnace stays put."
+    ]
+  },
+  "ref_meteor": {
+    "title": "Platinum Sorting with Meteoric Laminate",
+    "text": [
+      "First reserve two Meteoric Laminates each for the Spectral Probe and Dual-spectrum Navigator, and one each for the Orbital Sampling Cartridge and Stellar Foundry Core. When sorting with the surplus, five portions of Osmium Compound Dust cover one contact plus a four-portion ammonia leach batch."
+    ]
+  },
+  "ref_iridium": {
+    "title": "Iridium Dust Sorting with Spectral Prism",
+    "text": [
+      "The Dual-spectrum Navigator needs two Spectral Prisms, and the Orbital Sampling Cartridge and Stellar Foundry Core need one each. Sorting iridium with spare prisms no longer produces Osmium Compound Dust from this batch of platinum ore."
+    ]
+  },
+  "ref_ti": {
+    "text": [
+      "Keep the Parallel Processor in the Advanced Rocketry Electric Arc Furnace's item input hatch. Allocate 5 ingots for gears, 2 for plates rolled into sheets, and keep the remaining 1 ingot as a spare."
+    ]
+  },
+  "solar_ultimate": {
+    "text": [
+      "Craftable before your first flight. Each panel takes 6 iridium, and upgrading to a Quantum Solar Panel takes 7 panels total. You can use Nether iridium first and save Advanced Rocketry iridium ingots for Titanium Iridium alloy."
+    ]
+  },
+  "solar_quantum": {
+    "text": [
+      "One Quantum Solar Panel requires seven Ultimate Hybrid Solar Panels. Prepare twenty-one of each of the first four tiers. Every step up to the Photonic Solar Panel reuses the previous panel."
+    ]
+  },
+  "solar_quantum_part": {
+    "text": [
+      "Two components take 8 iridium combined: one goes into the Spectral Solar Panel and the other is saved for the Singular Solar Panel."
+    ]
+  },
+  "solar_singular": {
+    "text": [
+      "Reserve two Meteoric Laminates and two Field Coils first. Once your Prism Belt shipment returns, spend one Spectral Prism to craft eight Guidance Arrays and use one for the upgrade.",
+      "If one Field Coil remains after crafting the Expedition Core, making eight more covers both the upgrade and progression. Run the standard fusion recipe twice with a Cryogenic Manifold each; it uses 4 million more FE than the meteoric boost route, but saves a Meteoric Laminate, so eight blanks from Iron Reef are enough."
+    ]
+  },
+  "solar_light": {
+    "text": [
+      "The upgrade also takes two Meteoric Laminates and two Spectral Prisms. Counting eight Meteoric Iron Blanks from the first ship plus progression needs, the standard coil route is short two blanks and the boosted route is short three. Run another trip to Iron Reef if you have not resupplied yet."
+    ]
+  },
+  "solar_photonic": {
+    "text": [
+      "The upgrade also requires 3 Spectral Prisms and 2 Two-phase Asteroid Samples. With eight Spectral Geodes from the first ship and one prism spent boosting Guidance Arrays, counting progression and the prior upgrade, you are still short two Spectral Geodes. Resupply at the Prism Belt."
+    ]
+  },
+  "s_rotary": {
+    "text": [
+      "Switch to Condensentrating mode (liquid to chemical). Connect a fluid pipe to the input and a pressurized tube to the output."
+    ]
+  },
+  "s_isotope": {
+    "text": [
+      "Dedicate separate Isotopic Centrifuges to fuel and nuclear waste so you never have to break pipes carrying radioactive chemicals when swapping inputs."
+    ]
+  },
+  "s_powder": {
+    "text": [
+      "Two Fluorite Dust items share the same name. Before crafting pellets, confirm the item tooltip lists Mekanism as the mod."
+    ]
+  },
+  "s_separate": {
+    "text": [
+      "If either the hydrogen or oxygen side fills up, electrolysis pauses. Pipe whichever gas you are not using into a separate tank."
+    ]
+  },
+  "s_chamber": {
+    "text": [
+      "Crafting a Pressurized Reaction Chamber consumes an Enrichment Chamber. Keep a spare one for pressing HDPE Pellets into sheets later."
+    ]
+  },
+  "s_substrate": {
+    "text": [
+      "When starting with water, you can liquefy all Ethene. After switching to brine, feed part of the gaseous Ethene back into the Pressurized Reaction Chamber to multiply Substrate before liquefying the rest."
+    ]
+  },
+  "s_solar": {
+    "text": [
+      "Leave the sky above the Solar Neutron Activator unobstructed. Watch the nuclear waste gauge after nightfall and shut down the reactor with cooling active if it nears full."
+    ]
+  },
+  "s_casing": {
+    "text": [
+      "The small water-cooled reactor frame is 3×3×4 with a two-block interior column. Use Fission Reactor Casings for all edges and corners, and leave one port in the center column of each of the four walls."
+    ]
+  },
+  "s_ports": {
+    "text": [
+      "Feed water and fission fuel into two input ports. Use a Configurator to set the other two to Output Coolant and Output Waste. Use fluid pipes for water and separate pressurized tubes for fuel, steam, and waste."
+    ]
+  },
+  "s_fuel_rod": {
+    "text": [
+      "Place the Fission Fuel Assembly in the center of the floor, put the Control Rod Assembly directly on top of it, then seal the roof."
+    ]
+  },
+  "s_control_rod": {
+    "text": [
+      "Connect water, steam, and waste outputs before introducing fuel. If water runs dry, an output clogs, or temperature keeps rising, shut down immediately and maintain cooling."
+    ]
+  },
+  "s_suit": {
+    "title": "Full Hazmat Suit",
+    "text": [
+      "Wear all four pieces together. Keep a spare suit stored outside the plant so you can gear up before approaching a leak."
+    ]
+  },
+  "s_meter": {
+    "title": "Geiger Counter & Dosimeter",
+    "text": [
+      "The Geiger Counter measures ambient radiation, while the Dosimeter tracks the radiation dose you have absorbed."
+    ]
+  },
+  "s_logic": {
+    "text": [
+      "\"High Temperature\" mode only outputs a warning signal. For automatic scram, add a second adapter set to \"Activation\" so the alarm circuit cuts and latches off its redstone signal; reset it manually after fixing the fault."
+    ]
+  },
+  "s_waste": {
+    "text": [
+      "Pipe Spent Nuclear Waste from the Pressurized Reaction Chamber into the top or bottom of the barrel. Do not break barrels, pipes, or machines that still contain radioactive material, or you will contaminate the surrounding area."
+    ]
+  },
+  "s_polonium": {
+    "text": [
+      "If sharing one Pressurized Reaction Chamber, consume all plutonium in the buffer to clear the chemical input slot before piping in polonium."
+    ]
+  },
+  "stellar_exit": {
+    "text": [
+      "The miner, fusion, and final assembly share eight matrices, and the Electromagnetic Separator and Plasma Refining Tower controllers take one each. Run two full batches and keep the extra six as spares."
+    ]
+  },
+  "atom_tower_ctrl": {
+    "title": "Thermal Evaporation Controller & Valve"
+  },
+  "atom_induction": {
+    "title": "Induction Matrix Casing & Port"
+  },
+  "atom_steam": {
+    "title": "Boiler Heat Exchanger Layer"
+  },
+  "atom_rotor": {
+    "text": [
+      "Each rotor shaft can hold an additional blade. Verify the rotor column is continuous before sealing the top."
+    ]
+  },
+  "atom_condenser": {
+    "text": [
+      "Leave a makeup water inlet on the return line. Prepare an initial cooling water reserve before startup, since condensate only arrives once steam enters the turbine."
+    ]
+  },
+  "atom_branch": {
+    "title": "Diversion & Restrictive Transporters"
+  },
+  "atom_qio": {
+    "title": "QIO Dashboard & Drive"
+  },
+  "atom_ports": {
+    "title": "Fusion Reactor Feed & Control"
+  },
+  "atom_window": {
+    "title": "Fusion Reactor Glass & Reflector"
+  },
+  "atom_amplifier": {
+    "text": [
+      "Inspect the beam path first. Keep output disabled while the amplifier charges, and clear everything along the line of fire before triggering."
+    ]
+  },
+  "atom_shield": {
+    "text": [
+      "Installing the module on a single piece leaves gaps in protection. Check every armor piece before entering a contaminated zone."
+    ]
+  },
+  "beam_wide": {
+    "text": [
+      "Overcharged Crystals require 5,000 J. Expand the loop to 37×37 blocks; on each side, start at block 3 and place a guide ring every other block up to block 35. Keep all four corners as they are so existing hardware carries over.",
+      "Each side adds 12 positions, for 48 guide rings total. Three batches in the Precision Assembler cover this; craft three Beam Crystals before dismantling the smaller ring."
+    ]
+  },
+  "beam_target": {
+    "title": "Fluxite & Energite Dust",
+    "text": [
+      "Shoot a mature Amethyst Cluster with an Enderic Laser, or collide Electrum Dust and Redstone Dust at 1,000 J. Prepare two Fluxite: keep one as a target and use the other to make Energite Dust."
+    ]
+  },
+  "s_overcharged": {
+    "text": [
+      "Load Energite Dust first and wait until the comparator signal reaches 12 before firing Fluxite. Accelerating from 1 to 5,001 m/s without addons costs 125,025,000 FE per beam. Four linear motors only buffer 20,000,000 FE combined, so keep power flowing continuously.",
+      "If speed suddenly drops to zero and both output slots are empty, check the last event on the controller. On high-speed derailments, lengthen the shortest straight section first and make sure no curved ring is accidentally powered by redstone."
+    ]
+  },
+  "arc_speed": {
+    "title": "Accelerator Ring Speed Sensor",
+    "text": [
+      "Use the Advanced Target Designator to right-click the fast-particle controller first, then right-click the speed sensor. Select manual mode to set separate speed thresholds for different recipes."
+    ]
+  },
+  "beam_recover": {
+    "text": [
+      "Check the last collision coordinates on the controller. Place Tachyon Absorbers just outside the nearby track and pipe power out without blocking the beam path. Tachyons scatter in all directions, and each absorber only holds 1,000,000 FE."
+    ]
+  },
+  "beam_link": {
+    "title": "ME-Controlled Collisions",
+    "text": [
+      "Build one more Particle Accelerator to craft NEP's Particle Collision Controller and reserve 7 channels for it. Use the Linker to right-click both accelerators beside the ring, then right-click the collision controller to sync, all within 64 blocks.",
+      "Shut off the old auto-feeding line and manually craft one crystal so the new controller records the ring speed. Empty both accelerators before handing them over to the ME network."
+    ]
+  },
+  "beam_encode": {
+    "text": [
+      "Encode the recipe in an ME Pattern Encoding Terminal and confirm you receive a Particle Collision Pattern.",
+      "The collision controller waits until ring speed is sufficient before firing the second item. If it reports insufficient speed, check its recorded max speed and run the target recipe once manually."
+    ]
+  },
+  "beam_matrix": {
+    "text": [
+      "Build a separate Particle Collision Controller to craft the matrix; do not dismantle the one running your accelerator loop.",
+      "The matrix executes collision patterns independently. Connect it with dense cable and reserve 15 channels. Processing draws both FE and ME network energy."
+    ]
+  },
+  "matter_mk1": {
+    "text": [
+      "Craft four Mk1 circuits first. The Inscriber and Force Field Emitter take one each; keep the other two beside the Inscriber while waiting for Advanced Control Circuits."
+    ]
+  },
+  "matter_matrix": {
+    "text": [
+      "Do not turn every ME Conversion Matrix into casings; both controllers need an Integration Matrix."
+    ]
+  },
+  "matter_mk4": {
+    "text": [
+      "Save one Ultimate Control Circuit for the Matter Replicator instead of upgrading your entire stock to Mk4."
+    ]
+  },
+  "matter_pad": {
+    "text": [
+      "The Datapad documents machine usage. This pack restricts which items can be decomposed; check the Matter Decomposer quest for allowed materials."
+    ]
+  },
+  "matter_batch_field": {
+    "text": [
+      "High-speed assembly of four Force Field Emitters uses six Superconductor Magnets, leaving two for ME Conversion Matrices. Manual assembly consumes the entire batch."
+    ]
+  },
+  "matter_batch_matrix": {
+    "text": [
+      "Eight ME Conversion Matrices take six magnets. If you just built four emitters on the high-speed line, you are four short — enough for one batch in the Oritech Assembler."
+    ]
+  },
+  "matter_batch_exit": {
+    "title": "Conversion & Integration Matrices",
+    "text": [
+      "Keep four of the eight ME Conversion Matrices and turn the other four into Integration Matrices. Together these two assemblies use six Mk2 circuits, two fewer than the standard blueprint."
+    ]
+  },
+  "matter_dilithium": {
+    "text": [
+      "Send Silk-Touched Matter Overdrive dilithium ore to an Enrichment Chamber. Crystals mined with Fortune can be used directly in crafting."
+    ]
+  },
+  "matter_cable": {
+    "text": [
+      "Both the Matter Analyzer and Pattern Storage connect to the network from the back face."
+    ]
+  },
+  "matter_flash": {
+    "text": [
+      "Between the Pattern Monitor, its built-in switch, the Matter Analyzer, and the Matter Replicator, you need four blank Network Flash Drives. Store drives with written data separately."
+    ]
+  },
+  "matter_monitor": {
+    "text": [
+      "Connect the Pattern Monitor to the same network as Pattern Storage. If the pattern list is empty, check that a drive is inserted in Pattern Storage and verify each machine's cable face."
+    ]
+  },
+  "matter_drive": {
+    "text": [
+      "Prepare three empty Pattern Drives: insert one into Pattern Storage and use the other two to craft the Matter Analyzer and Matter Replicator."
+    ]
+  },
+  "matter_storage": {
+    "text": [
+      "Load drives into the Pattern Storage. The ME Chest is only an ingredient for the machine chassis."
+    ]
+  },
+  "matter_analyzer": {
+    "text": [
+      "Each successful analysis consumes one item and adds 20% pattern completeness. Feed five Industrial Glass first to build one complete pattern."
+    ]
+  },
+  "matter_scanner": {
+    "text": [
+      "Link the Matter Scanner to a Pattern Storage holding an empty drive before scanning. In-world scanning consumes the target block, so avoid load-bearing walls and airtight bulkheads."
+    ]
+  },
+  "matter_container": {
+    "text": [
+      "Keep filled Matter Containers separate; upgrades and plasma cores require empty containers."
+    ]
+  },
+  "matter_pipe": {
+    "text": [
+      "Network Cables carry pattern data, while Matter Conduits pipe decomposed matter to the Matter Replicator. Both lines must be connected."
+    ]
+  },
+  "matter_decomposer": {
+    "text": [
+      "Decomposable parts are Industrial Glass, both Vents, Decorative Beams, Decorative Coils, Carbon Fiber Plate, Tritanium Lamp, Tritanium Rail, Tritanium Guide, Yellow Stripes, and Soft Wall Plates. Each yields 8 matter; raw ores, circuits, and matrices are rejected."
+    ]
+  },
+  "matter_recycler": {
+    "text": [
+      "Collect failed Raw Matter Dust separately and feed it through the Matter Recycler to restore its full-value Matter Dust, then send it back to the Matter Decomposer."
+    ]
+  },
+  "matter_shield": {
+    "text": [
+      "Craft extra plates separately for the Matter Replicator itself. Load all five of these plates into the shielding slots; running without them applies Wither to nearby mobs and players."
+    ]
+  },
+  "matter_replicator": {
+    "text": [
+      "Fill the shielding slots first, then hook up power and conduits. Connect the pattern network to the back and select Industrial Glass on the Pattern Monitor. At 20% completeness the base failure rate is about 2.5%, dropping to about 0.5% at 100%."
+    ]
+  },
+  "matter_exchange": {
+    "title": "Industrial Glass Pattern & Feedstock",
+    "text": [
+      "Use five Industrial Glass to reach 100% pattern completeness first. Six Closed Vents yield 48 matter if all decompose cleanly, enough to replicate six glass. Even a complete pattern can still fail, so leave an output for Raw Matter Dust.",
+      "This quest only checks ingredients. At default speed, one successful decomposition and replication costs 98,880 FE combined, excluding scanning, failures, and idle draw."
+    ]
+  },
+  "matter_failsafe": {
+    "text": [
+      "Finish bringing patterns to 100% before adding Fail-Safe Upgrades to machines that still generate too much dust."
+    ]
+  },
+  "matter_accel": {
+    "text": [
+      "The Spacetime Accelerator consumes both power and matter. Place it beside machines that accept Matter Overdrive upgrades. When a decomposer and replicator share feedstock, reserve stock for replication orders first."
+    ]
+  },
+  "matter_transporter": {
+    "text": [
+      "Verify coordinates and stored power before stepping onto the pad, and lead animals clear first. There is a 100-tick cooldown after teleporting."
+    ]
+  },
+  "matter_starmap": {
+    "text": [
+      "Mining ships, space stations, and warp travel are all handled on Advanced Rocketry hardware; this Star Map only manages Matter Overdrive galaxies and planets."
+    ]
+  },
+  "matter_equalizer": {
+    "text": [
+      "Equip the Space-Time Equalizer in your chestplate slot before hunting gravitational anomalies in the Overworld or Nether. Resisting gravity costs 1 durability every 200 ticks, so leave enough spare durability to return."
+    ]
+  },
+  "matter_stabilizer": {
+    "text": [
+      "Crafting the stabilizer consumes an equalizer, so make a separate one to wear. Aim the emitter directly at the anomaly with a clear beam path. Power draw scales with pressure from 200 to 2,000 FE/t."
+    ]
+  },
+  "matter_pylon": {
+    "text": [
+      "Build the twelve blocks into a solid 2×2×3 pillar. If it does not form, verify the dimensions and right-click with a Tritanium Wrench. Connect Matter Conduits separately and leave open space around discharges."
+    ]
+  },
+  "matter_fusion_coil": {
+    "text": [
+      "The controller takes four coils and the ring takes nine. All thirteen coils combined require twenty-six Mk2 circuits and fifty-two Superconductor Magnets."
+    ]
+  },
+  "matter_reactor": {
+    "text": [
+      "Power generation peaks when the gravitational anomaly sits exactly at the ring's center. Use external power to run a Matter Decomposer first and build up a matter buffer for the reactor.",
+      "Multiply the reactor's matter use per tick by 500 to estimate how much matter an unupgraded decomposer must supply per processing cycle. Each spare part yields at most 8 matter, plus failure margin."
+    ]
+  },
+  "matter_reactor_ring": {
+    "title": "11-Block Fusion Ring",
+    "text": [
+      "Face the controller screen toward yourself; the center is five blocks behind it. Place the two Fusion Reactor IO blocks flanking the controller, and a row of three coils on the left, right, and far side.",
+      "Attach one Machine Hull outside each IO block, then step diagonally backward with three more hulls to reach each side coil (four hulls per corner). After finishing, wait two seconds for the controller to re-validate the structure."
+    ]
+  },
+  "matter_phaser": {
+    "title": "Expedition Sidearms"
+  },
+  "matter_contract": {
+    "text": [
+      "Neither matrix requires completing any contracts."
+    ]
+  },
+  "matter_parts": {
+    "title": "Head, Arms & Chest",
+    "text": [
+      "Rogue androids occasionally drop these parts, and tritanium chests in ruins can fill in missing pieces. Legs are not needed for the Android Station here."
+    ]
+  },
+  "matter_android": {
+    "text": [
+      "Android conversion is optional. Under current settings, transformation kills your character; store your inventory, confirm your spawn point, and prepare charging before using the pill."
+    ]
+  },
+  "d_panel": {
+    "title": "Optical Satellite Payload"
+  },
+  "d_builder": {
+    "text": [
+      "Place the Power Input Plug directly beneath the Satellite Builder. Together with both elevator ends and the Orbital Laser later, you will need 13 Power Input Plugs total.",
+      "Prepare 52 standard Batteries for these plugs, plus 8 more for the two Advanced Batteries in the Satellite Terminal and Orbital Laser. Five batches in the Precision Assembler cover this exactly."
+    ]
+  },
+  "d_link": {
+    "text": [
+      "Use an Optical Sensor to collect distance data. Load power and storage modules into the Satellite Builder, insert a blank Satellite Id Chip, and click \"Build\". Match the satellite and chip IDs, and keep the bound chip on the ground."
+    ]
+  },
+  "d_hatch": {
+    "text": [
+      "Before assembling the rocket, right-click the Satellite Hatch with an empty hand to load the satellite. Remove the seat and leave the guidance slot empty; inserting a bound ID chip tells the rocket to retrieve a satellite instead."
+    ]
+  },
+  "d_terminal": {
+    "text": [
+      "Place the bound Satellite Id Chip and an empty Item Data Storage into the Satellite Terminal, then click \"Download\" to collect distance data."
+    ]
+  },
+  "d_observe": {
+    "text": [
+      "Keep the sky above the Observatory clear. On a clear night, wait for the dome to open before observing. Each scan consumes 100 distance data."
+    ]
+  },
+  "d_processor": {
+    "text": [
+      "Put the programmed Asteroid Chip in the controller, place the distance Item Data Storage in the middle Data Bus, and enable the \"Distance\" channel.",
+      "If distance research is below 1,000, the mining ship may return empty. When researching distance alone, remove the chip manually from the controller once complete."
+    ]
+  },
+  "d_drill": {
+    "text": [
+      "Mount empty barrels or chests on the mining ship with plenty of room for returning ore."
+    ]
+  },
+  "d_ship": {
+    "title": "Observe Rocket Item Unloader",
+    "text": [
+      "Use a Linker to click the unloader on the ground first, then the rocket or Rocket Builder. Unloaders pull items from standard cargo bays; ores gathered by this mining ship only pack into barrels when you disassemble it."
+    ]
+  },
+  "reef_probe": {
+    "text": [
+      "Keep a separate Cryogenic Manifold for the Crystallizer. Observatory view distance must reach 20.",
+      "Put the Resonance Probe in the artifact slot, click \"Observe\", then use \"Next Target\" to select the Draconium Reef. If it does not appear, observe again (100 distance data per scan)."
+    ]
+  },
+  "reef_ore": {
+    "title": "Two Ores from the Mining Ship",
+    "text": [
+      "Leave the probe in the Observatory, insert a blank Asteroid Chip, and spend 500 FE on \"Write Chip\". In the Astrobody Data Processor, fill distance research to 1,000 points; remove the chip manually if researching only that channel.",
+      "Remove the seat from the mining ship, mount empty barrels, and leave two air blocks above each of the four Mining Drills. Insert the chip into the Guidance Computer and verify thrust and fuel before launch.",
+      "Once the ship lands back, click \"Disassemble\" to retrieve cargo from the restored barrels. Each trip requires writing and researching a fresh chip."
+    ]
+  },
+  "reef_acid": {
+    "text": [
+      "Attach a Refinery Chamber Module on top of an Oritech Refinery; five buckets of lava yield one bucket of sulfuric acid. Collect acid from the module and vent steam from the bottom — without the module you only get steam."
+    ]
+  },
+  "reef_concentrate": {
+    "text": [
+      "Install a Fluid Addon in the Oritech Centrifuge. The first two breccia use half a bucket of Oritech sulfuric acid; Immersive Geology sulfuric acid cannot substitute.",
+      "Do not acid-wash the entire shipment. Once your Electromagnetic Separator is online, the same ore yields 50% more concentrate."
+    ]
+  },
+  "reef_dust": {
+    "text": [
+      "Leave a reusable Cryogenic Manifold in the Advanced Rocketry Crystallizer's item input hatch, and pipe water into the fluid input."
+    ]
+  },
+  "reef_exit": {
+    "text": [
+      "To complete the stockpiling side line, hold these 4 ingots first. Once all 24 ingots are in your inventory together, craft Draconium Cores.",
+      "Of the first six Draconium Cores, one builds the Fusion Crafting Core, two build eight Draconium Fusion Crafting Injectors, and three make twelve Field Coils."
+    ]
+  },
+  "reef_stock": {
+    "text": [
+      "The first 24 ingots include the earlier 4, requiring 12 Draconium Breccia, 3 buckets of sulfuric acid, and 3 buckets of water in total.",
+      "Building the Electromagnetic Separator first uses two Field Coils; craft another batch afterward so two remain for the 5×5 crafting table."
+    ]
+  },
+  "reef_second": {
+    "title": "Composition & Mass Research",
+    "text": [
+      "With only distance research maxed, each trip yields 32 breccia and 8 nodules. Maxing composition or mass too raises it to 40 and 10; all three maxed yields 50 and 12.",
+      "Leave the probe in the Observatory and keep two free slots in the ship's barrels. Standard cargo unloaders cannot extract these two ores."
+    ]
+  },
+  "reef_iridium": {
+    "text": [
+      "Keep one Iridium Nodule for every four Draconium Breccia awaiting separation, and send the rest to a Mekanism Enrichment Chamber."
+    ]
+  },
+  "reef_alloy": {
+    "text": [
+      "Keep a Parallel Processor in the Advanced Rocketry Electric Arc Furnace. To prepare alloy parts for an Elite Motor, reserve five ingots for gears and two for plates rolled into sheets."
+    ]
+  },
+  "reef_primary": {
+    "title": "Draconium Concentrate Sorting",
+    "text": [
+      "Select \"Primary yield\". Until the Plasma Refining Tower is built, keep sending Draconium Concentrate to the Crystallizer."
+    ]
+  },
+  "reef_secondary": {
+    "title": "Byproduct Iridium Recovery",
+    "text": [
+      "Wait for the current batch to finish before switching to \"Byproduct recovery\". Each batch produces two fewer Draconium Concentrate and two more Iridium Dust."
+    ]
+  },
+  "reef_order": {
+    "title": "Ore Stockpile for Storage & Expedition Cores",
+    "text": [
+      "The first trip brings 32 breccia and the second brings 40; after acid-washing 12, you have 60 left. Carry them with 15 Iridium Nodules and supply 7,500 mB of aqua regia to the separator.",
+      "Fifteen batches in Primary yield produce 90 concentrate, crystallizing into 180 ingots. Together with the earlier 24 ingots, small-batch crafting covers a tier 1 Energy Core and two Expedition Cores."
+    ]
+  },
+  "reef_tower": {
+    "text": [
+      "Two Primary yield batches yield 12 concentrate — exact input for three runs in the Plasma Refining Tower, totaling 36 ingots. Hold any remainder under 4 concentrate for the next batch or send it back to the Crystallizer."
+    ]
+  },
+  "shipping_tank": {
+    "text": [
+      "Standard Fuel Tanks and Rocket Fuel are enough for your first mining run. Switching to nuclear propulsion requires swapping both motors and tanks together.",
+      "Feed liquid hydrogen from an Advanced Rocketry Electrolyzer to the Fueling Station, and tank the oxygen separately. Hydrogen in Mekanism pressurized tubes cannot be loaded directly."
+    ]
+  },
+  "shipping_core": {
+    "text": [
+      "Prepare 32 Dilithium Crystals for the Precision Assembler, plus one extra crystal for each motor.",
+      "A Nuclear Rocket Motor without a core provides zero thrust. One motor is enough for a small mining ship: 35 thrust each, capped at 1,000 total thrust."
+    ]
+  },
+  "shipping_motor": {
+    "text": [
+      "Switching from Advanced to Nuclear Rocket Motors lowers per-motor thrust from 50 to 35. Scan after fitting all drills and cargo; reduce weight or add motors if thrust is short, and add Nuclear Fuel Tanks if fuel capacity is short.",
+      "Switching to hydrogen does not speed up mining. With two air blocks above each of the four drills, mining takes about 3 min 45 s, excluding round-trip flight."
+    ]
+  },
+  "shipping_pair": {
+    "title": "Two Satellites in One Launch",
+    "text": [
+      "The optical satellite handles distance. Fit the other two with a Composition Sensor and a Mass Detector, giving each a Large Satellite Solar Panel and an Item Data Storage.",
+      "Confirm both Satellite Id Chips have distinct IDs and keep them on the ground. Load one satellite per hatch on an uncrewed rocket with an empty guidance slot to deploy both above the launch planet in a single trip."
+    ]
+  },
+  "shipping_desk": {
+    "title": "Dedicated Composition & Mass Terminals",
+    "text": [
+      "Put each matching chip in its own terminal. If downloading does nothing, check that the satellite is deployed in the same star system, the terminal is powered, and the storage item is empty or holds the same data type with room left.",
+      "One large panel gathers 1 data point every 50 ticks. At 20 ticks/s, reaching 1,000 points takes about 41 min 40 s. Keep another 100 distance data on hand per observation."
+    ]
+  },
+  "shipping_buffer": {
+    "title": "Data Storage for All Three Buses",
+    "text": [
+      "Load Item Data Storage modules in Composition, Distance, Mass order. Deliver composition and mass data to the processor first; when writing a chip, the Observatory consumes both types to estimate ore yield.",
+      "Auto-output only triggers when all three channels hit 1,000. If one stalls, check the data type and free space in its bus. When running distance alone, pull the chip out manually from the controller."
+    ]
+  },
+  "shipping_radio": {
+    "title": "Wireless Link from Terminals to Buses",
+    "text": [
+      "Attach the backs of transceivers directly to the Satellite Terminals and Data Buses. Right-click empty-handed to set the terminal side to transmit and the bus side to receive, then pair them with a Linker.",
+      "Both ends need Item Data Storage installed, and you still click \"Download\" at the terminal. Use a dedicated pair per channel so an empty storage is not filled by another data type."
+    ]
+  },
+  "shipping_copy": {
+    "title": "Duplicate Your Satellite Id Chip",
+    "text": [
+      "Put the original and a blank Satellite Id Chip in the Satellite Builder and click \"Copy Chip\". Confirm both IDs match and keep one copy on the ground.",
+      "Duplicates read from the same satellite. To gather distance data faster, launch an extra optical satellite with a different ID."
+    ]
+  },
+  "shipping_recover": {
+    "title": "Leave an Empty Hatch for Recovery",
+    "text": [
+      "Load the target satellite's bound chip into the Guidance Computer and verify the route is reachable. Leave at least one empty Satellite Hatch, or the rocket may return empty-handed.",
+      "After landing, check inside the hatch for the moduled satellite. Recovered satellites stop collecting data; keep the paired chip if you plan to redeploy it."
+    ]
+  },
+  "power_stabilizer": {
+    "text": [
+      "Two go inside the core and four sit around the outside. One batch in the Precision Blueprint Assembly Line makes all six and saves six diamonds."
+    ]
+  },
+  "power_wyvern": {
+    "text": [
+      "The storage sphere needs two and a relay crystal takes one. One batch in the Precision Blueprint Assembly Line covers all three."
+    ]
+  },
+  "power_core": {
+    "text": [
+      "A tier 1 Energy Core needs no outer shell. Leave clearance around it for the stabilizers."
+    ]
+  },
+  "power_relay": {
+    "text": [
+      "Of the four relay crystals, two become Energy Pylons, one stays as a relay, and one can split into two I/O crystals."
+    ]
+  },
+  "power_pylon": {
+    "text": [
+      "Hold off placing the two Energy Pylons. Once the core is ready, carry both pylons, four stabilizers, and two glass blocks in your inventory together before building."
+    ]
+  },
+  "power_station": {
+    "title": "Storage Stabilizers & Energy Pylons",
+    "text": [
+      "Place four stabilizers at equal distance due north, south, east, and west at the core's height, then check and activate the structure. Set both pylons nearby with one glass block on top of each.",
+      "Right-click the glass sphere atop a pylon to toggle input/output so one charges the core and one draws from it. With multiple cores nearby, sneak-right-click the pylon body empty-handed to pick a core, or right-click normally to view links."
+    ]
+  },
+  "power_two": {
+    "text": [
+      "To upgrade to tier 2, place one Draconium Block on each of the core's six faces, raising capacity from 45.5 million to 273 million FE. Shut it down before upgrading."
+    ]
+  },
+  "power_three": {
+    "text": [
+      "Add twenty more Draconium Blocks around tier 2 to complete a 3×3×3 shell around the core. Tier 3 stores 1.64 billion FE; verify your cable throughput caps before increasing load."
+    ]
+  },
+  "power_beam": {
+    "text": [
+      "Use two Beams for the ejector, one for the ray receiver, and save the last one for your first launch."
+    ]
+  },
+  "power_sail": {
+    "text": [
+      "Out of eight Solar Sails, three go into the ray receiver and five stay ready for your first launch."
+    ]
+  },
+  "power_ejector": {
+    "text": [
+      "Pick flat, open ground in the Overworld with a 3×3 base and clear sky overhead. Load it on a clear day. Power is optional, though supplying FE speeds up launches."
+    ]
+  },
+  "power_receiver": {
+    "text": [
+      "Have the same player place both controllers under the same Dyson Sphere subscription; in teams, bind to the same sphere before placing. Place a cable or energy buffer that accepts power from its top face directly below the receiver.",
+      "Power is only drawn from the sphere during clear daylight with open sky. At night, the block below may still drain leftover internal buffer."
+    ]
+  },
+  "power_firstlight": {
+    "title": "First Launch Beam & Solar Sails",
+    "text": [
+      "Launch one Beam first and wait until the UI shows six sail slots before loading five Solar Sails. Theoretical output in clear daylight is 100 FE/t.",
+      "This quest only checks launch stock; check the controller for actual deployment. If no power arrives, free up storage space and check weather, sky clearance, and Dyson Sphere subscription."
+    ]
+  },
+  "power_pack": {
+    "title": "One Beam Pack & Three Sail Packs",
+    "text": [
+      "Each Beam holds six sails, so one Beam Package matches three Sail Packages, adding 480 FE/t in clear daylight.",
+      "Launching pauses if open sail slots cannot fit a whole package. Launch Beams first so Sail Packages do not clog the input."
+    ]
+  },
+  "power_crate": {
+    "title": "Bulk Beam & Sail Packages"
+  },
+  "power_hot_beam": {
+    "title": "Plasma Tower Beam Ingredients",
+    "text": [
+      "Keep eight Stainless Steel Plates ready as well; crafting beams needs no fluid input. Running multiple batches at once raises power demand, so verify supply first."
+    ]
+  },
+  "power_hot_sail": {
+    "title": "Plasma Tower Sail Ingredients",
+    "text": [
+      "Prepare four Copper Plates too. One run yields twelve Sail Packages, enough to fill all four Beam Packages from the previous run. Run beams, sails, and billets in separate batches."
+    ]
+  },
+  "power_shift": {
+    "text": [
+      "Launch one stack of Beam Packages first, then three stacks of Sail Packages in batches. That adds 256 Beams and 1,536 Solar Sails, boosting clear-daytime output by 30,720 FE/t.",
+      "Across 10,000 collectable ticks in a day cycle, this batch yields roughly 307 million FE. Keep backup power ready for rain and night."
+    ]
+  },
+  "power_meter": {
+    "text": [
+      "Put one Energy Meter on the line beneath the ray receiver and another on the Plasma Refining Tower's supply line. Run several billet batches and compare intake, draw, and core buffer over the same window."
+    ]
+  },
+  "power_port": {
+    "text": [
+      "Two I/O crystals of the same tier can be combined back into one relay crystal."
+    ]
+  },
+  "power_binder": {
+    "text": [
+      "Use the Crystal Binder to link two crystals. Check each port's input/output direction before extending relays farther out."
+    ]
+  },
+  "power_wyvern_io": {
+    "title": "Wyvern Ports & Wireless Branch",
+    "text": [
+      "The Wyvern Wireless Energy Crystal uses a blank Satellite Id Chip; save the written chip showing its ID."
+    ]
+  },
+  "power_gate": {
+    "text": [
+      "Install the Flux Gate on the branch running from the Energy Core to the Plasma Refining Tower. Adjust the redstone signal and watch the Energy Meter; lower your concurrent batch count after throttling."
+    ]
+  },
+  "power_charger": {
+    "text": [
+      "Build a separate Energy Pylon for the Energy Transfuser and keep the two existing pylons dedicated to core I/O."
+    ]
+  },
+  "power_dragon_io": {
+    "title": "Draconic Ports & Wireless Branch",
+    "text": [
+      "The Draconic Wireless Energy Crystal uses a blank Planet Id Chip instead."
+    ]
+  },
+  "power_strike": {
+    "text": [
+      "Connect the lightning station to storage with plenty of free headroom to absorb sudden power spikes."
+    ]
+  },
+  "power_wafer": {
+    "title": "Wafer & Interconnect"
+  },
+  "power_erodium": {
+    "text": [
+      "Upgrading the controller consumes four extra cells, separate from the cells actively generating power on the array."
+    ]
+  },
+  "power_ionite": {
+    "text": [
+      "Run the crystal program on a Pladium-tier void miner. Save enough Ionite to upgrade the miner first, then spend the rest on wafers and interconnects."
+    ]
+  },
+  "power_aethium": {
+    "text": [
+      "A tier 5 miner can mine Aethium. The next two crystal tiers must be mined in the End, so ship power and frames there ahead of time."
+    ]
+  },
+  "power_endmine": {
+    "title": "End-Only Crystals",
+    "text": [
+      "Mine Nanorite in the End with a tier 6 miner. Gather frames and interconnects to reach tier 7, then mine Xerothium. Both ore pools are restricted to the End."
+    ]
+  },
+  "power_pumps": {
+    "title": "Heavy Water Pump & Filter Upgrade",
+    "text": [
+      "Put a Filter Upgrade in each pump and pipe Heavy Water to a dedicated Electrolytic Separator. If the oxygen output backs up, deuterium production stops too."
+    ]
+  },
+  "power_tritium": {
+    "title": "Tritium Line",
+    "text": [
+      "Convert liquid lithium into gaseous lithium first, then send it to an open-sky Solar Neutron Activator. Keep the waste-processing activator on a separate machine."
+    ]
+  },
+  "power_reserve": {
+    "text": [
+      "Store deuterium and tritium in separate tanks. Before nightfall, check how long your tritium reserve lasts and adjust the reactor injection rate. Only divert a small amount of gas to mix for ignition."
+    ]
+  },
+  "power_ignition": {
+    "text": [
+      "Combine five parts each of deuterium and tritium in a Chemical Infuser to make ten parts of D-T fuel — just enough to fill one Hohlraum. Fill it completely before placing it in the Fusion Reactor Controller."
+    ]
+  },
+  "power_manifold": {
+    "text": [
+      "Six ports on the Precision Blueprint Assembly Line use up all twelve of these frames; prepare separate frames for the reactor shell."
+    ]
+  },
+  "power_fire": {
+    "title": "Observe Fusion Reactor Controller",
+    "text": [
+      "Before ignition, confirm the multiblock is formed, the Hohlraum is full, and both deuterium and tritium are flowing. Clear the beam path in front of the Laser Focus Matrix.",
+      "Start with a low injection rate and compare both tank levels after a full night. This quest only observes the controller — actual ignition depends on core temperature and fuel burn."
+    ]
+  },
+  "power_buffer": {
+    "title": "Expanding the Induction Matrix",
+    "text": [
+      "Cells determine total stored energy; providers determine transfer rate per tick. If power runs short despite a full buffer, check your providers and output cabling first."
+    ]
+  },
+  "power_link": {
+    "text": [
+      "Do not bind a link module yet if you plan to upgrade it further."
+    ]
+  },
+  "power_dragon_cap": {
+    "text": [
+      "Upgrade only a fresh, unused Wyvern Capacitor. Keep any capacitor already fitted with modules at your charging station."
+    ]
+  },
+  "power_shard": {
+    "text": [
+      "Defeat the Chaos Guardian on an End Chaos Island before mining chaos crystals, and plan an escape route.",
+      "Reserve eight Chaos Shards for one reactor: keep one whole for the core and split seven into sixty-three Large Chaos Fragments. Personal gear is separate."
+    ]
+  },
+  "power_chaos_core": {
+    "text": [
+      "Have twelve Draconic Fusion Crafting Injectors ready first. Four stabilizers need one Chaotic Core each — craft all four before dismantling injectors to upgrade them.",
+      "Those four fusions require sixteen Draconic Cores, twenty Large Chaos Fragments, eight Awakened Draconium Ingots, and four each of Quantum Alloy Plates and Plasma-refined Billets."
+    ]
+  },
+  "power_chaos_injector": {
+    "text": [
+      "Dismantle only one Draconic injector at a time, and reinstall it after upgrading before removing the next. Leave the dragon egg in place.",
+      "Upgrading all eight takes thirty-two Large Chaos Fragments; keep the other four at Draconic tier."
+    ]
+  },
+  "power_rotors": {
+    "title": "Inner & Outer Rotors",
+    "text": [
+      "Four rotor assemblies consume eight inner and eight outer rotors. Reserve the four extra inner rotors for the Reactor Energy Injector."
+    ]
+  },
+  "power_rings": {
+    "title": "Rotor Assembly & Focus Ring"
+  },
+  "power_frame": {
+    "text": [
+      "Build four fresh Energy Core Stabilizers for the reactor; do not pull the set already stabilizing your Energy Core."
+    ]
+  },
+  "power_feed": {
+    "text": [
+      "Finish all eight Chaotic Fusion Crafting Injectors first, then assemble the power feed with the four reserved inner rotors."
+    ]
+  },
+  "power_reactor": {
+    "text": [
+      "Site this far away from your base and Energy Core. Point four stabilizers toward the core in the same plane, each 4 to 7 blocks from the core center, and aim the energy injector along the perpendicular axis."
+    ]
+  },
+  "power_control": {
+    "title": "Backup Field Power",
+    "text": [
+      "Throttle extraction and containment field input separately. Hook up independent storage, monitoring, and shutdown control before fueling, and keep field power online during cooldown.",
+      "This quest only checks components — ignition is not required. A runaway reactor causes a massive explosion; leave it empty if you cannot maintain continuous field power and monitoring."
+    ]
+  },
+  "power_chaos_cap": {
+    "text": [
+      "Upgrade only a fresh, unused Draconic Capacitor. Send another mining ship if you run short on Two-phase Asteroid Samples."
+    ]
+  },
+  "power_chaos_modules": {
+    "title": "Chaotic Storage & Remote Supply",
+    "text": [
+      "Finish all reactor parts first, then break remaining Large Chaos Fragments into small fragments for personal gear."
+    ]
+  }
+}

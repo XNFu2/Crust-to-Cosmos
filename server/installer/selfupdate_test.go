@@ -1,3 +1,5 @@
+//go:build !bridge
+
 package main
 
 import (
@@ -37,7 +39,7 @@ func TestAutoCheckNotice(t *testing.T) {
 		var out bytes.Buffer
 		u := terminal{out: &out, live: true, color: color, width: func() int { return 80 }, setupDefault: "R"}
 		u.startInstallerCheck(t.Context(), func(context.Context, time.Duration) (selfupdate.Manifest, error) {
-			return selfupdate.Manifest{Version: "1.3.3"}, nil
+			return selfupdate.Manifest{Version: "9.9.9"}, nil
 		})
 		select {
 		case next := <-u.updateNotice:
@@ -46,7 +48,7 @@ func TestAutoCheckNotice(t *testing.T) {
 			t.Fatal("no notice")
 		}
 		u.installerOption()
-		requireText(t, out.String(), "Installer 1.3.3 available", "Update installer")
+		requireText(t, out.String(), "Installer 9.9.9 available", "Update installer")
 		if strings.Contains(out.String(), "\x1b") != color {
 			t.Fatal("control codes")
 		}
@@ -62,10 +64,10 @@ func TestManualUpdateDecision(t *testing.T) {
 		{"current", "", version, "up to date", nil, false, false},
 		{"timeout", "", "", "timed out", context.DeadlineExceeded, false, false},
 		{"bad signature", "", "", "invalid signature", errors.New("invalid signature"), false, false},
-		{"default", "\n", "1.3.3", "Back to setup", nil, false, false},
-		{"declined", "B\n", "1.3.3", "Back to setup", nil, false, false},
-		{"failed", "Y\n", "1.3.3", "Installer update failed", nil, true, false},
-		{"accepted", "unrelated\ny\n", "1.3.3", "Restarting", nil, true, true},
+		{"default", "\n", "9.9.9", "Back to setup", nil, false, false},
+		{"declined", "B\n", "9.9.9", "Back to setup", nil, false, false},
+		{"failed", "Y\n", "9.9.9", "Installer update failed", nil, true, false},
+		{"accepted", "unrelated\ny\n", "9.9.9", "Restarting", nil, true, true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			var out bytes.Buffer

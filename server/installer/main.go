@@ -214,6 +214,10 @@ func review(ctx context.Context, ui *terminal, o options) error {
 	if o.pick.Version != "" && m.Version != o.pick.Version {
 		return ui.preflight(fmt.Errorf("selected %s, found %s", o.pick.Version, m.Version))
 	}
+	m, raw, err = applyEmbeddedBridge(m, raw)
+	if err != nil {
+		return ui.preflight(err)
+	}
 	p, err := makePlan(root, o, m)
 	if err != nil {
 		return ui.preflight(err)
@@ -283,10 +287,14 @@ func entry() int {
 	}
 	args := os.Args[1:]
 	if len(args) == 1 && args[0] == "--version" {
-		fmt.Println("CTC Server Installer " + version + " " + runtime.GOOS + " " + runtime.GOARCH)
+		fmt.Println("CTC Server Installer " + editionVersion + " " + runtime.GOOS + " " + runtime.GOARCH)
 		return 0
 	}
 	if len(args) == 1 && args[0] == "--check-installer" {
+		if bridgeBundled {
+			fmt.Println("CTC Server Installer " + version + "-bridge is distributed separately from installer-stable.")
+			return 0
+		}
 		fetch.ConfigureNetwork()
 		m, err := checkInstaller(context.Background(), manualLimit)
 		if err != nil {
@@ -314,7 +322,7 @@ func entry() int {
 	_, disabled := os.LookupEnv("NO_COLOR")
 	restore := configureConsole(ui, len(args) == 0, !disabled && !o.noColor && !strings.EqualFold(os.Getenv("TERM"), "dumb"))
 	defer restore()
-	if o.interactive && ui.keyboard && !o.recover && !o.retryLoader && (o.target == "" || o.source == "") {
+	if !bridgeBundled && o.interactive && ui.keyboard && !o.recover && !o.retryLoader && (o.target == "" || o.source == "") {
 		ui.startInstallerCheck(ctx, checkInstaller)
 	}
 	err = run(ctx, ui, o)

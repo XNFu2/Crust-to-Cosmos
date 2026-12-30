@@ -16,6 +16,7 @@ import update
 
 HERE = Path(__file__).resolve().parent
 RECEIVER, ADAPTER = update.RECEIVER, update.ADAPTER
+COMPANION_PROJECT = 1918850
 
 
 def describe(data):
@@ -127,14 +128,33 @@ def server_config(name, data):
     return filtered
 
 
+def load_companion_meta(path):
+    """Load and validate a Packwiz .pw.toml referencing crust_to_cosmos on CurseForge."""
+    meta = tomllib.loads(path.read_text(encoding="utf-8-sig"))
+    ref = meta.get("update", {}).get("curseforge", {})
+    download = meta.get("download", {})
+    filename = meta.get("filename", "")
+    if (not isinstance(filename, str) or Path(filename).name != filename
+            or not filename.startswith("crust_to_cosmos-") or not filename.endswith(".jar")
+            or meta.get("side") != "both"
+            or download.get("mode") != "metadata:curseforge"
+            or download.get("hash-format") != "sha256"
+            or not re.fullmatch(r"[a-f0-9]{64}", str(download.get("hash", "")).lower())
+            or type(ref.get("project-id")) is not int or ref["project-id"] != COMPANION_PROJECT
+            or type(ref.get("file-id")) is not int or ref["file-id"] <= 0
+            or ref.get("allowModDistribution") is False):
+        raise ValueError(f"Invalid companion CurseForge metadata: {path}")
+    return meta
+
+
 def beta_files(version, kit):
-    """Only beta builds include the reviewed receiver and KubeJS adapter."""
+    """Only beta builds may include the reviewed receiver and KubeJS adapter."""
     if not update.is_beta(version):
         if kit is not None:
             raise ValueError("--bridge-kit is only valid for beta builds")
         return {}
     if kit is None:
-        raise ValueError("Beta builds require --bridge-kit mc_dev_bridge-0.3.1-data-kit.zip")
+        return {}
     pins = {
         RECEIVER: "5771e3f56a24265ccc5b6030dfd32cfa6279ee467eb2211012c5dead8c10156b",
         ADAPTER: "b21fd31ba0ffd207f2f4941fe486cbe27a0b2cfbd1bfbd680133716a8b4c7bcd",
@@ -162,14 +182,22 @@ def mod_spec(key, name, data, meta, rules):
         versions = [m["version"] for m in descriptor["mods"] if m["modId"] == key]
         if len(versions) != 1 or name != f"{key}-{versions[0]}.jar":
             raise ValueError(f"Companion filename {name} does not match internal version {versions}")
-        spec.update(companion=True, version=versions[0])
+        spec["version"] = versions[0]
+        if cf and cf.get("allowModDistribution") is not False:
+            if (meta.get("filename") and meta["filename"] != name) or (
+                    type(cf.get("project-id")) is not int or cf["project-id"] != COMPANION_PROJECT
+                    or type(cf.get("file-id")) is not int or cf["file-id"] <= 0):
+                raise ValueError(f"Invalid companion CurseForge reference for {name}")
+            spec["curseforge"] = {"project": cf["project-id"], "file": cf["file-id"]}
+        else:
+            spec["companion"] = True
         print(f"{name} SHA256 {spec['sha256']}")
     elif cf and key not in rules.get("modrinthOnly", []) and cf.get("allowModDistribution") is not False:
         spec["curseforge"] = {"project": cf["project-id"], "file": cf["file-id"]}
     return spec
 
 
-def prepare(instance, kit):
+def prepare(instance, kit, companion_meta=None):
     pack = instance / "pack"
     settings = tomllib.loads((pack / "pack.toml").read_text(encoding="utf-8-sig"))
     version = settings["version"]
@@ -181,6 +209,7 @@ def prepare(instance, kit):
     mc = (instance / "minecraft").resolve(strict=True)
     rules = load_json(HERE / "mods.json")
     mods = inventory(mc / "mods", rules, sync["excludeMods"] + sync.get("disabledContent", []))
+    companion_info = load_companion_meta(companion_meta) if companion_meta is not None else None
     paths = sorted(set(override_paths(mc, sync)))
     files = {}
 
@@ -200,6 +229,12 @@ def prepare(instance, kit):
             raise ValueError(f"Missing required file {name}")
     jars, specs = [], {}
     for key, (jar, meta) in mods.items():
+        if key == "crust_to_cosmos" and companion_info is not None:
+            if meta:
+                raise ValueError(f"Companion {jar.name} already has index metadata; omit --companion-meta or reconcile first")
+            if companion_info["filename"] != jar.name:
+                raise ValueError(f"Companion metadata filename {companion_info['filename']} does not match {jar.name}")
+            meta = companion_info
         data = add(jar)
         specs["mods/" + jar.name] = mod_spec(key, jar.name, data, meta, rules)
         jars.append(io.BytesIO(data))
@@ -220,15 +255,23 @@ def release_assets(metadata, files, specs):
     content = {n: b for n, b in files.items() if not n.startswith("mods/") or n == RECEIVER}
     if set(specs) != files.keys() - content.keys():
         raise ValueError("Missing or unexpected mod download metadata")
+    ctc_mods = [n for n in specs if n.startswith("mods/crust_to_cosmos-")]
+    if len(ctc_mods) != 1:
+        raise ValueError(f"Expected one crust_to_cosmos mod, found {ctc_mods}")
     records = {n: describe(data) for n, data in content.items()}
     if RECEIVER in records:
         records[RECEIVER].update(slug="mc_dev_bridge_data", version="0.3.1", archive=True,
                                  sha1=hashlib.sha1(content[RECEIVER]).hexdigest())
-    companion, = (n for n, s in specs.items() if s.get("companion"))
+    companions = [n for n, s in specs.items() if s.get("companion")]
+    if len(companions) > 1:
+        raise ValueError("Unexpected multiple bundled companion mods")
     overrides = archive(content)
     manifest = update.validate(dict(metadata, format=1, files=specs | records, overrides=describe(overrides)))
-    return {update.MANIFEST: (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode(),
-            update.OVERRIDES: overrides, update.COMPANION: files[companion]}
+    assets = {update.MANIFEST: (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode(),
+              update.OVERRIDES: overrides}
+    if companions:
+        assets[update.COMPANION] = files[companions[0]]
+    return assets
 
 
 def scripts(version, repository=None, tag=None):
@@ -282,25 +325,28 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--instance", type=Path, required=True)
     parser.add_argument("--bridge-kit", type=Path)
+    parser.add_argument("--companion-meta", type=Path,
+                        help="Packwiz .pw.toml with CurseForge IDs for crust_to_cosmos so no companion JAR is bundled")
     parser.add_argument("--write", type=Path, help="new full server ZIP")
     parser.add_argument("--installer", type=Path, help="new ZIP with install scripts and local update assets")
     parser.add_argument("--assets", type=Path, help="new local directory for an optional update feed")
+    parser.add_argument("--feed", type=Path, help="new local directory for pure feed assets (no scripts or ZIPs)")
     parser.add_argument("--repository", help="OWNER/REPO for the optional feed bootstrap only")
     parser.add_argument("--release-tag", help="pin the bootstrap's first installation to this tag")
     args = parser.parse_args()
     try:
         instance = args.instance.resolve(strict=True)
-        targets = [p for p in (args.write, args.installer, args.assets) if p is not None]
+        targets = [p for p in (args.write, args.installer, args.assets, args.feed) if p is not None]
         if len({p.resolve() for p in targets}) != len(targets):
             parser.error("Use a distinct destination for each output")
         for p in targets:
             if p.exists() or p.is_symlink() or not p.parent.is_dir() or p.resolve().is_relative_to(instance / "minecraft"):
                 parser.error(f"Choose a new path outside minecraft/ with an existing parent: {p}")
-            if p != args.assets and p.suffix.lower() != ".zip":
+            if p not in (args.assets, args.feed) and p.suffix.lower() != ".zip":
                 parser.error("ZIP output names must end with .zip")
         if (args.repository is not None or args.release_tag is not None) and args.assets is None:
             parser.error("--repository and --release-tag only configure --assets")
-        metadata, files, specs = prepare(instance, args.bridge_kit)
+        metadata, files, specs = prepare(instance, args.bridge_kit, args.companion_meta)
         assets = release_assets(metadata, files, specs)
         local = scripts(metadata["version"])
         if args.assets:
@@ -314,6 +360,8 @@ def main():
             print(f"{args.installer} SHA256 {update.digest(data)}")
         if args.assets:
             write_assets(args.assets, assets | {"ctc-server.zip": bootstrap})
+        if args.feed:
+            write_assets(args.feed, assets)
         if not targets:
             print("Preflight passed. No output written.")
     except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile, RuntimeError, update.Error) as exc:

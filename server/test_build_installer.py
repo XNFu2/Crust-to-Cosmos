@@ -10,26 +10,31 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 import build_installer as b
-from rehearse_update import ASSETS, update
+from rehearse_update import ASSETS, BASE_ASSETS, update
 
 
 def spec(body):
     return {"size": len(body), "sha256": hashlib.sha256(body).hexdigest()}
 
 
-def fixture(path, bad=None):
+def fixture(path, bad=None, *, online=False):
     archive = io.BytesIO()
     with ZipFile(archive, "w") as z:
         z.writestr("config/test.toml", b"ok")
     jar = b"fixture"
+    ctc_spec = dict(spec(jar), sha1=hashlib.sha1(jar).hexdigest())
+    if online:
+        ctc_spec["curseforge"] = {"project": 1918850, "file": 10741410}
+    else:
+        ctc_spec["companion"] = True
     manifest = dict(format=1, pack="crust_to_cosmos", version="0.2.0-beta.2",
                     minecraft="1.21.1", neoforge="21.1.268", overrides=spec(archive.getvalue()),
                     files={"config/test.toml": spec(b"ok" if bad != "nested" else b"no"),
-                           "mods/crust_to_cosmos-1.jar": dict(spec(jar), companion=True,
-                                                              sha1=hashlib.sha1(jar).hexdigest())})
-    items = dict.fromkeys(ASSETS, b"unused")
-    items.update({update.MANIFEST: json.dumps(manifest).encode(),
-                  update.COMPANION: jar, update.OVERRIDES: archive.getvalue()})
+                           "mods/crust_to_cosmos-1.jar": ctc_spec})
+    items = dict.fromkeys(BASE_ASSETS if online else ASSETS, b"unused")
+    items.update({update.MANIFEST: json.dumps(manifest).encode(), update.OVERRIDES: archive.getvalue()})
+    if not online:
+        items[update.COMPANION] = jar
     if bad and bad != "nested":
         items[bad] = b"invalid"
     with ZipFile(path, "w") as z:
@@ -111,6 +116,23 @@ class NativePackage(unittest.TestCase):
                       "https://host/ -X other=value", "https:///bad", "https://host/%ff%"]:
             with self.assertRaises(ValueError):
                 b.linker_flags(value)
+
+    @patch("build_installer.subprocess.run", mock_go)
+    def test_online_only_two_file_feed(self):
+        online_zip = self.zip.parent / "online.zip"
+        fixture(online_zip, online=True)
+        out = self.zip.parent / "online-out"
+        b.build(out, online_zip)
+        self.assertEqual(b.verify_output(out, online_zip)["version"], "0.2.0-beta.2")
+        self.assertEqual({p.name for p in (out / "feed").iterdir()},
+                         {update.MANIFEST, update.OVERRIDES})
+        sums = (out / b.SUMS).read_bytes()
+        self.assertEqual(len(sums.splitlines()), 4)
+        self.assertNotIn(b"ctc-companion.jar", sums)
+        # Also verify pure --feed directory input without ZIP wrapper.
+        out_feed = self.zip.parent / "online-from-feed"
+        b.build(out_feed, out / "feed", is_feed=True)
+        self.assertEqual(b.verify_output(out_feed, out / "feed", is_feed=True)["version"], "0.2.0-beta.2")
 
 
 if __name__ == "__main__":

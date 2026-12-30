@@ -41,6 +41,12 @@ func (p plan) stage(ctx context.Context, ui *terminal, root, stage string, src s
 				return nil, err
 			}
 		case s.Archive || !strings.HasPrefix(name, "mods/"):
+			if b, ok := embeddedBridgeFile(name); ok && s.check(b) == nil {
+				if err := put(stage, name, b); err != nil {
+					return nil, err
+				}
+				continue
+			}
 			needed[name] = true
 		default:
 			mod := fetch.Mod{Path: name, Prior: prior[s.SHA256], SHA256: s.SHA256, SHA1: s.SHA1, Size: s.Size}

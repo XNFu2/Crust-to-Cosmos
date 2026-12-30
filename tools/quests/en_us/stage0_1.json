@@ -1,0 +1,1067 @@
+{
+  "g_0600": {
+    "title": "Start Here",
+    "text": [
+      "Dig gravel to collect Flint Shards, and break leaves for Sticks. Vanilla recipes for wooden and stone tools are disabled—start with flint tools and a Horse Powered Chopping Block.",
+      "Click \"From Flint to Control Unit\" in the first column below. Your first factory needs steelmaking, power, and metal pressing, culminating in an Industrial Control Unit."
+    ]
+  },
+  "guide_rock": {
+    "title": "Find Ore Beneath Your Feet",
+    "text": [
+      "Start by searching for shallow poor ores. Dig down about 12 to 16 blocks below the local surface or seabed, then tunnel sideways. When you find Poor Hematite, follow the vein to locate copper and lead."
+    ]
+  },
+  "guide_jei": {
+    "title": "Check Recipes and Uses",
+    "text": [
+      "Hover over an item and press R (default) to view recipes or U to view uses. When multiple machines can process a step, compare output per batch and byproducts before deciding which to build first.",
+      "The machine entry beside an observe quest marked \"Click to view build guide\" lets you inspect the structure without putting the whole multiblock in your inventory."
+    ]
+  },
+  "guide_routes": {
+    "title": "Reading the Quest Book",
+    "text": [
+      "Follow steps by section number. Read each production line from left to right; upper and lower rows are supporting steps. Circles are progression steps, gears mark multi-line merges, diamonds mark milestones, and rounded squares are optional.",
+      "Hover over a quest to see distant prerequisites. At the top of each chapter, the left button returns to the home page and the right button jumps to related chapters. \"Practical Guides\" at the top of the chapter list covers the shop, tools, and \"Factory Power Guide\"."
+    ]
+  },
+  "guide_zoom": {
+    "title": "Zoom the Quest Map",
+    "text": [
+      "Hold Ctrl and scroll the mouse wheel to zoom the quest map. Zoom out to see the full chapter, then zoom in on quests and lines."
+    ]
+  },
+  "guide_items": {
+    "title": "Put Items in Your Inventory First",
+    "text": [
+      "Item quests do not consume materials. Move items into your inventory first—stock inside storage networks or machines does not count. For observe quests, aim at the formed multiblock for one second.",
+      "Production and gear quests reward coins and random supplies. Leave space in your inventory and click \"Claim All Rewards\" in \"Choose Rewards\". Use /ftbeconomy balance to check your balance.",
+      "Hold the shop item in your main hand and right-click in the air to buy supplies, or sneak-right-click in the air to sell items. See \"Shop & Field Radio\" under \"Practical Guides\" for details."
+    ]
+  },
+  "guide_end": {
+    "title": "From Moon to Deep Space",
+    "text": [
+      "After bringing back lunar samples, your ground factory still needs to supply the space station. Board the station, initiate warp, gather returns from three expeditions, and build the Stellar Foundry Core to beat the pack. Creative gear is a post-completion goal."
+    ]
+  },
+  "guide_crew": {
+    "title": "Traveling Together",
+    "text": [
+      "After landing on the Moon, the same player must carry the samples back to the Overworld by rocket. When warping, have any teammates who need credit for the flight board the station first. Prepare an independent power source before departure—solar panels stop generating during warp."
+    ]
+  },
+  "g_0601": {
+    "text": [
+      "Save one whole Flint for fire clay. If gravel doesn't drop Flint, place it back down and dig it again."
+    ]
+  },
+  "g_0602": {
+    "text": [
+      "Digging gravel has a 25% chance to drop 2 extra Flint Shards. An axe and pickaxe take 2 each, so 4 is enough."
+    ]
+  },
+  "g_0603": {
+    "text": [
+      "Break leaves or dead bushes to collect Sticks. You need 1 for the axe and 2 for the pickaxe."
+    ]
+  },
+  "g_0604": {
+    "text": [
+      "If you want to build with Mud Bricks, make a knife first to cut grass. Place a whole Flint above a Stick to craft it."
+    ]
+  },
+  "g_0605": {
+    "text": [
+      "Cutting grass or tall grass with a knife has a 20% chance to drop Straw. Craft Packed Mud in your inventory crafting grid using 1 Straw, 2 Clay Balls, and 1 Dirt."
+    ]
+  },
+  "g_0606": {
+    "text": [
+      "Fill all 4 slots of your inventory crafting grid with Packed Mud to craft 4 Mud Bricks."
+    ]
+  },
+  "g_0607": {
+    "text": [
+      "Craft the Flint Axe in your inventory with 2 Flint Shards and 1 Stick. Chop 3 logs first: 2 for a Horse Powered Chopping Block, and 1 to split into planks."
+    ]
+  },
+  "g_0609": {
+    "text": [
+      "Stack 2 logs vertically to craft a Horse Powered Chopping Block. After placing it, right-click with a log in hand to put it on top, then right-click repeatedly with an axe."
+    ]
+  },
+  "g_0610": {
+    "title": "Planks"
+  },
+  "g_0608": {
+    "text": [
+      "In your inventory crafting grid, place 2 Flint Shards on the top row and 2 Sticks on the bottom row."
+    ]
+  },
+  "g_0613": {
+    "title": "Cobblestone & String",
+    "text": [
+      "After making the Stone Work Hammer, save one extra String for the Engineer's Hammer."
+    ]
+  },
+  "g_0115": {
+    "title": "Work Hammers",
+    "text": [
+      "Craft the Stone Work Hammer with 2 Cobblestone, 1 String, and 2 Sticks to crush ores. Place two matching dirty crushed ores in a crafting grid to wash them—no water bucket required."
+    ]
+  },
+  "g_0615": {
+    "text": [
+      "The Furnace requires unfired Fire Clay Balls. Put all four from your first batch into your inventory together—use two to build the Furnace and smelt the other two into Refractory Bricks."
+    ]
+  },
+  "g_0616": {
+    "text": [
+      "Save some Charcoal for Steel Furnace Charge. Prepare Coal Coke separately as fuel for the blast furnace."
+    ]
+  },
+  "g_1001": {
+    "title": "Clay Ball, Sand & Flint",
+    "text": [
+      "Dig extra Sand while you're out. Both the Coke Oven and Alloy Kiln need sandstone."
+    ]
+  },
+  "g_0137": {
+    "title": "Assemble Crude Bloomery",
+    "text": [
+      "Stack Refractory Bricks in three solid 2×2 layers. Right-click the side of the middle layer with a Stone Work Hammer.",
+      "Once formed, walk up to the structure and aim your crosshair at it for one second. Do the same for future observe quests."
+    ]
+  },
+  "g_0617": {
+    "title": "Any Shallow Poor Ore",
+    "text": [
+      "Dig down about 12 to 16 blocks below the local surface or seabed, then tunnel sideways. Poor Hematite, Poor Cuprite, and Poor Lead often occur in the same vein."
+    ]
+  },
+  "g_0618": {
+    "title": "Coal Fuels",
+    "text": [
+      "Use Charcoal first for bricks and smelting, and save Coal for the Coke Oven."
+    ]
+  },
+  "g_0201": {
+    "title": "Geological Prospecting Tool",
+    "text": [
+      "The Geologist Pick displays up to three different minerals per scan. Even if iron doesn't show up, finding shallow Poor Cuprite or Poor Lead means you can tunnel sideways at the same depth to look for Poor Hematite."
+    ]
+  },
+  "g_0101": {
+    "title": "Hematite or Magnetite",
+    "text": [
+      "When you find Poor Cuprite or Poor Lead, tunnel sideways along the same layer for Poor Hematite. If you crush and wash only Poor Hematite by hand, you'll need 64 pieces to smelt your first 4 iron ingots."
+    ]
+  },
+  "g_0116": {
+    "title": "Dirty Crushed Iron Ore"
+  },
+  "g_0103": {
+    "title": "Clean Crushed Iron Ore",
+    "text": [
+      "The Crude Bloomery consumes 4 clean crushed ores per iron ingot. Smelting 4 ingots takes 16 total, and Hematite and Magnetite must be smelted separately. Save extra for Steel Furnace Charge."
+    ]
+  },
+  "g_0121": {
+    "title": "Engineer's Hammer & Wire Cutters",
+    "text": [
+      "The Stone Work Hammer crushes ores, while hammering Iron Plates requires the Engineer's Hammer."
+    ]
+  },
+  "g_1006": {
+    "title": "Iron Plate",
+    "text": [
+      "Hammering by hand costs 2 iron ingots per plate. You need 1 for an Iron Pickaxe, 3 for your first Bucket, and 4 for the Engineer's Workbench. Save 1 more for the Metal Press Molds blueprint."
+    ]
+  },
+  "g_1004": {
+    "text": [
+      "You can scoop Creosote Oil directly out of the Coke Oven with a Bucket. After crafting Treated Wood Planks, bring the empty Bucket back to collect more oil."
+    ]
+  },
+  "g_1007": {
+    "text": [
+      "Overworld redstone veins are centered between Y -53 and 23. If you spot lapis lazuli or Dimensional Shards, follow the vein to find redstone."
+    ]
+  },
+  "g_0102": {
+    "title": "Cuprite or Native Copper",
+    "text": [
+      "Poor Cuprite generates alongside Poor Hematite. Chalcocite and chalcopyrite cannot go directly into the Crude Bloomery."
+    ]
+  },
+  "g_0135": {
+    "title": "Dirty Crushed Copper Ore"
+  },
+  "g_0104": {
+    "title": "Clean Crushed Copper Ore",
+    "text": [
+      "Load matching crushed ores in pairs, and save 1 extra washed Cuprite or Native Copper for Insulating Glass."
+    ]
+  },
+  "g_1026": {
+    "title": "Copper Plate"
+  },
+  "ground_wire": {
+    "title": "Copper Ingot & Copper Wire"
+  },
+  "g_0109": {
+    "title": "LV Wire Connector & Wire Coil",
+    "text": [
+      "Winding an LV Wire Coil takes a Treated Stick and String in addition to Copper Wire.",
+      "Place an LV Wire Connector on both the generator's output face and the machine's input face, then right-click each with the LV Wire Coil. An LV Wire Relay only extends the line—it cannot replace a connector."
+    ]
+  },
+  "ground_relay": {
+    "text": [
+      "If you choose the Kinetic Dynamo, crafting two batches of relays will last until your first Industrial Control Unit, with one to spare."
+    ]
+  },
+  "g_0146": {
+    "text": [
+      "After using Hallowed Gold for the Kinetic Dynamo, keep one more nugget for the Sealed Circuit."
+    ]
+  },
+  "g_0147": {
+    "title": "Water Wheel or Windmill",
+    "text": [
+      "Attach the Water Wheel or Windmill to the shaft end of the Kinetic Dynamo. Flowing water must push the Water Wheel in one consistent direction, and a Windmill needs open space in front of it."
+    ]
+  },
+  "g_1016": {
+    "title": "Choose a Generator",
+    "text": [
+      "The Kinetic Dynamo needs a Water Wheel or Windmill. You can also choose Cyclic's Combustion Generator or Actually Additions' Coal Generator; the latter requires 2 extra Iron Casings and 2 Insulating Glass.",
+      "If you only have one set of wire connectors and coils, wire the top of the Metal Press first, then move them to the Atomic Reconstructor after stamping your contacts."
+    ]
+  },
+  "g_1003": {
+    "title": "Coal or Block of Coal",
+    "text": [
+      "Overworld coal veins are centered between Y 8 and 105, and Black Quartz can sometimes be found nearby."
+    ]
+  },
+  "g_0118": {
+    "title": "Assemble Coke Oven",
+    "text": [
+      "Build a solid 3×3×3 cube of Coke Bricks and right-click the center of a side face with the Engineer's Hammer. The Coke Oven stops when its Creosote Oil tank fills up, so drain it with buckets.",
+      "Each batch takes up to 16 Coal or 2 Blocks of Coal, and partial batches work too. While waiting for Coal Coke, look for Cuprite or Native Copper and gather Redstone Dust, Paper, and blue dye."
+    ]
+  },
+  "g_0107": {
+    "title": "Coal Coke & Treated Wood",
+    "text": [
+      "Keep 1 Coal Coke in your inventory alongside Treated Wood Planks. If the Coke Oven outputs a Block of Coal Coke, unpack one to finish the quest, then craft it back.",
+      "A Block of Coal Coke crafted from 9 Coal Coke burns for 10 minutes in the blast furnace—1 minute longer than burning them loose. Queue up your next batch before starting so it doesn't burn idle."
+    ]
+  },
+  "g_1005": {
+    "title": "Nether Brick & Magma Block",
+    "text": [
+      "Blast Bricks salvaged from ruined factories can be used to build your furnace. Hold Nether Brick and a Magma Block in your inventory together first, then craft any remaining Blast Bricks after completing the quest.",
+      "Pick up quartz while you're in the Nether. Nether quartz generates alongside Blazing Quartz, centered between Y 12 and 111."
+    ]
+  },
+  "g_0119": {
+    "title": "Assemble Crude Blast Furnace",
+    "text": [
+      "Build a solid 3×3×3 cube of Blast Bricks and right-click the center of a side face with the Engineer's Hammer. The Crude Blast Furnace must be loaded and emptied by hand.",
+      "Empty the Slag slot when collecting steel. Save your first 3 Slag—you'll need them for Slag Glass and infusing Soulstained Steel."
+    ]
+  },
+  "g_0120": {
+    "text": [
+      "For 29 steel ingots along the stamping route, craft 8 batches of charge using 32 iron ingots, 8 Charcoal, and 8 washed Hematite or Magnetite. That yields 32 charges, leaving 3 spare.",
+      "If you need steel and Slag quickly, smelt 4 loose charges first—about 3 min 12 sec. To save Coal Coke and total time, compact 9 charges into a bundle—about 6 min for 1 Steel Block, which unpacks into 9 ingots. Both timings start from ignition."
+    ]
+  },
+  "g_0108": {
+    "title": "Steel Ingot",
+    "text": [
+      "When crafting Steel Mechanical Components with the Crafting Components blueprint, start with 27 steel ingots. Hammer 11 plates by hand: 4 for sheetmetal, 4 for two mechanical components, and 3 for the plate mold. Use 5 more ingots for scaffolding and steel rods.",
+      "Once the Metal Press is powered, press 2 more steel ingots for the control unit's third mechanical component. That totals 29 steel ingots, compared to 31 if hammered entirely by hand."
+    ]
+  },
+  "g_1020": {
+    "title": "Steel Rod"
+  },
+  "g_1010": {
+    "title": "Slag",
+    "text": [
+      "Save your first 3 Slag. Smelt two into Slag Glass, and place the third on an item stand beside the Spirit Altar to infuse Soulstained Steel."
+    ]
+  },
+  "g_1023": {
+    "title": "Treated Stick & Treated Wood Slab"
+  },
+  "g_0122": {
+    "text": [
+      "Your first Iron Mechanical Component must be crafted by hand to make the Engineer's Workbench. After that, switch to the Crafting Components blueprint to save 2 Iron Plates per component."
+    ]
+  },
+  "g_0123": {
+    "text": [
+      "Leave horizontal room when placing the Engineer's Workbench. After inserting a blueprint, if the target part isn't shown on the right, flip pages and verify the blueprint type."
+    ]
+  },
+  "g_1009": {
+    "title": "Paper & Blue Dye",
+    "text": [
+      "Three Paper and three blue dye make one blueprint. Craft both the Crafting Components and Metal Press Molds blueprints—6 Paper and 6 blue dye total."
+    ]
+  },
+  "g_0142": {
+    "title": "Clean Crushed Lead Ore",
+    "text": [
+      "Native Lead can be smelted in the Crude Bloomery. Galena requires the blast furnace route."
+    ]
+  },
+  "g_0124": {
+    "title": "Lead Ingot"
+  },
+  "ground_components": {
+    "title": "Crafting Components Blueprint"
+  },
+  "g_0126": {
+    "title": "Metal Press Molds Blueprint"
+  },
+  "g_0144": {
+    "title": "Clean Crushed Silver Ore"
+  },
+  "g_0128": {
+    "title": "Gold Ingot & Silver Ingot",
+    "text": [
+      "Overworld native gold veins are centered between Y -32 and 64; native silver veins between Y -32 and 120."
+    ]
+  },
+  "g_0129": {
+    "title": "Assemble Alloy Kiln",
+    "text": [
+      "Build a solid 2×2×2 cube of Kiln Bricks and right-click it with the Engineer's Hammer to form it."
+    ]
+  },
+  "g_0130": {
+    "title": "Electrum Ingot"
+  },
+  "g_0136": {
+    "title": "Electrum Plate, Quartz & Redstone Dust",
+    "text": [
+      "Prepare 2 Electrum Plates for your first control unit. Cut one into wire for the Electronic Component, and stamp the other into two contacts.",
+      "Either natural quartz or Nether quartz works for Electronic Components and Hallowed Gold. Keep 1 extra Nether quartz for Alchemical Calx."
+    ]
+  },
+  "g_0131": {
+    "title": "Electrum Wire"
+  },
+  "g_0111": {
+    "title": "Steel Plate & Steel Mechanical Component",
+    "text": [
+      "Both of your first two Steel Mechanical Components go into the Heavy Engineering Block. Craft the third after the Metal Press is running."
+    ]
+  },
+  "g_1017": {
+    "title": "Leather",
+    "text": [
+      "If there are no cows nearby, hang Rotten Flesh on a Drying Rack or craft Ersatz Leather using seed oil."
+    ]
+  },
+  "g_0133": {
+    "title": "Conveyor Belt, Steel Scaffolding & Piston",
+    "text": [
+      "Seen from the front: on the bottom layer, place Steel Scaffolding on both sides and a Redstone Engineering Block in the middle. On the middle layer, place Conveyor Belts on both sides and a downward-facing Piston in the center. On the top layer, place a single Heavy Engineering Block in the center."
+    ]
+  },
+  "g_0304": {
+    "title": "Assemble Metal Press",
+    "text": [
+      "Use the Engineer's Hammer to point both Conveyor Belts in the same direction, then right-click the Piston to form the multiblock.",
+      "Power it from the top. Right-click the Metal Press with the Plate Mold to install it, and make sure the input Conveyor Belt points toward the ram before feeding items."
+    ]
+  },
+  "g_0134": {
+    "text": [
+      "After stamping 2 contacts, save 1 for your next expansion. If raw input comes out the other side, check that the Plate Mold is installed and the top is powered."
+    ]
+  },
+  "ground_hopper": {
+    "title": "Hopper & Chest",
+    "text": [
+      "Point a Hopper onto the Conveyor Belt just outside the inlet, and place a Chest at the outlet. You can also toss items directly onto the belt to feed manually."
+    ]
+  },
+  "g_1012": {
+    "text": [
+      "Make 2 Insulating Glass: one for the Iron Casing, and one for the Sealed Circuit."
+    ]
+  },
+  "g_1014": {
+    "text": [
+      "Aim the emitter face at a wall and wire power to any other side. Clear loose drops along the wall, then toss Redstone Dust near the beam's impact point."
+    ]
+  },
+  "ground_crystal": {
+    "text": [
+      "If the machine has power but doesn't fire, right-click it with a Redstone Torch to toggle its redstone mode. In pulse mode, trigger it with a button."
+    ]
+  },
+  "g_1029": {
+    "text": [
+      "Each Sealed Circuit needs 1 Hallowed Gold Nugget and 1 Soulstained Steel Nugget. Even if you find prebuilt machines or crystals in a village, you'll still need both metals."
+    ]
+  },
+  "ground_exit": {
+    "text": [
+      "Insert the Crafting Components blueprint into the Engineer's Workbench. If the Industrial Control Unit isn't visible, flip pages.",
+      "Next, start gathering materials for the Orbital Frame."
+    ]
+  },
+  "g_0509": {
+    "text": [
+      "Overworld soulstone generates alongside natural quartz, with veins centered between Y -40 and 54.",
+      "Building a Spirit Altar and infusing one batch each of Hallowed Gold and Soulstained Steel takes 5 Refined Soulstone total. Prepare 4 more if you also craft all four spirits by hand."
+    ]
+  },
+  "g_0501": {
+    "title": "Scythe & Spirits",
+    "text": [
+      "Collect spirits with a scythe: cows and sheep yield Sacred and Earthen Spirits, while skeletons yield Arcane and Wicked Spirits. Any missing spirit can also be crafted from Refined Soulstone."
+    ]
+  },
+  "g_0511": {
+    "text": [
+      "Find a runewood tree in snowless plains or hills. Save 1 Runewood Log to smelt into Arcane Charcoal, and chop 3 more on a chopping block into 12 planks—enough for the altar and two item stands."
+    ]
+  },
+  "g_0502": {
+    "text": [
+      "When crafting the Spirit Altar, save 1 gold ingot for your first infusion."
+    ]
+  },
+  "g_0512": {
+    "title": "Item Pedestal or Item Stand",
+    "text": [
+      "Place two Runewood Item Stands (or Pedestals) within 4 blocks of the altar.",
+      "Put the main ingredient and spirits on the altar itself. Place different secondary ingredients on separate stands; matching items stack on a single stand."
+    ]
+  },
+  "g_0503": {
+    "text": [
+      "For your first infusion, put the gold ingot and spirits on the altar. Stack 4 quartz on one item stand and place Copper Wire on the other."
+    ]
+  },
+  "g_0504": {
+    "text": [
+      "Put Refined Soulstone and Slag on separate item stands. Save your first 2 Soulstained Steel Ingots for the Iron Casing and Sealed Circuit."
+    ]
+  },
+  "g_0513": {
+    "text": [
+      "Both the Spirit Crucible and the Esoteric Spool require 2 Hex Ash each."
+    ]
+  },
+  "g_0515": {
+    "text": [
+      "A single Spirit Altar can be sped up by up to 4 Runewood Obelisks."
+    ]
+  },
+  "g_0516": {
+    "text": [
+      "Expand to 3 item stands to hold Hex Ash, Tainted Rock, and Twisted Rock separately."
+    ]
+  },
+  "ritual_charcoal": {
+    "text": [
+      "One smelted Runewood Log is enough to hand-craft your first set of four spirits. Break the Arcane Charcoal down into fragments first."
+    ]
+  },
+  "ritual_arcane": {
+    "text": [
+      "Natural quartz works too. Save your first 2 Arcane Spirits for Hallowed Gold and Soulstained Steel."
+    ]
+  },
+  "ritual_earthen": {
+    "text": [
+      "Soulstained Steel only uses 1; save the rest for Alchemical Calx."
+    ]
+  },
+  "ritual_gold": {
+    "text": [
+      "Use 1 nugget for the Kinetic Dynamo and 1 for your first Sealed Circuit. Save the remaining 7 for more circuits."
+    ]
+  },
+  "ritual_plate": {
+    "text": [
+      "If your Metal Press is powered, install the Plate Mold—1 Soulstained Steel Ingot presses into 2 platings. Break the second ingot into 9 nuggets for Sealed Circuits.",
+      "You can also make the casing first: break the second ingot into 9 nuggets, then craft 4 nuggets with the first ingot and 2 Iron Plates to get the same 2 platings by hand."
+    ]
+  },
+  "ritual_stock": {
+    "text": [
+      "Each round of infusing one Hallowed Gold and one Soulstained Steel uses 2 Arcane Spirits. Insert the Crafting Components blueprint into the Engineer's Workbench and boost output with Slag—one batch covers three rounds."
+    ]
+  },
+  "ritual_water": {
+    "text": [
+      "You can also gather Aqueous Spirits by fishing with a scythe."
+    ]
+  },
+  "ritual_fire": {
+    "text": [
+      "Stock 8 Infernal Spirits and 8 Aqueous Spirits when building the Spirit Crucible."
+    ]
+  },
+  "ritual_rocks": {
+    "title": "Tainted Rock & Twisted Rock"
+  },
+  "spirit_calx": {
+    "text": [
+      "This recipe requires Nether quartz; natural quartz cannot substitute."
+    ]
+  },
+  "spirit_bench": {
+    "text": [
+      "Use a Runewood Item Pedestal as the main ingredient, with 4 item stands placed around the altar."
+    ]
+  },
+  "g_0202": {
+    "title": "Core Sampling"
+  },
+  "g_0204": {
+    "title": "Assemble Crusher"
+  },
+  "g_0211": {
+    "title": "Iron Ore Grit"
+  },
+  "g_0241": {
+    "title": "Assemble Ballmill",
+    "text": [
+      "The Ballmill accepts both clean crushed ore and grit from the Crusher."
+    ]
+  },
+  "g_0205": {
+    "title": "Iron Ore Powder"
+  },
+  "g_0242": {
+    "title": "Assemble Gravity Separator",
+    "text": [
+      "Supply water when separating iron ore powder. Leave separate outputs for iron oxide and byproduct oxides so the line doesn't jam on the secondary output."
+    ]
+  },
+  "g_0243": {
+    "title": "Assemble Pelletizer",
+    "text": [
+      "Keep Binding Agent supplied while pelletizing. Iron ore powder can be pelletized directly, or separated by gravity first to pelletize iron oxide and byproduct metals separately."
+    ]
+  },
+  "g_0206": {
+    "title": "Iron Ore Pellets"
+  },
+  "g_0208": {
+    "title": "Chromium Oxide or Nickel Oxide",
+    "text": [
+      "Gravity-separating Magnetite Powder has a 7.5% chance to yield Nickel Oxide. Separating Hematite Powder can yield Chromium Oxide; for reliable Chromium Oxide, process Chromite Grit in the Arc Furnace."
+    ]
+  },
+  "g_0215": {
+    "text": [
+      "Feed Nickel Oxide with Binding Agent into the Pelletizer. Millerite pellets also smelt into nickel, but this quest specifically requires Nickel Oxide Pellets."
+    ]
+  },
+  "g_0216": {
+    "title": "Nickel Ingot"
+  },
+  "g_0222": {
+    "title": "Tin Ingot"
+  },
+  "g_0223": {
+    "title": "Bronze Ingot"
+  },
+  "ground_roast": {
+    "title": "Assemble Reverberation Furnace",
+    "text": [
+      "Form the Reverberation Furnace with a Bronze Work Hammer. Both chimneys can recover Sulfur Dioxide; excess gas vents once storage is full."
+    ]
+  },
+  "g_0239": {
+    "title": "Assemble Arc Furnace",
+    "text": [
+      "Install Graphite Electrodes before powering up. The Arc Furnace reliably extracts oxides from scheelite, wolframite, molybdenite, and chromite intermediates."
+    ]
+  },
+  "g_0229": {
+    "text": [
+      "Gravity-separating pyrite slag powder can occasionally yield Molybdenum Oxide. For steady molybdenum, process molybdenite slag powder in the Arc Furnace."
+    ]
+  },
+  "g_0233": {
+    "text": [
+      "Gravity-separating cassiterite powder can yield Tungsten Oxide. For reliable tungsten, run Scheelite Powder or Wolframite Powder through the Arc Furnace instead."
+    ]
+  },
+  "g_0237": {
+    "title": "Assemble Small Chemical Reactor",
+    "text": [
+      "Form it with a Stainless Steel Work Hammer. Certain leaching recipes corrode the lining, so keep a few stainless steel plates on hand for repairs."
+    ]
+  },
+  "g_0210": {
+    "text": [
+      "In the Small Chemical Reactor, leach crushed platinum ore with Aqua Regia and acanthite slag powder with Hydrochloric Acid. Double-check the acid before switching ores.",
+      "Save your first Osmium Compound Dust for the Osmium Contact; refine the rest into osmium."
+    ]
+  },
+  "geo_w_feed": {
+    "title": "Crushed Scheelite or Wolframite Ore",
+    "text": [
+      "Both scheelite and wolframite generate in the Overworld. Poor ore can go straight into the Gravity Separator, or crush and wash it first for extra output."
+    ]
+  },
+  "geo_w_powder": {
+    "title": "Scheelite or Wolframite Powder",
+    "text": [
+      "Your first Rotary Kiln needs tungsten. Extract Tungsten Oxide from the powder in an Arc Furnace, pelletize it, and reduce it in a regular blast furnace."
+    ]
+  },
+  "geo_wparts": {
+    "text": [
+      "After making the Tungsten Mechanical Component, save 4 more tungsten plates for sheetmetal so you can craft Thermal Engineering Blocks."
+    ]
+  },
+  "geo_bed": {
+    "text": [
+      "The Rotary Kiln, Centrifuge, and Foundry all require Steel Reinforced Concrete."
+    ]
+  },
+  "geo_carnallite": {
+    "title": "Carnallite Crystal or Sediment"
+  },
+  "geo_lining": {
+    "text": [
+      "The Bulk Blast Furnace uses 50 blocks and the Foundry uses 14. Prepare 15 extra Thermal Engineering Blocks for the two furnaces, leaving the 3 inside the Rotary Kiln in place."
+    ]
+  },
+  "geo_die": {
+    "text": [
+      "Install the plate mold in the Foundry to cast titanium plates directly. Save enough for both engines before swapping molds."
+    ]
+  },
+  "geo_charge": {
+    "text": [
+      "Ilmenite can also be separated for iron. While stocking for engines, feed the crushed ore directly into the Bulk Blast Furnace instead of letting the Rotary Kiln take it all."
+    ]
+  },
+  "geo_ore_bin": {
+    "text": [
+      "Reserve a batch of Chromite Grit for the Arc Furnace first. Once you have steady sodium compound dust, grind the rest into powder."
+    ]
+  },
+  "geo_shell": {
+    "title": "Small Reactor Casing"
+  },
+  "geo_molyslag": {
+    "text": [
+      "Molybdenite generates in the Nether. Your first slag powder can be processed dry in the Arc Furnace for molybdenum—no chemical reactor needed yet."
+    ]
+  },
+  "geo_hparts": {
+    "title": "Corrosion-Resistant Casings & Parts",
+    "text": [
+      "The Small Chemical Reactor and Crystallizer each use 3 Chemical Engineering Blocks, and the Centrifuge uses 7. Keep separate tanks for leach liquor and mother liquor."
+    ]
+  },
+  "geo_salt": {
+    "title": "Rock Salt Crystal or Sediment",
+    "text": [
+      "Crystals dissolve directly into clear Brine. Cloudy Brine from sediment must pass through a Centrifuge first—connect both fluid outputs before turning it on."
+    ]
+  },
+  "geo_w_liquor": {
+    "text": [
+      "Feed tungsten leach liquor together with Ammonia Solution into the reactor. Send Tungsten Compound Dust back to the Rotary Kiln; tungsten oxide pellets can still be reduced in a regular blast furnace."
+    ]
+  },
+  "geo_reducer": {
+    "title": "Titanium Reductants"
+  },
+  "geo_ti_grit": {
+    "text": [
+      "The two reductants each recycle a different brine. Drain the output tank before switching recipes."
+    ]
+  },
+  "geo_lead_silver": {
+    "text": [
+      "Collect the lead mother liquor after the first crystallization pass, swap tanks, and send it back into the Crystallizer."
+    ]
+  },
+  "geo_vanadium": {
+    "text": [
+      "Smelt vanadinite in the blast furnace first to recover lead. Grind and separate the remaining slag—that's where the vanadium is."
+    ]
+  },
+  "geo_v_plate": {
+    "text": [
+      "Vanadium Plate can replace lead plates as a catalyst in the Refinery. Prioritize swapping it in when Sulfur Dioxide from the Reverberation Furnace runs short."
+    ]
+  },
+  "g_0325": {
+    "text": [
+      "To smelt 29 steel ingots, compact 3 bundles and smelt 2 loose charges—continuous smelting needs at least 20 Coal Coke, or 2 Blocks of Coal Coke.",
+      "If you already smelted 4 loose charges, 2 bundles and 7 more loose charges will finish the rest. You get early ingots sooner, though the full run takes about 72 seconds longer and needs 1 extra Coal Coke beyond two blocks."
+    ]
+  },
+  "g_0326": {
+    "title": "Assemble Improved Blast Furnace"
+  },
+  "g_0303": {
+    "title": "Plate Mold & Wire Mold",
+    "text": [
+      "Pull molds out of the Metal Press and back into your inventory to complete this quest. With the Wire Mold installed, both copper and electrum ingots draw straight into wire."
+    ]
+  },
+  "g_0305": {
+    "title": "Steel Plate & Copper Wire"
+  },
+  "g_0327": {
+    "title": "Assemble Advanced Coke Oven",
+    "text": [
+      "Place a hopper on top of the Advanced Coke Oven. Craft the Advanced Coke Oven Baseheater separately."
+    ]
+  },
+  "g_0301": {
+    "title": "Observe Kinetic Dynamo",
+    "text": [
+      "Aim at a Kinetic Dynamo mounted on the shaft end of a Water Wheel or Windmill."
+    ]
+  },
+  "g_0330": {
+    "title": "Assemble Diesel Generator"
+  },
+  "g_0332": {
+    "title": "Choose Any Two Generators"
+  },
+  "g_0333": {
+    "title": "Assemble Mixer"
+  },
+  "g_0319": {
+    "title": "Fluid Valve & Stack Limiter"
+  },
+  "g_0306": {
+    "title": "Technologist's Wrench & Technology Engineering Block",
+    "text": [
+      "Use the Technologist's Wrench to form Immersive Technology multiblocks. The Distiller and Boiler Tank can be built first; save Technology Engineering Blocks for the Boiler Liquid Fuel Burner and Steam Turbine."
+    ]
+  },
+  "g_0354": {
+    "title": "Assemble Distiller"
+  },
+  "g_0355": {
+    "title": "Assemble Boiler Tank",
+    "text": [
+      "The Boiler Tank also needs a burner. Solid-fuel and liquid-fuel boilers use different structures, so pick your fuel before gathering materials."
+    ]
+  },
+  "g_0308": {
+    "text": [
+      "Both regular water and distilled water produce steam. Per 250 mB input, regular water yields 450 mB of steam while distilled water yields 500 mB."
+    ]
+  },
+  "g_0356": {
+    "title": "Assemble Steam Turbine",
+    "text": [
+      "The Steam Turbine requires 24 Technology Engineering Blocks. Crafted in batches of 4, prepare 6 Industrial Control Units for six batches—plus separate materials for the Alternator."
+    ]
+  },
+  "g_0357": {
+    "title": "Assemble Alternator",
+    "text": [
+      "The turbine drives the Alternator to generate power. Aside from the turbine's 24 Technology Engineering Blocks, prepare 2 more for the Alternator."
+    ]
+  },
+  "g_0340": {
+    "title": "Assemble Derrick",
+    "text": [
+      "Connect storage tanks before drilling. Once you reach bedrock, switch the input from liquid concrete to water—well pressure will push the crude oil up."
+    ]
+  },
+  "g_0341": {
+    "title": "Assemble Pumpjack",
+    "text": [
+      "Wait until well pressure drops to zero before dismantling the Derrick and replacing it with a Pumpjack."
+    ]
+  },
+  "g_0342": {
+    "title": "Assemble Distillation Tower"
+  },
+  "g_0311": {
+    "title": "Lubricant & Sulfurized Diesel"
+  },
+  "g_0343": {
+    "title": "Assemble High-Pressure Refinery Unit"
+  },
+  "g_0312": {
+    "title": "Diesel & Sulfur Dust"
+  },
+  "g_0316": {
+    "text": [
+      "With the Crafting Components blueprint in the Engineer's Workbench and Paraffin Wax added, two sets of ingredients yield 3 Industrial Control Units."
+    ]
+  },
+  "g_0345": {
+    "title": "Assemble Industrial Fermenter"
+  },
+  "g_0347": {
+    "title": "Assemble Refinery"
+  },
+  "g_0348": {
+    "text": [
+      "Both ethanol and petroleum gas can make acetaldehyde. Check the Refinery's catalyst when switching feedstocks: silver plate for ethanol, constantan plate for petroleum gas."
+    ]
+  },
+  "g_0352": {
+    "title": "Assemble Fluid Tank"
+  },
+  "g_0353": {
+    "title": "Assemble Item Silo"
+  },
+  "gearing_die": {
+    "text": [
+      "Your first gear mold does not require an existing gear. Craft Iron Mechanical Components with the Crafting Components blueprint first, then switch to the Metal Press Molds blueprint."
+    ]
+  },
+  "gearing_iron": {
+    "title": "Iron Gear",
+    "text": [
+      "Install the gear mold and feed iron ingots in stacks of 4. If the outlet returns raw ingots, check the mold and stack size.",
+      "When making a Graphite Gear Mold for the Foundry, the sample Iron Gear is returned."
+    ]
+  },
+  "gearing_steel": {
+    "title": "Steel Gear",
+    "text": [
+      "The first flight's Rolling Machine needs 2 Steel Gears. A separate Plate Press needs 1, and a Saw Blade Assembly needs 2.",
+      "Later, when pressing Titanium Aluminide Gears and Titanium Iridium Gears, feed ingots in stacks of 5 instead."
+    ]
+  },
+  "gearing_gold": {
+    "title": "Gold Gear"
+  },
+  "gearing_diamond": {
+    "text": [
+      "Save your first Diamond Gear for Industrial Foregoing's Dissolution Chamber."
+    ]
+  },
+  "matter_ingot": {
+    "text": [
+      "Tritanium ore generates inside Overworld lithium pegmatite veins between Y 5 and 56. Mine the powder with an iron-tier pickaxe and smelt it directly into ingots. Nearby dilithium ore needs a diamond-tier pickaxe.",
+      "If you can't find a vein, you can make more in an Ender IO Alloy Smelter once the Aerospace Workshop starts producing titanium."
+    ]
+  },
+  "matter_plate": {
+    "text": [
+      "Hammering by hand yields 1 plate per 2 ingots. Once powered, switch to the Plate Mold in the Metal Press for 1 plate per ingot."
+    ]
+  },
+  "matter_glass": {
+    "text": [
+      "Both the Inscriber and the ME Conversion Matrix require 2 Industrial Glass each. Prepare 1 more if you also build a Force Field Emitter."
+    ]
+  },
+  "matter_vent": {
+    "text": [
+      "Machine Hulls require Closed Vents—set aside what you need before switching any vents open."
+    ]
+  },
+  "workshop_board": {
+    "title": "Farmer's Delight Flint Knife & Cutting Board",
+    "text": [
+      "Cut wheat or sugar cane on a Farmer's Delight Cutting Board with a Flint Knife to get Straw. The Horse Powered Chopping Block for splitting logs cannot substitute."
+    ]
+  },
+  "workshop_drying": {
+    "text": [
+      "When you need leather quickly for your first conveyor belts, hang Rotten Flesh on a Drying Rack."
+    ]
+  },
+  "workshop_shears": {
+    "title": "Flint Shears or Iron Shears"
+  },
+  "workshop_hive": {
+    "text": [
+      "Place a campfire beneath the Beehive, wait until it drips honey, then harvest honeycomb with iron shears. Next time collect honey with a glass bottle for the Solidification Chamber."
+    ]
+  },
+  "workshop_tackle": {
+    "title": "Iron Hook & Fishing Line",
+    "text": [
+      "One Iron Fishing Rod plus one Tackle Box take 3 Iron Hooks and 2 Fishing Lines in total."
+    ]
+  },
+  "workshop_hopper": {
+    "title": "Wooden Hopper",
+    "text": [
+      "Either Cyclic's or Horse Powered's Wooden Hopper can be upgraded into an Iron Hopper."
+    ]
+  },
+  "workshop_filter": {
+    "text": [
+      "Place the Golden Hopper directly beneath an output slot. It locks when powered by redstone, so check any nearby levers when troubleshooting a jam."
+    ]
+  },
+  "workshop_cart": {
+    "text": [
+      "When relocating a pickup point, place the Minecart with Hopper on a Farmer's Delight Cutting Board and dismantle it with a hoe to recover the minecart and hopper. Iron rods are consumed."
+    ]
+  },
+  "workshop_manifold": {
+    "text": [
+      "Two Item Collectors use exactly 4 Hoppers. Batch-crafting them with the Crafting Components blueprint saves 4 iron rods and 2 copper nuggets."
+    ]
+  },
+  "workshop_track": {
+    "text": [
+      "Crafting 64 Cyclic Conveyor Belts on a crafting table uses up this entire batch of Rails. Making Rails with Treated Wood Planks and the Crafting Components blueprint saves 2 iron rods."
+    ]
+  },
+  "ground_harvest": {
+    "title": "Harvester & Item Collector"
+  },
+  "g_0452": {
+    "text": [
+      "Black Quartz can generate inside Overworld coal veins, centered between Y 8 and 105."
+    ]
+  },
+  "g_0321": {
+    "text": [
+      "Toss iron ingots near the Atomic Reconstructor's beam impact point. Save Enori Crystals for coils, the drill, and the Canola Press."
+    ]
+  },
+  "g_0410": {
+    "title": "Palis Crystal & Diamatine Crystal",
+    "text": [
+      "Toss lapis lazuli and diamonds into the beam in separate batches. Palis Crystals are used for auto-placers, while Diamatine Crystals go into drill area upgrades."
+    ]
+  },
+  "g_0407": {
+    "title": "Canola Press & Canola Oil Bucket",
+    "text": [
+      "Canola Oil can fuel a generator directly. To get more energy per bucket, run it through a Fermenting Barrel first."
+    ]
+  },
+  "g_0454": {
+    "text": [
+      "Actually Additions' Oil Generator consumes 50 mB per cycle. Regular Canola Oil produces 4,000 FE, while Refined Canola Oil produces 9,600 FE."
+    ]
+  },
+  "arc_plate": {
+    "text": [
+      "Making 4 comparators and 2 repeaters requires 12 Stone Plates and 16 Redstone Torches in total."
+    ]
+  },
+  "roots_horse": {
+    "text": [
+      "Leave a 7×7 work area for your animal. Its path allows at most 2 obstacles, counting chests and hoppers. Dirt paths are faster to walk on than bare dirt."
+    ]
+  },
+  "roots_generator": {
+    "text": [
+      "Crafting this consumes a Horse Grindstone, so build a second one if you still need grinding. Leave walking room around it and place powered devices flush against the generator's output face.",
+      "This generator can supplement workshop power, but \"Choose a Generator\" still requires one of the three machines listed on that page."
+    ]
+  },
+  "roots_receiver": {
+    "text": [
+      "Place the receiver inside the Wireless Heat Transmitter to bind it first, then move it into the fuel slot of an Iron Furnace or higher. Supply power to the transmitter."
+    ]
+  },
+  "roots_straw": {
+    "text": [
+      "Grinding wheat by hand only drops Straw occasionally. When you need rope in a hurry, cut wheat or sugar cane with a knife instead."
+    ]
+  },
+  "roots_oil": {
+    "text": [
+      "Using only wheat seeds takes 48 seeds per bucket. Set aside enough seeds for your next crop first. Once the Horse Press reaches 1,000 mB, right-click it with an empty Bucket to collect the oil."
+    ]
+  },
+  "roots_hide": {
+    "text": [
+      "For 8 Ersatz Leather, crafting on a table takes a full bucket of oil. Making 4 batches in a Solidification Chamber uses only half a bucket and just 4 extra String."
+    ]
+  },
+  "roots_belt": {
+    "text": [
+      "If you already have leather, you can craft conveyor belts right away. Send one from the first batch to the Harvester and save the rest for the Packager and expansions."
+    ]
+  },
+  "roots_rich": {
+    "text": [
+      "Place Organic Compost as a block and wait for it to mature before digging it up."
+    ]
+  },
+  "roots_fuel": {
+    "text": [
+      "Place Dry Peat Bog next to water and wait for it to become a Saturated Peat Deposit before harvesting."
+    ]
+  },
+  "roots_amber": {
+    "text": [
+      "If you're short on honey, melt a Magma Block and use the gold plate recipe instead."
+    ]
+  },
+  "roots_pack": {
+    "text": [
+      "Assembling the Packager consumes a Crafting Machine and a Precise Dropper. Craft a spare set so you don't have to tear down working machines."
+    ]
+  },
+  "solar_coil": {
+    "text": [
+      "One Basic Coil needs 4 Restonia Crystals. For your first drill, install 3 coils into the Drill Core and wrap 2 more into Advanced Coils."
+    ]
+  },
+  "solar_cold": {
+    "text": [
+      "Toss coal or charcoal into the Atomic Reconstructor's beam impact point. Save 1 Void Crystal for the Enervator, then use the rest for Dielectric Paste."
+    ]
+  },
+  "g_0431": {
+    "title": "Metal Furnaces"
+  },
+  "g_0462": {
+    "title": "Extracting & Splitting Conveyor Belts"
+  },
+  "g_0405": {
+    "title": "Inventory Connector & Storage Terminal"
+  },
+  "g_0450": {
+    "text": [
+      "Storage blocks linked to a controller cannot be packed directly—unlink them before moving."
+    ]
+  },
+  "g_0433": {
+    "title": "Redstone Wire Connector & Coil"
+  },
+  "g_0412": {
+    "title": "Sensor & Logic"
+  },
+  "g_0413": {
+    "title": "Processor, Programmer & Program Card"
+  },
+  "g_0458": {
+    "title": "Network Card & Node"
+  },
+  "g_0460": {
+    "title": "Screen & Screen Controller",
+    "text": [
+      "Even if a Screen only uses zero-power modules, it still needs a powered Screen Controller nearby."
+    ]
+  },
+  "g_0461": {
+    "title": "Inventory & Energy Screen Modules"
+  }
+}

@@ -35,7 +35,7 @@ def models(q):
                 yield block
 
 
-def task_rows(q, uid, text):
+def task_rows(q, uid, text, en_text=None, en_hint=None):
     """Append after all real objectives. Do not renumber them or affect reward tiers."""
     rows = []
     for block in dict.fromkeys(models(q)):
@@ -45,6 +45,8 @@ def task_rows(q, uid, text):
         ident = uid(q["_uid"][:6], f"{q['id']}/model/{block}")
         name = re.sub(r"^(组装|观察|搭建|建造)", "", q["title"])
         text[f"task.{ident}.title"] = f"点击查看{name}搭建图（无需获取）"
+        if en_text is not None:
+            en_text[f"task.{ident}.title"] = en_hint
         rows.append(f'\t\t\t\t{{ id: "{ident}", type: "item", optional_task: true, '
                     f'consume_items: false, item: {{ id: "{block}", count: 1 }} }}')
     return rows

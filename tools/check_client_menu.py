@@ -130,12 +130,21 @@ def references(game, names, errors):
             errors.append(f"{name} invalid custom_button {identifier} -> {action} {target}")
 
     keys = []
+    fm_tables = {}
     for name in LANG:
         data = json.loads(read(name)) if name in names else {}
         if not isinstance(data, dict) or not data or not all(isinstance(v, str) and v.strip() for v in data.values()):
             errors.append("invalid translations " + name)
             data = {}
         keys.append(set(data))
+        code = Path(name).stem
+        fm_tables[code] = data
+        kjs_lang = game.parent / f"kubejs/assets/crust_to_cosmos/lang/{code}.json"
+        if kjs_lang.is_file():
+            kjs_data = json.loads(kjs_lang.read_text(encoding="utf-8-sig"))
+            for k, v in data.items():
+                if kjs_data.get(k) != v:
+                    errors.append(f"kubejs lang drift {code} {k}: {kjs_data.get(k)!r} != {v!r}")
     if keys[0] != keys[1]:
         errors.append(f"locale key mismatch {sorted(keys[0] ^ keys[1])}")
     used = set()

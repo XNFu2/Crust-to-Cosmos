@@ -21,24 +21,59 @@ if (process.argv.includes('--jar')) {
     let dump = execFileSync('javap', ['-p', '-c', '-classpath', path.join(dir, jars[0]),
         'dev.latvian.mods.kubejs.plugin.builtin.wrapper.TextWrapper', 'dev.latvian.mods.kubejs.core.ComponentKJS',
         'dev.latvian.mods.kubejs.core.EntityKJS'], { encoding: 'utf8', windowsHide: true })
-    for (let method of [' literal(java.lang.String)', ' empty()', 'kjs$hover(net.minecraft.network.chat.Component)',
+    for (let method of [' literal(java.lang.String)', ' empty()', ' translate(java.lang.String)',
+        ' translate(java.lang.String, java.lang.Object',
+        'kjs$hover(net.minecraft.network.chat.Component)',
         'kjs$clickRunCommand(java.lang.String)', 'kjs$tell(net.minecraft.network.chat.Component)',
         'kjs$underlined()', 'kjs$green()', 'kjs$aqua()', 'kjs$gold()', 'kjs$gray()', 'kjs$yellow()',
         'ClickEvent$Action.RUN_COMMAND', 'HoverEvent$Action.SHOW_TEXT']) assert.ok(dump.includes(method), method)
     console.log('KubeJS method mappings and chat components OK:', jars[0])
 }
-// Preserve each component so tests can follow only the command the player actually clicked.
-function literal(text) {
-    assert.equal(typeof text, 'string')
+let zhLang = JSON.parse(fs.readFileSync(path.join(root, 'kubejs/assets/crust_to_cosmos/lang/zh_cn.json'), 'utf8'))
+let enLang = JSON.parse(fs.readFileSync(path.join(root, 'kubejs/assets/crust_to_cosmos/lang/en_us.json'), 'utf8'))
+let radioKeys = Object.keys(zhLang).filter(k => k.startsWith('radio.crust_to_cosmos.'))
+let enRadioKeys = Object.keys(enLang).filter(k => k.startsWith('radio.crust_to_cosmos.'))
+assert.deepEqual(radioKeys.sort(), enRadioKeys.sort(), 'radio lang key mismatch')
+for (let k of radioKeys) {
+    assert.ok(typeof zhLang[k] === 'string' && zhLang[k].length > 0, k)
+    assert.ok(typeof enLang[k] === 'string' && enLang[k].length > 0, k)
+    assert.doesNotMatch(enLang[k], /[\u4e00-\u9fff，。！？「」【】（）～]/, 'CJK in en_us key ' + k)
+}
+function formatLang(table, key, args) {
+    assert.ok(Object.hasOwn(table, key), 'Missing lang key: ' + key)
+    let autoIdx = 0
+    return table[key].replace(/%(?:(\d+)\$)?s/g, (_, pos) => {
+        let idx = pos ? Number(pos) - 1 : autoIdx++
+        assert.ok(idx >= 0 && idx < args.length, 'Missing format arg ' + idx + ' for ' + key)
+        let arg = args[idx]
+        if (typeof arg === 'string') return arg
+        assert.ok(arg && typeof arg === 'object' && 'text' in arg, 'Invalid format arg for ' + key)
+        return table === zhLang ? arg.text : arg.enText
+    })
+}
+function makeComponent(text, enText) {
     let c = {
-        text, children: [],
+        text, enText, children: [],
         append(part) { assert.ok(part.children); this.children.push(part); return this },
         underlined() { this.underline = true; return this },
         clickRunCommand(command) { this.command = command; return this },
-        hover(hint) { this.hint = hint.text; return this }
+        hover(hint) { this.hint = hint.text; this.enHint = hint.enText; return this }
     }
     for (let style of ['green', 'aqua', 'gold', 'gray', 'yellow']) c[style] = () => { c.color = style; return c }
     return c
+}
+// Preserve each component so tests can follow only the command the player actually clicked.
+function literal(text) {
+    assert.equal(typeof text, 'string')
+    return makeComponent(text, text)
+}
+function translate(key, ...args) {
+    assert.equal(typeof key, 'string')
+    for (let arg of args) {
+        assert.ok(typeof arg === 'string' || (arg && typeof arg === 'object' && 'text' in arg),
+            'Text.translate arg must be string or component (avoid Rhino Double formatting) for ' + key)
+    }
+    return makeComponent(formatLang(zhLang, key, args), formatLang(enLang, key, args))
 }
 function parts(c) { return [c, ...c.children.flatMap(parts)] }
 function button(message, label) {
@@ -70,7 +105,7 @@ function load(random = Math.random) {
         Java: { loadClass: () => ({ api: () => ({ getAccountManager: () => ({
             getOrCreatePlayerAccount: player => player.account
         }) }) }) },
-        Text: { literal, empty: () => literal('') },
+        Text: { literal, translate, empty: () => literal('') },
         Item: { of: id => id },
         console: { error: () => { hooks.errors++ } }
     }
@@ -97,9 +132,15 @@ function user(key) {
         tell(msg) {
             let line = parts(msg)
             let visible = line.map(p => p.text).join('')
+            let visibleEn = line.map(p => p.enText).join('')
             assert.doesNotMatch(visible, /\/ctcfield|§|[\w]+:[\w]+/)
+            assert.doesNotMatch(visibleEn, /\/ctcfield|§|[\w]+:[\w]+|[\u4e00-\u9fff，。！？「」【】（）～]/)
+            for (let part of line) {
+                if (part.enHint) assert.doesNotMatch(part.enHint, /[\u4e00-\u9fff，。！？「」【】（）～]/)
+            }
             for (let part of line.filter(p => p.command)) {
                 assert.match(part.text, /^\[(提交|查看委托|静音|恢复提醒)\]$/)
+                assert.match(part.enText, /^\[(Submit|View Contracts|Mute|Unmute)\]$/)
                 assert.equal(part.children.length, 0, 'a command must not leak to child components')
                 assert.match(part.command, /^\/ctcfield(?: (?:mute|unmute|send [1-9]\d* [1-3]))?$/)
             }

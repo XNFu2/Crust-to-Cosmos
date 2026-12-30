@@ -1,0 +1,328 @@
+{
+  "groups": {
+    "47C101": "&#69DEFFⅠ  Ground Era",
+    "47C102": "&#FFD074Ⅱ  Launch Era",
+    "47C103": "&#C7A3FFⅢ  Deep Space Era",
+    "47C104": "&#7DE7BC+  Practical Guides"
+  },
+  "era_headers": [
+    "Ⅰ  Ground Era",
+    "Ⅱ  Launch Era",
+    "Ⅲ  Deep Space Era"
+  ],
+  "guides_header": "Practical Guides",
+  "stages": {
+    "1": "Ground",
+    "2": "Launch",
+    "3": "Deep Space"
+  },
+  "tiers": {
+    "1": "Daily",
+    "2": "Advanced",
+    "3": "Milestone"
+  },
+  "reward_table_fmt": "{stage} {tier}{suffix} Supply (Random 1)",
+  "observe_fmt": "Observe {name}",
+  "model_hint_fmt": "Click to view {name} build guide (no item needed)",
+  "observe_strip_prefixes": [
+    "Assemble ",
+    "Observe ",
+    "Build "
+  ],
+  "pages": {
+    "welcome": {
+      "title": "Welcome to Crust to Cosmos",
+      "subtitle": "Read the guide first, then start with Chapter 1 of the Ground Era."
+    },
+    "works": {
+      "title": "From Flint to Control Unit",
+      "subtitle": "Find shallow veins, smelt steel, wire an LV grid, and stamp your first Industrial Control Unit."
+    },
+    "ritual": {
+      "title": "Spirits & Infusion",
+      "subtitle": "Gather Hallowed Gold to start your generator, then send Soulstained Steel into the reconstructor casing and first control unit."
+    },
+    "minerals": {
+      "title": "Mineral Refining",
+      "subtitle": "Refine ore veins into concentrates, recover platinum-group byproducts, and stock tungsten linings and titanium plates."
+    },
+    "steel": {
+      "title": "Steelworks & Petrochemistry",
+      "subtitle": "Scale up steel first, then supply Paraffin Wax and press molds for the next batch of control units."
+    },
+    "workshop": {
+      "title": "Workshops & Transport",
+      "subtitle": "Machine tritanium, cure leather, and stock parts for silos and freight lines."
+    },
+    "roots": {
+      "title": "Farms, Oils & Reconstruction",
+      "subtitle": "Let Cyclic and Actually Additions handle harvesting, pressing, solidifying, and packing."
+    },
+    "stock": {
+      "title": "Storage & Workshop Logistics",
+      "subtitle": "Start with your first drawers and storage terminal, then set up transport, filtering, and extraction."
+    },
+    "avionics": {
+      "title": "Aerospace Workshop",
+      "subtitle": "Branch out from the Industrial Control Unit to prepare coils, resin, conductors, and seals."
+    },
+    "heavy": {
+      "title": "Heavy Industry & Power",
+      "subtitle": "Expand assembly, pressing, storage, HV processing, and ore processing as each workshop bottlenecks."
+    },
+    "solar": {
+      "title": "Power & Crystals",
+      "subtitle": "Stabilize Energized Steel first, then shift heavy loads to crystals, ember fuel, and photovoltaics."
+    },
+    "pneumatic": {
+      "title": "Pneumatics & Recovery",
+      "subtitle": "Go from compressed air and latex to printed circuits to feed the precision assembly line."
+    },
+    "logic": {
+      "title": "Metering, Sorting & Conduits",
+      "subtitle": "Route solids and fluids where needed, using stock signals and sequencers to meter feeds."
+    },
+    "network": {
+      "title": "Inscribing & Autocrafting",
+      "subtitle": "Inscribe the first processors for your guidance computer, then wire patterns into the factory."
+    },
+    "spirit": {
+      "title": "Spirits & Mob Factories",
+      "subtitle": "Progress from spirit components to mob simulation, enchanting, and XP recovery."
+    },
+    "launch": {
+      "title": "Launchpad & Lunar Return",
+      "subtitle": "Assemble a rocket, stock oxygen, land on the Moon, and separate lunar concentrate from returned samples."
+    },
+    "return": {
+      "title": "Lunar Samples & Parallel Lines",
+      "subtitle": "Feed lunar materials into atomic forging and infusion lines, and expand cryogenic and parallel setups."
+    },
+    "atom": {
+      "title": "Fission, Isotopes & Fusion",
+      "subtitle": "Prepare chemical feedstocks first, then wire cooling and waste handling. Fusion can wait until later."
+    },
+    "matter": {
+      "title": "Matter Network & Gravitics",
+      "subtitle": "Imprint matrices, balance spare parts, and supply magnets and field gear to the separator."
+    },
+    "reef": {
+      "title": "Telemetry & Asteroid Mining",
+      "subtitle": "Assemble satellites and resonance probes, wait for the mining ship to return, then refine draconium concentrate."
+    },
+    "power": {
+      "title": "Draconic Storage & Stellar Power",
+      "subtitle": "Build energy storage with stabilizers and pylons, then let the Dyson array and fusion reactor take over."
+    },
+    "mill": {
+      "title": "EM Separation & Plasma Refining",
+      "subtitle": "Separate four oxides, build the plasma tower first, and cast a billet for each Expedition Core."
+    },
+    "quantum": {
+      "title": "Quantum Alloy & Remote Assembly",
+      "subtitle": "Fuse a batch of Quantum Alloy Plates and save two for the expedition probes."
+    },
+    "orbit": {
+      "title": "Space Station & Warp Flight",
+      "subtitle": "Deploy your space station, verify sealing and power, then make your first warp jump."
+    },
+    "astro": {
+      "title": "Orbital Freight & Laser Mining",
+      "subtitle": "Receive satellite power, anchor the space elevator, sample in orbit, and return with the cores."
+    },
+    "cosmos": {
+      "title": "Void Crystals & Expedition Assembly",
+      "subtitle": "Combine crystal miners, fusion injectors, and extended crafting to deliver two Expedition Cores."
+    },
+    "deep": {
+      "title": "Stellar Foundry & Creative Gear",
+      "subtitle": "Use three expedition hauls for the Stellar Foundry Core. Keep it afterward to craft creative gear."
+    },
+    "market": {
+      "title": "Shop & Field Radio",
+      "subtitle": "Spend coins on supplies and sell surplus materials for coins."
+    },
+    "tools": {
+      "title": "Utility Tools & Gear",
+      "subtitle": "Pick what you need from backpacks to the Assembly Tool. Each keeps its era's prerequisites and supplies."
+    },
+    "energy_map": {
+      "title": "Factory Power Guide",
+      "subtitle": "Navigate generation, distribution, and troubleshooting from ground workshops to deep space bases."
+    }
+  },
+  "sections": {
+    "燧石与木工": "Flint & Woodwork",
+    "下矿与砌炉": "Mining & Kilns",
+    "铁矿与工具": "Iron & Tools",
+    "焦炉与炼钢": "Coke Ovens & Steel",
+    "铜矿与供电": "Copper & Power",
+    "装配台与蓝图": "Workbench & Blueprints",
+    "贵金属与导线": "Precious Metals & Wires",
+    "金属冲压": "Metal Pressing",
+    "再构与封装": "Reconstruction & Packaging",
+    "采集与祭坛": "Gathering & Altars",
+    "首批精魂": "First Spirits",
+    "两炉金属": "Two Smelted Metals",
+    "扩产与补料": "Scaling & Restocking",
+    "精魂工坊": "Spirit Workshop",
+    "粉碎与重选": "Crushing & Gravity Sorting",
+    "铬镍与不锈钢": "Chrome, Nickel & Stainless",
+    "锡与反射炉": "Tin & Reverberation",
+    "钨钼与耐蚀合金": "Tungsten, Moly & Alloys",
+    "热力工程块": "Thermal Engineering",
+    "高温炉衬": "High-Temp Linings",
+    "耐酸设备": "Acid-Resistant Gear",
+    "母液回流": "Mother Liquor Recycle",
+    "换模压齿轮": "Gear Press Molding",
+    "连续炼钢": "Continuous Steel",
+    "水与蒸汽": "Water & Steam",
+    "发电与储能": "Generation & Storage",
+    "油井与分馏": "Oil Wells & Distillation",
+    "有机合成": "Organic Synthesis",
+    "三钛合金作坊": "Tritanium Workshop",
+    "作坊与货运": "Workshops & Freight",
+    "再构与菜籽油": "Reconstruction & Canola Oil",
+    "线圈与电池": "Coils & Batteries",
+    "红石机关与仪表": "Redstone & Meters",
+    "收割与控制": "Harvesting & Control",
+    "磨坊与油坊": "Mills & Oil Presses",
+    "结晶与自动打包": "Solidifying & Packing",
+    "终端与仓储": "Terminals & Storage",
+    "管道与分流": "Pipes & Routing",
+    "监测与控制": "Monitoring & Control",
+    "施工与照明": "Building & Lighting",
+    "航天材料": "Aerospace Materials",
+    "合金与机器": "Alloys & Machines",
+    "绕线与传动": "Windings & Drives",
+    "末影光学": "Ender Optics",
+    "导体与储能": "Conductors & Storage",
+    "首枚束流晶片": "First Beam Crystal",
+    "超导磁体与机壳": "Magnets & Casings",
+    "油塔与离心机": "Distillation & Centrifuge",
+    "五座重型车间": "Five Heavy Workshops",
+    "跨厂配电": "Inter-Plant Power",
+    "车间联锁": "Workshop Interlocks",
+    "余热与油品": "Waste Heat & Fuels",
+    "车间供电": "Workshop Power",
+    "晶体与烈焰燃液": "Crystals & Ember Fuel",
+    "虚空辉与暗影脉": "VoidShimmer & Shadowpulse",
+    "胶乳与压缩空气": "Latex & Compressed Air",
+    "曝光与蚀刻": "Exposure & Etching",
+    "气动装配线": "Pneumatic Assembly Line",
+    "农场与流体回收": "Farms & Fluid Recovery",
+    "镭射钻与以太气体": "Laser Drills & Ether Gas",
+    "信号分流": "Signal Routing",
+    "管路预制": "Prefab Piping",
+    "时序与计量": "Timing & Metering",
+    "料仓分流": "Silo Routing",
+    "化工管廊": "Chemical Pipe Racks",
+    "集成隧道": "Integrated Tunnels",
+    "泥炭农场与无线红石": "Peat Farm & Wireless Redstone",
+    "压印与晶体": "Inscribing & Crystals",
+    "第一台终端": "First Terminal",
+    "第一条总线": "First ME Bus",
+    "电力、无线与反应仓": "Power, Wireless & Chamber",
+    "驱动器与存储": "Drives & Storage",
+    "样板与合成请求": "Patterns & Autocrafting",
+    "宝石与边境": "Gems & Frontiers",
+    "灵魂工坊": "Soul Workshop",
+    "经验回收与战斗模拟": "XP Recovery & Simulation",
+    "幽冥工厂": "Stygian Mob Factory",
+    "宝石与附魔": "Gems & Enchanting",
+    "发射场备料": "Launchpad Prep",
+    "四座机器的接口": "Four Machine Ports",
+    "地面设施": "Ground Facilities",
+    "发动机与制导": "Engines & Guidance",
+    "供氧与推进剂": "Oxygen & Propellant",
+    "发射与返航": "Launch & Return",
+    "晶棒与切片": "Boules & Wafers",
+    "货运与密封舱": "Cargo & Sealed Pods",
+    "锇与原子锻造": "Osmium & Atomic Forge",
+    "灌注与电路": "Infusion & Circuits",
+    "电解与灌注": "Electrolysis & Infusion",
+    "扩建与加速": "Expansion & Upgrades",
+    "晶体装配与并行扩建": "Crystal Assembly & Parallel",
+    "超导体与推进器": "Superconductors & Thrusters",
+    "定量分选与母液回收": "Dosing & Liquor Recovery",
+    "月壤与铂族金属": "Lunar Soil & PGMs",
+    "远航余料与钛铱合金": "Voyage Surplus & Ti-Ir Alloy",
+    "高阶太阳能板": "High-Tier Solar Panels",
+    "燃料与化工": "Fuel & Chemicals",
+    "反应堆与废料": "Reactors & Waste",
+    "蒸汽回路": "Steam Loop",
+    "远程作业": "Remote Operations",
+    "核能之后": "Beyond Fission",
+    "扩环与自动对撞": "Ring Expansion & Collisions",
+    "刻录与两种矩阵": "Imprinting & Two Matrices",
+    "四套设备的订单": "Four-Machine Order",
+    "样本与物质网络": "Samples & Matter Network",
+    "调剂备件与回收": "Spares & Reclaiming",
+    "设备升级与加速": "Upgrades & Acceleration",
+    "传送与星图": "Transporters & Star Map",
+    "引力异常与聚变": "Gravitics & Fusion",
+    "远征装备与仿生人": "Expedition Gear & Androids",
+    "轨道测绘": "Orbital Mapping",
+    "核热矿船": "Thermal Mining Ship",
+    "龙矿礁带": "Draconium Reef",
+    "三路数据": "Three Data Feeds",
+    "铱回收与批量精炼": "Iridium & Bulk Refining",
+    "遥测与回收": "Telemetry & Recovery",
+    "第一座龙能储电站": "First Draconic Energy Core",
+    "晴昼发射与夜班用电": "Day Launches & Night Load",
+    "水晶与限流": "Crystals & Rate Limits",
+    "远行储能与龙球链接": "Portable Power & Core Links",
+    "光伏和引雷": "Solar & Lightning Power",
+    "聚变供料与感应矩阵": "Fusion Feed & Matrix",
+    "混沌聚合与反应堆": "Chaotic Fusion & Reactor",
+    "电磁分离阵列": "Electromagnetic Separator",
+    "四种氧化物与磁选精矿": "Four Oxides & Concentrates",
+    "等离子精炼塔与远征用坯": "Plasma Tower & Billets",
+    "常用金属与合金补货": "Metal & Alloy Restocking",
+    "铂族提纯与返航用料": "PGM Refining & Return Stock",
+    "奇点与量子合金": "Singularities & Quantum Alloy",
+    "两块探头用板": "Two Probe Plates",
+    "基地与地外工厂的量子桥": "Base-to-Offworld Quantum Bridge",
+    "MEGA 合成与大宗存储": "MEGA Crafting & Bulk Storage",
+    "量子计算机扩容": "Quantum Computer Expansion",
+    "气体库存与裂变副产物": "Gas Stock & Fission Byproducts",
+    "Oritech 远程加工": "Oritech Remote Processing",
+    "扩展工作台装配站": "Extended Crafting Station",
+    "远端工位的补货与核对": "Remote Restock & Checks",
+    "轨道空间站": "Orbital Space Station",
+    "从卫星收电": "Satellite Power Downlink",
+    "锚定地球与轨道货运": "Anchor & Orbital Freight",
+    "轨道激光采矿": "Orbital Laser Mining",
+    "轨道取样与返航": "Orbital Sampling & Return",
+    "冰壳与甲烷海": "Ice Crust & Methane Sea",
+    "采晶设备与光伏": "Crystal Mining & Solar",
+    "虚空采矿与聚合": "Void Mining & Fusion",
+    "扩展合成": "Extended Crafting",
+    "晶体与大型合成": "Crystals & Large Crafting",
+    "三次远征": "Three Expeditions",
+    "星海铸造转子": "Stellar Foundry Rotor",
+    "反物质与复制": "Antimatter & Replication",
+    "双相嵌片": "Dual-Phase Inserts",
+    "创造级生产": "Creative-Tier Production",
+    "工厂补给与物资收购": "Factory Supplies & Material Buyback",
+    "野外电台": "Field Radio",
+    "背包与升级": "Backpacks & Upgrades",
+    "随身行装": "Everyday Carry",
+    "工地工具": "Site Tools",
+    "装配工具与图纸": "Assembly Tool & Blueprints",
+    "防护与收纳": "Protection & Storage",
+    "电钻与扩孔": "Drills & Boring",
+    "发射 · 机修班": "Launch - Repair Crew",
+    "发射 · 检修": "Launch - Maintenance",
+    "深空 · 多用工具": "Deep Space - Multi-Tools",
+    "地面 · 就地发电": "Ground - Local Power",
+    "发射 · 连续供电": "Launch - Continuous Power",
+    "深空 · 基地电源": "Deep Space - Base Power",
+    "地面 · 低压配线": "Ground - LV Wiring",
+    "发射 · 厂区输配": "Launch - Plant Grid",
+    "深空 · 大容量储能": "Deep Space - Bulk Storage",
+    "地面 · 带电防护": "Ground - Shock Protection",
+    "发射 · 支路诊断": "Launch - Branch Diagnostics",
+    "深空 · 停堆与检修": "Deep Space - Scram & Service"
+  }
+}

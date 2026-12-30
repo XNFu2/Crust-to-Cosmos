@@ -1,0 +1,1164 @@
+{
+  "mill_casing": {
+    "text": [
+      "Insert the \"Deep Space Components\" blueprint into the Precision Blueprint Assembly Line. Making casings on this line cuts the ME Conversion Matrix cost in half. Order 20 batches for the separator first, then 20 more for the tower."
+    ]
+  },
+  "mill_aluminide": {
+    "text": [
+      "Produce titanium aluminide in the Advanced Rocketry arc furnace first. Leave the Parallel Processor in the input hatch when using the plate recipe. The two multiblock frames take 80 ingots together; save 2 more ingots for the first billet batch."
+    ]
+  },
+  "mill_frame": {
+    "title": "Array Frame & Windows",
+    "text": [
+      "The full separator needs 105 Pressure Frames and 60 Containment Glass blocks. Save the extras for the refining tower."
+    ]
+  },
+  "mill_winding": {
+    "text": [
+      "The separator uses 78 Field Windings in total. Reserve 2 extra Field Coils for fusing the controller."
+    ]
+  },
+  "mill_ports": {
+    "text": [
+      "The same port block serves different roles depending on placement, handling power, fluid input, item input, and item output once formed."
+    ]
+  },
+  "mill_magnet": {
+    "text": [
+      "The base Draconium Fusion Crafting Injector tier can fuse the separation controller. Both controllers together need 4 Field Coils, so one extra batch covers them exactly."
+    ]
+  },
+  "mill_separator": {
+    "title": "Assemble Electromagnetic Separator",
+    "text": [
+      "Clear an 11×11 footprint with 7 blocks of headroom. Hold the controller and sneak-right-click in the air to scroll through layers and click any material to highlight its positions.",
+      "Place all 407 blocks according to the guide and leave gaps empty of cables. The four gold-framed slots on layer 2 can start as Advanced Industrial Casings.",
+      "Stop sneaking and right-click the controller's front face with an empty main hand. Once formed, look at the controller for about one second."
+    ]
+  },
+  "mill_meter": {
+    "title": "Batch Feeding",
+    "text": [
+      "Use an Item Batcher to feed one batch at a time first, and scale up only after power delivery is stable."
+    ]
+  },
+  "mill_sort": {
+    "title": "Separate Primary & Byproduct Outputs",
+    "text": [
+      "Give both outputs their own storage space. If the machine stalls, check whether one byproduct has backed up the output slot."
+    ]
+  },
+  "mill_feed": {
+    "title": "Ore Powders & Slag Powders",
+    "text": [
+      "Divert hematite, magnetite, and cassiterite before gravity separation and take their powders directly. Roast pyrite first, then crush the slag into powder. Process the four powders in separate batches."
+    ]
+  },
+  "mill_primary": {
+    "title": "Iron-First Hematite Separation",
+    "text": [
+      "Use \"Primary yield\" when you need iron. Wait for the current batch to finish before switching to recover chromium for Magnetic Concentrate."
+    ]
+  },
+  "mill_chrome": {
+    "title": "Chromium-First Hematite Separation",
+    "text": [
+      "Pause feeding and wait until the separator is idle before switching to \"Byproduct recovery\". The same batch of Hematite Powder yields 3 more Chromium Oxide."
+    ]
+  },
+  "mill_nickel": {
+    "text": [
+      "Pick Magnetite Powder when you need both iron and nickel. If copper is tighter, switch to Chalcocite Slag Powder."
+    ]
+  },
+  "mill_tungsten": {
+    "title": "Tungsten from Cassiterite",
+    "text": [
+      "The Tin Oxide left over from byproduct recovery is enough to smelt two batches of bronze."
+    ]
+  },
+  "mill_moly": {
+    "text": [
+      "Use roasted slag powder from pyrite. Running one byproduct recovery batch each of hematite, magnetite, and pyrite slag also leaves 12 Iron Oxide."
+    ]
+  },
+  "mill_flux": {
+    "text": [
+      "Switch the separator back to \"Primary yield\". Out of the first 4 Magnetic Concentrate, use 2 for the refining tower controller and save 2 for smelting billets."
+    ]
+  },
+  "mill_plasma": {
+    "text": [
+      "The Plasma Refining Controller needs 8 Wyvern Fusion Crafting Injectors. Swap and upgrade them in batches so enough injectors stay available for crafting."
+    ]
+  },
+  "mill_tower_wall": {
+    "title": "Refining Tower Shell",
+    "text": [
+      "The tower needs 155 casings, 157 Pressure Frames, and 96 Containment Glass. Count any leftovers from building the separator first."
+    ]
+  },
+  "mill_tower_ring": {
+    "text": [
+      "The tower uses 106 Plasma Insulator Rings in total. Your first batch of tungsten carbide can be made in the ground-tier Arc Furnace."
+    ]
+  },
+  "mill_tower_ports": {
+    "title": "Refining Tower Ports",
+    "text": [
+      "The entire tower shares a single fluid input tank. Drain any leftover fluid before changing recipes."
+    ]
+  },
+  "mill_tower": {
+    "title": "Assemble Plasma Refining Tower",
+    "text": [
+      "The footprint is 9×9 and 15 blocks tall, totaling 519 blocks. Once built, stop sneaking and right-click the controller's front face with an empty main hand. Look at the controller for about one second after it forms.",
+      "Drain the tower before dismantling. Sneak-right-click the controller empty-handed to break it down; any remaining energy and fluid are lost."
+    ]
+  },
+  "mill_steel": {
+    "title": "Stainless Steel Ingot",
+    "text": [
+      "If you run out of chromium, run another batch of Hematite Powder in the separator on \"Byproduct recovery\"."
+    ]
+  },
+  "mill_charge": {
+    "title": "Four Ingredients for Plasma-refined Billets",
+    "text": [
+      "Use the 2 Magnetic Concentrate saved from building the tower. The other three metals can come from stock. If you are short on osmium, see platinum ammonia leaching later in this chapter."
+    ]
+  },
+  "mill_billet": {
+    "text": [
+      "Reserve both billets from the first batch for crafting the Expedition Core in the Ultimate Crafting Table. The controller is a one-time cost, so each future batch of Magnetic Concentrate covers two billet runs."
+    ]
+  },
+  "mill_iron": {
+    "text": [
+      "Recovering Iron Ingots in the refining tower produces no slag. Keep part of your feed for the Blast Furnace when you need slag."
+    ]
+  },
+  "mill_copper": {
+    "title": "Copper & Manganese from Cuprite",
+    "text": [
+      "Use \"Primary yield\" for more copper and \"Byproduct recovery\" for more manganese. Pyrolusite Powder can also be separated into manganese and iron."
+    ]
+  },
+  "mill_bronze": {
+    "title": "Bronze Ingot"
+  },
+  "mill_chalcocite": {
+    "title": "Copper & Nickel from Chalcocite Slag",
+    "text": [
+      "One byproduct recovery batch of Chalcocite Slag Powder supplies the exact metals for a batch of constantan. When you need nickel and chromium, switch to Millerite Slag Powder."
+    ]
+  },
+  "mill_precious": {
+    "title": "Silver & Lead Byproduct Recovery",
+    "text": [
+      "On \"Primary yield\", acanthite favors silver and galena favors lead. For equal silver and lead, run either slag powder on \"Byproduct recovery\"."
+    ]
+  },
+  "mill_lead": {
+    "title": "Silver Ingot & Lead Ingot"
+  },
+  "mill_wolframite": {
+    "text": [
+      "When switching from water washing to wolframite, consume the remaining water before connecting hydrochloric acid. Pick \"Primary yield\" for tungsten or \"Byproduct recovery\" for manganese."
+    ]
+  },
+  "mill_refractory": {
+    "title": "Tungsten Ingot & Molybdenum Ingot"
+  },
+  "mill_lunar": {
+    "title": "Platinum Ore & Lunar Concentrate",
+    "text": [
+      "Divert washed platinum ore before leaching. Use \"Byproduct recovery\" when short on osmium, or \"Primary yield\" to keep more Platinum Crystals."
+    ]
+  },
+  "mill_crystal": {
+    "title": "Platinum-First Separation",
+    "text": [
+      "Send 8 of the 10 Platinum Crystals to the tower and keep 2 in reserve. Both Osmium Compound Dust can go straight into Osmium Contacts."
+    ]
+  },
+  "mill_residue": {
+    "title": "Osmium-First Separation",
+    "text": [
+      "4 Osmium Compound Dust is just enough for one full ammonia leaching batch. Keep an extra batch of platinum ore if you also need Osmium Contacts."
+    ]
+  },
+  "mill_platinum": {
+    "title": "Platinum Ingot",
+    "text": [
+      "Platinum Crystals from the Chemical Reactor, Assembly Line, and Electromagnetic Separator can all be pooled and smelted together."
+    ]
+  },
+  "mill_ammonia": {
+    "title": "Recover Platinum & Osmium via Ammonia Leaching",
+    "text": [
+      "A full ammonia leaching batch recovers both platinum and osmium. Combined with the 8 Platinum Crystals separated alongside it, you get 12 Platinum Ingots and 4 Osmium Ingots in total."
+    ]
+  },
+  "mill_old_dust": {
+    "text": [
+      "If osmium was already split off in the Chemical Reactor, the remaining Platinum Compound Dust can only be smelted into platinum."
+    ]
+  },
+  "mill_old_grit": {
+    "title": "Platinum Grit & Osmium Grit",
+    "text": [
+      "Feed the two grits into the tower in pairs without any reagent. Unpaired leftovers can be smelted individually in the Immersive Engineering Arc Furnace."
+    ]
+  },
+  "mill_duratium": {
+    "text": [
+      "Replacing the Precision Blueprint Assembly Line with the refining tower saves 1 Parallel Processor per batch."
+    ]
+  },
+  "mill_meteor": {
+    "title": "Separate Platinum Ore with Meteoric Laminate",
+    "text": [
+      "Reserve 6 Meteoric Laminates in total for the Spectral Probe, Orbital Sampling Cartridge, Dual-spectrum Navigator, and Stellar Foundry Core. Only use extras to separate platinum ore."
+    ]
+  },
+  "mill_spectrum": {
+    "title": "Separate Iridium Dust with Spectral Prism",
+    "text": [
+      "Reserve 1 Spectral Prism each for the sampling cartridge and foundry core, plus 2 for the Dual-spectrum Navigator. Separating iridium with a prism yields no Osmium Compound Dust."
+    ]
+  },
+  "quantum_balls": {
+    "text": [
+      "One stack of Matter Balls equals 16,384 scrap items or 2,048 buckets of water. If scrap runs short, pipe water directly into a dedicated Matter Condenser."
+    ]
+  },
+  "quantum_sing": {
+    "text": [
+      "A Matter Condenser fitted with a 64k component can produce Singularities directly. Each requires 256,000 matter points, so a 16k component is too small. You can also craft one in a Reaction Chamber using a stack of Matter Balls and 1M AE."
+    ]
+  },
+  "quantum_shard": {
+    "text": [
+      "Both shattering recipes require a Reaction Chamber."
+    ]
+  },
+  "quantum_bronze": {
+    "text": [
+      "Start with lava transformation for your first Sky Bronze Ingots. For bulk production, switch to a Crystal Assembler with lava piped in continuously."
+    ]
+  },
+  "quantum_alloy": {
+    "text": [
+      "Save 2 of the first 3 Quantum Alloy pieces for fusion crafting and use 1 for inscribing. Including the press, the standard route needs 20 Singularities: 12 intact and 8 shattered. The Precision Blueprint Assembly Line saves 6."
+    ]
+  },
+  "quantum_die": {
+    "text": [
+      "Copy a spare set of Engineering and Logic Presses first and leave the originals in your workshop."
+    ]
+  },
+  "quantum_link": {
+    "text": [
+      "The probe plates consume 1 ME Quantum Link Chamber. Build 2 extra if you also want to lay down a Quantum Bridge."
+    ]
+  },
+  "quantum_large_shard": {
+    "text": [
+      "Drain the lava from the Reaction Chamber before switching to Redstone Acid."
+    ]
+  },
+  "quantum_large_alloy": {
+    "text": [
+      "Use the Deep Space Components blueprint in the Precision Blueprint Assembly Line. Including the press, prepare 14 Singularities: 8 intact and 6 shattered into 12 shards. Assembly uses 8 shards, grinding uses 2, the press uses 1, leaving 1 spare."
+    ]
+  },
+  "quantum_exit": {
+    "text": [
+      "Place an Expedition Core on a Wyvern Fusion Crafting Injector and retrieve it after fusion. Put both plates in your inventory together first, then assign one to each probe along with an Expedition Core."
+    ]
+  },
+  "quantum_refit": {
+    "title": "Ferrous Probe & Quantum Alloy Plate",
+    "text": [
+      "When crafting extra Quantum Alloy Plates, either probe can stand in for the Expedition Core on the injector. Retrieve the probe afterward and return it to the Observatory before scanning. This task checks for the Ferrous Probe."
+    ]
+  },
+  "quantum_pair": {
+    "text": [
+      "Perform the explosion conversion away from your factory, one pair at a time. Put one singularity from the same pair into each end. The quest only checks the count; mixing pairs can stop the bridge from linking."
+    ]
+  },
+  "quantum_start": {
+    "title": "Backup Power for the Quantum Bridge",
+    "text": [
+      "Bootstrap the remote end from the local grid. Solar panels stop generating during a space station warp, so keep a Dense Energy Cell fully charged ahead of time."
+    ]
+  },
+  "quantum_bridge": {
+    "title": "Quantum Rings & Link Chambers for Both Ends",
+    "text": [
+      "Arrange each end as a 3×3 flat ring: 8 ME Quantum Rings around 1 ME Quantum Link Chamber in the center. Insert the singularity into the center and connect cables to the side midpoints.",
+      "If the terminal connects but shows no items, check that both ends are chunkloaded, power is stable, and both singularities belong to the same pair. Keep only one active ME Controller setup when merging networks."
+    ]
+  },
+  "quantum_card": {
+    "text": [
+      "Prepare 4 extra ME Quantum Rings and 1 ME Quantum Link Chamber for the Quantum Bridge Card so you do not have to cannibalize your working bridge."
+    ]
+  },
+  "quantum_hand": {
+    "title": "Wireless Pattern Terminals",
+    "text": [
+      "Use one to manage pattern providers and the other to rewrite processing patterns."
+    ]
+  },
+  "quantum_gas": {
+    "text": [
+      "Oxygen fills shared storage fast. Partition cells in a Cell Workbench and reserve a dedicated cell for hydrogen or ethene."
+    ]
+  },
+  "quantum_portable": {
+    "text": [
+      "Liquid ethene and gaseous ethene are separate entries in the terminal; chemical cells only accept gaseous ethene."
+    ]
+  },
+  "quantum_waste": {
+    "text": [
+      "Build 2 extra empty Radioactive Waste Barrels and keep your reactor's existing waste piping intact."
+    ]
+  },
+  "quantum_radio": {
+    "text": [
+      "Filter this cell to a single radioactive chemical in the Cell Workbench before connecting it. This pack forbids storing Spent Nuclear Waste in it, so keep your existing waste barrels."
+    ]
+  },
+  "quantum_dock": {
+    "text": [
+      "Attach the ME Dock to an Oritech machine with an addon slot and run your ME cable to the dock. Besides network power, each stack moved costs 20 RF from the machine itself."
+    ]
+  },
+  "quantum_provider": {
+    "text": [
+      "Load your first processing pattern into the ME Pattern Provider Addon. If the machine finishes crafting but the job stays stuck waiting, check the auto-return toggle by sneak-right-clicking the addon with an empty hand."
+    ]
+  },
+  "quantum_magnet": {
+    "text": [
+      "When encoding the assembler processing pattern, set the output to 4 Superconductor Magnets. Requesting 12 should trigger 3 batches."
+    ]
+  },
+  "quantum_machine": {
+    "title": "Interface Core & Pattern Core"
+  },
+  "quantum_ex_provider": {
+    "text": [
+      "The addon pulls machine outputs back automatically by default. If you attach extra extraction pipes, make sure the outputs still return to the requesting network."
+    ]
+  },
+  "quantum_ex_cores": {
+    "title": "Extended Interface Core & Extended Pattern Core"
+  },
+  "quantum_table": {
+    "text": [
+      "Upgrading into an assembly station consumes the auto table, so keep your manual crafting table."
+    ]
+  },
+  "quantum_basic": {
+    "text": [
+      "Assembly stations handle Extended Crafting recipes of their matching tier. Merge identical ingredients first and encode the processing pattern for the full batch output. Standard crafting table recipes can stay in Molecular Assemblers."
+    ]
+  },
+  "quantum_advanced": {
+    "text": [
+      "When encoding the 5×5 Guidance Array processing pattern, combining duplicate slots gives 7 ingredient types and an output of 4."
+    ]
+  },
+  "quantum_elite": {
+    "text": [
+      "After your second expedition returns with Spectral Prisms, place the 8-per-batch Guidance Array pattern here, separate from the 4-per-batch pattern."
+    ]
+  },
+  "quantum_ultimate": {
+    "text": [
+      "Empty the Ultimate Auto Crafting Table before upgrading it. The Expedition Core processing pattern takes 11 ingredient types, including 2 Plasma-refined Billets, for an output of 2 cores.",
+      "If the network rejects a pattern, check the full batch inputs and outputs first, then verify the table tier."
+    ]
+  },
+  "quantum_ender": {
+    "title": "Ender Crafter Automation",
+    "text": [
+      "Craft 2 Ender Stars first before upgrading your only Ender Crafter into an Auto Ender Crafter."
+    ]
+  },
+  "quantum_flux": {
+    "title": "Flux Crafter Automation",
+    "text": [
+      "Craft 2 Flux Stars first; upgrading into an Auto Flux Crafter consumes the original crafter."
+    ]
+  },
+  "quantum_combination": {
+    "text": [
+      "This is Extended Crafting's Crafting Core. Keep your Wyvern Fusion Crafting Injectors pointed at the Draconic Evolution Fusion Crafting Core."
+    ]
+  },
+  "quantum_accum_die": {
+    "text": [
+      "Copy a set of Calculation and Engineering Presses. This press uses an intact Singularity, while the Inscriber Quantum Press uses a Shattered Singularity."
+    ]
+  },
+  "quantum_mega_storage": {
+    "text": [
+      "Crafting storage only gives crafting CPUs room for jobs; keep separate item storage cells for finished products."
+    ]
+  },
+  "quantum_accel": {
+    "text": [
+      "If you have plenty of crafting storage but multiple machines in the same order are waiting in line, add MEGA Crafting Co-Processing Units to the CPU first, then check whether your pattern provider only outputs in one direction."
+    ]
+  },
+  "quantum_128": {
+    "text": [
+      "The Quantum Computer Core needs two 128M Quantum Computer Storage blocks (8 quantum storage components total). Do not install the first one elsewhere."
+    ]
+  },
+  "quantum_accelerator": {
+    "text": [
+      "Crafting the core consumes 1 accelerator. Each extra accelerator placed inside the completed multiblock adds 8 threads."
+    ]
+  },
+  "quantum_core": {
+    "text": [
+      "The core can connect to the network on its own. When expanding, use only 1 core and place every functional block inside the shell."
+    ]
+  },
+  "quantum_shell": {
+    "text": [
+      "Surround the Quantum Computer Core with 26 structural glass blocks to form a 3×3×3 cube. This size has no room for extra accelerators."
+    ]
+  },
+  "quantum_larger": {
+    "title": "Add a Quantum Accelerator",
+    "text": [
+      "Add 8 more structural glass blocks to expand the shell to 3×3×4. Place the core and 1 accelerator side by side along the long axis and seal the exterior with glass. Each side can be up to 7 blocks long."
+    ]
+  },
+  "quantum_threads": {
+    "text": [
+      "Limited to 1 per multiblock. Crafting it consumes another core, so do not break the one that is currently running."
+    ]
+  },
+  "quantum_entangler": {
+    "text": [
+      "Limited to 1 per multiblock. Leave at least 4 interior slots when using it alongside the multi-threader, core, and accelerator."
+    ]
+  },
+  "quantum_stock": {
+    "text": [
+      "Set a stocked target quantity for remote chests. If the same chest is also blindly importing back into the network, items will loop endlessly."
+    ]
+  },
+  "quantum_crafter": {
+    "text": [
+      "This machine only accepts crafting table patterns. Keep assembly line processing patterns in pattern providers."
+    ]
+  },
+  "quantum_craft_term": {
+    "text": [
+      "Turn off any export bus restocking the same item before configuring a stocked quantity here."
+    ]
+  },
+  "quantum_remote": {
+    "text": [
+      "Bind the wireless terminal to the target network before heading out."
+    ]
+  },
+  "orbital_builder": {
+    "text": [
+      "Crafting the Station Builder consumes a Rocket Builder and a Monitoring Station, so keep a spare pair for your launch rocket. You can reuse your lunar launchpad and structure tower; place the Station Builder beside the pad, one block above its surface.",
+      "Build the deck on the pad with a landing zone sized for your entire rocket. Keep the deck inside the pad footprint and make sure the structure tower rises taller than the station."
+    ]
+  },
+  "orbital_hatches": {
+    "title": "Satellite Hatches & Blank Station ID Chip",
+    "text": [
+      "Craft the blank chip with brand-new data units and linkers; do not reuse bound ones.",
+      "Put all 3 Satellite Hatches in your inventory together first. Place the first on the deck, put the second and the blank chip into the Station Builder's two input slots, and save the third for the launch rocket."
+    ]
+  },
+  "orbital_pack": {
+    "text": [
+      "Empty both output slots and charge the builder with 1,000 FE. Confirm only the station structure is inside the scan area, then click \"Pack Space Station Module\". The station will be removed from the pad.",
+      "Take out the station module and the encoded ID chip. Put the module in your inventory first, then load it into the rocket's third Satellite Hatch. Save the ID chip for the next trip."
+    ]
+  },
+  "orbital_glass": {
+    "text": [
+      "Bring a Spyglass up to the space station. After participating in a warp, carry it straight back from the station to the Overworld to obtain the Warp Observation Log needed for the Dual-spectrum Navigator."
+    ]
+  },
+  "orbital_board": {
+    "title": "Board the Space Station from Earth",
+    "text": [
+      "Fly your first trip from Earth to Luna and return just like your lunar mission. The rocket deploys the station module in Earth orbit as it leaves.",
+      "On the second trip, insert the Station Id Chip into your crewed rocket's Guidance Computer, verify the station ID, and launch. Bring a filled space suit, return fuel, cabin oxygen equipment, and an independent power source.",
+      "To make a chip for a teammate, craft another blank chip, stop sneaking, and right-click the station's landing pad with it in your main hand; verify the ID before handing it over. If the original chip is lost, the builder owner can reissue it in the ground Station Builder using a blank chip and 1,000 FE."
+    ]
+  },
+  "orbital_air": {
+    "title": "Breathe in a Sealed Cabin",
+    "text": [
+      "Close the Airlock Door and supply both power and Advanced Rocketry oxygen to the Oxygen Vent. Make sure no redstone signal is disabling the vent, then use a Seal Detector block by block to find any leaks.",
+      "Wait until the vent reports supplying breathable air, then step inside for one second. You can leave your space suit on."
+    ]
+  },
+  "orbital_dilithium": {
+    "title": "Dilithium Crystal",
+    "text": [
+      "Building the station takes dilithium dust, while fueling the Warp Core requires bringing crystals aboard. Both Advanced Rocketry and Matter Overdrive Dilithium Crystals work."
+    ]
+  },
+  "orbital_core": {
+    "title": "Observe Warp Core",
+    "text": [
+      "Use the Holographic Projector to build the Warp Core aboard the station and aim your crosshair at the core block. Confirm it shows as formed, then place Dilithium Crystals in the top-center Input Hatch.",
+      "Each crystal adds 500 warp fuel, up to a station maximum of 1,000. A one-way hop between Earth and Luna uses only 1 point."
+    ]
+  },
+  "orbital_target": {
+    "title": "Observe Warp Controller",
+    "text": [
+      "Place the Warp Controller separately on the same station and charge it with 1,000 FE. Click \"Select Target\" and choose Luna. If a Space Elevator is anchored, sneak-right-click the elevator with a Linker first to detach it.",
+      "Solar generation stops during warp, so put your oxygen equipment on backup power before departing."
+    ]
+  },
+  "orbital_exit": {
+    "title": "Warp Aboard the Station",
+    "text": [
+      "Wait until everyone traveling is aboard before clicking \"Warp\". Every player on the station at activation gets credit. Teammates left on Earth must wait for the station to return to Earth orbit before boarding with a chip.",
+      "To return, warp back to Earth, wait for the station to stabilize, and descend in a rocket using the same Station Id Chip. Put a vanilla Spyglass on your hotbar or main inventory before descending, and leave one empty slot for the log. Offhand, backpacks, and cargo bays do not count."
+    ]
+  },
+  "orbital_dock": {
+    "text": [
+      "Set the station Docking Port's own ID first. Enter that ID as the target ID on the new module's Docking Port, leave enough clearance, and launch the module from the planet below."
+    ]
+  },
+  "orbital_gravity": {
+    "title": "Observe Station Gravity Controller",
+    "text": [
+      "Station gravity gradually approaches the target setting. Set it to 100% first, wait until your feet touch the floor, then lower it as needed for construction."
+    ]
+  },
+  "astro_pair": {
+    "text": [
+      "Mount one in the power satellite and keep the other for the ground Microwave Receiver."
+    ]
+  },
+  "astro_bus": {
+    "title": "Power Satellite Supply & Storage",
+    "text": [
+      "Make a fresh blank Satellite Id Chip for the power satellite; do not reuse your optical satellite's chip."
+    ]
+  },
+  "astro_launch": {
+    "title": "Observe Satellite Builder",
+    "text": [
+      "Power the Power Input Plug under the builder and leave the output space clear. Once assembled, double-check the satellite's function and ID.",
+      "Launch from Earth. Place the satellite in the Satellite Hatch and keep the encoded chip on the ground. Putting that chip into the Guidance Computer tells the rocket to recover the satellite instead."
+    ]
+  },
+  "astro_panels": {
+    "text": [
+      "To craft the ground receiver field's solar panels, convert a Power Input Plug into an output plug first in a crafting grid."
+    ]
+  },
+  "astro_receiver": {
+    "title": "Assemble Microwave Receiver",
+    "text": [
+      "Lay this out flat under open sky in the Overworld. Put the receiver in the center, with solar panels in all 8 surrounding spots and the 4 corners of the 5×5 area. Connect energy storage or powered machines underneath and keep the space above clear."
+    ]
+  },
+  "astro_power": {
+    "title": "Receive Orbital Satellite Power",
+    "text": [
+      "Insert the chip from a deployed power satellite, wait for output power to climb, close the GUI, and right-click the receiver again. Stand outside the array to avoid the microwave beam overhead.",
+      "If output stays at zero, give an adjacent machine load and verify the satellite ID and deployment planet. The receiver stops drawing power when batteries are full and machines are idle."
+    ]
+  },
+  "astro_wing": {
+    "text": [
+      "The space station uses Solar Array Panels. Leave the standalone ground solar panels in the receiver field."
+    ]
+  },
+  "astro_array": {
+    "title": "Assemble Solar Array",
+    "text": [
+      "Place one energy output plug on each side of the controller, then lay 3 rows of 3 panels behind it. Leave room behind for expansion up to 21 rows. Wire both output plugs into the station power grid."
+    ]
+  },
+  "astro_sun": {
+    "title": "Station Solar Power",
+    "text": [
+      "Once the station is stationary and the array shows active generation, right-click the controller. Confirm the panels see the sky and that the controller, both output plugs, and all panels sit on the same plane."
+    ]
+  },
+  "astro_reserve": {
+    "title": "Backup Power for Oxygen",
+    "text": [
+      "Station solar panels shut off during warp. Wire the Coal Generator and Oxygen Vent onto the same backup line, disconnect heavy loads first, and check your fuel reserves before departing."
+    ]
+  },
+  "astro_scrub": {
+    "title": "Carbon Scrubber & Cartridge",
+    "text": [
+      "Place two cartridge-loaded scrubbers directly against the Oxygen Vent. For a 1,000-block sealed cabin, power draw rises from 1 to 21 FE/t while oxygen use drops from 10 mB/t to zero. Still keep oxygen ready for leaks and cartridge swaps."
+    ]
+  },
+  "astro_service": {
+    "title": "Observe Carbon Scrubber",
+    "text": [
+      "While running, the scrubber consumes cartridge durability every 10 seconds. Spent cartridges can only be recycled in a Chemical Reactor once their damage reaches 32,766, so keep spares on hand."
+    ]
+  },
+  "astro_composition": {
+    "title": "Composition Satellite Payload",
+    "text": [
+      "Composition research boosts yield once a vein is found. Whether the mining ship finds the vein at all still depends on distance research."
+    ]
+  },
+  "astro_mass": {
+    "title": "Mass Satellite Payload",
+    "text": [
+      "Read the three satellite chips in order at the terminal and use separate data storage units for each data type. Reaching 1,000 points in each channel fills one Asteroid Chip."
+    ]
+  },
+  "astro_research": {
+    "title": "Observe Astrobody Data Processor",
+    "text": [
+      "Start all three research channels on an encoded chip, prioritizing distance data. Composition and mass each grant a separate bonus yield roll.",
+      "All three channels run in parallel on 100 FE/t total, gaining 1 point per 20 ticks per channel. Going from zero to full across all three takes 2,000,000 FE."
+    ]
+  },
+  "astro_repeat": {
+    "text": [
+      "Select the target manually first and keep the matching probe installed, then let the auto-programmer write blank Asteroid Chips. Every chip still must be researched individually."
+    ]
+  },
+  "astro_orbit": {
+    "title": "Observe Station Altitude Controller",
+    "text": [
+      "If you just warped between Earth and Luna, return to Earth and wait until the station settles. Set altitude between 177 and 181, or 35,500 to 36,300 km if the UI displays kilometers."
+    ]
+  },
+  "astro_level": {
+    "title": "Observe Station Orientation Controller",
+    "text": [
+      "Level the X and Z axes within 10.8° of horizontal and zero out rotation speed on all three axes before linking the elevator."
+    ]
+  },
+  "astro_pairchip": {
+    "text": [
+      "Two chips and the Warp Controller take 4 Inertial Guidance Units total. Run two batches in the Precision Assembler using 6 Tracking Circuits, 6 Stamped Electrum Contacts, 2 Beam Crystals, and 2 Lunar Concentrate.",
+      "You still need to fly up by rocket before pairing the elevator. Keep your encoded Station Id Chip safe."
+    ]
+  },
+  "astro_liftkit": {
+    "text": [
+      "Place one on the ground and one on the station. Keep the ground unit outside the launchpad so a rocket build does not pack it up."
+    ]
+  },
+  "astro_base": {
+    "title": "Space Elevator Structural Parts",
+    "text": [
+      "Each end takes 16 Advanced Machine Structures, 2 Power Input Plugs, 1 Motor, and 4 steel blocks. Follow the hologram to build both 9×10 bases and leave air spaces open."
+    ]
+  },
+  "astro_steps": {
+    "text": [
+      "44 per end, 88 in total. Prismarine slabs cannot substitute for Smooth Stone Slabs."
+    ]
+  },
+  "astro_anchor": {
+    "title": "Observe Space Elevator",
+    "text": [
+      "Bind the ground controller with a Linker, then bring the Linker and your Station Id Chip up by rocket. Keep both ends chunkloaded.",
+      "Build the station end using the same hologram. Confirm the station is not yet anchored, stop sneaking, and click the station controller with that same Linker."
+    ]
+  },
+  "astro_tether": {
+    "title": "Anchor to Earth Orbit",
+    "text": [
+      "Put the Linker away, right-click the station's elevator controller, and confirm it links to the Overworld. If not, check both bases, orbital altitude, station tilt, and rotation speed in order."
+    ]
+  },
+  "astro_ride": {
+    "title": "Ride the Elevator Down",
+    "text": [
+      "Store at least 50,000 FE at the departure end and launch from the elevator UI. Sit inside the elevator car to record the ride. Recharge the ascending end after confirming you reached the ground.",
+      "The station cannot warp while anchored. Sneak-right-click the elevator with a Linker to detach before an expedition, then re-pair after returning to Earth."
+    ]
+  },
+  "astro_hold": {
+    "text": [
+      "Two Input Hatches give 8 cargo slots total; both must sit inside the rocket's scan volume. Satellite Hatches are only for special payloads."
+    ]
+  },
+  "astro_loader": {
+    "title": "Observe Rocket Item Loader",
+    "text": [
+      "Connect Item Conduits next to the ground loader, then click the loader first with a Linker and the docked rocket or assembler second. Bring the unloader up on your first trip and link the receiving end separately."
+    ]
+  },
+  "astro_tank": {
+    "title": "Ship Oxygen by Rocket",
+    "text": [
+      "One Fluid Input Hatch holds 16,000 mB. Pipe Advanced Rocketry oxygen into the ground fluid loader and tanks onto the station unloader. Keep oxygen lines separate from propellant lines."
+    ]
+  },
+  "astro_unload": {
+    "title": "Observe Rocket Fluid Unloader",
+    "text": [
+      "Once the rocket lands, link the unloader to the rocket with a Linker. If tank levels do not change, check the fluid type in the hatch, station tank headroom, and pipe direction."
+    ]
+  },
+  "astro_guns": {
+    "text": [
+      "Two ends in the same star system can fire items directly to each other. Clear 9×11×9 on both the ground and the station, with sorting space beside the receiving end's Output Hatch."
+    ]
+  },
+  "astro_barrel": {
+    "title": "Nine-Layer Railgun Coil",
+    "text": [
+      "Each layer holds 1 Machine Structure in the center surrounded by 4 Copper Coil blocks. Craft coil items into blocks first if needed. You need 9 layers on the opposite end too."
+    ]
+  },
+  "astro_breech": {
+    "title": "Bases for Both Railguns",
+    "text": [
+      "Beyond the listed items, each end also takes 8 steel blocks, 5 titanium blocks, 1 Motor, 1 Input Hatch, and 1 Output Hatch."
+    ]
+  },
+  "astro_target": {
+    "title": "Observe Freight Railgun",
+    "text": [
+      "Click the station receiver controller with an empty Linker, bring it back to Earth, and insert it into the ground Railgun's linker slot. Make a second Linker for return shipments."
+    ]
+  },
+  "astro_uplink": {
+    "title": "Station Address for the Railgun",
+    "text": [
+      "Insert the Linker storing the station coordinates, close the GUI, and right-click the ground unit again. The address only lists the destination dimension, so verify the station ID, coordinates, and both structures.",
+      "Test with a stack of cobblestone first. Keep the minimum send size no larger than that stack, and check redstone mode and receiving space. Reserve 100,000 FE per shot and send sampling cartridges only after confirming delivery."
+    ]
+  },
+  "astro_air": {
+    "title": "Atmosphere Analyzer & Spare Pressure Tanks",
+    "text": [
+      "Top up your space suit's oxygen and pack 2 filled spare pressure tanks. Read every unfamiliar planet's atmosphere with the analyzer upon landing; high pressure can still mean zero oxygen."
+    ]
+  },
+  "astro_chart": {
+    "text": [
+      "Inspect the solar system aboard the station and locate Rime and Tholin. Actual travel still uses the Warp Controller; detach the Space Elevator before departing."
+    ]
+  },
+  "astro_dish": {
+    "title": "Scanner Dish",
+    "text": [
+      "Clear a 5×4×5 space for the scanner. Prepare 16 aluminum blocks, 4 Structure Towers framing a central Machine Structure, a Motor on top, and a Block of Redstone in the bottom center."
+    ]
+  },
+  "astro_sensor": {
+    "text": [
+      "The Biome Scanner consumes one changer module. Make another if you also plan to launch a biome-changing satellite."
+    ]
+  },
+  "astro_scan": {
+    "title": "Observe Biome Scanner",
+    "text": [
+      "Place the controller on top of the dish with an unobstructed path downward. The scanner reveals biomes on the planet below; underground ores must be surveyed separately."
+    ]
+  },
+  "astro_map": {
+    "text": [
+      "Use the first to craft an Ore Mapper. Leave the second unbound and insert it into the Satellite Builder's chip slot."
+    ]
+  },
+  "astro_mapper": {
+    "text": [
+      "Equip the satellite with the mapper, solar panel, and battery; pair it and keep the handheld Ore Scanner on you. Launch from whichever planet you want to survey."
+    ]
+  },
+  "astro_outward": {
+    "title": "Long-Range Return Supplies",
+    "text": [
+      "Carry your encoded Station Id Chip. The 2 Rocket Fuel Buckets are emergency backup only; pack real fuel for both legs based on payload weight. Top off the Warp Core and carry 2 extra Dilithium Crystals for the trip home.",
+      "If a direct hop exceeds the 1,000-point station cap, stop over in Earth orbit first. Wait until crewed rockets and away teams are back aboard before warping."
+    ]
+  },
+  "astro_rimekit": {
+    "text": [
+      "Hand-crafting a Diamond Pickaxe requires an iron rod and a Wooden Grip. Enchant it with Silk Touch so you can collect Packed Ice.",
+      "Warp the station over Rime, wait until it settles, and descend in a rocket carrying the station's ID chip. Check oxygen and return fuel before touching down."
+    ]
+  },
+  "astro_ice": {
+    "title": "Bring Packed Ice from Rime to the Station",
+    "text": [
+      "Mine Packed Ice on the tidal ice flats; 3 cryogenic crystallization batches take 6 blocks. Keep at least 1 block on your hotbar or main inventory and fly straight from Rime back to the station using the same Station Id Chip."
+    ]
+  },
+  "astro_sea": {
+    "title": "Sample the Methane Sea",
+    "text": [
+      "Park the station above Tholin and descend with your ID chip and spare oxygen. Pick a safe landing spot near the shore. Use empty buckets for sampling, or set up a Fluid Pump and tanks for bulk loading."
+    ]
+  },
+  "astro_methane": {
+    "title": "Bring Liquid Methane from Tholin to the Station",
+    "text": [
+      "The sea holds Advanced Rocketry liquid methane. 3 buckets cover 3 cryogenic crystallization batches. Keep at least 1 bucket on your hotbar or main inventory and fly straight from Tholin back to the station. Do not vaporize it first."
+    ]
+  },
+  "astro_cold": {
+    "title": "Three Cryogenic Crystallization Batches",
+    "text": [
+      "Bring Packed Ice and liquid methane back to your ground factory and pipe methane into the Crystallizer's Fluid Input Hatch. Three batches yield 48 Ruby Crystal Blocks. If you cannot reach both planets yet, use amethyst shards for ambient crystallization instead."
+    ]
+  },
+  "astro_remote": {
+    "title": "Biome Changer Remote & Module",
+    "text": [
+      "Build a separate changer satellite, pair it with the remote, and ensure the satellite stores at least 1,920 FE. Once deployed over the target planet, sneak-right-click the remote to sample a biome. It alters a 32×32 area, so test on your own plot first."
+    ]
+  },
+  "astro_oxide": {
+    "text": [
+      "When making ruby crystals, remember to siphon off Aluminum Oxide before reducing it to metal."
+    ]
+  },
+  "astro_seed": {
+    "text": [
+      "Both ambient and cryogenic crystallization take 1 Lunar Concentrate per batch. Save 1 more for the sampling cartridge."
+    ]
+  },
+  "astro_ruby": {
+    "text": [
+      "The 48 Vacuum Lasers in the multiblock use 36 Ruby Crystal Blocks, plus 1 more for the sampling cartridge. Run 5 ambient batches or 3 cryogenic batches."
+    ]
+  },
+  "astro_glass": {
+    "title": "Batch Assembly of Lens Blocks"
+  },
+  "astro_optics": {
+    "text": [
+      "The main frame takes 14 Lens Blocks, 6 emitter batches take 36, and the controller and spare cartridge emitter take 1 each — 52 total, or 13 batches of 4.",
+      "Add 1 more for a second sampling cartridge and 1 more when upgrading to a Light-Absorbing Solar Panel. Craft single blocks if you only need a few."
+    ]
+  },
+  "astro_banks": {
+    "text": [
+      "The frame uses 48 Vacuum Lasers in total, including these 8. Craft 1 extra separately for the sampling cartridge."
+    ]
+  },
+  "astro_emitters": {
+    "text": [
+      "Both layers of the frame take 24 each. Reserve materials to hand-craft 1 extra for the sampling cartridge."
+    ]
+  },
+  "astro_frame": {
+    "title": "Orbital Laser Frame",
+    "text": [
+      "Clear an 11×3×9 space outside the station. Follow the hologram to build the support frame, keeping sealed cabins and pipes out from underneath so the beam has a clear path."
+    ]
+  },
+  "astro_ports": {
+    "title": "Orbital Laser Power & Output",
+    "text": [
+      "Place 8 Power Input Plugs beside the two emitter banks and 1 Output Hatch on each side of the controller. Reserve 10,000 FE per operation and keep oxygen equipment on separate backup power."
+    ]
+  },
+  "astro_sort": {
+    "title": "Sort Cobblestone & Ores",
+    "text": [
+      "Pipe both Output Hatches to continuous extraction first. Route cobblestone to bulk storage and ores to processing. Over-ground positions never carve a shaft; most cycles produce 5 cobblestone."
+    ]
+  },
+  "astro_control": {
+    "title": "Assemble Orbital Laser",
+    "text": [
+      "Place the controller on the space station and check facing with the Holographic Projector. Lens Blocks span both layers, and every emitter bank must match the hologram."
+    ]
+  },
+  "astro_firstlight": {
+    "title": "Activate the Orbital Laser",
+    "text": [
+      "Park the station above Earth or Luna, charge the machine, check the path below and the output hatches, and start virtual mining. Close the GUI and right-click the controller again empty-handed.",
+      "The trial run and sampling only check that it is active and unobstructed. It may still appear active after losing power, so watch energy buffers and output hatches for real output."
+    ]
+  },
+  "astro_stock": {
+    "title": "Expedition Materials for the Sampling Cartridge",
+    "text": [
+      "Reserve 1 Meteoric Laminate and 1 Spectral Prism for the sampling cartridge. The Dual-spectrum Navigator takes 2 more of each, and the Stellar Foundry Core takes 1 more of each."
+    ]
+  },
+  "astro_spare": {
+    "title": "Spare Emitter for the Sampling Cartridge",
+    "text": [
+      "Leave all 48 Vacuum Lasers mounted on the frame. Use leftover crystal blocks and a Lens Block to hand-craft 1 more."
+    ]
+  },
+  "astro_cartridge": {
+    "text": [
+      "Each extra cartridge consumes 1 Meteoric Laminate, 1 Spectral Prism, 1 Lunar Concentrate, and 1 Vacuum Laser.",
+      "Put the cartridge in your inventory before riding the elevator up or shipping it via freight. Finish the elevator ride, laser startup, and sealing quests before putting all 4 samples into your inventory together."
+    ]
+  },
+  "astro_sample": {
+    "text": [
+      "Confirm the Orbital Laser is active and unobstructed, then close its GUI. Leave 1 empty inventory slot, hold the cartridge in your main hand, stop sneaking, and right-click the controller once.",
+      "One cartridge turns into 4 Orbital Experiment Samples. Even if the GUI opens, check whether the cartridge was already converted before retrying.",
+      "If you sampled early, stack all 4 back together first before sharing with teammates."
+    ]
+  },
+  "astro_return": {
+    "title": "Return Orbital Samples to the Overworld",
+    "text": [
+      "Keep at least 1 sample on your hotbar or main inventory and travel straight from the station to the Overworld — either down the Earth-anchored elevator or by rocket once the station is back in Earth orbit.",
+      "Teams that already shipped samples back to storage can carry one back up to the station and return with it. Passing through another dimension will not record the trip.",
+      "If you personally rode a warp, keep a Spyglass on your hotbar or main inventory with 1 free slot as well. This sample return run also collects a Warp Observation Log."
+    ]
+  },
+  "astro_exit": {
+    "text": [
+      "Reserve 1 sample each for the Dual-spectrum Navigator and Stellar Foundry Rotor. Crafting a batch of Large Satellite Solar Panels, Elite Motors, or Dual-Phase Inserts each takes 1 sample.",
+      "The remaining 2 samples only cover two of those three options. To do all three, fill another cartridge — and wait for Twin Vein cargo before making inserts."
+    ]
+  },
+  "astro_constellation": {
+    "title": "Batch Assembly of Satellite Solar Panels",
+    "text": [
+      "Keep your original optical satellite. Of the 4 new Large Satellite Solar Panels, mount 1 each on the composition, mass, and power satellites, and keep 1 as a spare."
+    ]
+  },
+  "astro_drive": {
+    "text": [
+      "An Observatory only mounts 1 motor; keep the second as a spare. A standard motor already gives range 35, enough for all four belts in this chapter.",
+      "Upgrading to an Elite Motor adds 175 to base range. You still need the matching probe and research data."
+    ]
+  },
+  "c_programmer": {
+    "text": [
+      "Select Crystal Miner under Multi Miners in the Memory Programmer. If the miner shows \"No Program\", check whether the flash memory actually has a program written to it."
+    ]
+  },
+  "c_miner": {
+    "text": [
+      "Point the laser upward if possible. If it shows \"Blocked\", clear everything along the beam path until it can see the sky."
+    ]
+  },
+  "c_panels": {
+    "title": "Plain or Clear Structure Panels"
+  },
+  "c_laser": {
+    "title": "Laser Core & Lens Holder"
+  },
+  "c_ports": {
+    "title": "FE Input & Item Output"
+  },
+  "c_erodium": {
+    "text": [
+      "Once you have tier-2 crystals, reprogram the flash memory. For metallic ores, choose Metallic Ore Miner under Ore Miners."
+    ]
+  },
+  "c_dragon": {
+    "text": [
+      "Draconium ingots come from the Draconium Reef belt. Any stray draconium ore left in the End is purely decorative and cannot be smelted into ingots."
+    ]
+  },
+  "c_injector": {
+    "text": [
+      "Face each injector toward the Fusion Crafting Core with 3 air blocks in between. Connect power cables from the back so nothing blocks the front face."
+    ]
+  },
+  "c_coil": {
+    "text": [
+      "Out of the first 12 Field Coils, use 7 to upgrade frames, 2 for the tier-2 void miner, and 2 for the 5×5 table, leaving 1 spare.",
+      "Scaling from your first void miner to 2 Expedition Cores takes 31 coils total. The Electromagnetic Separator and Plasma Refining Tower controllers each take 2."
+    ]
+  },
+  "c_black_iron": {
+    "title": "Black Iron Ingot & Luminessence"
+  },
+  "c_wyvern": {
+    "text": [
+      "When upgrading your 8 injectors, remove only 2 at a time so the remaining 6 keep fusion running. Reinstall the upgraded pair before pulling the next."
+    ]
+  },
+  "c_auto_table": {
+    "text": [
+      "Place an ingredient chest directly above the table and supply power. Lay out the recipe, Shift-left-click an empty top-right slot to save it, then left-click to select it."
+    ]
+  },
+  "cosmos_exit": {
+    "text": [
+      "Borrow 1 core in \"Quantum Alloy & Remote Assembly\" to fuse the two Quantum Alloy Plates. Retrieve it afterward, then allocate 1 Expedition Core to each probe."
+    ]
+  },
+  "cargo_enderline": {
+    "title": "Ender Crafting Station"
+  },
+  "cargo_fluxline": {
+    "title": "Flux Crafting Station"
+  },
+  "d_probe": {
+    "text": [
+      "Keep the probe inside the Observatory's artifact slot while both scanning and writing the chip."
+    ]
+  },
+  "d_iron": {
+    "text": [
+      "Click \"Observe\" in the Observatory and cycle \"Next Target\" to Iron Reef. If it does not appear, check the Ferrous Probe and scan again. Insert a blank Asteroid Chip and click \"Write Chip\".",
+      "Remove all seats and install a Mining Drill. Raise distance research to 1,000 before inserting the chip into the Guidance Computer, or the ship may return empty. After it lands, click \"Disassemble\" to collect cargo from the restored containers; any overflow drops on the ground.",
+      "Rewrite the target and research a new chip before each launch."
+    ]
+  },
+  "d_plate": {
+    "text": [
+      "This quest only checks 5 Meteoric Laminates, but completion requires 6: 2 each for the Spectral Probe and Dual-spectrum Navigator, and 1 each for the Orbital Sampling Cartridge and Stellar Foundry Core.",
+      "If the first Iron Reef run brings back 8 Meteoric Iron Blanks, do not separate the extra 2 yet. If you plan to upgrade to a Singular Solar Panel early, press both into plates and make Field Coils in 2 standard batches.",
+      "Boosting 8 coils, making a spare cartridge, and crafting a single Dual-Phase Insert each take 1 extra laminate. If your first haul also goes toward the Singular Solar Panel, wait for Twin Vein cargo and craft all 4 inserts at once."
+    ]
+  },
+  "d_prism": {
+    "text": [
+      "The Dual-spectrum Navigator takes 2 prisms, while the Orbital Sampling Cartridge and Stellar Foundry Core take 1 each. The quest checks 3, but completion takes 4. Keep 1 more if you boost Guidance Arrays with a prism."
+    ]
+  },
+  "d_binary": {
+    "text": [
+      "Warp Observation Logs are replaceable. Any player who personally rode a station warp can bring a vanilla Spyglass directly from the station back to the Overworld for another log each trip."
+    ]
+  },
+  "deep_exit": {
+    "text": [
+      "Crafting the Stellar Foundry Core completes the pack. Keep it — you will reuse it repeatedly when fusing creative gear.",
+      "Across the three baseline hauls, if you boost coils with a laminate and Guidance Arrays with a prism, you finish with 1 Meteoric Iron Blank, 3 Spectral Geodes, and 10 Two-phase Asteroid Samples left over. To add the SPS, Antiprotonic Nucleosynthesizer, and 2 batches of Empty Crystals, run one extra trip each to Iron Reef and Prism Belt.",
+      "Those counts exclude solar panels and separation recipes. Check your stock before launching if you spent part of those hauls earlier."
+    ]
+  },
+  "d_sps": {
+    "text": [
+      "Clear a 7×7×7 volume. Each of the 6 faces has 7 centered rows of widths 3, 5, 7, 7, 7, 5, and 3. Frame the edges with casings and fill the interiors with structural glass and ports."
+    ]
+  },
+  "d_coil": {
+    "title": "SPS Port & Supercharged Coil",
+    "text": [
+      "Place the Supercharged Coil flush against the inside of the power input port. Pipe polonium into one remaining port and extract antimatter from the other."
+    ]
+  },
+  "d_replica": {
+    "title": "Replicator - Keep One as a Sample",
+    "text": [
+      "Use 1 solid UU to craft the Replicator and send the other into a Chemical Oxidizer to obtain 500 mB of chemical UU.",
+      "Power the Replicator and insert a finished Cryogenic Manifold (10 mB each) or Parallel Processor (15 mB each). 20 of each uses that entire 500 mB batch.",
+      "The same 500 mB can instead duplicate 5 Field Coils, 4 Guidance Arrays, or 1 Plasma-refined Billet. Save up 1,500 mB before duplicating 2 Quantum Alloy Plates.",
+      "When automating extraction, pull only from the output slot so the sample stays inside."
+    ]
+  },
+  "finale_plates": {
+    "text": [
+      "Both Expedition Cores are now installed inside probes. Place either the Ferrous Probe or Spectral Probe on a Wyvern Fusion Crafting Injector to make 2 more Quantum Alloy Plates. Retrieve the probe afterward and put it back in the Observatory for repeat mining."
+    ]
+  },
+  "finale_chamber": {
+    "title": "Craft Another Batch of Drive Chambers",
+    "text": [
+      "One Meteoric Laminate fuses 8 Field Coils at once. If you spent the laminate on a Singular Solar Panel, 2 standard batches also yield 8 coils.",
+      "Spend 2 coils to make 3 Drive Chambers, then reserve 1 Drive Chamber and 4 coils for the rotor. Save 1 more coil for the Stellar Foundry Core."
+    ]
+  },
+  "finale_arrays": {
+    "title": "Save an Orbital Experiment Sample for the Rotor",
+    "text": [
+      "The Dual-spectrum Navigator and rotor each take 1 sample. Craft 8 Guidance Arrays in a 7×7 grid with a Spectral Prism: 1 for the navigator and 4 for the rotor. If you already made this batch for the Singular Solar Panel, the spares are enough."
+    ]
+  },
+  "finale_billets": {
+    "text": [
+      "The first billet batch went into Expedition Cores. Separate 4 more Magnetic Concentrate: smelt 2 in the tower for the rotor's billet, and save 2 for batch-crafting inserts."
+    ]
+  },
+  "finale_rotor": {
+    "text": [
+      "You can assemble the rotor while the mining ship is underway. Once Twin Vein cargo returns, put the rotor in the Fusion Crafting Core and place 2 Two-phase Asteroid Samples on two injectors."
+    ]
+  },
+  "finale_single": {
+    "title": "Craft a Single Insert for Your First Device",
+    "text": [
+      "After your first Twin Vein haul covers SPS Casings, the Antiprotonic Nucleosynthesizer, and 2 batches of Empty Crystals, 1 sample remains — just enough for a single Dual-Phase Insert."
+    ]
+  },
+  "finale_batch": {
+    "title": "Craft All Four Inserts at Once",
+    "text": [
+      "Batching all 4 together uses only 1 Orbital Experiment Sample and saves 4 Meteoric Laminates and 4 Spectral Prisms. Empty the input hatch before switching to billets and Integration Matrices."
+    ]
+  },
+  "finale_insert": {
+    "text": [
+      "Each creative device fusion consumes 1 insert while the Stellar Foundry Core stays on another injector. Converting between creative variants does not require another insert."
+    ]
+  },
+  "infinity_injectors": {
+    "text": [
+      "Wyvern Cores can be crafted one at a time in a crafting table. To save Nether Stars while all 8 Wyvern Fusion Crafting Injectors are still installed, put 6 Draconium Cores in the Fusion Crafting Core and fill all 8 outer slots — crafting 2 at once saves 1 star compared to crafting twice individually.",
+      "Pull 2 Wyvern Fusion Crafting Injectors at a time: place one in the Fusion Crafting Core and the other on one of the remaining 6 injectors. Upgrade in pairs and reinstall before removing the next pair."
+    ]
+  },
+  "infinity_core": {
+    "text": [
+      "Each Draconic Core takes 4 Wyvern Cores, so make 2 batches first. All four creative devices require 8 Draconic Fusion Crafting Injectors. The Stellar Foundry Core stays on an injector and is returned afterward; each fusion consumes a new Dual-Phase Insert.",
+      "To build one of each creative device, combine 1 orbital sample, 4 Two-phase Asteroid Samples, 2 Plasma-refined Billets, and 1 Integration Matrix to make all 4 inserts in one batch.",
+      "Use fresh devices and storage cells. Check the uses of the Stellar Foundry Core to view all four fusion recipes."
+    ]
+  },
+  "infinity_bank": {
+    "title": "Vibrant Capacitor Bank & Energy Cell (Nitro)"
+  },
+  "infinity_power": {
+    "text": [
+      "Your first Creative Power requires Draconic-tier fusion crafting. The four crafting grid recipes only convert other creative power blocks back."
+    ]
+  },
+  "infinity_power_exchange": {
+    "title": "Convert Between Creative Power Blocks",
+    "text": [
+      "Put Ender IO's Creative Power in a Stonecutter to pick any other creative power block. To convert back, place the unconfigured block alone in a crafting grid."
+    ]
+  },
+  "infinity_fluid": {
+    "text": [
+      "Fresh tanks swap back and forth alone in a crafting grid. For Mekanism's tank, place a sample container in the input slot first — piping fluid straight into an empty tank deletes the sample. For Oritech's tank, right-click it with a filled bucket to set the fluid."
+    ]
+  },
+  "infinity_compressors": {
+    "title": "Both Advanced Compressors"
+  },
+  "infinity_pressure": {
+    "text": [
+      "Set the pressure limit to match the weakest component on your network before connecting it to any pipes."
+    ]
+  },
+  "infinity_chemical": {
+    "text": [
+      "Place a filled chemical tank into the input slot first. Piping a chemical straight into an empty Creative Chemical Tank destroys the sample."
+    ]
+  }
+}

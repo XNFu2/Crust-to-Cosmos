@@ -16,7 +16,7 @@ import tempfile
 import threading
 from zipfile import BadZipFile, ZipFile
 
-from rehearse_update import OWNER, STATE, check, entries, installer, inventory, update, write
+from rehearse_update import OWNER, STATE, check, entries, feed_files, installer, inventory, update, write
 
 
 def prepare(args, tmp):
@@ -24,7 +24,7 @@ def prepare(args, tmp):
     with ZipFile(args.previous) as previous, ZipFile(args.installer) as candidate:
         old = installer(previous, root)
         new = installer(candidate, None)
-        for name in (update.MANIFEST, update.OVERRIDES, "ctc-companion.jar"):
+        for name in feed_files(new):
             write(source, name, candidate.read(name))
     versions = old["version"], new["version"]
     check(versions == ("0.2.0-beta.1", "0.2.0-beta.2"), f"Unexpected versions: {versions}")

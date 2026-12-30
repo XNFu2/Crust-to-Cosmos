@@ -63,8 +63,92 @@ class QuestCheck {
     }
     static final String RESOURCE_ID = "[a-z0-9_.-]+:[a-z0-9_./-]+";
     static final Pattern FILTER = Pattern.compile("(item|item_tag)\\((" + RESOURCE_ID + ")\\)");
-    static CompoundTag locale;
+    static CompoundTag locale, enLocale;
+    static JsonObject zhKjsLang, enKjsLang;
     static int objectives, files, rewards, milestones;
+    static void checkFtbqFormatting(String key, String raw) {
+        String trimmed = raw.trim();
+        require(!(trimmed.startsWith("[") && trimmed.endsWith("]"))
+            && !(trimmed.startsWith("{") && trimmed.endsWith("}")),
+            "Unexpected bracket/brace wrapper in " + key + ": " + raw);
+        if (raw.indexOf('{') < 0 && raw.indexOf('&') < 0 && raw.indexOf('§') < 0) return;
+        char[] a = raw.toCharArray();
+        boolean sub = false;
+        for (int i = 0; i < a.length; i++) {
+            boolean escaped = i > 0 && a[i - 1] == '\\';
+            boolean end = i == a.length - 1;
+            if (sub) {
+                require(a[i] != '{', "Nested substitute in " + key + ": " + raw);
+                if (a[i] == '}') sub = false;
+                else require(!end, "Unclosed '{' in " + key + ": " + raw);
+            } else if (!escaped) {
+                if (a[i] == '&' || a[i] == '§') {
+                    require(!end, "Cannot end string with '" + a[i] + "' in " + key + ": " + raw);
+                    i++;
+                    if (a[i] == '#') {
+                        require(i + 6 < a.length && raw.substring(i + 1, i + 7).matches("[0-9A-Fa-f]{6}"),
+                            "Invalid hex color code in " + key + ": " + raw);
+                        i += 6;
+                    } else {
+                        require(a[i] != ' ', "Must escape whitespace after '&' with \\& in " + key + ": " + raw);
+                        require("0123456789abcdefklmnorABCDEFKLMNOR".indexOf(a[i]) >= 0,
+                            "Invalid formatting code '" + a[i] + "' in " + key + ": " + raw);
+                    }
+                } else if (a[i] == '{') {
+                    require(!end, "Cannot end string with '{' in " + key + ": " + raw);
+                    sub = true;
+                }
+            }
+        }
+        require(!sub, "Unclosed '{' in " + key + ": " + raw);
+    }
+    static void checkEnglishLocale() {
+        require(enLocale != null, "Missing English locale data");
+        require(enLocale.getAllKeys().equals(locale.getAllKeys()), "English locale keyset mismatch with zh_cn.snbt");
+        for (String key : locale.getAllKeys()) {
+            Tag zhTag = locale.get(key), enTag = enLocale.get(key);
+            require(zhTag != null && enTag != null && zhTag.getId() == enTag.getId(),
+                "English locale tag type mismatch for " + key);
+            if (zhTag.getId() == Tag.TAG_STRING) {
+                String zhVal = locale.getString(key);
+                checkFtbqFormatting("zh_cn:" + key, zhVal);
+                String val = enLocale.getString(key);
+                require(!val.isBlank() && val.equals(val.strip()), "Blank or untrimmed English value for " + key);
+                require(!val.matches("(?s).*[\\p{IsHan}].*"), "CJK character found in English value for " + key + ": " + val);
+                checkFtbqFormatting("en_us:" + key, val);
+            } else if (zhTag.getId() == Tag.TAG_LIST) {
+                var zhList = locale.getList(key, Tag.TAG_STRING);
+                var enList = enLocale.getList(key, Tag.TAG_STRING);
+                require(enList.size() == zhList.size(), "English paragraph count mismatch for " + key);
+                for (int i = 0; i < enList.size(); i++) {
+                    checkFtbqFormatting("zh_cn:" + key + "[" + i + "]", zhList.getString(i));
+                    String line = enList.getString(i);
+                    require(!line.isBlank(), "Blank English line for " + key + "[" + i + "]");
+                    require(!line.matches("(?s).*[\\p{IsHan}].*"), "CJK character found in English line for " + key + "[" + i + "]: " + line);
+                    checkFtbqFormatting("en_us:" + key + "[" + i + "]", line);
+                }
+            }
+        }
+        checkFtbqFormatting("self-test", "Shop \\& Field Radio");
+        boolean rejectedBadAmp = false;
+        try {
+            checkFtbqFormatting("self-test", "Shop & Field Radio");
+        } catch (IllegalStateException expected) {
+            rejectedBadAmp = true;
+        }
+        require(rejectedBadAmp, "Formatter check failed to reject unescaped '& '");
+        GROUP_NAMES.forEach((gid, zhName) -> {
+            String key = "chapter_group." + gid + ".title";
+            String color = zhName.substring(0, 8);
+            require(enLocale.getString(key).startsWith(color), "English group color prefix mismatch for " + key);
+        });
+        var enChapters = new HashSet<String>();
+        for (String chId : chapters.values()) {
+            String enTitle = enLocale.getString("chapter." + chId + ".title");
+            require(enChapters.add(enTitle), "Duplicate English chapter title: " + enTitle);
+        }
+        System.out.printf("English locale OK: keys=%d chapters=%d (FTBQ formatting verified zh+en)%n", enLocale.getAllKeys().size(), enChapters.size());
+    }
     static CompoundTag read(Path p) throws IOException {
         files++;
         return SNBT.readLines(Files.readAllLines(p));
@@ -175,9 +259,39 @@ class QuestCheck {
         var plain = new JsonPrimitive(false);
         require(plain.equals(marker.get("italic")) && plain.equals(description.get("italic"))
             && new JsonPrimitive("gray").equals(description.get("color")), "Unexpected supply icon style in " + key);
-        var hint = description.get("text").getAsString();
-        require(name.endsWith("补给（随机一份）") && name.equals(marker.get("text").getAsString())
-            && hint.equals("骰子仅作标记，领奖时按权重随机抽取一份补给。"), "Misleading supply icon in " + key);
+        int variantNum = Integer.parseInt(variant, 16);
+        String titleKey = variantNum == 0 ? "supply.crust_to_cosmos.title" : "supply.crust_to_cosmos.title_variant";
+        String stageKey = "supply.crust_to_cosmos.stage." + stage;
+        String tierKey = "supply.crust_to_cosmos.tier." + tier;
+        String loreKey = "supply.crust_to_cosmos.lore";
+        require(new JsonPrimitive(titleKey).equals(marker.get("translate"))
+            && new JsonPrimitive(loreKey).equals(description.get("translate")),
+            "Expected translatable supply icon in " + key);
+        var withArgs = marker.getAsJsonArray("with");
+        int expectedArgs = variantNum == 0 ? 2 : 3;
+        require(withArgs != null && withArgs.size() == expectedArgs
+            && withArgs.get(0).isJsonObject() && new JsonPrimitive(stageKey).equals(withArgs.get(0).getAsJsonObject().get("translate"))
+            && withArgs.get(1).isJsonObject() && new JsonPrimitive(tierKey).equals(withArgs.get(1).getAsJsonObject().get("translate"))
+            && (variantNum == 0 || new JsonPrimitive(String.valueOf(variantNum + 1)).equals(withArgs.get(2))),
+            "Unexpected supply icon args in " + key);
+        for (String langKey : List.of(titleKey, stageKey, tierKey, loreKey)) {
+            require(zhKjsLang.has(langKey) && enKjsLang.has(langKey), "Missing supply lang key " + langKey);
+            require(!enKjsLang.get(langKey).getAsString().matches("(?s).*[\\p{IsHan}].*"),
+                "CJK character found in English supply lang key " + langKey);
+        }
+        String zhRendered = variantNum == 0
+            ? String.format(Locale.ROOT, zhKjsLang.get(titleKey).getAsString(),
+                zhKjsLang.get(stageKey).getAsString(), zhKjsLang.get(tierKey).getAsString())
+            : String.format(Locale.ROOT, zhKjsLang.get(titleKey).getAsString(),
+                zhKjsLang.get(stageKey).getAsString(), zhKjsLang.get(tierKey).getAsString(), String.valueOf(variantNum + 1));
+        String enRendered = variantNum == 0
+            ? String.format(Locale.ROOT, enKjsLang.get(titleKey).getAsString(),
+                enKjsLang.get(stageKey).getAsString(), enKjsLang.get(tierKey).getAsString())
+            : String.format(Locale.ROOT, enKjsLang.get(titleKey).getAsString(),
+                enKjsLang.get(stageKey).getAsString(), enKjsLang.get(tierKey).getAsString(), String.valueOf(variantNum + 1));
+        String enName = enLocale.getString("reward_table." + key + ".title");
+        require(name.equals(zhRendered) && enName.equals(enRendered),
+            "Supply icon text mismatch in " + key + " zh=" + zhRendered + " en=" + enRendered);
         var entries = table.getList("rewards", Tag.TAG_COMPOUND);
         require(!entries.isEmpty() && entries.size() <= 254, "Invalid prize pool size in " + key);
         var stacks = new HashSet<String>();
@@ -367,8 +481,10 @@ class QuestCheck {
             require(action.matches("open_quest:[0-7][0-9A-F]{15}"), "Invalid page button " + code);
             String target = action.substring("open_quest:".length());
             require(!target.equals(chapter) && navigation.get(chapter).add(target), "Duplicate or self-link " + code);
-            if (locale.contains(label))
+            if (locale.contains(label)) {
                 require(locale.getString(label).equals(locale.getString("chapter." + target + ".title")), "Incorrect destination label " + code);
+                require(enLocale.getString(label).equals(enLocale.getString("chapter." + target + ".title")), "Incorrect English destination label " + code);
+            }
         }
         images++;
     }
@@ -798,8 +914,11 @@ class QuestCheck {
         require(data.contains("default_reward_team", Tag.TAG_BYTE) && !data.getBoolean("default_reward_team")
             && !data.contains("default_reward_team_by_type") && data.getString("default_autoclaim_rewards").equals("disabled")
             && !data.getBoolean("suppress_all_autoclaiming"), "Expected personal rewards with manual Claim All enabled");
-        require("zh_cn".equals(data.getString("fallback_locale")), "Expected zh_cn fallback locale");
+        require("en_us".equals(data.getString("fallback_locale")), "Expected en_us fallback locale");
         locale = read(dir.resolve("lang/zh_cn.snbt"));
+        enLocale = read(dir.resolve("lang/en_us.snbt"));
+        zhKjsLang = JsonParser.parseString(Files.readString(game.resolve("kubejs/assets/crust_to_cosmos/lang/zh_cn.json"))).getAsJsonObject();
+        enKjsLang = JsonParser.parseString(Files.readString(game.resolve("kubejs/assets/crust_to_cosmos/lang/en_us.json"))).getAsJsonObject();
         Path tableDir = dir.resolve("reward_tables");
         require(Files.isDirectory(tableDir), "Missing reward_tables, regenerate the campaign");
         try (var pools = Files.newDirectoryStream(tableDir, "*.snbt")) {
@@ -830,6 +949,7 @@ class QuestCheck {
         var unused = new TreeSet<>(locale.getAllKeys());
         unused.removeAll(translated);
         require(unused.isEmpty(), "Unused locale keys " + unused);
+        checkEnglishLocale();
         if (args.length > 3) checkMigration(Path.of(args[3]),
             args.length == 5 && args[4].equals("--quest-flow-migration"));
         checkItems(game.resolve("kubejs"));

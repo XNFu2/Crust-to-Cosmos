@@ -83,3 +83,28 @@ class VersionFeed(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             feed.build(self.out, [self.source])
         self.assertEqual(list(self.out.iterdir()), [])
+
+    def test_mixed_legacy_and_online_feed(self):
+        online_path = self.root / "online-030.zip"
+        fixture(online_path, online=True)
+        with ZipFile(online_path) as archive:
+            items = {name: archive.read(name) for name in archive.namelist()}
+        manifest = json.loads(items[update.MANIFEST])
+        manifest["version"] = "0.3.0-beta"
+        items[update.MANIFEST] = json.dumps(manifest).encode() + b"\n"
+        with ZipFile(online_path, "w") as archive:
+            for name, body in items.items():
+                archive.writestr(name, body)
+        out = self.root / "mixed"
+        feed.build(out, [self.source, online_path])
+        # Root holds the latest (2-file online) feed; legacy archive keeps 3 files.
+        self.assertEqual({p.name for p in out.iterdir()},
+                         {update.MANIFEST, update.OVERRIDES, "versions", feed.INDEX})
+        self.assertEqual({p.name for p in (out / "versions/0.2.0-beta.2").iterdir()}, set(FEED))
+        self.assertEqual({p.name for p in (out / "versions/0.3.0-beta").iterdir()},
+                         {update.MANIFEST, update.OVERRIDES})
+        # Also accept pure feed directories via feeds=.
+        out2 = self.root / "mixed-from-dir"
+        feed.build(out2, [self.source], feeds=[out / "versions/0.3.0-beta"])
+        self.assertEqual({p.name for p in out2.iterdir()},
+                         {update.MANIFEST, update.OVERRIDES, "versions", feed.INDEX})

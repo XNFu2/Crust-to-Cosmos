@@ -1,0 +1,223 @@
+{
+  "guide_shop": {
+    "title": "How to Buy and Sell",
+    "text": [
+      "After your team completes the matching item quest, reopen the shop to see the new offer without claiming rewards first. Tools are sell-only from the shop (no buyback).",
+      "Use /shop to buy supplies. After completing \"Engineer's Hammer & Wire Cutters\", 24 coins buy one Engineer's Hammer. Add items to your cart and pick \"Player\" at checkout to deliver them to your inventory.",
+      "Use /shop sell to sell materials. After completing \"Steel Plate & Steel Mechanical Component\", 8 Steel Mechanical Components trade for 48 coins. Add the coins to your cart and pick \"Player\" at checkout to turn in items from your inventory.",
+      "Use /shop cells to trade for ME Infinity Cells. Each cell also requires one 64k ME Storage Component; assembled storage cells do not count. Run /ftbeconomy balance to check your balance."
+    ]
+  },
+  "shop_block": {
+    "title": "Portable Shop",
+    "text": [
+      "After completing \"Iron Plate\", pick up the Shop into your inventory. The quest does not consume it.",
+      "Hold the Shop in your main hand and keep your off-hand empty. Right-click in the air to open \"Factory Supplies\", or sneak-right-click in the air to open \"Material Buyback\".",
+      "Placed on the ground, it acts as a personal shop for player-to-player trading. Factory offers unlock as your team progresses through quests."
+    ]
+  },
+  "guide_radio": {
+    "title": "Field Radio Contracts",
+    "text": [
+      "Open chat and click [View Contracts] on a radio notice. Offers rotate about every hour with three choices per player; rush orders pay 50% extra.",
+      "Hover over an entry to check its item ID. In Survival mode, hold enough plain items in your main hand and click [Submit] on the matching line to deliver them; coins are credited immediately.",
+      "Click [Mute] to silence notices, or [Unmute] to turn them back on. You can still turn in orders while muted."
+    ]
+  },
+  "g_0414": {
+    "title": "Backpack"
+  },
+  "g_0415": {
+    "title": "Pickup Upgrade"
+  },
+  "g_0416": {
+    "title": "Deposit Upgrade"
+  },
+  "g_0417": {
+    "title": "Stack Upgrade"
+  },
+  "g_0418": {
+    "title": "Item Magnet"
+  },
+  "g_0419": {
+    "title": "Demagnetization Coil",
+    "text": [
+      "Disable magnets near conveyor belts and open input chutes so they do not pull items mid-process."
+    ]
+  },
+  "g_0423": {
+    "title": "Construction Stick"
+  },
+  "g_0436": {
+    "text": [
+      "Scans for hollow spaces along the face you click. It cannot identify specific ore types directly."
+    ]
+  },
+  "g_0455": {
+    "title": "Light Blue Drill",
+    "text": [
+      "Charge the drill in a charger first, then install an area-mining upgrade."
+    ]
+  },
+  "atom_paxel": {
+    "title": "Steel or Bronze Paxel",
+    "text": [
+      "Old tools can be crafted into the new one, but the resulting durability drops with wear on the originals."
+    ]
+  },
+  "forge_drill": {
+    "title": "Mining Drill & Drill Head"
+  },
+  "forge_saw": {
+    "title": "Buzzsaw & Sawblade"
+  },
+  "forge_gear": {
+    "text": [
+      "You can borrow the Metal Press Mold: Gear from your Metal Press when making Grinding Disks. Remember to pull the mold back out when the bottling machine finishes."
+    ]
+  },
+  "forge_lift": {
+    "title": "Overhead Steel Cables"
+  },
+  "forge_hook": {
+    "text": [
+      "Hold right-click near a cable to latch on with the Engineer's Skyhook. Sneak in midair or switch held items to detach."
+    ]
+  },
+  "ritual_armor": {
+    "text": [
+      "Each of the four steel armor pieces uses one Soulstained Steel Plating. Save two for the Iron Casing before crafting the full set."
+    ]
+  },
+  "ritual_faraday": {
+    "text": [
+      "One batch of Soulwoven Silk covers the lining for all four Faraday armor pieces. Prepare aluminum plates separately."
+    ]
+  },
+  "ritual_void": {
+    "text": [
+      "Empty the Void Sack before upgrading it."
+    ]
+  },
+  "utility_assembly": {
+    "title": "Assembly Tool & Layer Blueprint",
+    "text": [
+      "Craft the Assembly Tool early and reuse it whenever you build the Electromagnetic Separator and Plasma Refining Tower.",
+      "Hold the controller and sneak-right-click in the air to view the layer-by-layer blueprint and material list. After placing the controller, sneak-right-click its front face with the Assembly Tool or empty hands to toggle the preview.",
+      "With the Assembly Tool in your main hand, stand and right-click the controller's front face to place missing parts from your inventory from bottom to top. If short on materials, restock and click again. Check red-outlined spots for wrong blocks or spaces that must stay empty.",
+      "Once every block is in place, right-click the same face with an empty hand to form the machine."
+    ]
+  },
+  "grid_sail": {
+    "text": [
+      "Right-click a windmill with Windmill Sails in hand to boost its speed, keeping the space ahead of the blades clear. Water power skips sails entirely: one Kinetic Dynamo can connect to three water wheels on a single shaft."
+    ]
+  },
+  "grid_coal": {
+    "text": [
+      "Burn coal for spot power when a workshop runs short. Each piece of coal produces 60 RF/t for 600 ticks (36,000 RF total).",
+      "If power still cannot recharge between batches, upgrade to a Diesel Generator. With steady steam, you can also drive an Alternator with a Steam Turbine."
+    ]
+  },
+  "grid_relay": {
+    "text": [
+      "LV copper wire spans up to 16 blocks per run. Use an LV Wire Relay to turn corners or split branches, and an LV Wire Connector to tie into machines.",
+      "Copper wire carries 2,048 IF/t, while a single LV Wire Connector only transfers 256 IF/t. Adding relays will not speed up multiple machines sharing one power connector."
+    ]
+  },
+  "grid_cell": {
+    "text": [
+      "Each Powercell (Low) holds 500,000 RF and transfers up to 250 RF/t per face. Give the Metal Press its own cell so it can recharge between runs.",
+      "If the cell has charge yet the machine keeps stalling, check the cell's output face, the machine's input face, and what else draws from the same branch."
+    ]
+  },
+  "grid_insulation": {
+    "text": [
+      "Insulated LV Wire Coil connects straight to Powered Lanterns. Keep floor blocks clear of sagging wires, or they will cut the line.",
+      "Disconnect generators and energy storage before rewiring. Even after a windmill stops, stored charge can keep the wire live."
+    ]
+  },
+  "grid_faraday": {
+    "title": "Complete the Faraday Suit",
+    "text": [
+      "Add the helmet from the spirit workshop; all four pieces are required to block shocks from bare wires. High-power Tesla Coils deal extra damage to wearers of this suit, so shut them off before approaching."
+    ]
+  },
+  "grid_furnator": {
+    "text": [
+      "Burn charcoal at night to keep photovoltaic workshops running. A Furnator (Starter) generates only 20 FE/t sustained, relying on its buffer for brief 80 FE/t bursts."
+    ]
+  },
+  "grid_magmator": {
+    "text": [
+      "A Magmator (Starter) needs lava piped in and produces 20 FE/t. If your lava pump depends on it, keep a spare lava bucket or charged battery nearby to restart after a shutdown."
+    ]
+  },
+  "grid_thermal": {
+    "text": [
+      "Place lava directly beneath the block and pipe cooling water inside. Do not place hot and cold fluids on opposite sides like an Immersive Engineering Thermoelectric Generator, or it will not run."
+    ]
+  },
+  "grid_cable": {
+    "text": [
+      "Starter cables carry 500 FE/t and Energy Cable (Basic) carries 2,000 FE/t. When upgrading, check for old segments hidden inside walls or beneath machines.",
+      "See \"Heavy Industry & Power\" for inter-plant overhead lines and transformers. Once the integrated ore processing line starts, watch whether the nearby Large Industrial HV Capacitor Bank can recharge."
+    ]
+  },
+  "grid_bank": {
+    "text": [
+      "An Energy Cell (Basic) stores 4,000,000 FE with a 4,000 FE/t I/O cap. A single basic cable can only carry half of that.",
+      "Shut off generators to measure night draw. At 1,000 FE/t, a full cell lasts 4,000 ticks (about 3 min 20 sec at 20 ticks per second)."
+    ]
+  },
+  "grid_config": {
+    "text": [
+      "Test power on one machine first, then copy the settings. If the whole network drops out, check the Flux Plug at the generator; if one machine stops, check its Flux Point. Verify both network IDs, transfer limits, and machine side settings."
+    ]
+  },
+  "grid_controller": {
+    "text": [
+      "Stationary machines only need a Flux Plug and Flux Point. Add a Flux Controller when you want the same network to charge gear in your inventory.",
+      "If machines suddenly slow down when you return to base, pause inventory charging to see if the draw drops back down."
+    ]
+  },
+  "grid_wind": {
+    "text": [
+      "A standard Wind Generator outputs 60-480 J/t. At 2.5 J per 1 FE, that equals 24-192 FE/t.",
+      "Test one high in open air first. If it produces no power, check for fluids or blocks above it, and verify the dimension allows wind power."
+    ]
+  },
+  "grid_gas": {
+    "text": [
+      "Keep enough ethene reserved for HDPE production, then tap the pressurized pipe before liquefaction to feed the generator.",
+      "Subtract electrolysis, fuel processing, and water pumping loads to find net output. Keep a separate startup supply so the plant can restart if gas runs dry."
+    ]
+  },
+  "grid_large_wind": {
+    "text": [
+      "If the Induction Matrix is full while workshops stall, inspect the output port and Induction Provider. If stored power keeps falling, save the next Ultimate Induction Cell for Large Wind Generators."
+    ]
+  },
+  "grid_elite": {
+    "text": [
+      "One Elite Induction Cell adds 512 billion J (512 GJ) of capacity. The Dyson Ray Receiver only gathers power during clear daylight. If the matrix fills at noon and drains by midnight, add more cells or build Draconic energy storage.",
+      "If the matrix has charge yet machines slow down together, check the Induction Provider transfer cap and port directions."
+    ]
+  },
+  "grid_ultimate": {
+    "text": [
+      "One Ultimate Induction Cell holds 4 trillion J (1.6 trillion FE). Before removing older cells, confirm remaining capacity can hold the stored charge, and put cooling systems on backup power."
+    ]
+  },
+  "grid_reader": {
+    "text": [
+      "Scram the reactor immediately if coolant runs low. Charge the Network Reader, then right-click Mekanism cables or pipes to trace connection counts and buffer levels along the coolant line. If pipes hold water that never enters the reactor, check port modes and terminal pipe faces."
+    ]
+  },
+  "grid_alarm": {
+    "text": [
+      "Split high-temperature signals into two branches: one triggers the Industrial Alarm, and the other cuts and latches off the fission reactor's activation signal. Test with a lever before startup to confirm clearing the alarm does not auto-restart the reactor.",
+      "Keep coolant and waste handling powered after shutdown. Reset manually only after temperature drops, coolant is topped off, and waste can drain."
+    ]
+  }
+}

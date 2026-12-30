@@ -40,6 +40,9 @@ func (u *terminal) startInstallerCheck(ctx context.Context, check inspector) {
 }
 
 func (u *terminal) installerOption() {
+	if bridgeBundled {
+		return
+	}
 	select {
 	case next := <-u.updateNotice:
 		u.available, u.updateNotice = next, nil
@@ -69,6 +72,13 @@ func (u *terminal) announceInstaller(next string) {
 }
 
 func (u *terminal) updateInstaller(ctx context.Context, check inspector, apply func(context.Context, selfupdate.Manifest) error) error {
+	if bridgeBundled {
+		u.page()
+		u.section("INSTALLER", "Bridge edition", blue)
+		u.field("Current", version+"-bridge")
+		u.note("The Bridge edition is distributed separately and will not overwrite itself from installer-stable.")
+		return nil
+	}
 	u.page()
 	u.section("INSTALLER", "Check for updates", blue)
 	u.field("Current", version)

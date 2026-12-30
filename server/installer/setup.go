@@ -82,8 +82,21 @@ func nearbyFeed(exe string) string {
 	if fi, e := os.Lstat(dir); e != nil || !fi.IsDir() || fi.Mode()&os.ModeSymlink != 0 {
 		return ""
 	}
-	for _, file := range []string{manifestName, overridesName, companionName} {
+	for _, file := range []string{manifestName, overridesName} {
 		if fi, e := os.Lstat(filepath.Join(dir, file)); e != nil || !fi.Mode().IsRegular() {
+			return ""
+		}
+	}
+	raw, err := readFile(filepath.Join(dir, manifestName), maxJSON)
+	if err != nil {
+		return ""
+	}
+	m, err := parseManifest(raw, true)
+	if err != nil {
+		return ""
+	}
+	if m.needsCompanion() {
+		if fi, e := os.Lstat(filepath.Join(dir, companionName)); e != nil || !fi.Mode().IsRegular() {
 			return ""
 		}
 	}
@@ -298,7 +311,10 @@ func setup(ctx context.Context, u *terminal, o options, cwd, feed string) error 
 			u.warning("%v", sourceErr)
 		}
 		u.gap()
-		allowed := "RFQU"
+		allowed := "RFQ"
+		if !bridgeBundled {
+			allowed += "U"
+		}
 		recommended := "R"
 		if retry {
 			allowed += "N"

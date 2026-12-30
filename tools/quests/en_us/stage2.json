@@ -1,0 +1,1018 @@
+{
+  "l_stock": {
+    "title": "Steel Plate & Aluminium Plate"
+  },
+  "l_frame": {
+    "text": [
+      "After crafting the Orbital Frame, the Motor, Primitive Machine Core, and Void Chassis each need one Industrial Control Unit. Split four Nickel ingots in half: two for Magnetic Coils, and two for the Motors.",
+      "Send four washed crushed Millerite ore into the Ballmill, combine the dust with a binder in the Pelletizer, and smelt the Millerite pellets in an Immersive Engineering Blast Furnace (one ingot per pellet). Gravity-separating Magnetite Grit can also yield Nickel Oxide, so don't rely solely on byproducts when short on nickel."
+    ]
+  },
+  "l_grains": {
+    "text": [
+      "Set fire to bedrock or deepslate in the Overworld and wait for drops. Cobbled Deepslate does not work.",
+      "Next, craft a batch of Void Chassis and three Basic Capacitors on a crafting table; that takes eight Grains of Infinity in total."
+    ]
+  },
+  "l_cap": {
+    "title": "Void Chassis & Basic Capacitor",
+    "text": [
+      "Void Chassis craft two at a time. Keep one for the Alloy Smelter; the other can be combined with an Industrial Control Unit and other parts to make four Modular Routers. If you build both and still want a SAG Mill, craft another batch of Void Chassis.",
+      "Point the Puller Module Mk1 at the adjacent input chest, and aim the Sender Module Mk1 along a straight, unobstructed line toward the destination chest."
+    ]
+  },
+  "l_smelter": {
+    "text": [
+      "Leave the Basic Capacitor inside the machine. If it refuses to run when powered, check that its Smelting Mode allows alloying recipes."
+    ]
+  },
+  "l_motor": {
+    "title": "Motor & Primitive Machine Core",
+    "text": [
+      "A crafting table produces four Motors per craft: save two for the Assembler and two for the Centrifuge. Together with the Alloy Smelter, those three machines consume three Orbital Frames. Expanding to a second pair requires another batch of frames.",
+      "The remaining two Magnetic Coils are just enough to craft a pair of Servo Actuators. If you prefer expanding first, you can use two Nickel ingots, an Industrial Control Unit, and other parts for a second batch of Motors; just remember to make more coils later.",
+      "Once both machines are running, you can schedule items with code by making a Factory Manager using another Primitive Machine Core and an Industrial Control Unit. Wire two chests together with cables, prepare a Network Tool and a Factory Manager Program Disk, and check the examples inside the manager."
+    ]
+  },
+  "l_machines": {
+    "title": "Assembler & Centrifuge",
+    "text": [
+      "Craft your first Assembler on a crafting table with Copper Wire, a Crafter, and Copper Wire across the top row. The Centrifuge uses three Glass Bottles across the top row. Neither machine needs a Processing Unit.",
+      "After placing them, install Primitive Machine Cores along the outlines: three on the Assembler and one on the Centrifuge, using up the whole batch."
+    ]
+  },
+  "l_resin": {
+    "text": [
+      "Keep one Silver Plate for the Refinery if using the ethanol route. If making acetaldehyde from petroleum gas, use a Constantan Plate as the catalyst instead."
+    ]
+  },
+  "l_plastic": {
+    "title": "Duroplast Sheet or Plastic Sheet",
+    "text": [
+      "For your first Pressure Seals, keep two Immersive Engineering Duroplast Sheets or two Oritech Plastic Sheets. Save Industrial Foregoing Plastic Sheets for Reinforced Hoses."
+    ]
+  },
+  "l_goo": {
+    "text": [
+      "Clear any nearby blocks you don't want converted, place an Iron Block directly against the Primogel Goo, and mine it once conversion finishes."
+    ]
+  },
+  "l_seal": {
+    "text": [
+      "The Immersive Engineering Bottling Machine turns 2 Reinforced Hoses, 1 Ferricore Ingot, 2 Duroplast Sheets, and 250 mB of phenolic resin into Pressure Seals. You may substitute 2 Oritech Plastic Sheets for the Duroplast. From the first batch of 4 seals, save 2 each for the Electrolyzer and Chemical Reactor.",
+      "For manual fueling on the maiden flight, bottle 3 batches total (including the first), then make 2 more batches using surplus hydrogen from oxygen generation. That gives 32 seals total, with 2 spare.",
+      "The Fueling Station and a second Chemical Reactor each need 2 seals. Building just one uses your spares; building both requires one more bottling batch."
+    ]
+  },
+  "l_flux": {
+    "title": "Flux Plug & Flux Point",
+    "text": [
+      "Attach the Flux Plug to your power source's output face, place the Flux Point on the machine, and assign both to the same network."
+    ]
+  },
+  "arc_coil": {
+    "text": [
+      "Use the first two Magnetic Coils for four Motors. If you plan to add a second Assembler and Centrifuge, save the other two for another Motor batch. Otherwise, use them for Servo Actuators or a pair of Ender Cores on the Empowerer."
+    ]
+  },
+  "arc_battery": {
+    "text": [
+      "Assemble your first battery by hand. Once the Centrifuge can process sulfuric acid, switch to batch-producing them from Basic Capacitors (Large)."
+    ]
+  },
+  "arc_enderic": {
+    "text": [
+      "For repeat launches, run Ender Pearls straight through an Oritech Pulverizer: one pearl yields eight Enderic Compound. Set one aside for the Particle Accelerator."
+    ]
+  },
+  "beam_stock": {
+    "title": "Accelerator Ring Materials",
+    "text": [
+      "Leave a 13×13 footprint for the track plus extra clearance around it for maintenance. Derailed particles hurt players and break blocks, so don't aim corners at your storage area.",
+      "Of the six Industrial Support Girders, four go into guide rings and two into linear motors."
+    ]
+  },
+  "arc_ring": {
+    "text": [
+      "The track has twenty slots. Convert one of your sixteen guide rings into a sensor, place the remaining fifteen as-is, and install four linear motors.",
+      "Along each side of the 13×13 square, place a piece at positions 3, 5, 7, 9, and 11 counted from the corner, all at the same elevation. Put guide rings at both ends of each side and right-click them to 45° so adjacent angled tubes line up.",
+      "The three middle spots stay straight along the edge. A redstone signal switches a curved ring to straight, so keep wiring clear of the eight corner rings."
+    ]
+  },
+  "arc_accel_motor": {
+    "text": [
+      "Install a Particle Accelerator Linear Motor at position 7 (the center) of each side and supply power from below. Controllers only launch particles; each of the four motors needs its own power.",
+      "Without addons, accelerating one beam from 1 to 251 m/s takes 313,750 FE. For your first manual test, charge each empty motor to roughly 100,000 FE and disconnect power so the first beam doesn't overshoot a corner while waiting for the second."
+    ]
+  },
+  "s_accelerator": {
+    "text": [
+      "On the north edge, counted west to east, place straight east-west guide rings at positions 5 and 9. Both controllers must have their backs flush against a ring.",
+      "Place the controller for position 5 on the north side of the track facing north, and the one for position 9 on the south side facing south. This sends the two beams around the ring in opposite directions.",
+      "Leave both input slots empty for now. A controller can fire as soon as an item is inserted, so install the sensor before testing."
+    ]
+  },
+  "arc_sensor": {
+    "title": "Accelerator Speed Check",
+    "text": [
+      "Install the sensor on the east side at position 5 counted from the north. Put a Redstone Comparator behind it facing outward, with a line of seven redstone dust as a gauge. When the seventh dust lights up, measured speed has passed 250 m/s.",
+      "Once both controllers and all four motors are placed, put a cobblestone in each controller to verify the beams collide properly. Cobblestone collisions produce nothing. If a beam flies off straight ahead, check the distance to the next track block and the corner ring angles."
+    ]
+  },
+  "beam_crystal": {
+    "text": [
+      "Insert one Enderic Compound into the first controller. When the comparator signal hits strength 7, insert one Empowered Restonia Crystal into the other. Their combined speed must reach at least 250 m/s; colliding too early destroys both ingredients.",
+      "Check both controllers and remove the crystal before loading the next batch. Your first Beam Crystal goes into an Inertial Guidance Unit. After returning from the Moon, Lunar Concentrate doubles the yield so one crystal makes two units."
+    ]
+  },
+  "beam_interlock": {
+    "title": "Prevent Double-Feeding",
+    "text": [
+      "Feed the seventh redstone dust's signal into a Latch. On the first hit at threshold, fire a pulse into a dropper aimed at the second controller to load one crystal, then latch out subsequent signals so it doesn't feed another crystal every lap.",
+      "Extract crystals from both controllers. Wait until the product clears the sorting output and the speed signal drops back to 0 before resetting and loading the next Enderic Compound. If nothing arrives, stop the loop and inspect it."
+    ]
+  },
+  "matter_crystal": {
+    "title": "Two Dilithium Crystals",
+    "text": [
+      "Overworld lithium pegmatite veins contain two kinds of dilithium ore. Mining Matter Overdrive's ore with a diamond-tier pickaxe drops the crystal directly. Advanced Rocketry's ore must be smelted to dust first, then run through a Crystallizer.",
+      "Either crystal works for the matrix workshop. Save 3 dilithium dust for the Station Builder before crystallizing all of it."
+    ]
+  },
+  "matter_alloy": {
+    "text": [
+      "Reserve enough Titanium Plates for the rocket before smelting extra Tritanium Ingots in the Alloy Smelter."
+    ]
+  },
+  "matter_magnet": {
+    "text": [
+      "The first Inscriber needs one magnet, and the two matrices plus the Force Field Emitter need four more. Two batches in the Oritech Assembler leave three spare."
+    ]
+  },
+  "matter_battery_high": {
+    "text": [
+      "Do not charge batteries you plan to upgrade. Use fresh empty batteries here, and for the teleporter and energy storage upgrades as well."
+    ]
+  },
+  "l_line": {
+    "title": "Blueprint Assembly Line Materials",
+    "text": [
+      "Craft the nine Heavy Engineering Blocks for your first assembly line in three crafting table batches. Once built, insert a Crafting Components blueprint to assemble four per batch.",
+      "Facing the workbench, right-click the center Heavy Engineering Block on the front with an Engineer's Hammer. Items enter on the left and exit on the right; fluid connects at bottom-left and power at top-right."
+    ]
+  },
+  "l_press": {
+    "title": "Metal Press Center Materials",
+    "text": [
+      "If you already have a Precision Blueprint Assembly Line, make thirteen batches of Heavy Engineering Blocks with the Crafting Components blueprint. Without one, eighteen crafting table batches still work, leaving two spare after construction.",
+      "Right-click the Heavy Engineering Block beneath ram 05 with an Engineer's Hammer. The left-end input distributes items in rotation; use the matching numbered rear inputs to feed specific stations."
+    ]
+  },
+  "l_bank": {
+    "title": "Capacitor Bank Materials",
+    "text": [
+      "Hand-craft one HV Accumulator and one High-Voltage Coil Block first, then run two batches of accumulators and one batch of coils on the assembly line for the exact amount needed. Hand-crafting all five coils costs an extra Avionics Board.",
+      "Facing the charge gauge, right-click the center Heavy Engineering Block on the front with an Engineer's Hammer. Hammer each port to cycle between input, output, and disabled."
+    ]
+  },
+  "l_vessel": {
+    "title": "High-Pressure Processor Materials",
+    "text": [
+      "Each High-Voltage Coil Block requires an Avionics Board. If you plan to batch-craft Heavy Engineering Blocks on the assembly line, make Pressure Seals in the Immersive Engineering Bottling Machine first.",
+      "Right-click the Heavy Engineering Block above the front Redstone Engineering Block with an Engineer's Hammer. Before switching modes, wait for the current job to finish and empty both item slots and fluid tanks."
+    ]
+  },
+  "l_ore": {
+    "title": "Integrated Ore Plant Materials",
+    "text": [
+      "Stainless Steel Engineering Blocks take twenty-six crafting table batches, or thirteen batches on the Precision Blueprint Assembly Line with one Avionics Board and one Processing Unit per batch. Either route leaves one spare.",
+      "Right-click the center Heavy Engineering Block beneath the crushing rollers with an Engineer's Hammer. On the back, the wet-processing side takes primary input and the smelter side takes secondary input."
+    ]
+  },
+  "forge_jack": {
+    "title": "MV Wire Connector & LV Wire Relay"
+  },
+  "forge_core": {
+    "text": [
+      "To charge worn and carried gear in the workshop, keep a spare Electrum Coil Block and an Industrial Control Unit. Add an Ender Pearl, a Block of Redstone, a Gold Ingot, and two Iron Ingots to craft Wireless Chargers' Basic Wireless Player Charger."
+    ]
+  },
+  "forge_meter": {
+    "text": [
+      "Wire the Current Transformer in series along a power line and right-click it to check average throughput. A comparator beside its base reads the line load."
+    ]
+  },
+  "forge_hj": {
+    "title": "HV Wire Connector & Relay"
+  },
+  "forge_stepup": {
+    "text": [
+      "The HV Transformer accepts LV wires directly, but unlike a standard transformer it cannot hang on a pole."
+    ]
+  },
+  "forge_grid": {
+    "title": "EHV Connector & Relay"
+  },
+  "forge_winding": {
+    "title": "Nichrome Wire Windings"
+  },
+  "forge_interface": {
+    "text": [
+      "Place the Machine Interface against a multiblock's redstone control face, then open its GUI to add a check condition and pick the output signal color."
+    ]
+  },
+  "forge_panel": {
+    "text": [
+      "Facing the switchboard, signals flow only from left to right. Open it with an Engineer's Screwdriver and click the input terminal followed by the output terminal."
+    ]
+  },
+  "forge_feed": {
+    "title": "Metered Feed Ports"
+  },
+  "forge_bundle": {
+    "text": [
+      "Mount the Redstone Interface Connector on the side of a Logic Unit, then connect it to a colored redstone network."
+    ]
+  },
+  "forge_water": {
+    "text": [
+      "Keep both Heat Exchanger outputs separate. Mixing Hot Water and Distilled Water in the same tank blocks return flow."
+    ]
+  },
+  "forge_h2": {
+    "title": "Two Gases from Salt Slurry Electrolysis",
+    "text": [
+      "Heated Salt Slurry has its own separate outlet. If electrolysis stalls, check the levels of all three outputs."
+    ]
+  },
+  "forge_tank": {
+    "title": "Fuel Tank Separation"
+  },
+  "forge_distill": {
+    "title": "Light Oil Fractions"
+  },
+  "forge_graphite": {
+    "text": [
+      "Leave a tank ready for Sulfurized Diesel when pressing petcoke dust."
+    ]
+  },
+  "ref_ore": {
+    "title": "Observe Integrated Ore Processing Plant",
+    "text": [
+      "Send raw ore into the primary port by grade and feed secondary ingredients separately, up to 16 batches in parallel. To isolate chromium or osmium, sort out Hematite Dust or washed platinum ore beforehand."
+    ]
+  },
+  "ref_vessel": {
+    "title": "Observe Universal High-Pressure Processor",
+    "text": [
+      "Refining mode runs up to 32 batches in parallel. When recovering mother liquor, connect only one fluid input tank and leave the other empty."
+    ]
+  },
+  "ref_press": {
+    "title": "Observe Heavy Multi-Station Metal Press",
+    "text": [
+      "All ten stations combined run up to 16 operations in parallel. To split the same ingot supply between two molds in a set ratio, feed the matching rear inputs separately."
+    ]
+  },
+  "ref_line": {
+    "title": "Observe Precision Blueprint Assembly Line",
+    "text": [
+      "Runs up to 8 batches in parallel. Keep a separate chest for Osmium Compound Dust when processing platinum ore, and extract both outputs promptly."
+    ]
+  },
+  "ref_bank": {
+    "title": "Observe Large Industrial HV Capacitor Bank",
+    "text": [
+      "Full-load platinum sorting on the precision line draws 48,000 FE/t. If stored power keeps falling during continuous runs, reduce input first, then check generation and wiring."
+    ]
+  },
+  "solar_coal": {
+    "text": [
+      "Place a Block of Coal directly against active Primogel Goo. Save some Primal Coal for your next batch of insulation and Energized Steel instead of burning it all in generators."
+    ]
+  },
+  "solar_cap": {
+    "text": [
+      "Uncraft one of your first four medium Basic Capacitors; both tiny capacitors go into the Energizing Rod (Starter). Keep one medium capacitor aside to uncraft later when making Ender Cores."
+    ]
+  },
+  "solar_rod": {
+    "text": [
+      "When multiple Energizing Orbs are nearby, check where each Energizing Rod's beam is aimed."
+    ]
+  },
+  "solar_ender_core": {
+    "text": [
+      "Two Simple Swappers need two Ender Cores. Run two separate batches in the Energizing Orb, and save two Eyes of Ender for the swappers."
+    ]
+  },
+  "solar_stand": {
+    "text": [
+      "Place four Display Stands on the east, south, west, and north sides of the Empowerer, leaving a two-block gap between each stand and the center. Power all four stands."
+    ]
+  },
+  "solar_empowerer": {
+    "text": [
+      "Right-click the crystal to empower onto the center Empowerer, and place the other four ingredients on the four Display Stands."
+    ]
+  },
+  "solar_goo2": {
+    "text": [
+      "Keep different goo tiers spaced apart. Higher-tier goo converts adjacent lower-tier goo into dormant goo of the higher tier."
+    ]
+  },
+  "solar_fuel": {
+    "text": [
+      "Drop Blaze Ember into a Polymorphic Fluid source block, then place active Blazebloom Goo directly beside the unrefined fuel."
+    ]
+  },
+  "solar_oil": {
+    "text": [
+      "Drop Crystallized Canola Seeds into Refined Canola Oil in the world, then drop Empowered Canola Seeds into the resulting Crystallized Oil."
+    ]
+  },
+  "solar_portal": {
+    "text": [
+      "In the End, drop a Portal Fluid Catalyst into a Polymorphic Fluid source block and stabilize it right next to VoidShimmer Goo. Unstable Portal Fluid breaks down if taken out of the End."
+    ]
+  },
+  "solar_swap": {
+    "title": "Pair Simple Swappers",
+    "text": [
+      "Right-click both swappers in sequence with a Ferricore Wrench to link them for block swapping. Test the spots directly in front of each swapper using plain blocks first."
+    ]
+  },
+  "solar_time": {
+    "text": [
+      "Convert a budding amethyst block with Shadowpulse Goo. Once the Budding Time Crystal Block changes color, swap it to the Nether and then the End using Simple Swappers. Even Silk Touch destroys the budding block, so wait for full clusters before harvesting."
+    ]
+  },
+  "press_frame": {
+    "text": [
+      "Use 12 Iron Plates to craft two batches of Immersive Engineering Fluid Pipes (16 pipes total). The machines for your first Finished PCB consume 12, leaving 4 for hoses and pressure tubes on the maiden flight. Craft extra for actual piping."
+    ]
+  },
+  "press_extract": {
+    "text": [
+      "Face the Fluid Extractor directly into a log. Several extractors can share the same log, and supplying power speeds up collection."
+    ]
+  },
+  "press_rubber": {
+    "text": [
+      "Power the Latex Processing Unit; each Dry Rubber takes 750 mB of latex and 500 mB of water.",
+      "To hand-craft your first pair of User Interfaces along with the first pressure tubes, prepare 7 Dry Rubber total. Smelt 4: one plastic sheet each goes to the tubes and Empty PCBs, and two go to the interfaces. Save the other 3 Dry Rubber for the Thermopneumatic Processing Plant."
+    ]
+  },
+  "press_compressed": {
+    "text": [
+      "When compressing with explosions, drop iron ingots near the blast point and detonate from a safe distance. Expect some losses on your first batch."
+    ]
+  },
+  "press_gear": {
+    "text": [
+      "Stamp your first Compressed Iron Gear in the Metal Press for the Air Compressor. Once you have Finished PCBs, you can also craft gears in the Dissolution Chamber."
+    ]
+  },
+  "press_tube": {
+    "text": [
+      "Each craft makes 8 Pressure Tubes. If you craft valves in batches of 4, the PCB-making machines take 4 Pressure Tubes total; count extra for routing and safety valves.",
+      "Hand-crafting 4 Reinforced Hoses takes 2 more Pressure Tubes and 1 Fluid Pipe. Assembling 12 hoses later needs another 4 Pressure Tubes, so plan on making another batch."
+    ]
+  },
+  "press_station": {
+    "text": [
+      "The Charging Station can also refill drones. To pick up dropped items automatically, craft a Collector Drone using a Logistics Core."
+    ]
+  },
+  "press_compressor": {
+    "text": [
+      "Leftover fuel can keep raising pressure even after you stop the compressor. Fit a Safety Tube Module on the network and watch the gauge's red zone."
+    ]
+  },
+  "press_wall": {
+    "text": [
+      "The smallest Pressure Chamber is a hollow 3×3×3 cube. Craft two batches of Pressure Chamber Walls: use 23 blocks for the shell and spend 6 on interfaces and a valve. Place the valve and interfaces in the centers of faces, sealing all edges and corners with walls or Pressure Chamber Glass."
+    ]
+  },
+  "press_chamber": {
+    "title": "Pressure Chamber I/O",
+    "text": [
+      "Use the pressure-gauge recipe to make 4 Pressure Chamber Valves at once: install 1 on the chamber, and save 1 each for the Thermopneumatic Processing Plant and Etching Tank.",
+      "Face one interface's orange side inward and the other's outward. Connect Pressure Tubes to the valve and verify the chamber has formed before pressurizing."
+    ]
+  },
+  "press_tank": {
+    "text": [
+      "This quest only checks 1 tank, but you need 3 for the machines. Keep the new Small Fluid Tanks empty: 2 go to the Thermopneumatic Processing Plant and 1 to the Etching Tank."
+    ]
+  },
+  "press_melt": {
+    "text": [
+      "In the Thermopneumatic Processing Plant, combine each Dry Rubber with 250 mB of water at 373 K and 1.5 bar to melt a bucket of plastic.",
+      "Draw off one bucket first to mix Etching Acid. Route the rest back to the input, keep it heated, and raise pressure to 2.5 bar: 500 mB of molten plastic plus one paper presses one PneumaticCraft Plastic Sheet."
+    ]
+  },
+  "press_etcher": {
+    "text": [
+      "The Etching Tank can process multiple boards at once. Finished boards exit from the sides; failed boards exit from the top or bottom."
+    ]
+  },
+  "press_film": {
+    "text": [
+      "Check the mod name in the tooltip and keep 3 PneumaticCraft Plastic Sheets: 1 each for the Empty PCB, Capacitor, and Transistor. The Empty PCB also needs 1 Industrial Foregoing Plastic Sheet."
+    ]
+  },
+  "press_blank": {
+    "text": [
+      "Feed 1 plastic sheet from each mod, 2 copper plates, and 2 redstone torches into the Pressure Chamber at 2 bar. One batch makes 3 Empty PCBs; take 1 out to expose first."
+    ]
+  },
+  "press_mask": {
+    "text": [
+      "You can buy the blueprint from a Mechanic villager or make one in the Pressure Chamber with 2 paper, 1 blue dye, 2 copper wires, and 1 Sealed Circuit at 2 bar."
+    ]
+  },
+  "press_uv": {
+    "text": [
+      "Set the exposure threshold to 100% for your first batch. Pulling boards out early risks failed etching."
+    ]
+  },
+  "press_capacitor": {
+    "text": [
+      "While the Empty PCB exposes, craft a batch of Capacitors in the Pressure Chamber at 1.5 bar. Two are just enough for your first board."
+    ]
+  },
+  "press_transistor": {
+    "text": [
+      "Pressurize the chamber to 1.5 bar to make Transistors. Save both from the first batch for the Finished PCB."
+    ]
+  },
+  "press_board": {
+    "text": [
+      "On a crafting table, each Finished PCB makes two User Interfaces. Once all three Empty PCBs etch cleanly and you fit their parts, you'll have three Finished PCBs.",
+      "Those six User Interfaces go to the Rolling Machine, Precision Assembler, Electrolyzer, Chemical Reactor, Oxygen Charger, and Rocket Builder. For a seventh, press another batch of Empty PCBs and hand-craft one more pair."
+    ]
+  },
+  "press_arms": {
+    "title": "Import & Export Arms",
+    "text": [
+      "Keep each arm near its chest; they can reach diagonally. If import and export are swapped, convert one to the other on a crafting table."
+    ]
+  },
+  "press_controller": {
+    "text": [
+      "Place all assembly components adjacent to each other at the same height. Supply air directly to the Assembly Controller; check its GUI for error messages."
+    ]
+  },
+  "press_advanced": {
+    "text": [
+      "Before raising pressure, put low-pressure machines downstream of a Regulator Tube Module. Verify its direction and pressure setting before pressurizing the high-pressure side."
+    ]
+  },
+  "press_harvester": {
+    "text": [
+      "The Plant Gatherer also produces Sludge, so give it a dedicated tank."
+    ]
+  },
+  "press_slaughter": {
+    "text": [
+      "Liquid Meat and Pink Slime exit separately. Provide storage space for both."
+    ]
+  },
+  "press_drillcore": {
+    "text": [
+      "A powered Laser Drill charges the first laser base it finds in its working area. Check each drill's range when running two setups."
+    ]
+  },
+  "press_lens": {
+    "text": [
+      "Extracting Ether Gas requires a Wither beneath the laser base. Prepare containment and backup power first."
+    ]
+  },
+  "press_stasis": {
+    "text": [
+      "Verify continuous power to the Stasis Chamber before placing a target. Losing power lets the mob move again, so build containment ahead of time."
+    ]
+  },
+  "press_sculk": {
+    "text": [
+      "Extracting liquid sculk requires a Warden beneath the laser base instead."
+    ]
+  },
+  "arc_bundle": {
+    "text": [
+      "Bundled Network Cable accepts any mix of single-color cables. Making sixteen cables takes six manual crafts, or just one batch in the Precision Assembler."
+    ]
+  },
+  "arc_colored": {
+    "title": "Single-Color Network Cables"
+  },
+  "atom_air": {
+    "text": [
+      "Rocket workshop oxygen runs through fluid pipes. Oxygen produced by Mekanism's Electrolytic Separator travels through pressurized tubes."
+    ]
+  },
+  "atom_dropper": {
+    "text": [
+      "Check what's inside a tank before draining leftovers. Route tanks holding radioactive substances into a dedicated handling line."
+    ]
+  },
+  "logic_dispatch": {
+    "title": "Separate Input & Output"
+  },
+  "logic_link": {
+    "title": "Organize Drawer Groups",
+    "text": [
+      "Use empty drawers when crafting these tools. Drawers carrying stored item data may not fit the recipe."
+    ]
+  },
+  "logic_transfer": {
+    "title": "Two-Way Drawer Transfers"
+  },
+  "logic_tower": {
+    "title": "Factory Antenna"
+  },
+  "logic_manual": {
+    "title": "Squeezer & Drying Basin"
+  },
+  "logic_electro": {
+    "title": "Mechanical Squeezer & Drying Basin"
+  },
+  "logic_ports": {
+    "title": "Input vs. Output Direction"
+  },
+  "logic_fluid_send": {
+    "text": [
+      "Point input and output at different tanks when testing, and watch the fluid levels to make sure you aren't pumping liquid back into its source tank."
+    ]
+  },
+  "roots_pump": {
+    "text": [
+      "Load replacement blocks into the machine first. Without filler blocks, it will not pull fluid from the front or below."
+    ]
+  },
+  "roots_farm": {
+    "text": [
+      "Give the Peat Farm its own Plant Gatherer instead of pulling the one tending your crops. Reserve a 15×15 plot, supply water, and load Dry Peat Bog. The farm replants harvested bog blocks automatically."
+    ]
+  },
+  "roots_radio": {
+    "text": [
+      "You can craft the receiver ahead of time. The transmitter needs a Remote Lever, so wait until your Alloy Smelter produces Pulsating Alloy Ingots to link both ends."
+    ]
+  },
+  "roots_transmit": {
+    "text": [
+      "Place the receiver first and right-click it with a GPS Data Card to save its coordinates. Insert the card into the transmitter, then send it a redstone signal."
+    ]
+  },
+  "l_inscriber": {
+    "title": "Inscriber & Presses",
+    "text": [
+      "Locate a meteorite with a Meteorite Compass and break the Mysterious Cube at its center to obtain the presses. Do not use Silk Touch."
+    ]
+  },
+  "l_me": {
+    "title": "ME Storage Bus & Terminal",
+    "text": [
+      "Place the ME Storage Bus against your chest, then connect it with ME cables to the ME Terminal and Energy Acceptor. If the terminal opens but shows no items, check the bus direction and filter settings."
+    ]
+  },
+  "aether_silicon": {
+    "text": [
+      "Empty the Inscriber before swapping presses. For batch production, dedicate one Inscriber per press and limit input buffers so the first machine doesn't eat all your materials."
+    ]
+  },
+  "aether_gold": {
+    "text": [
+      "Remove the press before assembling processors: put the printed circuit on top and Printed Silicon on the bottom."
+    ]
+  },
+  "aether_masks": {
+    "title": "Remaining Two Presses",
+    "text": [
+      "Leave the original press inside the Inscriber when duplicating. Store one set of originals and reshape only the copies into other presses."
+    ]
+  },
+  "aether_charger": {
+    "text": [
+      "Mount a Wooden Crank on top of the Charger and right-click it with an empty hand to charge items away from the power grid."
+    ]
+  },
+  "aether_fluix": {
+    "text": [
+      "Drop all ingredients into the same water block. Turn off any nearby item collectors first."
+    ]
+  },
+  "aether_cores": {
+    "title": "Formation & Annihilation"
+  },
+  "aether_import": {
+    "text": [
+      "The ME Import Bus pulls items from an adjacent container into the network. Verify it faces the machine's output side."
+    ]
+  },
+  "aether_export": {
+    "text": [
+      "The ME Export Bus pushes items from the network into an adjacent container. Remember to configure which items to export."
+    ]
+  },
+  "aether_smart": {
+    "text": [
+      "Trace channel indicators down the line. When a branch is already full, upgrading only the segment beside the controller can still leave distant devices offline."
+    ]
+  },
+  "aether_p2p": {
+    "text": [
+      "Save the input tunnel's settings with a Memory Card, then apply them to the output tunnel. The carrier network must also have available channels."
+    ]
+  },
+  "aether_bench": {
+    "text": [
+      "Partition dedicated cells in the Cell Workbench before loading them into an ME Drive. If multiple cells compete for the same item, check their storage priorities."
+    ]
+  },
+  "aether_fluid": {
+    "text": [
+      "Test with a single fluid first. If the network sees the tank but cannot insert, check the tank's input face and the storage bus's access mode."
+    ]
+  },
+  "aether_port": {
+    "text": [
+      "Before transferring items, confirm the destination cell has free bytes and type slots, and verify whether the port arrow points toward the network or the cell."
+    ]
+  },
+  "aether_void": {
+    "text": [
+      "Configure the filter first and give normal storage a higher priority. Anything pushed into an ME Void Cell is destroyed permanently."
+    ]
+  },
+  "aether_encoder": {
+    "text": [
+      "Put crafting patterns inside an ME Pattern Provider touching a Molecular Assembler. Use processing patterns for machines, recording actual inputs and outputs without counting reusable templates left inside the machine as consumed."
+    ]
+  },
+  "aether_storage": {
+    "text": [
+      "A single crafting storage block handles small orders on its own. When expanding, keep the entire crafting CPU a solid rectangular prism."
+    ]
+  },
+  "aether_wireless": {
+    "text": [
+      "Link the terminal at the target network's ME Wireless Access Point before heading out. If it disconnects, check both terminal power and access point range."
+    ]
+  },
+  "aether_condenser": {
+    "text": [
+      "Choose an output mode and insert a storage component before feeding items in. Trash mode destroys all inserted items and fluids directly."
+    ]
+  },
+  "aether_alloy": {
+    "text": [
+      "Right-click a placed Fluix Block with an Entro Seed, and wait until the cluster fully matures before harvesting."
+    ]
+  },
+  "g_0517": {
+    "text": [
+      "Drop a gem on the ground and let a falling anvil crush it."
+    ]
+  },
+  "g_0507": {
+    "title": "Simple Reforging Table & Gem Dust"
+  },
+  "g_0519": {
+    "title": "Unlock Frontier",
+    "text": [
+      "Equip affixed items on your head, chest, legs, feet, and hand. Once unlocked, manually switch your World Tier to Frontier."
+    ]
+  },
+  "g_0520": {
+    "title": "Frontier Gate Pearl"
+  },
+  "g_0508": {
+    "title": "Complete Frontier Challenge",
+    "text": [
+      "Your World Tier must be set to Frontier when opening the gateway. Stay near the gateway until the challenge ends."
+    ]
+  },
+  "spirit_lantern": {
+    "text": [
+      "Personally slay slimes, blazes, or magma cubes and watch for their special drops."
+    ]
+  },
+  "spirit_hopper": {
+    "text": [
+      "Set separate output faces for items and fluids inside the Absorption Hopper. Place a chest and tank on those faces and test with a few XP orbs first."
+    ]
+  },
+  "spirit_model": {
+    "text": [
+      "Right-click a zombie with the Model Framework and put the bound model into a Deep Learner. Keep the learner on you while slaying matching mobs until the model reaches Basic tier, then remove it."
+    ]
+  },
+  "spirit_prediction": {
+    "text": [
+      "The zombie model produces Generalized Overworld Predictions. Store mob-specific predictions separately; the Loot Fabricator requires those."
+    ]
+  },
+  "spirit_print": {
+    "text": [
+      "Save one Generalized Overworld Prediction for the Precision Blueprint Assembly Line. You can print more by hand if needed, or save one from the next simulation run."
+    ]
+  },
+  "spirit_directive": {
+    "text": [
+      "Right-click a Loot Fabricator with the directive to copy its selected drop. Sneak-right-click another fabricator to apply it."
+    ]
+  },
+  "spirit_center": {
+    "title": "Data Center & IO Port",
+    "text": [
+      "Build an extra Simulation Chamber and Loot Fabricator before expanding so you don't tear down active lines. The Data Center shell is 7×7×7; right-click the port to switch modes."
+    ]
+  },
+  "spirit_forge": {
+    "title": "Stygian Anvil & Stygian Hammer",
+    "text": [
+      "Place the Stygian Anvil on a magma block. Right-click ingredients onto it one by one, then strike it with the Stygian Hammer. Sneak-right-click empty-handed to pull out misplaced items."
+    ]
+  },
+  "spirit_press": {
+    "text": [
+      "Molds are reusable. The guidebook diagrams only show the base mod's ingredients; check JEI for added materials."
+    ]
+  },
+  "spirit_copper": {
+    "text": [
+      "One copper-tier factory takes 84 Copper Shards across its pylons, plinths, and vitality cell. If you plan to restock using a components blueprint, keep one shard for the assembly station."
+    ]
+  },
+  "spirit_capture": {
+    "text": [
+      "Hit the target with a Mob Shard or throw one at it, then slay matching mobs until the tooltip's remaining count hits zero before forging a Fake Spawner."
+    ]
+  },
+  "spirit_dye": {
+    "title": "Dye Casing Mold & Dye Liquifier",
+    "text": [
+      "The Dye Liquifier only outputs liquid once all colors have enough stock. If one color runs dry, feeding more of the same flower won't restart it."
+    ]
+  },
+  "spirit_primary": {
+    "title": "Primary Base & Fake Spawner"
+  },
+  "spirit_enchant_liquid": {
+    "text": [
+      "When sorting enchanted books, set unneeded ones aside for the liquifier. Higher enchantment levels yield more fluid."
+    ]
+  },
+  "spirit_frame": {
+    "title": "Copper Factory Frame",
+    "text": [
+      "Switch the Factory Layout to copper tier, build the central column first, then frame the outer supports."
+    ]
+  },
+  "spirit_ports": {
+    "title": "Factory I/O & Connector",
+    "text": [
+      "Items pushed into the Ingredient Importer cannot be retrieved. Place a chest or tank next to the Loot Exporter first, then route outputs out from that container."
+    ]
+  },
+  "spirit_factory": {
+    "title": "Copper Factory Core",
+    "text": [
+      "Open the Factory Heart to check remaining Vitality Fuel and the items or fluids required by the current mob. Stop old inputs before swapping the Fake Spawner."
+    ]
+  },
+  "spirit_spawner_rune": {
+    "text": [
+      "To get spawner chains, pick an unneeded spawner and destroy it with an explosion. Back away; it explodes again a few seconds later and spawns mobs."
+    ]
+  },
+  "spirit_shelf": {
+    "title": "Infused Hellshelf or Infused Seashelf"
+  },
+  "l_projector": {
+    "text": [
+      "Sneak-right-click to choose a structure, and right-click a block to project it. Scroll the mouse wheel while sneaking to inspect layer by layer."
+    ]
+  },
+  "l_structure": {
+    "text": [
+      "Face the controller outward and leave empty spaces where the hologram shows gaps. Connect cables to power plugs and pipes to their matching hatches."
+    ]
+  },
+  "l_pad": {
+    "text": [
+      "Lay a solid 5×5 Launch Pad with open sky above it, leaving outer edges clear for the Structure Tower and Rocket Builder."
+    ]
+  },
+  "l_builder": {
+    "title": "Structure Tower & Rocket Builder",
+    "text": [
+      "Build the Structure Tower flush against the launch pad's outer edge, rising taller than the rocket. Place the Rocket Builder beside the pad, one block above pad level, and supply power."
+    ]
+  },
+  "l_seat": {
+    "text": [
+      "Use a pickaxe to break and recover Seats and Launch Pads. Breaking them by hand drops nothing."
+    ]
+  },
+  "l_fueling": {
+    "text": [
+      "You can fuel with buckets on the maiden flight. If you want a Fueling Station, set aside 1 extra User Interface, 2 Reinforced Hoses, and 2 Pressure Seals.",
+      "Power the Fueling Station. If the rocket sits far away, link the rocket to the station first."
+    ]
+  },
+  "l_whole": {
+    "text": [
+      "Keep both Basic Circuit Plates from the first batch whole to craft Tracking Circuits. Once cut into Basic Circuits, they can no longer be used for tracking."
+    ]
+  },
+  "l_nav": {
+    "text": [
+      "Leave the Guidance Computer's chip slot empty when choosing a destination manually."
+    ]
+  },
+  "l_servo": {
+    "text": [
+      "Both engines on the maiden flight share two Servo Actuators. Arrange two Magnetic Coils with one Advanced Rocketry Motor in the middle row of a crafting table, add one Electromechanical Relay, two Energized Steel, and one Steel Mechanical Component to craft both at once."
+    ]
+  },
+  "l_hose": {
+    "text": [
+      "Once you have Pressure Tubes, combine them with Immersive Engineering Fluid Pipes and Industrial Foregoing Plastic Sheets to hand-craft 4 Reinforced Hoses. Save 2 for Pressure Seals.",
+      "Assemble 12 more in the Precision Assembler. Manual fueling needs 16 total: 3 for fuel tanks, 1 for the Oxygen Charger, and 12 for Pressure Seals. Save 2 extra if building a Fueling Station."
+    ]
+  },
+  "l_titanium": {
+    "title": "Titanium Plate",
+    "text": [
+      "Both engines together need 8 Titanium Plates. If smelting via the pyrometallurgical route, save a batch of crushed Ilmenite ore for the Bulk Blast Furnace instead of sending all of it into the Rotary Kiln. See \"Mineral Refining\" for furnace lining and molds."
+    ]
+  },
+  "l_engine": {
+    "text": [
+      "Place both Rocket Motors side by side at the bottom of the rocket with nozzles pointing downward."
+    ]
+  },
+  "l_tanks": {
+    "text": [
+      "Stack three standard Fuel Tanks above each motor, then place the Seat and Guidance Computer side by side on top. Save two more Fuel Tanks for the Oxygen Charger and one for your chestplate."
+    ]
+  },
+  "l_oxygen": {
+    "title": "Suit Workstation & Oxygen Charger"
+  },
+  "l_suit": {
+    "title": "Full Space Suit",
+    "text": [
+      "Fit two Portable Pressure Tank Steel items into the Space Chestplate at the Suit Workstation. Wear the full suit and stand on a powered, oxygen-fed Oxygen Charger until the tank bar fills up.",
+      "The Moon has no breathable air; bring filled spare tanks before launching."
+    ]
+  },
+  "l_electro": {
+    "text": [
+      "Electrolyze 8 buckets of water first and store the 4 buckets of oxygen and 4 buckets of hydrogen separately. Blocking either output stops production.",
+      "The Oxygen Charger needs Pressure Seals too. Use this hydrogen to craft seals first, then build the charger and fill your suit. Prepare extra oxygen for spare tanks."
+    ]
+  },
+  "l_reactor": {
+    "text": [
+      "The remaining 4 buckets of hydrogen cover two batches of Pressure Seals. Each batch also needs 3 hoses, 4 plastic sheets, 2 Ferricore Ingots, and half a bucket of phenolic resin, yielding 10 seals.",
+      "Drain the resin input hatch before connecting oxygen. Electrolyze another 8 buckets of water and use 8 seals to produce 8 buckets of fuel. Assemble your space suit while the machines run.",
+      "Each reactor draws 4,096 FE/t making fuel, plus 512 FE/t for electrolysis. If power is tight, stockpile hydrogen and oxygen first, then run the reactor alone.",
+      "With 8,192 FE/t available, pause the Electrolyzer and run two reactors off stored gas. At 8,704 FE/t, all three can run together."
+    ]
+  },
+  "l_light": {
+    "text": [
+      "Regular torches go out on the Moon."
+    ]
+  },
+  "l_reserve": {
+    "text": [
+      "Prepare 8 buckets of fuel for the twin-engine rocket: load 6 into the rocket and carry 2 as spare. This quest only checks the 2 carried buckets. Your return trip also uses onboard reserve fuel; re-scan after modifying the rocket and bring extra as needed.",
+      "With seals ready, using standard motors and copper coils takes roughly 4 min 19 s to electrolyze then react sequentially. With sufficient power and gas storage, starting the reactor as soon as the first gas arrives finishes in about 3 min 9 s."
+    ]
+  },
+  "l_launch": {
+    "title": "Rocket Launch",
+    "text": [
+      "Click \"Scan\" in the Rocket Builder to check thrust, mass, and fuel capacity. Once it passes, click \"Assemble\", then right-click the rocket with Rocket Fuel Buckets to fuel it.",
+      "Sneak-right-click empty-handed to open the panel and pick Luna under \"Next destination\". After verifying oxygen and return fuel, right-click empty-handed to board and press Jump to launch.",
+      "If warned about insufficient propellant, the displayed mB value is the total needed for this takeoff. Right-click with fuel buckets until onboard fuel meets that number, then launch."
+    ]
+  },
+  "l_luna": {
+    "title": "Moon Landing",
+    "text": [
+      "Wait until the rocket lands steadily before exiting, and note your landing coordinates. Confirm the return destination reads Earth and verify enough fuel remains before gathering samples. You do not need to rebuild a launch pad on the Moon to return.",
+      "To record a personal return, you must ride a rocket straight back from the Moon to the Overworld yourself."
+    ]
+  },
+  "l_sample": {
+    "title": "Lunar Samples",
+    "text": [
+      "Any of Moon Turf, Moon Turf Dark, or Lunar Breccia counts. Dark Regolith does not count as a sample; dig beneath it to find Lunar Breccia.",
+      "Bring back plenty. Just the Station Builder, four guidance units, ambient crystallization, and your first sampling cartridge take 5 blocks through normal centrifuging, with Parallel Processors and more needing extra.",
+      "Simply sending samples home does not log your personal return. After flying directly back from the Moon yourself, you can still unpack samples afterward."
+    ]
+  },
+  "l_return": {
+    "title": "Return with Samples",
+    "text": [
+      "The player who landed on the Moon must personally ride the rocket back to the Overworld. Keep samples in your hotbar or main inventory; if stored in a backpack or cargo bay, pull them out after landing."
+    ]
+  },
+  "launch_exit": {
+    "text": [
+      "Normal centrifuging turns each sample into 2 Lunar Concentrate. Fluid centrifuging with 250 mB of Oritech Sulfuric Acid doubles it to 4.",
+      "Install a Fluid Addon on the Centrifuge and pipe fluid directly into the machine body. Open the machine GUI once after attaching it."
+    ]
+  },
+  "l_relaunch": {
+    "title": "Relaunch",
+    "text": [
+      "Have the player who completed the sample return ride a rocket from the Overworld again."
+    ]
+  },
+  "cargo_monitor": {
+    "text": [
+      "Use the Linker to select the Monitoring Station first, then click the rocket or Rocket Builder. Check incoming redstone before enabling redstone launch to prevent accidental launches."
+    ]
+  },
+  "cargo_cell": {
+    "text": [
+      "Six energy input hatches need twenty-four batteries total. Hand-craft eight first, four each for the Precision Assembler and Rolling Machine. Once the Rolling Machine makes Iron Sheets, switch to producing batteries in the Precision Assembler.",
+      "From the same two medium Basic Capacitors, hand-crafting yields four batteries while the Precision Assembler yields twelve. One more batch of each covers the remaining sixteen."
+    ]
+  },
+  "cargo_cable": {
+    "text": [
+      "One batch of 12 cables fits all 6 energy input hatches. Making batteries in the Precision Assembler uses cables too, so save 6 extra Industrial Foregoing Plastic Sheets for another batch.",
+      "If short on plastic, you can hand-craft all 24 batteries instead, spending 4 extra medium Basic Capacitors."
+    ]
+  },
+  "cargo_sort": {
+    "text": [
+      "Use fresh Filter Modules; do not rename them or set filters. Each module crafts two boards by hand, or four in the Precision Assembler.",
+      "Hand-craft two batches first: three boards go into the Precision Assembler's item hatches, leaving one spare for restocking."
+    ]
+  },
+  "cargo_items": {
+    "title": "Item Hatches",
+    "text": [
+      "Each Input Hatch holds four slots. Deliver all ingredients for a batch to the same Precision Assembler's input hatches."
+    ]
+  },
+  "cargo_valve": {
+    "text": [
+      "One PneumaticCraft Pressure Gauge plus Immersive Engineering Fluid Pipes hand-crafts 2 fluid boards. Once the Precision Assembler is running, switch to Advanced Rocketry Fluid Pipes for 4 boards per gauge.",
+      "Building one Rolling Machine, Electrolyzer, and Chemical Reactor requires 8 fluid boards total. Each hatch also needs 2 Immersive Engineering Fluid Pipes."
+    ]
+  },
+  "cargo_fluids": {
+    "title": "Fluid Hatches",
+    "text": [
+      "Start with one input and one output. The full line uses four inputs and four outputs: 1 in on the Rolling Machine, 1 in / 2 out on the Electrolyzer, and 2 in / 2 out on the Chemical Reactor.",
+      "Connect the Electrolyzer's hydrogen and oxygen to separate output hatches; filling either stops production."
+    ]
+  },
+  "cargo_grow": {
+    "text": [
+      "Besides the Quartz Crucible used in the controller, fill the bottom layer with two rows of three crucibles."
+    ]
+  },
+  "cargo_blade": {
+    "text": [
+      "When building the Cutting Machine, place a Saw Blade Assembly inside the machine structure as well."
+    ]
+  },
+  "cargo_access": {
+    "text": [
+      "Lets you change destinations even after the rocket is assembled. Insert a Planet Id Chip programmed with your target."
+    ]
+  },
+  "cargo_load": {
+    "text": [
+      "Leave space for cargo bays on the rocket. Once docked, connect ground loading equipment using item conduits."
+    ]
+  },
+  "cargo_liquid": {
+    "text": [
+      "Craft an extra fluid board for the Fluid Input Hatch. Before your Precision Assembler is built, craft it at a crafting table using a Pressure Gauge.",
+      "The loader also takes 2 Advanced Rocketry Fluid Pipes: 1 Immersive Engineering Fluid Pipe, 6 Steel Plates, and 2 Insulating Glass craft 12."
+    ]
+  },
+  "cargo_seal": {
+    "text": [
+      "Leave a one-block opening in the wall and place a Pipe Sealer above, below, left, and right of it. Run the pipe through the center."
+    ]
+  },
+  "cargo_vent": {
+    "text": [
+      "Supply oxygen and power to the Oxygen Vent indoors. Placing a Carbon Scrubber loaded with a Carbon Scrubber Cartridge nearby saves oxygen at the cost of extra power. Confirm the room is breathable before taking off your space suit."
+    ]
+  }
+}

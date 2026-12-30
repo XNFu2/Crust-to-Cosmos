@@ -16,7 +16,7 @@ import (
 )
 
 const (
-	Current     = "1.3.2"
+	Current     = "1.3.3"
 	PublicKey   = "0856356e7c529f986fc9efd0e031564fb9191fcbc2ad9735422a9dc539bbfd6c"
 	Source      = "https://raw.githubusercontent.com/XNFu2/Crust-to-Cosmos/installer-stable"
 	windowsName = "CTC-Server-Installer-Windows-x64.exe"

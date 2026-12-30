@@ -2,7 +2,7 @@
 
 ## 永久安装器
 
-本地 1.3.2 已验证 Windows 和 Linux 从 Beta.1、Beta.2 直接升级，未签名或发布。旧世界碎石回退风险见 [安装与更新](INSTALL.md)。整合包从 `0.3.0-beta` 开始采用 `X.Y.Z-beta`，保留历史 `X.Y.Z-beta.N` 的读取和排序。正式版为 `X.Y.Z`，与 Beta 分开建源。1.3.1 不能解析新格式。更新 `server-beta` 前须先交付兼容安装器，并提示旧脚本用户使用新包内的脚本。
+[1.3.3](https://github.com/XNFu2/Crust-to-Cosmos/commit/96305f4c8411f4ad07575b278f64ee8631ae6b5a) 已签名上线，[server-beta](https://github.com/XNFu2/Crust-to-Cosmos/commit/5eecddc17fce284204855195efccd2844550aeff) 已切换为零内置 JAR 的 2 文件 `0.3.0-beta` 源（移除根目录及 `versions/0.3.0-beta/` 的 `ctc-companion.jar`，332 个模组含配套 `0.6.6` 全在线下载，无 Bridge 文件）。另行提供 `1.3.3-bridge` 独立程序（`build_installer.py --feed <DIR> --bridge-kit <ZIP> --write-bridge <DIR>`），通过 Go `-tags bridge` + `//go:embed` 直接内嵌 `mc_dev_bridge_data-0.3.1.jar` 与 `mcdb_recipes.js`，读取同一套无 JAR 更新源且屏蔽 `installer-stable` 自更新。旧版 3 文件历史归档（Beta.1、Beta.2）原字节保留。整合包从 `0.3.0-beta` 开始采用 `X.Y.Z-beta`，保留历史 `X.Y.Z-beta.N` 的读取和排序。正式版为 `X.Y.Z`，与 Beta 分开建源。WSL 下请从 ext4 等支持原子交换文件的 Linux 目录运行安装器，避免在 `/mnt/d` 自更新时遇到 `invalid argument`。
 
 1.3.1 增加旧轻量包文件管理。停服、暂停守护进程重启并备份后，在已托管目录首页选 `C`。确认旧包版本与清单，选 `M` 暂存或在 `C` 菜单内选 `R` 恢复，再输入目录末级名称及本次六位确认码。核对当前世界锁并检查目录内其他世界，外部世界、启动参数和并发启动需服主另行确认。保留 `.ctc/legacy-zip-cache/` 及收据。满 30 天才可手动选 `P` 清空，仍需三步确认。没有自动删除任务。
 

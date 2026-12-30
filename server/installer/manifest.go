@@ -27,18 +27,24 @@ const (
 )
 
 type spec struct {
-	Size      int64                          `json:"size"`
-	SHA256    string                         `json:"sha256"`
-	SHA1      string                         `json:"sha1"`
-	Archive   bool                           `json:"archive"`
-	Companion bool                           `json:"companion"`
-	Curse     *struct{ Project, File int64 } `json:"curseforge"`
+	Size      int64  `json:"size"`
+	SHA256    string `json:"sha256"`
+	SHA1      string `json:"sha1,omitempty"`
+	Archive   bool   `json:"archive,omitempty"`
+	Companion bool   `json:"companion,omitempty"`
+	Curse     *struct {
+		Project int64 `json:"project"`
+		File    int64 `json:"file"`
+	} `json:"curseforge,omitempty"`
 }
 type manifest struct {
-	Format                             int
-	Pack, Version, Minecraft, NeoForge string
-	Overrides                          spec
-	Files                              map[string]spec
+	Format    int             `json:"format"`
+	Pack      string          `json:"pack"`
+	Version   string          `json:"version"`
+	Minecraft string          `json:"minecraft"`
+	NeoForge  string          `json:"neoforge"`
+	Overrides spec            `json:"overrides"`
+	Files     map[string]spec `json:"files"`
 }
 
 var (
@@ -150,7 +156,8 @@ func parseManifest(data []byte, target bool) (manifest, error) {
 		!canonicalVersion(m.Version) || !m.Overrides.valid() || len(m.Files) == 0 {
 		return m, errors.New("unsupported CTC server manifest")
 	}
-	companions := 0
+	ctcMods := 0
+	bundledCompanions := 0
 	for name, s := range m.Files {
 		if !validPath(name) || !s.valid() {
 			return m, fmt.Errorf("invalid file entry %q", name)
@@ -165,24 +172,38 @@ func parseManifest(data []byte, target bool) (manifest, error) {
 		if s.Archive && (name != receiver || s.Companion || s.Curse != nil) {
 			return m, errors.New("unexpected archived mod")
 		}
+		if strings.HasPrefix(name, "mods/crust_to_cosmos-") {
+			ctcMods++
+		}
 		if s.Companion {
-			if !strings.HasPrefix(name, "mods/crust_to_cosmos-") || s.Curse != nil {
+			if !strings.HasPrefix(name, "mods/crust_to_cosmos-") || s.Curse != nil || s.Archive {
 				return m, errors.New("unexpected companion mod")
 			}
-			companions++
+			bundledCompanions++
 		}
 	}
-	if target && companions != 1 {
+	if bundledCompanions > 1 {
+		return m, errors.New("unexpected companion mod")
+	}
+	if target && ctcMods != 1 {
 		return m, errors.New("expected one CTC companion")
 	}
 	r, hasR := m.Files[receiver]
 	_, hasA := m.Files[adapter]
 	beta := isBeta(m.Version)
-	// Older installations can predate the data kit. Never install an incomplete beta.
-	if (hasR || hasA) && (!r.Archive || !hasA || !beta) || target && beta && !hasR {
+	// Bridge Data and its adapter are optional in beta releases, but must appear together.
+	if (hasR || hasA) && (!r.Archive || !hasA || !beta) {
 		return m, errors.New("beta Data and adapter must be present together, only in beta releases")
 	}
 	return m, nil
+}
+func (m manifest) needsCompanion() bool {
+	for _, s := range m.Files {
+		if s.Companion {
+			return true
+		}
+	}
+	return false
 }
 func isBeta(v string) bool {
 	return versionRE.MatchString(v) && strings.Contains(v, "-beta")

@@ -1,7 +1,7 @@
 """CTC pack version: preview by default. --write syncs pack.toml and the title.
 Examples: python -B tools/pack_version.py --bump patch [--write]
           python -B tools/pack_version.py --set 0.3.0-beta [--write]
-          python -B tools/pack_version.py --verify <project>/dist/<version>/<archive>.zip
+          python -B tools/pack_version.py --verify <project>/dist/packs/<version>/bundle/<archive>.zip
 """
 import argparse
 import hashlib

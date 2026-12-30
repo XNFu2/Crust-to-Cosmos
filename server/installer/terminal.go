@@ -194,7 +194,11 @@ func (u *terminal) title() {
 	u.gap()
 	if !u.color || u.columns() < 58 {
 		u.line(u.tint(aqua, "CRUST TO COSMOS"))
-		u.line("Server installer  " + version + "  /  " + platform)
+		edition := "Server installer  " + version
+		if bridgeBundled {
+			edition = "Server installer (Bridge)  " + version
+		}
+		u.line(edition + "  /  " + platform)
 		return
 	}
 	// Negative space forms the mark. Use cells of background color so it
@@ -202,7 +206,11 @@ func (u *terminal) title() {
 	crust := [4]ink{{93, "255;211;139"}, {93, "255;186;114"}, {93, "255;156;104"}, {93, "245;130;97"}}
 	mid := [4]ink{{96, "142;240;211"}, {96, "95;226;209"}, {96, "65;204;206"}, {96, "55;180;205"}}
 	sky := [4]ink{{94, "152;194;255"}, {94, "139;172;255"}, {94, "147;153;254"}, {94, "164;132;246"}}
-	labels := []string{u.tint(paper, "CRUST TO COSMOS"), "", u.tint(aqua, "Server installer") + "  " + u.tint(paper, "v"+version), u.tint(secondary, platform)}
+	sub := "Server installer"
+	if bridgeBundled {
+		sub = "Server installer (Bridge)"
+	}
+	labels := []string{u.tint(paper, "CRUST TO COSMOS"), "", u.tint(aqua, sub) + "  " + u.tint(paper, "v"+version), u.tint(secondary, platform)}
 	for i, label := range labels {
 		letter := func(c ink) string {
 			if i == 0 || i == 3 {
@@ -331,7 +339,10 @@ func (u *terminal) preview(p plan, m manifest, o options) {
 			}
 		}
 		if mods > 0 {
-			u.field("Mod data", fmt.Sprintf("%d third-party mods  /  up to %.2f MiB", mods, float64(bytes)/(1<<20)))
+			u.field("Mod data", fmt.Sprintf("%d online mods  /  up to %.2f MiB", mods, float64(bytes)/(1<<20)))
+		}
+		if bridgeBundled && isBeta(m.Version) {
+			u.field("Embedded", "MC Dev Bridge Data 0.3.1 + adapter (included in this installer)")
 		}
 	}
 	u.row("Checks", count(p.checked, "matched", green)+"   "+count(len(p.kept), "local edits kept", peach)+"   "+count(len(p.conflicts), "conflicts", coral))

@@ -3,9 +3,9 @@ Default: report stale files and exit 1. All chapters are generated. Edit foundat
 """
 import argparse
 if __package__:
-    from . import atlas, observe_models, rewards
+    from . import atlas, i18n, observe_models, rewards
 else:
-    import atlas, observe_models, rewards
+    import atlas, i18n, observe_models, rewards
 import json
 from pathlib import Path
 import re
@@ -156,7 +156,7 @@ def read_pages():
     return result
 
 
-def pictures(key,page,pages,prefix,text):
+def pictures(key,page,pages,prefix,text,en_text=None,en_bundle=None):
     lines = ["\timages: ["]
     for i,(asset,x,y,w,h,title,dest) in enumerate(atlas.decorations(key,page,pages), start=1):
         ident = uid(prefix,f"{key}/image/{i}")
@@ -166,6 +166,8 @@ def pictures(key,page,pages,prefix,text):
         if title:
             fields.extend(["text_on_image: 1b","text_shadow: 1b","text_inset: 8"])
             text[f"image.{ident}.title"]=title
+            if en_text is not None and en_bundle is not None:
+                en_text[f"image.{ident}.title"] = en_bundle.image_title(key, title, dest, page["title"])
         if dest:
             fields.append('click_action: "open_quest:'+pages[dest]["chapter"]+'"')
         lines.append("\t\t{ "+", ".join(fields)+" }")
@@ -173,8 +175,10 @@ def pictures(key,page,pages,prefix,text):
 
 
 def render():
+    en_bundle = i18n.load()
     orders = dict.fromkeys(GROUPS,0)
     text = {f"chapter_group.{p}0000000000.title":n for p,n in GROUPS.items()}
+    en_text = {f"chapter_group.{p}0000000000.title": en_bundle.group_title(p) for p in GROUPS}
     output = {}
     pages = read_pages()
     payouts, tables = rewards.audit(pages)
@@ -189,6 +193,8 @@ def render():
         group = "" if home else group_prefix+"0000000000"
         text[f"chapter.{chapter}.title"] = page["title"]
         text[f"chapter.{chapter}.chapter_subtitle"] = [page["subtitle"]]
+        en_text[f"chapter.{chapter}.title"] = en_bundle.page_title(key)
+        en_text[f"chapter.{chapter}.chapter_subtitle"] = [en_bundle.page_subtitle(key)]
         links,hidden = atlas.layout(page)
         page["links"]=links
         focus = page.get('focus') or min(page["quests"],key=lambda q:abs(q["y"]-2)+abs(5.25-q["x"]))["id"]
@@ -201,7 +207,7 @@ def render():
                 '\tdefault_min_width: 360', '\tautofocus_id: ' + encode("" if home else ids[focus])]
         orders[group_prefix] += int(not home)
         local = {q["id"] for q in page["quests"]}
-        rows.extend(pictures(key,page,book,prefix,text))
+        rows.extend(pictures(key,page,book,prefix,text,en_text,en_bundle))
         refids = {dep:uid(prefix, key + "/link/" + dep) for dep in links}
         # FTBQ also draws the linked quest's *own* incoming edges if their
         # endpoints are on this page. Keep those on hover, never alter the DAG.
@@ -223,8 +229,10 @@ def render():
             code = ids[name]
             if q.get("title"):
                 text[f"quest.{code}.title"] = q["title"]
+                en_text[f"quest.{code}.title"] = en_bundle.quest_title(name)
             if q.get("text"):
                 text[f"quest.{code}.quest_desc"] = q["text"]
+                en_text[f"quest.{code}.quest_desc"] = en_bundle.quest_text(name, q["text"])
             tasks = [objective(i) for i in q["items"]]
             icon = q.get("icon") or tasks[0][0] or page["icon"]
             deps = [ids[dep] for dep in q["needs"]]
@@ -256,20 +264,28 @@ def render():
                 ident = old[i] if i < len(old) else uid(owner,f"{name}/task/{i}")
                 if isinstance(q["items"][i],dict) and "observe" in q["items"][i]:
                     text[f"task.{ident}.title"] = "观察"+re.sub(r'^(组装|观察|搭建|建造)',"",q["title"])
+                    en_text[f"task.{ident}.title"] = en_bundle.observe_title(name)
                 rows.append('\t\t\t\t{ id: "' + ident + '", ' + ", ".join(data) + " }")
-            rows.extend(observe_models.task_rows(q, uid, text))
+            en_hint = en_bundle.model_hint_title(name) if any(isinstance(it, dict) and "observe" in it for it in q["items"]) else None
+            rows.extend(observe_models.task_rows(q, uid, text, en_text, en_hint))
             rows.extend(["\t\t\t]", "\t\t}"])
         output[BOOK / "chapters" / (filename + ".snbt")] = "\n".join(rows + ["\t]", "}", ""])
     entries = [f'\t\t{{ id: "47C10{group}0000000000" }}' for group in atlas.GROUP_ORDER]
     output[BOOK / "chapter_groups.snbt"] = "\n".join(["{", "\tchapter_groups: [", *entries, "\t]", "}", ""])
     output.update(rewards.reward_files(BOOK, text, tables))
+    for k in list(text):
+        if k.startswith("reward_table.") and k.endswith(".title"):
+            en_text[k] = en_bundle.reward_table_title(k.split(".")[1])
+    en_text = {k: i18n.escape_ftbq(v) for k, v in en_text.items()}
+    i18n.validate_pair(text, en_text)
     output[BOOK / "lang/zh_cn.snbt"] = "\n".join(["{", *(f"\t{k}: {encode(v)}" for k,v in text.items()), "}", ""])
+    output[BOOK / "lang/en_us.snbt"] = "\n".join(["{", *(f"\t{k}: {encode(en_text[k])}" for k in text), "}", ""])
     return output
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--write", action="store_true", help="Update generated chapters and Chinese text")
+    cli.add_argument("--write", action="store_true", help="Update generated chapters and locale files")
     cli.add_argument("--book", type=Path, help="Alternate quest directory. With --write, seed missing data.snbt from the main book")
     args = cli.parse_args()
     defaults = BOOK / "data.snbt"

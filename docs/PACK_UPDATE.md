@@ -8,7 +8,8 @@
 | `Crust-to-Cosmos-<版本>-Prism-Full.zip` | Prism 新建实例专用。随包提供完整模组及索引，后续选普通 ZIP 更新 |
 | `Crust-to-Cosmos-<版本>-Client-Full.zip` | 旧式 CurseForge 全模组包。按需为其他启动器或服务端安装器的 `--client-zip` 制作 |
 | `CTC-Prism-Migrate-Windows-x64.exe` 或 `CTC-Prism-Migrate-Linux-x64` | 旧 Beta.1、Beta.2 Client-Full 实例切换至普通包更新方式，各运行一次即可 |
-| `CTC-Server-Installer-Windows-x64.exe` 或 `CTC-Server-Installer-Linux-x64` | 按服主系统选一个，后续版本继续使用同一个程序 |
+| `CTC-Server-Installer-Windows-x64.exe` 或 `CTC-Server-Installer-Linux-x64` | 标准版永久安装器（已上线 `1.3.3`）。零内置模组，全部模组（含配套模组）均在线下载，无 Bridge 文件 |
+| `CTC-Server-Installer-Bridge-Windows-x64.exe` 或 `CTC-Server-Installer-Bridge-Linux-x64` | Beta 专用 Bridge 版安装器（`1.3.3-bridge`）。程序内嵌 `mc_dev_bridge_data-0.3.1.jar` 与 `mcdb_recipes.js`，其余模组从同一个无 JAR 的 `server-beta` 源在线下载；独立分发，不走 `installer-stable` 自动覆盖 |
 | `Crust-to-Cosmos-<版本>-Server-Installer.zip` | 服务端轻量安装包，首次安装可下载 NeoForge 和第三方模组，已有服务端可增量更新 |
 | `Crust-to-Cosmos-<版本>-Server.zip` | 同一服务端的完整游戏文件，解压后直接得到 `mods/`、`config/`、`kubejs/` |
 | `SHA256SUMS.txt` | 核对同一目录的交付文件。独立程序与更新文件另有一份清单 |
@@ -22,6 +23,8 @@ Prism 首次安装可选普通包或 Prism-Full。后续用「编辑 → CurseFo
 ### 首选方式 · 长期使用同一个程序
 
 Windows 直接运行 EXE。Linux 首次执行 `chmod +x CTC-Server-Installer-Linux-x64`，再执行 `./CTC-Server-Installer-Linux-x64`。两端都不需要安装 Python 或 Go。
+
+WSL 下运行 Linux 版时，请把程序放在 Linux 本地目录，例如 ext4 上的主目录。实测在 `/mnt/d` 上自更新遇到 `invalid argument`，该挂载盘不支持原子交换两个文件。原程序仍为旧版。可从下方链接重新下载到 Linux 目录，启动后核对服务端路径。
 
 首次领取或从 1.2.2 及更早版本升级时，手动下载一次 [Windows x64](https://raw.githubusercontent.com/XNFu2/Crust-to-Cosmos/installer-stable/CTC-Server-Installer-Windows-x64.exe) 或 [Linux x64](https://raw.githubusercontent.com/XNFu2/Crust-to-Cosmos/installer-stable/CTC-Server-Installer-Linux-x64)。英文菜单用字母或数字加回车，字母大小写均可。方括号里是直接回车的选择。首页按 `Q` 退出。
 
@@ -90,9 +93,9 @@ sh install.sh --target "/srv/ctc" --interactive
 
 整合包使用三段数字。自 `0.3.0-beta` 起，内测版写作 `X.Y.Z-beta`，正式版写作 `X.Y.Z`。同一版号只对应一套已交付内容。Beta 期间用 `tools/pack_version.py --bump patch` 预览补丁版，例如 `0.3.1-beta`。`--bump minor` 和 `--bump major` 同样保留渠道。决定转正式时显式设为相应的 `X.Y.Z`。版本串总长不超过 20，数字各段最多 9 位，不带前导零。
 
-旧 `-beta.N` 仍按 Beta 读取，保留归档原名和摘要。`0.2.0-beta.2` 可以升级到 `0.3.0-beta`。同一数字版本按 `-beta`、`-beta.0`、`-beta.1`、正式版递增。Beta 与正式版分开建源。**先交付兼容的安装器，再切换默认更新源**。安装器 1.3.1 不识别无序号的 Beta，1.3.2 已完成本地构建和升级验证，尚未签名或上线。旧轻量包用户改用新版脚本。程序自更新、整合包更新和源码推送各自核准。
+旧 `-beta.N` 仍按 Beta 读取，保留归档原名和摘要。`0.2.0-beta.2` 可以升级到 `0.3.0-beta`。同一数字版本按 `-beta`、`-beta.0`、`-beta.1`、正式版递增。Beta 与正式版分开建源。**先交付兼容的安装器，再切换默认更新源**。安装器 1.3.1 不识别无序号的 Beta，[1.3.2](https://github.com/XNFu2/Crust-to-Cosmos/commit/8110ca57ba41cd09e797ec1aa45b5361855fc94c) 曾先上线无序号 Beta 支持，[1.3.3](https://github.com/XNFu2/Crust-to-Cosmos/commit/96305f4c8411f4ad07575b278f64ee8631ae6b5a) 已签名上线并支持无内置 JAR 的 2 文件更新源；随后 [server-beta](https://github.com/XNFu2/Crust-to-Cosmos/commit/5eecddc17fce284204855195efccd2844550aeff) 已移除线上 `ctc-companion.jar` 及 `0.3.0-beta` 中的 Bridge 文件，全部 332 个模组（含配套 `0.6.6`）改为在线下载。使用旧版标准安装器的服主请先按 `U`，核对后按 `Y`，重启到 1.3.3 再选 `R` 或 `V`。旧轻量包用户改用新版程序。程序自更新、整合包更新和源码推送各自核准。
 
-Beta 只在 QQ 群内测。服务端随包提供 `mods/mc_dev_bridge_data-0.3.1.jar` 和 `kubejs/server_scripts/mcdb_recipes.js`。使用在线认证，只给受信任的管理者 OP 权限。数据变更入口要求已认证、在 OP 名单内且权限等级至少为 2。此权限可影响持久化数据。完整开发桥不随包分发，客户端也不含接收端和适配脚本。
+需要受控 Bridge Data 的 QQ 群 Beta 服务端，请改用独立分发的 `CTC-Server-Installer-Bridge-Windows-x64.exe` 或 `CTC-Server-Installer-Bridge-Linux-x64`（`1.3.3-bridge`）。它读取同一个零 JAR `server-beta` 源，仅在 Beta 目标上释放内嵌的 `mods/mc_dev_bridge_data-0.3.1.jar` 和 `kubejs/server_scripts/mcdb_recipes.js`，不会从 `installer-stable` 自动覆盖。使用在线认证，只给受信任的管理者 OP 权限。数据变更入口要求已认证、在 OP 名单内且权限等级至少为 2。此权限可影响持久化数据。完整开发桥不随包分发，客户端也不含接收端和适配脚本。
 
 作者和群友实际游玩、根据反馈修改且决定正式上架 CurseForge 后，再制作正式版。正式版服务端包排除上述两项。旧 Beta 服切换时按上文在新目录部署，确认两个文件均不存在。已写入世界的数据仍需在副本中单独核对。制作本地候选、交付 QQ 群与公开发布分别确认。
 
@@ -113,8 +116,8 @@ Beta 只在 QQ 群内测。服务端随包提供 `mods/mc_dev_bridge_data-0.3.1.
 ```powershell
 $v = '0.3.0-beta'
 $project = (Get-Content -LiteralPath .ctc-local.json -Raw -Encoding UTF8 | ConvertFrom-Json).project
-$pair = Join-Path $project "dist/$v"
-$full = Join-Path $project "dist/$v-Prism-Full"
+$pair = Join-Path $project "dist/packs/$v/bundle"
+$full = Join-Path $project "dist/packs/$v/full"
 python -B tools/pack_version.py
 python -B tools/pack_version.py --set $v
 ```
@@ -122,6 +125,8 @@ python -B tools/pack_version.py --set $v
 在实例根目录用 `.\pack\sync-and-export.ps1 -DryRun -Version $v` 同时预览版本与镜像变化，检查将删除和覆盖的路径。确认后去掉 `-DryRun` 同步。单独 Packwiz 导出只用于客户端。
 
 ### 3. 本地构建与复查
+
+专项 `dist/README.md` 列出当前成品。构建时将上例的 `$v` 换成待制作版本，`$pair` 和 `$full` 须为尚不存在的目录。复查已有成品只运行下面两条检查命令。独立工具按 `dist/tools/<工具名>/<工具版本>/` 保存。旧批次在 `dist/archive/` 下沿用相同分类，遇到同版本候选在归档目录名后加配套版本或批次，保留原始文件名和校验表。
 
 ```powershell
 python -B tools/release_bundle.py
@@ -144,7 +149,7 @@ python -B tools/check_prism_clients.py "$pair/Crust-to-Cosmos-$v.zip" "$full/Cru
 ```powershell
 $channel = "$project/outputs/server-beta-$v"
 $beta1 = "$project/history/dist/0.2.0-beta.1/Crust-to-Cosmos-0.2.0-beta.1-Server.zip"
-$beta2 = "$project/dist/0.2.0-beta.2/Crust-to-Cosmos-0.2.0-beta.2-Server-Installer.zip"
+$beta2 = "$project/dist/archive/packs/0.2.0-beta.2/bundle/Crust-to-Cosmos-0.2.0-beta.2-Server-Installer.zip"
 python -B "$project/server/build_version_feed.py" --installer "$beta1" --installer "$beta2" --installer "$pair/Crust-to-Cosmos-$v-Server-Installer.zip" --write "$channel"
 ```
 
@@ -162,7 +167,7 @@ go -C "$project/server/installer" test ./...
 
 测试 `0.2.0-beta.1` 和 `0.2.0-beta.2` 分别直升 `0.3.0-beta`。以每版原件还原各自的安装记录和受管目录，勿用新版替代缺失的旧 JAR。另用空目录验证新装。离线文件测试可以用同版 Client-Full 提供第三方模组，由安装清单校验。单文件程序使用 `--target <隔离目录> --source <本地版本源或归档> --expect-version <目标版本> --files-only --client-zip <目标版本Client-Full>`。显式选择历史版本时加 `--pack-version <历史版本>`。先检查预览、备份和变更范围，确认无意外操作后加 `--apply`，逐一复核替换、移除、保留、备份和再次预览的结果。此模式跳过加载器安装。实机启动需另核对实例、世界和授权。
 
-**旧世界先在完整备份的副本上试升。** 0.3.0-beta 移除了 Survivalist Essentials。Beta.1 临时世界升级后首次加载旧区块时出现 `survivalistessentials:stone_loose_rock -> using default`，旧碎石可能消失。安装器的文件备份不含世界或玩家数据。正式迁移前停服，完整备份世界、配置、模组和 `.ctc`，保留匹配版本的恢复环境。
+**旧世界先在完整备份的副本上试升。** 0.3.0-beta 移除了 Survivalist Essentials 和 Flint Tools - Reworked，旧物品没有自动映射，请先在旧版清点物品栏、容器及已放置方块。Beta.1 临时世界升级后首次加载旧区块时出现 `survivalistessentials:stone_loose_rock -> using default`，旧碎石可能消失。安装器的文件备份不含世界或玩家数据。正式迁移前停服，完整备份世界、配置、模组和 `.ctc`，保留匹配版本的恢复环境。
 
 现有 `rehearse_update.py` 假设旧第三方 JAR 均可从新包按摘要取回。`rehearse_native.py` 固定核对 Beta.1 → Beta.2 的版本与变更数。两者不能直接验证本次换包。先准备上述双版本素材和隔离步骤，避免把缺少旧 JAR 误判为安装失败。
 
