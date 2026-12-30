@@ -1,18 +1,18 @@
 {
   "format": 1,
-  "version": "1.3.0",
+  "version": "1.3.1",
   "changes": [
-    "Check for installer updates in the background, or press U to check manually.",
-    "Confirm with Y to verify, back up and restart this installer. Server files stay unchanged."
+    "Stop the server and press C to move original Beta ZIP files into a recoverable cache.",
+    "Restore with C. Deletion requires at least 30 days and three explicit confirmations."
   ],
   "files": {
     "CTC-Server-Installer-Linux-x64": {
-      "size": 7700640,
-      "sha256": "6c0d6284bdb1375b7a26cd1a0e48d6d3802fae8d56d2b873a3441af5871a5b58"
+      "size": 7766176,
+      "sha256": "4dae637c49967c216018138053a0caf7daba74b119b93e0bfcb906b500319802"
     },
     "CTC-Server-Installer-Windows-x64.exe": {
-      "size": 7986688,
-      "sha256": "ad0391694378fb8cf0e5b2f8918c808c21cd6959854c7a157954f69ece559810"
+      "size": 8050176,
+      "sha256": "b150a9effefbd061d6442e957f95734a9aef5af31c66d98cc6a885f1c67061ee"
     }
   }
 }
