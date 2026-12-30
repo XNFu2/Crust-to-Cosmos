@@ -1,0 +1,5059 @@
+{
+  "pack": "crust_to_cosmos",
+  "version": "0.3.0-beta",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.268",
+  "format": 1,
+  "files": {
+    "mods/actuallyadditions-1.3.26+mc1.21.1.jar": {
+      "size": 3217309,
+      "sha256": "072451bb6069025e255a39216edc0f892cda00c12b9905b552e7dd4631d44a41",
+      "sha1": "bd1826f117065dc3d73f0a7197091a4c37829a06",
+      "slug": "actually-additions",
+      "curseforge": {
+        "project": 228404,
+        "file": 8281896
+      }
+    },
+    "mods/actuallyadditionstiers-21.1.1.0.1.jar": {
+      "size": 28456,
+      "sha256": "baea54a87642344b5744545851659d9b7e54416397cdb42a2f7407c04d39dca2",
+      "sha1": "cbd739d3e96c1d3deb76cb057ef10c521b84993e",
+      "slug": "actually-additions-tiers",
+      "curseforge": {
+        "project": 1549640,
+        "file": 8358554
+      }
+    },
+    "mods/AdvancedCoreInfo-neoforge-1.21.1-1.7.0.jar": {
+      "size": 281253,
+      "sha256": "a9d0782a6789f0f99f6d366bf848da7fb3fd9440459d6cd7377c667c35a45c5d",
+      "sha1": "966367665fea65948bb933fcb44b7df852f52683",
+      "slug": "advanced-core-info",
+      "curseforge": {
+        "project": 1661923,
+        "file": 10342538
+      }
+    },
+    "mods/AdvancedLootInfo-neoforge-1.21.1-3.0.0.jar": {
+      "size": 863510,
+      "sha256": "76958f88f8ff5344f7321f830c350a880cb7d19039df91e40f36d13dad984ad8",
+      "sha1": "0c53a77863ca7ac0c4ed2e63ced6de0176380ee8",
+      "slug": "advanced-loot-info",
+      "curseforge": {
+        "project": 1205426,
+        "file": 10342558
+      }
+    },
+    "mods/advancedrocketry-1.21.1-1.4.1.jar": {
+      "size": 5204211,
+      "sha256": "a47857381c1b464e6a16374915b87cb99f41bfa727621a8044545df3c05c1b6a",
+      "sha1": "e57f6e39d6f7b16a996ed872d785846b861b7030",
+      "slug": "advanced-rocketry-beyond",
+      "curseforge": {
+        "project": 1838543,
+        "file": 10729346
+      }
+    },
+    "mods/AdvancedAE-1.6.12-1.21.1.jar": {
+      "size": 4791255,
+      "sha256": "a01d9718667ac13899013e91c5b0b7708b9b9db1da9b8e380772dde54bbe8f41",
+      "sha1": "9358ccfa5477c7ab1c5ffab6c831e105fe46ecc3",
+      "slug": "advancedae",
+      "curseforge": {
+        "project": 1084104,
+        "file": 8564177
+      }
+    },
+    "mods/ae2ct-1.21.1-1.1.1.jar": {
+      "size": 437906,
+      "sha256": "70a704742cf8bc13778a201a2338d0f4108dc0700bca47ed265aba02180f6777",
+      "sha1": "2e425a9dc8891bdcd3b2914506d1bc33414b61be",
+      "slug": "ae2-crafting-tree",
+      "curseforge": {
+        "project": 1086241,
+        "file": 7182163
+      }
+    },
+    "mods/ae2importexportcard-1.21.1-1.9.1.jar": {
+      "size": 688670,
+      "sha256": "d9fadd2008358e3cc12295648e39424968110a2d70fd429d2c4541064ad4f6f0",
+      "sha1": "1b4fdfe01206524912fea28b7dea9e9449673018",
+      "slug": "ae2-import-export-card",
+      "curseforge": {
+        "project": 982512,
+        "file": 8961599
+      }
+    },
+    "mods/AE2MEGAThings-1.21.1-2.0.4.jar": {
+      "size": 183840,
+      "sha256": "97537207b4c68a417a15b5a029f82e55510e0fcaa22be3c97b199bf2c7c5f7b9",
+      "sha1": "5df271ee7c41abe2fa753842b778a4c7ac1290b9",
+      "slug": "ae2-mega-things",
+      "curseforge": {
+        "project": 1150075,
+        "file": 6203833
+      }
+    },
+    "mods/AE2NetworkAnalyzer-1.21-2.1.6-neoforge.jar": {
+      "size": 1690281,
+      "sha256": "cc62127df99680645e2ce9c5b7ed49c98a9a30038dc226fb4c4a8fce5edaa924",
+      "sha1": "51bc7c0cb072195fd0044c67b486c2d80a120b54",
+      "slug": "ae2-network-analyser",
+      "curseforge": {
+        "project": 961856,
+        "file": 9845453
+      }
+    },
+    "mods/AE2-Things-1.4.2-beta.jar": {
+      "size": 66034,
+      "sha256": "9725dd363cc874601737b417ddfe675e4a5ae4a6428bdeb67ac408f775eb4241",
+      "sha1": "593ad26ae4143f529a63cc63b96c6430ebba67c3",
+      "slug": "ae2-things-forge",
+      "curseforge": {
+        "project": 609977,
+        "file": 5637783
+      }
+    },
+    "mods/AI-Improvements-1.21-0.5.3.jar": {
+      "size": 28984,
+      "sha256": "795618769ff1ac782750be9e8faaf3e3d212f1687c3baab98c1282a98a63a41e",
+      "sha1": "b4a8e11384454bcc341043b251db7fb5afdfdf45",
+      "slug": "ai-improvements",
+      "curseforge": {
+        "project": 233019,
+        "file": 5426792
+      }
+    },
+    "mods/alltheleaks-2.0.0-1.21.1-neoforge.jar": {
+      "size": 757150,
+      "sha256": "50d3be75c2ca08a6d942f5c4a1fa6458f88c61b84a26d221e1d0ad83c4d3071a",
+      "sha1": "1f4b2a957a63b04791c238734a6bdaa714d79251",
+      "slug": "alltheleaks",
+      "curseforge": {
+        "project": 1091339,
+        "file": 10671851
+      }
+    },
+    "mods/almanac-neoforge-1.21.1-1.26.11.1.jar": {
+      "size": 430991,
+      "sha256": "df5858e1013c78924c7201a0cd155c83f1aeba740303e94b3d49705937bcc771",
+      "sha1": "b5c46d36aebc046f8f57ffef430dfe3aeb805320",
+      "slug": "almanac-lib",
+      "curseforge": {
+        "project": 1115285,
+        "file": 9415978
+      }
+    },
+    "mods/almostunified_ie-neoforge-1.21.1-1.0.1.jar": {
+      "size": 8743,
+      "sha256": "5b2e69e4ea59c91531915a96122b7debcbacb1498fa9d126fb3ef63716ce4ab1",
+      "sha1": "0940f4ac40f87ba12e6978ad80eb8eb756822aba",
+      "slug": "almost-unified-ie",
+      "curseforge": {
+        "project": 1316631,
+        "file": 7045712
+      }
+    },
+    "mods/almostunified-neoforge-1.21.1-1.5.1.jar": {
+      "size": 297140,
+      "sha256": "dde5092445b2e1b93cd700036aa7fd81679b4157d4a661006ae96514cd8e2988",
+      "sha1": "1e0f808ab82cd4242aaf77f233adb30440faf2ec",
+      "slug": "almostunified",
+      "curseforge": {
+        "project": 633823,
+        "file": 10655828
+      }
+    },
+    "mods/Apotheosis-1.21.1-8.9.1.jar": {
+      "size": 7292376,
+      "sha256": "b8a15ca0d2157fac268e6771ba631680eac1f04e0305e8dc4609782392b3a0ce",
+      "sha1": "ae3e3506ab7a4de8e3e8a01c93f5a28f7aa71b88",
+      "slug": "apotheosis",
+      "curseforge": {
+        "project": 313970,
+        "file": 10463756
+      }
+    },
+    "mods/ApothicAttributes-1.21.1-2.11.0.jar": {
+      "size": 319609,
+      "sha256": "17c42bb6dd5c0d820fe090e1bb5959578cd5ab7b70caf98a2a59b319fcc7e1ba",
+      "sha1": "7ff0e452e10cb582c188626a413037e63db9ca04",
+      "slug": "apothic-attributes",
+      "curseforge": {
+        "project": 898963,
+        "file": 9006294
+      }
+    },
+    "mods/ApothicEnchanting-1.21.1-1.6.4.jar": {
+      "size": 5422885,
+      "sha256": "aff9837f45c1c981d47a9e60b780c37a151ef881937faf5f72092895104c8bbb",
+      "sha1": "d88e75b60e97dae8054ee10f3a92aa2bb812b8b9",
+      "slug": "apothic-enchanting",
+      "curseforge": {
+        "project": 1063926,
+        "file": 9095862
+      }
+    },
+    "mods/ApothicSpawners-1.21.1-1.4.0.jar": {
+      "size": 129784,
+      "sha256": "f0cbc52ad606997789c36fac94ae651ab7e2e21c841e26a952c64041cad9cdbe",
+      "sha1": "b3be29751daea738e691db8949cce079e5aae3be",
+      "slug": "apothic-spawners",
+      "curseforge": {
+        "project": 986583,
+        "file": 8469405
+      }
+    },
+    "mods/appleskin-neoforge-mc1.21-3.0.9.jar": {
+      "size": 75804,
+      "sha256": "38b48dd6231341c9f964ce6e42c57ec866c6cc8f72bec938390a59bafb3922df",
+      "sha1": "81cf0e668f991f83ac8820c386fbd6c9c3602246",
+      "slug": "appleskin",
+      "curseforge": {
+        "project": 248787,
+        "file": 7854442
+      }
+    },
+    "mods/appliedsticks-1.21.1-1.2.1.jar": {
+      "size": 19380,
+      "sha256": "a51d9ec81de049fb6efdcfafbef1cc2d91667491910e65e0cb65b5e5b36bbc17",
+      "sha1": "df1f9c1e00e2ee0b3faa6944e14989c2607ce727",
+      "slug": "applied-construction-sticks",
+      "curseforge": {
+        "project": 1452253,
+        "file": 8587998
+      }
+    },
+    "mods/appliedcooking-6.2.1.jar": {
+      "size": 284952,
+      "sha256": "360ab7bc398c32c270077e454ad1908a1dc6b10c87ffb7ae28a5f204560cc616",
+      "sha1": "768e7cd2715cb3e0da1f279cce7b36db43811a9d",
+      "slug": "applied-cooking",
+      "curseforge": {
+        "project": 689579,
+        "file": 8528851
+      }
+    },
+    "mods/applieddelight-1.1.0.jar": {
+      "size": 157888,
+      "sha256": "3124b2d54e1be5f56f0a5e1a7da1d6caf52f4a2bcf7becba134d43853d2bf791",
+      "sha1": "032c0cf9a0b96380b06d613a09299ee644bafac4",
+      "slug": "applied-delight",
+      "curseforge": {
+        "project": 1621418,
+        "file": 8543077
+      }
+    },
+    "mods/appliedenergistics2-19.2.20.jar": {
+      "size": 8242323,
+      "sha256": "219cbf2b3e677567d843ddeea568eda75db35dea545b04b7b904c8587c264077",
+      "sha1": "6ea9ea3e1c036a1f036173f3f38d4f7badaf1d28",
+      "slug": "applied-energistics-2",
+      "curseforge": {
+        "project": 223794,
+        "file": 9676922
+      }
+    },
+    "mods/ae2wtlib-19.6.1.jar": {
+      "size": 254263,
+      "sha256": "fbb3f1509b632e6e0bc430bcb1ec12e2ca4a3b3a6a16b3823fcae0ebae50d65b",
+      "sha1": "2c6950e74b01478d5f208dc97ab851880cb26f52",
+      "slug": "applied-energistics-2-wireless-terminals",
+      "curseforge": {
+        "project": 459929,
+        "file": 10264445
+      }
+    },
+    "mods/applied-experienced-1.21.1-1.4.1-build-17.jar": {
+      "size": 365686,
+      "sha256": "bef7fd79fa4ee69166b6e90a6e72b465fd414b40eaeff3561ed1c9f38bfbe6ec",
+      "sha1": "66fb13166b4155b315147438614cfc5cbbe5a940",
+      "slug": "applied-experienced",
+      "curseforge": {
+        "project": 1157608,
+        "file": 10629313
+      }
+    },
+    "mods/applied_extended_crafting-1.2.0.jar": {
+      "size": 233697,
+      "sha256": "48179e8eb61b78c11dec19be9bd8f0e45327f467d945361d7ea76ceea50cd2b9",
+      "sha1": "0aa11d9bc5df36024d48cea11a3990ead2db6d20",
+      "slug": "applied-extended-crafting",
+      "curseforge": {
+        "project": 1484112,
+        "file": 8697824
+      }
+    },
+    "mods/AppliedFlux-1.21-2.2.1-neoforge.jar": {
+      "size": 462135,
+      "sha256": "cffabf2ecfd4839cece2b201ae3ac5980c157eff964b9a12a82fdce2065e176c",
+      "sha1": "15c50ac89edb8ea1cea697ee48ea5f6ac618f138",
+      "slug": "applied-flux",
+      "curseforge": {
+        "project": 965012,
+        "file": 10326147
+      }
+    },
+    "mods/Applied-Mekanistics-1.6.3.jar": {
+      "size": 149709,
+      "sha256": "8946fea39451dbce8e709dedbef40a52ba337bdf7a25ac0c4b503800b1bf0773",
+      "sha1": "bec4a47269ec23bca2329742e13409bfde69c5c3",
+      "slug": "applied-mekanistics",
+      "curseforge": {
+        "project": 574300,
+        "file": 7096962
+      }
+    },
+    "mods/applied_oritech-1.0.9-1.21.1.jar": {
+      "size": 225266,
+      "sha256": "ea60a7021fb8be5c055e9ebadeba0563e340be649bdf440c3f0cb6a4cf420e2b",
+      "sha1": "5660fe33791b6531b780ac6fa8bb872b8223859d",
+      "slug": "applied-oritech",
+      "curseforge": {
+        "project": 1686167,
+        "file": 9950878
+      }
+    },
+    "mods/Aquaculture-1.21.1-2.7.22.jar": {
+      "size": 608905,
+      "sha256": "d77cc93b1285e16c2e8dae27565e96c86fbcaec811904b9cdc23a9fc379585ad",
+      "sha1": "972b0ab7f0f07f4dbcb00af80c1addf5325d0683",
+      "slug": "aquaculture",
+      "curseforge": {
+        "project": 60028,
+        "file": 9426623
+      }
+    },
+    "mods/architectury-13.0.12-neoforge.jar": {
+      "size": 584731,
+      "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0",
+      "sha1": "646dace27624ac08ad8d229fe15f6601a8b7fbb2",
+      "slug": "architectury-api",
+      "curseforge": {
+        "project": 419699,
+        "file": 9608861
+      }
+    },
+    "mods/artifacts-neoforge-13.2.5.jar": {
+      "size": 1086922,
+      "sha256": "e36a929420a0a616abdb28f5bbbdb866a426aa3bb78d1b39bc1183927c101ce6",
+      "sha1": "fb6cd3be2d034dde369ffd7558c95c6daa44189e",
+      "slug": "artifacts",
+      "curseforge": {
+        "project": 312353,
+        "file": 8791899
+      }
+    },
+    "mods/athena-neoforge-1.21.1-4.0.6.jar": {
+      "size": 99944,
+      "sha256": "43699885bbce3343916d4c5c4940cf0e3f9f6f02fdeb46e8655e121b42282ec5",
+      "sha1": "4bcbdf388bd5e387beca7c627224aac33584b55b",
+      "slug": "athena",
+      "curseforge": {
+        "project": 841890,
+        "file": 8061947
+      }
+    },
+    "mods/atlas_api-1.21.1-1.2.0.jar": {
+      "size": 28419,
+      "sha256": "42f213c8fc8db43e307dd5b0b726acb2b044548258bcac6c3f666a953688cc64",
+      "sha1": "79487e97bd6dbbd6cfbdbcd4fbf1a7ac34fb8998",
+      "slug": "atlas-api",
+      "curseforge": {
+        "project": 1145462,
+        "file": 6880789
+      }
+    },
+    "mods/attributefix-neoforge-1.21.1-21.1.3.jar": {
+      "size": 19809,
+      "sha256": "b2b20f3d44e824071284c14de3f4d3323d420e1c450040b339a5c37d2c382ad4",
+      "sha1": "7aae849f6d2a6cb1368227407ea5deb552e100ba",
+      "slug": "attributefix",
+      "curseforge": {
+        "project": 280510,
+        "file": 7115922
+      }
+    },
+    "mods/AutochefsDelight-1.21.1-NeoForge-2.1.1.jar": {
+      "size": 23021,
+      "sha256": "c8f280678fac8777480eef3219bbbc46068a19a0d32a8fc220943e53a49c30e1",
+      "sha1": "458b1b460cfc17ffc829775ba26fd0c434163483",
+      "slug": "autochefs-delight",
+      "curseforge": {
+        "project": 964282,
+        "file": 10119439
+      }
+    },
+    "mods/balm-neoforge-1.21.1-21.0.68.jar": {
+      "size": 786009,
+      "sha256": "41aec12fadabbde86c6cad44b69996d6b23e1b8ac3a64ae64e4affeac82f18c5",
+      "sha1": "be8a1146d9d551edb115096c3045711360775fb0",
+      "slug": "balm",
+      "curseforge": {
+        "project": 531761,
+        "file": 10032224
+      }
+    },
+    "mods/baubley-heart-canisters-1.21.1-1.6.0.jar": {
+      "size": 184921,
+      "sha256": "753f567fd8873f9550c361b5cc9891c831f6380d78c653b251a97fbb36d0c6aa",
+      "sha1": "d48d76ecca9f28eb808a2a5eea9a807c4605f3a8",
+      "slug": "baubley-heart-canisters",
+      "curseforge": {
+        "project": 282947,
+        "file": 9558741
+      }
+    },
+    "mods/betterp2p-1.6.0.jar": {
+      "size": 332304,
+      "sha256": "77683e1c1ca5c2330273d4959aaeb58b0d826da55506cb866afb6ff091542dd0",
+      "sha1": "3b2d166f96a11062a7da3523ee0315fe821e54e4",
+      "slug": "betterp2p",
+      "curseforge": {
+        "project": 538092,
+        "file": 10210254
+      }
+    },
+    "mods/biggerbetterendcities-1.21.1-1.0.0.jar": {
+      "size": 22857,
+      "sha256": "6ee234e4f0d69a98b81cad75ae0b87ea1344a73e644a39ca95f26d9e5f16e8d7",
+      "sha1": "c2b43be043ea8a75cbe9a923e22000ad60bed3c5",
+      "slug": "bigger-better-end-cities",
+      "curseforge": {
+        "project": 854786,
+        "file": 6461536
+      }
+    },
+    "mods/blueprint-1.21.1-8.2.5.jar": {
+      "size": 1253479,
+      "sha256": "2828d25a79d2ce20b7cf30e9466ec072f25c2cb778577882af3132d290695e22",
+      "sha1": "9f001f624e0413f660ef9e1a2faa884c0e58f93d",
+      "slug": "blueprint",
+      "curseforge": {
+        "project": 382216,
+        "file": 10326879
+      }
+    },
+    "mods/bmaddon-1.21.1-1.0.5.jar": {
+      "size": 256414,
+      "sha256": "adc8c1a2097b9cb77bf69bfe67f48ee45a5ac01b1ec226727ec25f80741aded1",
+      "sha1": "27081f66e0552de73fb31dd5da60893249ee7b7f",
+      "slug": "bmaddon",
+      "curseforge": {
+        "project": 1526330,
+        "file": 10661478
+      }
+    },
+    "mods/bookshelf-neoforge-1.21.1-21.1.81.jar": {
+      "size": 328813,
+      "sha256": "19e88d40da2b6a114c2b808f7fb469d96e66a5379df0a8a43fcb7834498b3e76",
+      "sha1": "efc4cda6da4dd879f24d057ed0a6413764c9ba40",
+      "slug": "bookshelf",
+      "curseforge": {
+        "project": 228525,
+        "file": 7606240
+      }
+    },
+    "mods/BrandonsCore-1.21.1-3.2.1.309.jar": {
+      "size": 1385131,
+      "sha256": "076b44de51c606e6cdd89694ac0a879fc028d4f0103880ef44f47dbcc69f1d23",
+      "sha1": "ef00bdaaca4e469cc3925d573434d2f84b9d8a14",
+      "slug": "brandons-core",
+      "curseforge": {
+        "project": 231382,
+        "file": 7130990
+      }
+    },
+    "mods/bucketlib-neoforge-1.21-4.1.7.2.jar": {
+      "size": 222519,
+      "sha256": "8017ab02a8407a50e6819b28b2f6b684b9875134be8d7c4771f906999acd6546",
+      "sha1": "c7102052152d0e107c4686eb0d11e4ce00313032",
+      "slug": "bucketlib",
+      "curseforge": {
+        "project": 560156,
+        "file": 8061863
+      }
+    },
+    "mods/buildinggadgets2-21.1.1.jar": {
+      "size": 3861286,
+      "sha256": "cddd7b4345fdc38a4fc2ec0d85b55fd374d19f9edaf652747b95cb7881a72cce",
+      "sha1": "85512ea14d1b7cfd9709649568cda158f5bcdac8",
+      "slug": "building-gadgets",
+      "curseforge": {
+        "project": 298187,
+        "file": 9310471
+      }
+    },
+    "mods/c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar": {
+      "size": 3717706,
+      "sha256": "a04533b015e8e4d411d571c081c3ff7b28fb42ab6dea0046a3cde3e54166befd",
+      "sha1": "469497c209e77742a85020845a361851f14d99e2",
+      "slug": "c2me",
+      "curseforge": {
+        "project": 533097,
+        "file": 9344813
+      }
+    },
+    "mods/carryon-neoforge-1.21.1-2.2.8.jar": {
+      "size": 370879,
+      "sha256": "de96ef570ae18bdc32d9a9a02e5ff90dfffaf1e04fe3dbe4c8989d7cdb3285b8",
+      "sha1": "8c82ba56cc0341633ecebde9480c69cc48d98ddf",
+      "slug": "carry-on",
+      "curseforge": {
+        "project": 274259,
+        "file": 10506458
+      }
+    },
+    "mods/ceramicbucket-neoforge-1.21-6.1.1.0.jar": {
+      "size": 24210,
+      "sha256": "3e1afdaa02935e1f297b15b12a2a8535aa20bcf94a0bf46b67b621b6a759703b",
+      "sha1": "589fe4b7d2e7aed350a45bb8ef5d55c4560fcab8",
+      "slug": "ceramic-bucket",
+      "curseforge": {
+        "project": 363799,
+        "file": 5676627
+      }
+    },
+    "mods/charginggadgets-1.14.1.jar": {
+      "size": 67206,
+      "sha256": "411bae6c95c1c4ab19e0431785341dabe39b6eaf5f132abd00514264243ba2ac",
+      "sha1": "3208ea2ca10d786895d03c2cd3a124d14393b357",
+      "slug": "charging-gadgets",
+      "curseforge": {
+        "project": 399757,
+        "file": 5615790
+      }
+    },
+    "mods/ChickenChunks-1.21.1-2.12.0.103.jar": {
+      "size": 125372,
+      "sha256": "23e35201d5e6ea7e2b17272a101f766d6454103e44c56a2fb0c89fbc7081f213",
+      "sha1": "b6a0435c373f397eb2bad470b0480cc8ae6910e8",
+      "slug": "chicken-chunks-1-8",
+      "curseforge": {
+        "project": 243883,
+        "file": 6045209
+      }
+    },
+    "mods/chisel-neoforge-2.0.2-mc1.21.1.jar": {
+      "size": 8268456,
+      "sha256": "346dee97b4582b9f1031ae1bfea4accef574b492bee5dcea258dafed7290d7d5",
+      "sha1": "5fff0143de5245c81588546447363e1a143c0176",
+      "slug": "chisel-reborn",
+      "curseforge": {
+        "project": 551763,
+        "file": 10606265
+      }
+    },
+    "mods/chunksending-1.21-4.1.jar": {
+      "size": 27213,
+      "sha256": "1cd802922b942891cefc651dc42b2de46cda45158d1ade772323e3538b9ed3ee",
+      "sha1": "bb408feaf8f1e7b9f375475f87a4d96fe781af71",
+      "slug": "chunk-sending-forge-fabric",
+      "curseforge": {
+        "project": 831663,
+        "file": 9051336
+      }
+    },
+    "mods/Chunky-NeoForge-1.4.23.jar": {
+      "size": 340572,
+      "sha256": "d72f235cf1f56f2c374f52c00bdda5034524b28142305a84cfc123a3f92ad274",
+      "sha1": "ab0c74743a653020fe2dfc4986b43e893947f3e9",
+      "slug": "chunky-pregenerator-forge",
+      "curseforge": {
+        "project": 485681,
+        "file": 6383261
+      }
+    },
+    "mods/ClickMachine-1.21.1-9.0.1.jar": {
+      "size": 64086,
+      "sha256": "c1988d3267ab74d32e0e5419418bbcf45b465b10253a944d87cad3439f612545",
+      "sha1": "336cd6baaf1d9de113fc1b5780db790a549ac466",
+      "slug": "click-machine",
+      "curseforge": {
+        "project": 298275,
+        "file": 6751569
+      }
+    },
+    "mods/cloth-config-15.0.166-neoforge.jar": {
+      "size": 1164704,
+      "sha256": "a9e5a11956b9e1600a7a11565987e2903cf20ef1208554c2daf8e6bba73c130f",
+      "sha1": "f884a24fd4ff2f6ad94bc6524e5a03611f4eeb28",
+      "slug": "cloth-config",
+      "curseforge": {
+        "project": 348521,
+        "file": 10271212
+      }
+    },
+    "mods/Clumps-neoforge-1.21.1-19.0.0.1.jar": {
+      "size": 18382,
+      "sha256": "b524ccdace2ef8fd19f5b2074f7de1103ac5065c52553f064c00e098346c293e",
+      "sha1": "fa2576297c7bd12b28aa7070e8141792bd66da4c",
+      "slug": "clumps",
+      "curseforge": {
+        "project": 256717,
+        "file": 5623731
+      }
+    },
+    "mods/cobblegengalore-1.21.1-0.2.9.jar": {
+      "size": 88880,
+      "sha256": "06f2969117c1b79c3114f3cc695f736e78ccab54dc5f8ce81cd585283da42ba2",
+      "sha1": "d08c1d93e7918eebed6e405d0680d11d33c80bf6",
+      "slug": "cobblegen-galore",
+      "curseforge": {
+        "project": 1108467,
+        "file": 8523192
+      }
+    },
+    "mods/CodeChickenLib-1.21.1-4.6.1.537.jar": {
+      "size": 1538504,
+      "sha256": "633b228a4d1d9527737990b52d8dcd81336c25eb06babd6d5b721a85b9e0ff8d",
+      "sha1": "b712c66a742ce8110e35f4e863cbeaa03a6a8cd2",
+      "slug": "codechicken-lib-1-8",
+      "curseforge": {
+        "project": 242818,
+        "file": 10539768
+      }
+    },
+    "mods/collective-1.21.1-9.11.jar": {
+      "size": 1837827,
+      "sha256": "ae10dee8b92d92b2ad4b42377b0e4a18db0c81f5d12d01e2a66923c6a0f0226c",
+      "sha1": "cdac13ec2086bb827b70b23edd87f9f97c5225d3",
+      "slug": "collective",
+      "curseforge": {
+        "project": 342584,
+        "file": 10722196
+      }
+    },
+    "mods/commoncapabilities-1.21.1-neoforge-2.12.2.jar": {
+      "size": 292840,
+      "sha256": "3bd2cfdeda0a044504a824287445caf6ac8686773be5724742dcc9ad75c8f94e",
+      "sha1": "41b87ea9ecfac7c95d9c1f80eb2b53636fa4e32c",
+      "slug": "common-capabilities",
+      "curseforge": {
+        "project": 247007,
+        "file": 10715442
+      }
+    },
+    "mods/ConfiguredDefaults-v21.1.3-1.21.1-NeoForge.jar": {
+      "size": 43521,
+      "sha256": "48b97dada951826b4abf9b2dcab79c0e701bb2980c5bca4977bac7ca0c264ea7",
+      "sha1": "64c6ae1cb0cb37b976bbd0afb2551beae61bcdaa",
+      "slug": "configured-defaults",
+      "curseforge": {
+        "project": 930131,
+        "file": 6060028
+      }
+    },
+    "mods/connectedglass-1.1.15-neoforge-mc1.21.jar": {
+      "size": 829903,
+      "sha256": "418e6aaa959b82ecafb2694bb2ed7e7214abb22ad85c99f9674439c35d100134",
+      "sha1": "9c75921c248c306ae22174effa61f01f9a343bef",
+      "slug": "connected-glass",
+      "curseforge": {
+        "project": 383129,
+        "file": 10624736
+      }
+    },
+    "mods/connectivity-1.21.1-7.7.jar": {
+      "size": 115891,
+      "sha256": "d2f7cecb93199139c4ff783161c4b9ec106589f72bb3febe85349178e7547cf3",
+      "sha1": "b4900c9a46123e2c7d6bfd653abbced92aab560b",
+      "slug": "connectivity",
+      "curseforge": {
+        "project": 470193,
+        "file": 9008904
+      }
+    },
+    "mods/ConstructionSticks-1.21.1-1.5.1.jar": {
+      "size": 264755,
+      "sha256": "5a1298219c9af8598b26031f41c9382d54d46248fd9dacbc6153241fd8498be9",
+      "sha1": "9702e629917670558e4a8fbbd79ae2824c8a1c40",
+      "slug": "construction-sticks",
+      "curseforge": {
+        "project": 1156098,
+        "file": 10062952
+      }
+    },
+    "mods/cookingforblockheads-neoforge-1.21.1-21.1.26.jar": {
+      "size": 1270630,
+      "sha256": "5c2a7a9ffc65b3f334c1afd508581cc1ecffccab192b8f6c197db8127ae4bfb2",
+      "sha1": "8e200c033b37c358b81ba0225181b2871848311a",
+      "slug": "cooking-for-blockheads",
+      "curseforge": {
+        "project": 231484,
+        "file": 10031270
+      }
+    },
+    "mods/cosmeticarmorreworked-1.21.1-v1-neoforge.jar": {
+      "size": 92722,
+      "sha256": "6328049755735159c55f5918ac301cff53a8d8790c3fe63e32e7d8a0e37f123f",
+      "sha1": "5f1e699cd0888b857ec63f01adaeb3571848bfea",
+      "slug": "cosmetic-armor-reworked",
+      "curseforge": {
+        "project": 237307,
+        "file": 5610814
+      }
+    },
+    "mods/crafting_on_a_stick-1.21.0.6.jar": {
+      "size": 78732,
+      "sha256": "dc90054bc50fcf4680e33e1515629e2c92508c04d5594afd0eeb08777ad5c9b7",
+      "sha1": "1ba14315b4d13e3720d6317b399426343f9b05cd",
+      "slug": "crafting-on-a-stick",
+      "curseforge": {
+        "project": 577850,
+        "file": 8382581
+      }
+    },
+    "mods/craftingtweaks-neoforge-1.21.1-21.1.11.jar": {
+      "size": 256086,
+      "sha256": "0964fefc4a07120a53232b2d934fac4baf15fdaa99b69add30a18a642bc1cf98",
+      "sha1": "b6252039445978a742f439fc398f2a198b86bd4e",
+      "slug": "crafting-tweaks",
+      "curseforge": {
+        "project": 233071,
+        "file": 8697050
+      }
+    },
+    "mods/crust_to_cosmos-0.6.6.jar": {
+      "size": 1358415,
+      "sha256": "826a1fc8f27b5884c9a89ece50a82aa53ca306c780a8e4c80e4721792e23b7ab",
+      "sha1": "f0e54818d8cf822c069a9d6e6ad4001d019054ed",
+      "slug": "crust_to_cosmos",
+      "companion": true,
+      "version": "0.6.6"
+    },
+    "mods/cryonicconfig-neoforge-1.0.1-mc1.21.11.jar": {
+      "size": 132340,
+      "sha256": "2cf59ec74fff49aa0c6cf205937437d7d0801f0195d3668e37559abb38c07969",
+      "sha1": "199191fd7ca706512544ba2664987b869c4c8f01",
+      "slug": "cryonicconfig",
+      "curseforge": {
+        "project": 1208896,
+        "file": 10604948
+      }
+    },
+    "mods/Cucumber-1.21.1-8.0.16.jar": {
+      "size": 275588,
+      "sha256": "371f9551c676b76a39d5580be28f5cfeff364e131ad138fbf7108aeb2712f43f",
+      "sha1": "0e97553af44d39d1976fe6feb4baf1c30c6b2f06",
+      "slug": "cucumber",
+      "curseforge": {
+        "project": 272335,
+        "file": 8035802
+      }
+    },
+    "mods/cupboard-1.21.1-4.4.jar": {
+      "size": 30530,
+      "sha256": "e536613ea38f21f069be03c4be7fcd1d1a98d3bbfd44efc07bd7f0d39f6ef096",
+      "sha1": "2a2edafd91e922b76ef976a7edefa66f3aaa6f5f",
+      "slug": "cupboard",
+      "curseforge": {
+        "project": 326652,
+        "file": 10414983
+      }
+    },
+    "mods/curios-neoforge-9.6.1-1.21.1.jar": {
+      "size": 411934,
+      "sha256": "84188457b9ef22e74113f1856fca7ffeb1195445627bfdf976f2e3006f0f3f5b",
+      "sha1": "0655348ff267e114dff016332ea7ed4527b43284",
+      "slug": "curios",
+      "curseforge": {
+        "project": 309927,
+        "file": 9806453
+      }
+    },
+    "mods/cyclic-1.21.1-1.14.2.jar": {
+      "size": 4497184,
+      "sha256": "96c3d595c51ab6ad9d159cebbf5bc646f868afa2b66b101021320112d7a0d5e9",
+      "sha1": "8810dfeface7befb1e456ef3f04cdb94e5760a9d",
+      "slug": "cyclic",
+      "curseforge": {
+        "project": 239286,
+        "file": 8611876
+      }
+    },
+    "mods/cyclopscore-1.21.1-neoforge-1.31.1.jar": {
+      "size": 1222829,
+      "sha256": "0dec2b777f899680326a9300f13235828da6bc28cb5ecd74a748d47e132c21bb",
+      "sha1": "1186a264893b4d259bf99846cd78694c05fb087e",
+      "slug": "cyclops-core",
+      "curseforge": {
+        "project": 232758,
+        "file": 10643032
+      }
+    },
+    "mods/darkutils-neoforge-1.21.1-21.1.1.jar": {
+      "size": 201305,
+      "sha256": "0935344092f0688022ff159d2eb317f5a06ebc955656b88bd819bfbd14994e7d",
+      "sha1": "7a53db19cc8d807bcdb8b30a4f4c373b9bf5c0b2",
+      "slug": "dark-utilities",
+      "curseforge": {
+        "project": 242195,
+        "file": 7336064
+      }
+    },
+    "mods/deeperdarker-neoforge-1.21.1-1.4.1.jar": {
+      "size": 3906057,
+      "sha256": "eee3f51222b0bcc714def002ff089ac9e131d3cae4575b542fd0a7dd101fe0af",
+      "sha1": "b6094adde68bd4b909bc75c64901e1f3fb99ad8f",
+      "slug": "deeperdarker",
+      "curseforge": {
+        "project": 659011,
+        "file": 8201775
+      }
+    },
+    "mods/disenchanting_table-merged-1.21.1-5.0.2.jar": {
+      "size": 306197,
+      "sha256": "bdb4f294f968b0e5bb75fe4b9bfe65563add01da2e34df81ba6c65fb7e77dc9c",
+      "sha1": "c054a8bef63addff4d4a9520ec4c7a915c3fc1d1",
+      "slug": "dis-enchanting-table",
+      "curseforge": {
+        "project": 933354,
+        "file": 6581607
+      }
+    },
+    "mods/Draconic-Evolution-1.21.1-3.1.4.633.jar": {
+      "size": 6046229,
+      "sha256": "e89f3a23a5478e35099905d7c08f9f6a2ff70289e964904e91f06a7ceeed39b5",
+      "sha1": "42ccf634a2a167db9cda533507909dd0524f2798",
+      "slug": "draconic-evolution",
+      "curseforge": {
+        "project": 223565,
+        "file": 8797042
+      }
+    },
+    "mods/dysoncubeproject-1.0.5.jar": {
+      "size": 538975,
+      "sha256": "9b28c535fbf0dcc78460fcba619099db97121abe13cb83400faaafc8e7e8bbe5",
+      "sha1": "d44cd95808bfb583990829da776b69da95b97e6a",
+      "slug": "dyson-cube-project",
+      "curseforge": {
+        "project": 1345066,
+        "file": 8082907
+      }
+    },
+    "mods/easy-villagers-neoforge-1.21.1-1.1.49.jar": {
+      "size": 456636,
+      "sha256": "430a4b534c27d2fbbdf6c40bc3b9887a89a59d1a8cad6301246afc66dc721715",
+      "sha1": "bb021918037fb2ceba03456948eaa966c7f28d53",
+      "slug": "easy-villagers",
+      "curseforge": {
+        "project": 400514,
+        "file": 9289481
+      }
+    },
+    "mods/Emojiful-Neoforge-1.21-5.2.5-all.jar": {
+      "size": 261237,
+      "sha256": "a3a951953df67539f0aebd43dac2b088c7ccd7955af8bc412e696811d391277c",
+      "sha1": "e56a86ad3d8db0d4616490906e71ffba8dec49b6",
+      "slug": "emojiful",
+      "curseforge": {
+        "project": 284324,
+        "file": 9818341
+      }
+    },
+    "mods/enderio-8.2.15-beta.jar": {
+      "size": 6681895,
+      "sha256": "eed860b5b15e7d9923206ed6c48c650dd617d6a329469b78f40f06aab1fe39a4",
+      "sha1": "4a1e75fa24a68132c75a4a505aaed03c2650f9cd",
+      "slug": "ender-io",
+      "curseforge": {
+        "project": 64578,
+        "file": 10311053
+      }
+    },
+    "mods/enderio_conduit_opt-1.1.7-1.21.1.jar": {
+      "size": 99727,
+      "sha256": "0a3b458ac5fe0896ab78f1de875fa0d3f775fcefa145a91bc54713c9351820f3",
+      "sha1": "332309d0089cc2e1a9aa21747f0b82d81b270c34",
+      "slug": "ender-io-conduit-optimizer",
+      "curseforge": {
+        "project": 1575307,
+        "file": 9569720
+      }
+    },
+    "mods/enderchests-neoforge-1.21.1-1.0.jar": {
+      "size": 276736,
+      "sha256": "97bd54ca47564fecc1e3532f41cf36dcdb305efa9cf1594fd139498d20402f6a",
+      "sha1": "ff47e1a4ff4f2633706b0657c098eabbf09530da",
+      "slug": "enderchests",
+      "curseforge": {
+        "project": 363535,
+        "file": 6913788
+      }
+    },
+    "mods/enderio_evolution-3.1.6-NeoForge-1.21.1.jar": {
+      "size": 977964,
+      "sha256": "eb42c81fc44ddd6d9159691bd90fd138fa10bde165f31eb55dc5d8331fb83020",
+      "sha1": "e2daa065f4897cbdceefbc7002fdff8595a720d0",
+      "slug": "enderio-evolution",
+      "curseforge": {
+        "project": 1453074,
+        "file": 9569722
+      }
+    },
+    "mods/endersdelight-1.3.1.jar": {
+      "size": 152797,
+      "sha256": "dbc7622fa6e3a7168e222ccd70eb1c37dfb71bf935efb5bae4dd60b06978ad48",
+      "sha1": "a3a9f7fd621f14461d37357463dbd16c67d2badf",
+      "slug": "enders-delight",
+      "curseforge": {
+        "project": 827163,
+        "file": 8570814
+      }
+    },
+    "mods/endertanks-neoforge-1.21.1-1.0.jar": {
+      "size": 274940,
+      "sha256": "2a125e8f8c8f584d858628e00ea0bc8f0b99e370dc23c248a5a785d5fb937241",
+      "sha1": "b3836c12302d91526feae82d536244321b66abe3",
+      "slug": "endertanks",
+      "curseforge": {
+        "project": 59613,
+        "file": 6913812
+      }
+    },
+    "mods/ends_delight-2.6.1+neoforge.1.21.1.jar": {
+      "size": 258124,
+      "sha256": "030593aa0957520b114c7ab36532cbf3c63c02d7d1bff86331b8bd9fc4145c4e",
+      "sha1": "0613a535d82b7a3d51d0caf0e04b082cb4c062e9",
+      "slug": "ends-delight",
+      "curseforge": {
+        "project": 662675,
+        "file": 8335027
+      }
+    },
+    "mods/energymeter-neoforge-1.21.1-0.6.0.jar": {
+      "size": 398803,
+      "sha256": "9ffa9863d80fb15855d92f399c1bcf36d833b8cf325398f687920cef0e87b8df",
+      "sha1": "9bc13968746081d1af99ea213ac485ecf58daf30",
+      "slug": "energymeter",
+      "curseforge": {
+        "project": 532169,
+        "file": 9396087
+      }
+    },
+    "mods/entangled-1.4.1-neoforge-mc1.21.jar": {
+      "size": 131085,
+      "sha256": "d0626f54f1854502c0e794254d69cdb4e06ee569d4260b2a8da585cea83d1d9e",
+      "sha1": "15a4b0092a36ca6aa31617b92e1856b65732b91c",
+      "slug": "entangled",
+      "curseforge": {
+        "project": 301034,
+        "file": 10599924
+      }
+    },
+    "mods/environmental-1.21.1-5.1.2.jar": {
+      "size": 7943192,
+      "sha256": "8a87d927d3b9c50762668af56ab776987a5a05a73b5f0dc1772f0cee9fcd7874",
+      "sha1": "08c744a34cce9c7561f40e22c373b7a64bfa277b",
+      "slug": "environmental",
+      "curseforge": {
+        "project": 388992,
+        "file": 10479661
+      }
+    },
+    "mods/envirocore-neoforge-1.21.1-3.2.2.jar": {
+      "size": 1190761,
+      "sha256": "7ef92ebae718c39bbd923728f397f6db2a54e1ec761c19b54d36d753844d3b09",
+      "sha1": "32ca04b3577a526039685e7ffcdb3354389d3a5f",
+      "slug": "environmental-core",
+      "curseforge": {
+        "project": 345795,
+        "file": 9638788
+      }
+    },
+    "mods/enviroenergy-neoforge-1.21.1-3.1.4.jar": {
+      "size": 161279,
+      "sha256": "7c84ac680880f11902fadad38e474c227ef882b50aa2f4ea6579593979e37f14",
+      "sha1": "fd883d4571ac5c9e6aca127b0f2368569a801edc",
+      "slug": "environmental-energy",
+      "curseforge": {
+        "project": 345798,
+        "file": 9638807
+      }
+    },
+    "mods/etlunar-neoforge-1.21.1-2.2.0.jar": {
+      "size": 96755,
+      "sha256": "7d060f0101c6c71b54d37a34d52cd9740f00931886039be5064b5913a43fb8f7",
+      "sha1": "ad87d12015bc2d001bfa0eef9114513d84f71e38",
+      "slug": "environmental-lunartech",
+      "curseforge": {
+        "project": 253565,
+        "file": 9638811
+      }
+    },
+    "mods/enviromats-neoforge-1.21.1-2.2.1.jar": {
+      "size": 2090543,
+      "sha256": "fda0a866449f517fcafe8f7bf066c999b0306d1e7135e1c3a9c776dd38465553",
+      "sha1": "560be14cb73b54d9101d3f4b16938b23dbe5f196",
+      "slug": "environmental-materials",
+      "curseforge": {
+        "project": 278825,
+        "file": 9520733
+      }
+    },
+    "mods/envirotech-neoforge-1.21.1-3.3.2.jar": {
+      "size": 275536,
+      "sha256": "0af3dcf75216a530a48038bffd47c2d10a4d77f609dd6209f977b1e8204b72e6",
+      "sha1": "3a40778a66b62aec08ce10d2ecc83c085d3d4f4f",
+      "slug": "environmental-tech",
+      "curseforge": {
+        "project": 245453,
+        "file": 9638798
+      }
+    },
+    "mods/ExtendedAE-1.21-2.2.44-neoforge.jar": {
+      "size": 5923314,
+      "sha256": "0dfb55c30f0ac848d804497975b5af4759160d055fb8a0e4aad55077658c4042",
+      "sha1": "485283ea4dfa3b202f2ebd753df01a0f844799a3",
+      "slug": "ex-pattern-provider",
+      "curseforge": {
+        "project": 892005,
+        "file": 9884657
+      }
+    },
+    "mods/experiencelib-1.21.1-1.2.1.jar": {
+      "size": 169856,
+      "sha256": "0b131b76087dd361735d6cf05e9223c68d0a2acdb022ca5f4616aa36a66d938a",
+      "sha1": "82a964a6a68519ade986760e964bb3309933671a",
+      "slug": "experiencelib",
+      "curseforge": {
+        "project": 1156551,
+        "file": 7705470
+      }
+    },
+    "mods/ExplorersCompass-1.21.1-3.4.0-neoforge.jar": {
+      "size": 174668,
+      "sha256": "71e7b47bd88c9c210d7c06fe5276736fc2e225e869778216537d584e6d1faf24",
+      "sha1": "9f62af344988a6e2d855b113e61cf0e1611c7e0f",
+      "slug": "explorers-compass",
+      "curseforge": {
+        "project": 491794,
+        "file": 7892943
+      }
+    },
+    "mods/ExtendedCrafting-1.21.1-7.0.9.jar": {
+      "size": 670886,
+      "sha256": "8f40db51bbd946709c17614eca2e661c32141480ea6942d332154c9b3545cbaf",
+      "sha1": "afdcb086bb3c7b45286c05701bc217c3dd3e4bab",
+      "slug": "extended-crafting",
+      "curseforge": {
+        "project": 268387,
+        "file": 8796905
+      }
+    },
+    "mods/factory_blocks-neoforge-1.4.3-mc1.21.1.jar": {
+      "size": 830906,
+      "sha256": "92ac6a0036b91bd31a18e911c80dd34ac5700cf3f53ed4ebeed95f1e2a5425fb",
+      "sha1": "4e981c009474c5176110534220e326ddf863e226",
+      "slug": "factory-blocks",
+      "curseforge": {
+        "project": 640001,
+        "file": 10608668
+      }
+    },
+    "mods/fancymenu_neoforge_3.11.2_MC_1.21.1.jar": {
+      "size": 37876692,
+      "sha256": "4f700ca20bbdac4d715ad0070addec1e2b6b1da386f59eabd8f101ca414697b1",
+      "sha1": "9433f75ff1e4f78d92167c449e814a3435aa11eb",
+      "slug": "fancymenu",
+      "curseforge": {
+        "project": 367706,
+        "file": 10203525
+      }
+    },
+    "mods/FarmersDelight-1.21.1-1.3.4.jar": {
+      "size": 3160490,
+      "sha256": "139ad7696462c89c03eea463f805abffa552526c5dadaadae221dd9624cb197c",
+      "sha1": "27675ddfcb8cc37e6ea1ab6c15051c7949d94657",
+      "slug": "farmers-delight",
+      "curseforge": {
+        "project": 398521,
+        "file": 8765184
+      }
+    },
+    "mods/farmingforblockheads-neoforge-1.21.1-21.1.14.jar": {
+      "size": 895570,
+      "sha256": "473e1e2fe970df030119f4d1e0214bcf0fd9b1673912c63bf6c5b5a75e65d2de",
+      "sha1": "82f5f635cc73610d34a493ec067e28cd4659cbbb",
+      "slug": "farming-for-blockheads",
+      "curseforge": {
+        "project": 261924,
+        "file": 8969759
+      }
+    },
+    "mods/fastasyncworldsave-1.21.1-2.7.jar": {
+      "size": 15178,
+      "sha256": "c4e97ef52f7988a6350d19a60d1b99691ba9bcd033ef142b8038af91c24b4f56",
+      "sha1": "efa81a09577139e181ce5ae8f645edd9dfeddf15",
+      "slug": "fast-async-world-save-forge-fabric",
+      "curseforge": {
+        "project": 951499,
+        "file": 10220664
+      }
+    },
+    "mods/fastleafdecay-35.jar": {
+      "size": 9511,
+      "sha256": "0b90f259caef64c3aa09d05427859990a51adec072540a9c598370b86c966a98",
+      "sha1": "589f05dcd58d3708cee9046b23fe11fb81a25d2e",
+      "slug": "fast-leaf-decay",
+      "curseforge": {
+        "project": 230976,
+        "file": 5849090
+      }
+    },
+    "mods/FastFurnace-1.21.1-9.0.1.jar": {
+      "size": 4623,
+      "sha256": "4a8743c5d870aa9885d65e20d728c76fec894e01e81d1b49ef0f4459a67f0eea",
+      "sha1": "acdcdc7c61b49b3b04490fce9843dcf8b531dfc3",
+      "slug": "fastfurnace",
+      "curseforge": {
+        "project": 299540,
+        "file": 6751551
+      }
+    },
+    "mods/FastSuite-1.21.1-6.0.7.jar": {
+      "size": 28193,
+      "sha256": "3e274cd01bdc27dff8e2514213f1c45306c86fe38e4271a4209bc1471de6c70d",
+      "sha1": "664e62684311f727f1fac18f0de28e5317874b7e",
+      "slug": "fastsuite",
+      "curseforge": {
+        "project": 475117,
+        "file": 7527945
+      }
+    },
+    "mods/FastWorkbench-1.21.1-9.1.3.jar": {
+      "size": 28635,
+      "sha256": "abf593ba1584c761f198989008d334c95932afe0a7c6b16af4baa16b54fd1449",
+      "sha1": "7343b63ded70c0546811c768118d16d3a86418ee",
+      "slug": "fastworkbench",
+      "curseforge": {
+        "project": 288885,
+        "file": 6751534
+      }
+    },
+    "mods/ferritecore-7.0.3-neoforge.jar": {
+      "size": 121559,
+      "sha256": "d87ea28262715ebff45b8a82d493e6b468e7a4521bc021df5d88302196d030a8",
+      "sha1": "9563692efb708b6b568df27a01ec52f6311928ef",
+      "slug": "ferritecore",
+      "curseforge": {
+        "project": 429235,
+        "file": 7524151
+      }
+    },
+    "mods/flerovium-neoforge-1.21.1-1.2.1-all.jar": {
+      "size": 194063,
+      "sha256": "210dffecdef7bf7293956f0ef83921c9cb8a099616975dd001ba282d75f8a9e9",
+      "sha1": "d2b939556fec04a6da6e517a5e857e6dabe9e364",
+      "slug": "flerovium",
+      "curseforge": {
+        "project": 1142875,
+        "file": 9810057
+      }
+    },
+    "mods/flib-1.21.1-0.2.9.jar": {
+      "size": 286502,
+      "sha256": "d7542a4034314d82c644db4a37551e56873b7e811cbe0eb781c2fb54afe3b2ef",
+      "sha1": "875625c1042a21139f3931011cfcc7832df31a7d",
+      "slug": "flib",
+      "curseforge": {
+        "project": 661261,
+        "file": 8611586
+      }
+    },
+    "mods/FluxNetworks-1.21.1-8.0.0.jar": {
+      "size": 535938,
+      "sha256": "29e511b2d76f85bd247aa213a92bb059ecc037fcc3fed82baffcff97b638d3a6",
+      "sha1": "183342f454428084748f2784c8efd748664a9f9c",
+      "slug": "flux-networks",
+      "curseforge": {
+        "project": 248020,
+        "file": 6089446
+      }
+    },
+    "mods/ftb-backups-3-21.1.6.jar": {
+      "size": 91562,
+      "sha256": "cc8f3ebcafd0036c65c3ab06bbe0e66477b7ce2a5249a095b79e506e6cff551b",
+      "sha1": "9bf8f981da4798a2d10cae96242d3aa61dbd6635",
+      "slug": "ftb-backups-3",
+      "curseforge": {
+        "project": 1294188,
+        "file": 10380295
+      }
+    },
+    "mods/ftb-chunks-neoforge-2101.1.25.jar": {
+      "size": 671428,
+      "sha256": "9b6d970fbffd59a1ba39f167bd0561390e526e19dcc2055e3acdd4a5292bb25b",
+      "sha1": "41188aab15ee24572ed045e3af9ff49732fae227",
+      "slug": "ftb-chunks-forge",
+      "curseforge": {
+        "project": 314906,
+        "file": 10122163
+      }
+    },
+    "mods/ftb-economy-21.1.1.jar": {
+      "size": 558921,
+      "sha256": "3ffc02eebda4258502954c2d33bd84cf75b4fb21198412936e2d147488bc2fe7",
+      "sha1": "d04a2c6d73c3e665640cb055d5a69ed59bce250f",
+      "slug": "ftb-economy",
+      "curseforge": {
+        "project": 1860700,
+        "file": 10132129
+      }
+    },
+    "mods/ftb-essentials-neoforge-2101.1.10.jar": {
+      "size": 217288,
+      "sha256": "a61de1b883ec9d6d652276f453e8e60b18bd315fef8c62f21d6545260d526587",
+      "sha1": "fa7b3d1b06c0285dcbe8e53a27d44cd7f8d15726",
+      "slug": "ftb-essentials",
+      "curseforge": {
+        "project": 410811,
+        "file": 8442866
+      }
+    },
+    "mods/ftb-filter-system-neoforge-21.1.5.jar": {
+      "size": 228337,
+      "sha256": "0d6b9fe2d0d26ed326ed074b18d436d51e2a610042577093b2bba71f895f243b",
+      "sha1": "77181915b5850f6e6685f4a3145b0dce84e01f73",
+      "slug": "ftb-filter-system",
+      "curseforge": {
+        "project": 943925,
+        "file": 9698388
+      }
+    },
+    "mods/ftb-library-neoforge-2101.1.41.jar": {
+      "size": 1709635,
+      "sha256": "c77728d73d363f50736c0e1ef071fd32f9743883e9352684737f352fcc042a7a",
+      "sha1": "74f01c5288fa370996e18260597b46ec58bc4c55",
+      "slug": "ftb-library-forge",
+      "curseforge": {
+        "project": 404465,
+        "file": 10116940
+      }
+    },
+    "mods/ftb-quests-neoforge-2101.1.42.jar": {
+      "size": 1748879,
+      "sha256": "06457189752ba30e68580fd5052f3bf9628d4b9089c460bee05263800b705797",
+      "sha1": "d9572906eaf9d35737ccef7c9fcea5b1681b7950",
+      "slug": "ftb-quests-forge",
+      "curseforge": {
+        "project": 289412,
+        "file": 10412788
+      }
+    },
+    "mods/ftb-ranks-neoforge-2101.1.5.jar": {
+      "size": 89561,
+      "sha256": "c0263094864923125d51f5d44f2e33e87ffade6fa0e421f47ebcc1d45219421c",
+      "sha1": "04fc76654d3818e658e35b597a056265b09920c2",
+      "slug": "ftb-ranks-forge",
+      "curseforge": {
+        "project": 314905,
+        "file": 8878560
+      }
+    },
+    "mods/ftb-teams-neoforge-2101.1.12.jar": {
+      "size": 308430,
+      "sha256": "b3f33436070b7ae4a706280561f1d2f1d1eb1a089cb13ec9851e99646165aed2",
+      "sha1": "9c831fbbbccf2178827c3ccf278b2f2a0ce57306",
+      "slug": "ftb-teams-forge",
+      "curseforge": {
+        "project": 404468,
+        "file": 9434081
+      }
+    },
+    "mods/ftb-ultimine-neoforge-2101.1.17.jar": {
+      "size": 188562,
+      "sha256": "2d125db5ed976fbb36613cb72186d4d47ad05f465fdbf8436dd0e91d938d5c42",
+      "sha1": "ed37944a71b80bba3c65558cbbb83b88a65ec5ec",
+      "slug": "ftb-ultimine-forge",
+      "curseforge": {
+        "project": 386134,
+        "file": 10522236
+      }
+    },
+    "mods/ftb-xmod-compat-neoforge-21.1.15.jar": {
+      "size": 156168,
+      "sha256": "bd402a6d2dd6e32932e4cd4f8b5df40f08b50253d055da01037775fa2d81ccf5",
+      "sha1": "8c5fe7c6f070ef82603a9a95ee84bd6bfac4e38f",
+      "slug": "ftb-xmod-compat",
+      "curseforge": {
+        "project": 889915,
+        "file": 10118842
+      }
+    },
+    "mods/functionalstorage-1.21.1-1.5.8.jar": {
+      "size": 810628,
+      "sha256": "e3e7368c28a24e7de5b877988aa92cc94ca7417c8f60b7d28e7f584a94a51147",
+      "sha1": "f5978bb49b71e94d7063502c0fad0202ebbefbcc",
+      "slug": "functional-storage",
+      "curseforge": {
+        "project": 556861,
+        "file": 8459097
+      }
+    },
+    "mods/gag-neoforge-1.21.1-5.2.0.jar": {
+      "size": 540286,
+      "sha256": "e8e2b042fa2a69232006687d3733c5e0964a7d450b9d01fbe76f2c920c199f95",
+      "sha1": "64558e112de6c395a8f31afbef91f9e93ebc81fb",
+      "slug": "gag",
+      "curseforge": {
+        "project": 694962,
+        "file": 7261542
+      }
+    },
+    "mods/GatewaysToEternity-1.21.1-5.1.0.jar": {
+      "size": 646451,
+      "sha256": "5e4f87781e045e67492c0589b1062504df76ca33215ab0358fc8e4a1be5efac5",
+      "sha1": "f91a593378209f527fe81e731ca60fe8f8da2319",
+      "slug": "gateways-to-eternity",
+      "curseforge": {
+        "project": 417802,
+        "file": 6926284
+      }
+    },
+    "mods/1.21.1-neoforge-GatewaysJS-2.0.jar": {
+      "size": 97052,
+      "sha256": "d329ddefc7a5e0e6ad7990259dafb6b5ce608c4dcaf2ae8bff327ba78cf779c5",
+      "sha1": "587526957cca39595c7740bda13eb977eb167a02",
+      "slug": "gatewaysjs",
+      "curseforge": {
+        "project": 1508814,
+        "file": 9388500
+      }
+    },
+    "mods/geckolib-neoforge-1.21.1-4.9.6.jar": {
+      "size": 639024,
+      "sha256": "f1d8bb6beb736d566e1ef5f9cf53ffe32d820668c79ca4599c856c61f4aed9ee",
+      "sha1": "56a92ca535021e7ebcc55c51617500d708416ca0",
+      "slug": "geckolib",
+      "curseforge": {
+        "project": 388172,
+        "file": 9939003
+      }
+    },
+    "mods/generatorgalore-1.21.1-1.7.0.jar": {
+      "size": 398332,
+      "sha256": "64cac6f13f16e21b37bbdd98b360e5533033297fdae4b92fe2c2d69a4f05d2d4",
+      "sha1": "65864a573723023ad2d86941a1baa00efb7eb756",
+      "slug": "generatorgalore",
+      "curseforge": {
+        "project": 691049,
+        "file": 8756430
+      }
+    },
+    "mods/Glassential-renewed-1.21.1-3.4.9.jar": {
+      "size": 784286,
+      "sha256": "f120c546893de97d615a336d3ba79eb697e6106035c4281e31cdbe15ce52879f",
+      "sha1": "428f510258503d20a251eb8455f0bc4459036bec",
+      "slug": "glassential-renewed",
+      "curseforge": {
+        "project": 945149,
+        "file": 10703245
+      }
+    },
+    "mods/Glodium-1.21-2.2-neoforge.jar": {
+      "size": 61377,
+      "sha256": "369e99753df0bdc90a38a8c52df4abb37baf6b18c6ca130af4c7bc75fb160a85",
+      "sha1": "9f61a3162665ad0b37f6f268339ac98097af1a87",
+      "slug": "glodium",
+      "curseforge": {
+        "project": 957920,
+        "file": 5821676
+      }
+    },
+    "mods/graveless-neoforge-1.21.1-1.4.0.jar": {
+      "size": 286779,
+      "sha256": "b8cd53a4143ccc2b771764f0917e0c655aa8cb8ebc67a6d6e002a69c908863f4",
+      "sha1": "00fe20bc98396c7a86862d491fa2f053d404854e",
+      "slug": "graveless",
+      "curseforge": {
+        "project": 1646227,
+        "file": 10253465
+      }
+    },
+    "mods/growthacceleratortiers-2.0.1+1.21.1.jar": {
+      "size": 141928,
+      "sha256": "79b2c075cefb4bb3bd615970f396ad7aac648239aa6cc34b4ab6dfd265f24342",
+      "sha1": "355ffb2af8a07f1f58f2647a85a7994380266a13",
+      "slug": "growth-accelerator-tiers",
+      "curseforge": {
+        "project": 1316818,
+        "file": 9212851
+      }
+    },
+    "mods/guideme-21.1.22.jar": {
+      "size": 9332340,
+      "sha256": "108337ff98c706b18ed2fbec077b3337ba72c08f8b46a273534886280e89ef0d",
+      "sha1": "eb2f531c91566a0f119b4b3a3acd927b48b6b27e",
+      "slug": "guideme",
+      "curseforge": {
+        "project": 1173950,
+        "file": 9366366
+      }
+    },
+    "mods/horsepowered-2.7.13.jar": {
+      "size": 551865,
+      "sha256": "cb7156256a9a2a8321bcc68a9c9fc4d1b2c4ea805d7d1e4d0dcc767123046ac1",
+      "sha1": "14c235915e4a1a5a8e9b2ec3e2b7571604f7f4f5",
+      "slug": "horse-powered",
+      "curseforge": {
+        "project": 1408330,
+        "file": 10385287
+      }
+    },
+    "mods/HostileNeuralNetworks-1.21.1-6.6.0.jar": {
+      "size": 495224,
+      "sha256": "e001ae03bf41c033c7fed28980ea1076d75086a4e5292e37627969cbaa5a26d6",
+      "sha1": "2297da34b6fd7591ecedb2894d38f77558f4538c",
+      "slug": "hostile-neural-networks",
+      "curseforge": {
+        "project": 552574,
+        "file": 9712530
+      }
+    },
+    "mods/hpslib-1.21.1-neoforge-1.12.0.jar": {
+      "size": 321019,
+      "sha256": "acc570483b2a64bf2269f3f73f9fdd6a5b4db296b41ee3718009fe1f7d4cecac",
+      "sha1": "1e324ca2040a3024bc358bbd05f9197415c408dc",
+      "slug": "hpslib",
+      "curseforge": {
+        "project": 1852767,
+        "file": 10591004
+      }
+    },
+    "mods/hyperbox-1.21-6.0.0.1.jar": {
+      "size": 262385,
+      "sha256": "b55543002b185d79cb2b3d9001616bcf6f743d2ed4aa39a9280456dc4f60db8c",
+      "sha1": "83ca23a9a74f81382cac9efa618f76f707261ffd",
+      "slug": "hyperbox",
+      "curseforge": {
+        "project": 435405,
+        "file": 5555553
+      }
+    },
+    "mods/Iceberg-1.21.1-neoforge-1.3.3.jar": {
+      "size": 212936,
+      "sha256": "1eac4b5a560a6d094e2a8c82a1253577aa5437d5c34a57bd74571fb59abacc97",
+      "sha1": "684ec83e3b13191d0b759d62135ade3e4deea99b",
+      "slug": "iceberg",
+      "curseforge": {
+        "project": 520110,
+        "file": 10170717
+      }
+    },
+    "mods/ifwootaddon-21.1.2.2.jar": {
+      "size": 91932,
+      "sha256": "494492c2fc977fb0f7cc2dfd8b823569c3446c822331a78448c0ad62224210b3",
+      "sha1": "08397345a049e68d49bba49e9de2d4c3dd6594a7",
+      "slug": "ifwootaddon",
+      "curseforge": {
+        "project": 1364106,
+        "file": 7936740
+      }
+    },
+    "mods/ImmersiveConvergence-1.21.1-2.0.0-b126-release.jar": {
+      "size": 1851349,
+      "sha256": "c5a9ee40e1d528a607178846b3eda927c0e6ac60e16e91f19da1576974c212b3",
+      "sha1": "23b539375a4e9ebcc8cdc8a6d7d36dc03046f24b",
+      "slug": "immersive-convergence",
+      "curseforge": {
+        "project": 1465236,
+        "file": 10580197
+      }
+    },
+    "mods/Immersive-Energistics-1.1.0-beta.jar": {
+      "size": 40560,
+      "sha256": "389b6671058915761d5e897a624055adc78e4680180c521994e39a0ef4e7c79b",
+      "sha1": "05aac40c5c9570946db540fabbb702898ca294d4",
+      "slug": "immersive-energistics",
+      "curseforge": {
+        "project": 992377,
+        "file": 6131911
+      }
+    },
+    "mods/ImmersiveEngineering-1.21.1-12.4.2-194.jar": {
+      "size": 14232121,
+      "sha256": "45942985a4a4aebf265b8e22a0c54a96208637471f36f2532ff5d4911322debc",
+      "sha1": "a4e90c2df8009040f6d022433c5d76635944dd59",
+      "slug": "immersive-engineering",
+      "curseforge": {
+        "project": 231951,
+        "file": 6733669
+      }
+    },
+    "mods/ImmersiveGeology-0.9.1-b5526.jar": {
+      "size": 14322507,
+      "sha256": "39432b298535c8d16f65eb69e3855c13e29c641ab8f413dba15ec48ae1dc98db",
+      "sha1": "9960de38c46914bc754a800a58f010f2373e4f76",
+      "slug": "immersive-geology",
+      "curseforge": {
+        "project": 370614,
+        "file": 9664029
+      }
+    },
+    "mods/immersive_mechanical-2101.0.0-pre6-fix3.jar": {
+      "size": 1079162,
+      "sha256": "b7066da9ba7c2e4eeb27ede9dcbbd84b5c527f809ec5c6f74250b02e41368efa",
+      "sha1": "7c88fbf9cdb80a07891686511d3b3fac81592c1f",
+      "slug": "immersive-mechanical",
+      "curseforge": {
+        "project": 1582996,
+        "file": 10464847
+      }
+    },
+    "mods/ImmersivePetroleum-1.21.1-4.5.0-39.jar": {
+      "size": 2005502,
+      "sha256": "c1bfef3290dd8c2c68519155e395059766f5d258a52d5e08faf63eb627312e8b",
+      "sha1": "8509800d74334aea91789091a9d966f1d221a235",
+      "slug": "immersive-petroleum",
+      "curseforge": {
+        "project": 268250,
+        "file": 8420142
+      }
+    },
+    "mods/Incendium_1.21.x_v5.4.4.jar": {
+      "size": 4267528,
+      "sha256": "285a4f69fe2391f2175f7fc9316d727a39c79bdd214923c59284d569bce656f4",
+      "sha1": "40da6da25ec45c4d88447733255e4281b6f22fef",
+      "slug": "incendium",
+      "curseforge": {
+        "project": 591388,
+        "file": 5962249
+      }
+    },
+    "mods/industrialforegoing-1.21-3.6.40.jar": {
+      "size": 4723736,
+      "sha256": "cc1295e726fab8bc532e9e0a67c3c81b4d573f942158e723bc814114564f4f66",
+      "sha1": "09c02a1bbc87dfce2d3672049a41492dc83cf7b7",
+      "slug": "industrial-foregoing",
+      "curseforge": {
+        "project": 266515,
+        "file": 9917947
+      }
+    },
+    "mods/ifeu-1.21.1-3.3.008.jar": {
+      "size": 1028481,
+      "sha256": "18d526bba69a47e13b1c7e6b014e6285cce1d5be1ebf9c267e0e3aa5e98ecd0b",
+      "sha1": "1832ea712424f597f9932a23b72f67cfa51b5c12",
+      "slug": "industrial-foregoing-extra-upgrades",
+      "curseforge": {
+        "project": 1161049,
+        "file": 8428353
+      }
+    },
+    "mods/integrated_api-neoforge-1.21.1-1.10.1.jar": {
+      "size": 504189,
+      "sha256": "7621a4dc9e76382db4f215564e7eb86b0a3b8328d02610fc5a49cba3485401b6",
+      "sha1": "01880bf21699d2286ca83543e743a899116af132",
+      "slug": "integrated-api",
+      "curseforge": {
+        "project": 817709,
+        "file": 10047679
+      }
+    },
+    "mods/integrateddynamics-1.21.1-neoforge-1.40.6-2755.jar": {
+      "size": 4792073,
+      "sha256": "72353fb5c1434e9dad52080e18cbc2c0fc7e83824d8e9c04ae4808cba5d9ecc1",
+      "sha1": "7515497292e1375623392ec3275eac24a5208db7",
+      "slug": "integrated-dynamics",
+      "curseforge": {
+        "project": 236307,
+        "file": 10731972
+      }
+    },
+    "mods/integratednbt-1.21.1-neoforge-1.6.3.jar": {
+      "size": 185811,
+      "sha256": "ffba10d43ac824d0b312d6941df9e771b48f99a86f124e4ead861b1fde7b2cd4",
+      "sha1": "6033ee6e33498b708334ea57d07157c6799dc8d6",
+      "slug": "integrated-nbt",
+      "curseforge": {
+        "project": 380998,
+        "file": 8918368
+      }
+    },
+    "mods/integratedterminals-1.21.1-neoforge-1.11.5.jar": {
+      "size": 881896,
+      "sha256": "5502b42b548df38f9a758f06e8429087bd4355d85a6e2ded769f7b93a8a97c96",
+      "sha1": "7afbdd68b7d3c6d534a8665a4ed34a1d3883f9f2",
+      "slug": "integrated-terminals",
+      "curseforge": {
+        "project": 295910,
+        "file": 10499165
+      }
+    },
+    "mods/integratedtunnels-1.21.1-neoforge-1.13.4-951.jar": {
+      "size": 754804,
+      "sha256": "8de6ca927800830e20c2f7b40c98f9fd09f0f77d8314ee8b534462307be9db8a",
+      "sha1": "4f5cecf47f6a41022992dd00c8c8912c5ccda6ba",
+      "slug": "integrated-tunnels",
+      "curseforge": {
+        "project": 251389,
+        "file": 10646820
+      }
+    },
+    "mods/inventoryessentials-neoforge-1.21.1-21.1.20.jar": {
+      "size": 201140,
+      "sha256": "b945b5594a885b15b4b966b1aa6cbe1d392aba9b154a95a43e5731f9f6e01646",
+      "sha1": "7a3d6c52ae45491581a97bf09053cd0bd14d4a82",
+      "slug": "inventory-essentials",
+      "curseforge": {
+        "project": 368825,
+        "file": 9035078
+      }
+    },
+    "mods/inventorytotem-1.21.1-3.7.jar": {
+      "size": 35400,
+      "sha256": "1b15c7c06ab5a593afd043899293b7c656016522e923e637890da3d94aa1b313",
+      "sha1": "be5942979762726b3c376cf4cc599500e42e8d8a",
+      "slug": "inventory-totem",
+      "curseforge": {
+        "project": 349071,
+        "file": 10173848
+      }
+    },
+    "mods/inzhefopcore-1.0.0-neoforge-1.21.1.jar": {
+      "size": 123380,
+      "sha256": "965d7834341d40ec78ed5bda731966dbb76d675300b2c3f4b03eeb0de6d65340",
+      "sha1": "2cdcb8688a42571d36764307a9e30b70eb853c8c",
+      "slug": "inzhefop-core",
+      "curseforge": {
+        "project": 434516,
+        "file": 8702521
+      }
+    },
+    "mods/ironfurnaces-neoforge-1.21.1-4.3.2.jar": {
+      "size": 576866,
+      "sha256": "97c0d7c323fda4aa852fdce69bf1250a40323bb9d34ef6c87790e07334d1c2de",
+      "sha1": "9a40f949ec9794cdef79bdabb61a12a918613194",
+      "slug": "iron-furnaces",
+      "curseforge": {
+        "project": 237664,
+        "file": 7034259
+      }
+    },
+    "mods/IronJetpacks-1.21.1-8.0.12.jar": {
+      "size": 155016,
+      "sha256": "9c41f66c05d14ea65a04b3f1ae0e495497a6757dec3f842e4e88be8035b9b780",
+      "sha1": "baa631edbf30ea2853247554292faeedf881afce",
+      "slug": "iron-jetpacks",
+      "curseforge": {
+        "project": 284497,
+        "file": 10125849
+      }
+    },
+    "mods/irons_jewelry-1.21.1-2.0.3.jar": {
+      "size": 733232,
+      "sha256": "7e8995384ebd33f54d8f8cdb0bb3078c650f283b2d5a5fee25242af9dcdc7736",
+      "sha1": "ad2421d712cb2b7423d322c0f922579fb9854945",
+      "slug": "irons-jewelry",
+      "curseforge": {
+        "project": 1101111,
+        "file": 10528162
+      }
+    },
+    "mods/irons_lib-1.21.1-2.5.0.jar": {
+      "size": 515870,
+      "sha256": "72fb827ccca66cfb7e81298483e6aeb640bd63f79a44ac8a791bced9be5a1085",
+      "sha1": "bff0d76b0b48ad39f55ffadd560e49f59fef644d",
+      "slug": "irons-lib",
+      "curseforge": {
+        "project": 1492763,
+        "file": 10346678
+      }
+    },
+    "mods/itemcollectors-1.1.13-neoforge-mc1.21.jar": {
+      "size": 100901,
+      "sha256": "4cb8b1e29f07a7f19695a987556f3c3cbd02607cea8a9a482807d1068adcac25",
+      "sha1": "ead128be1201f8b415b6f5a77a9a1ad5ff156b92",
+      "slug": "item-collectors",
+      "curseforge": {
+        "project": 395620,
+        "file": 10418109
+      }
+    },
+    "mods/Jade-1.21.1-NeoForge-15.11.0.jar": {
+      "size": 738061,
+      "sha256": "940af75d04513b07774ae29f3427cb45d2f13a89e6ab7c114415c2dc066ae984",
+      "sha1": "10a85359f85e38b8e6fcbff4717c5c2a7c9494bf",
+      "slug": "jade",
+      "curseforge": {
+        "project": 324717,
+        "file": 10124526
+      }
+    },
+    "mods/JadeAddons-1.21.1-NeoForge-6.1.2.jar": {
+      "size": 82315,
+      "sha256": "1e7ce561f66c90446797e57f836c4459bb0dbc408b6bd551e5e18038774641ae",
+      "sha1": "479b327078f8f0091e2413675d1236c931f68cf4",
+      "slug": "jade-addons",
+      "curseforge": {
+        "project": 583345,
+        "file": 9056575
+      }
+    },
+    "mods/jamlib-neoforge-1.3.6+1.21.1.jar": {
+      "size": 188553,
+      "sha256": "911afdfe717a2375a651253e282ac9e769f8bead381d33c2167955c25eefe514",
+      "sha1": "0e422dd29b3f82eaf2a450a0370ace82b8d00f82",
+      "slug": "jamlib",
+      "curseforge": {
+        "project": 623764,
+        "file": 7766752
+      }
+    },
+    "mods/jei-1.21.1-neoforge-19.76.1.484.jar": {
+      "size": 7104181,
+      "sha256": "792672a26e6f301916d2e234ca90311a3d9bc4ca2681fb2e4b967b07a97f0554",
+      "sha1": "fddcd847175d82282d6f406c9efa3ff1a95b71de",
+      "slug": "jei",
+      "curseforge": {
+        "project": 238222,
+        "file": 9882346
+      }
+    },
+    "mods/jumbofurnace-5.0.0.9.jar": {
+      "size": 192825,
+      "sha256": "7880268f4ec6a9e905c7e86b8a0c3ee5c2fe4888c8663ae8c609a21748f06fcf",
+      "sha1": "8c3b0f5ff02b2e4d96eedfe224d19c686d0fc190",
+      "slug": "jumbo-furnace",
+      "curseforge": {
+        "project": 390880,
+        "file": 7477280
+      }
+    },
+    "mods/justdirefuels-1.1.0.jar": {
+      "size": 24811,
+      "sha256": "a08c0c9a5298b66bc75781b0541192e5ae233c1dd716e9462b5ab154197c74d8",
+      "sha1": "336d4fcd6e6f7d18d9ca0556f1581193a6a270ed",
+      "slug": "just-dire-fuels",
+      "curseforge": {
+        "project": 1554863,
+        "file": 8506851
+      }
+    },
+    "mods/justdirethings-1.5.7.jar": {
+      "size": 2853190,
+      "sha256": "6e5f7dd7091cc271fee66b0df62bde2250e8b52397b51dd911f79c088eb22d2f",
+      "sha1": "f0327d7d2f389020063849200a4128ac9dcb52da",
+      "slug": "just-dire-things",
+      "curseforge": {
+        "project": 1002348,
+        "file": 7463040
+      }
+    },
+    "mods/justdynathings-1.20.8-hotfix1.jar": {
+      "size": 957658,
+      "sha256": "3df698e0358a59ae4dd74161de8c8ba5730f92b0ec4c2fbbd9f010557ade8ee3",
+      "sha1": "bd289eb1082a362287e7fcbacc4ae4ce0e7c4418",
+      "slug": "just-dyna-things",
+      "curseforge": {
+        "project": 1189855,
+        "file": 10581517
+      }
+    },
+    "mods/jearchaeology-1.21.1-1.2.0.jar": {
+      "size": 53509,
+      "sha256": "36628748bfdd145f764d0bf7af16e1d8b336a09b31e801ec68954dc39a20f7bf",
+      "sha1": "385e4937144b20c6cbf103945a73066f8dc1bc74",
+      "slug": "just-enough-archaeology",
+      "curseforge": {
+        "project": 890755,
+        "file": 7768445
+      }
+    },
+    "mods/jeed-1.21-2.3.6-neoforge.jar": {
+      "size": 166848,
+      "sha256": "5b31eaada6fd284455243897f9e6a679a760986b53c34afe1d8b48d3a53a3293",
+      "sha1": "a5a6e195cc71db8ebf8c5f29deef35e050edff88",
+      "slug": "just-enough-effect-descriptions-jeed",
+      "curseforge": {
+        "project": 532286,
+        "file": 9587512
+      }
+    },
+    "mods/JustEnoughResources-NeoForge-1.21.1-1.6.0.66.jar": {
+      "size": 301921,
+      "sha256": "229f2f446668b8ac96c9b27fde4679261181f97a61277f910b6479cc9690f7d2",
+      "sha1": "a4a0014003c87eeed0e812088a9ecde76140b155",
+      "slug": "just-enough-resources-jer",
+      "curseforge": {
+        "project": 240630,
+        "file": 9452611
+      }
+    },
+    "mods/justtieredgens-1.6.2-21.1.jar": {
+      "size": 220757,
+      "sha256": "c521a1f7ed5138ec2f20f415bf2a223226bcf047250cf240de47fb26555325bb",
+      "sha1": "c316c1965f2b5d2e96b92624bf1b0090f58ce6cd",
+      "slug": "just-tiered-generators",
+      "curseforge": {
+        "project": 1590539,
+        "file": 10413440
+      }
+    },
+    "mods/justenoughbreeding-neoforge-1.21.1-3.3.1.jar": {
+      "size": 626813,
+      "sha256": "6541ebcbaeb6cd6638ce01e509c38122e744e1d849bfdbd94e4097b54cd555d3",
+      "sha1": "f75b1bc60dcdc6045b01e1f37746320a8c8ade67",
+      "slug": "justenoughbreeding",
+      "curseforge": {
+        "project": 899386,
+        "file": 9037421
+      }
+    },
+    "mods/just-hammers-neoforge-21.1.4.jar": {
+      "size": 102133,
+      "sha256": "59487c8758fd762fcddc58e3b5e8a956de3f6a2115cd1c6f9a915939f5f985d8",
+      "sha1": "9db9f80eeb27ab968b989f4b9b0f4ab88af6ec01",
+      "slug": "justhammers",
+      "curseforge": {
+        "project": 681606,
+        "file": 7435250
+      }
+    },
+    "mods/Kiwi-1.21.1-NeoForge-15.8.9.jar": {
+      "size": 1540731,
+      "sha256": "ab9e7ee9e09e61bf9daf9de6a50f47b1b332a31854e3737739d59b4314eacd4f",
+      "sha1": "493b80073c2effffccf35c9e302bf99db9c84a1c",
+      "slug": "kiwi",
+      "curseforge": {
+        "project": 303657,
+        "file": 9975988
+      }
+    },
+    "mods/konkrete_neoforge_1.9.9_MC_1.21.jar": {
+      "size": 618842,
+      "sha256": "791c5538751dd3015ef3a2ce92d98719e1a28a48ebbd817b78506771256654cd",
+      "sha1": "97771eb287d5ac7fe667d1df9493d5e54c8ca1fa",
+      "slug": "konkrete",
+      "curseforge": {
+        "project": 410295,
+        "file": 5453385
+      }
+    },
+    "mods/kotlinforforge-5.14.0-all.jar": {
+      "size": 7545646,
+      "sha256": "129427a4edd2e9863b501ca71b0ced8b3234df3259db97650b17e00e4da04c88",
+      "sha1": "85b436c4fcbb72515ead36e164afae7f92411216",
+      "slug": "kotlin-for-forge",
+      "curseforge": {
+        "project": 351264,
+        "file": 10656689
+      }
+    },
+    "mods/KotlinLangForge-2.22.0-k2.5.0-3.0-neoforge.jar": {
+      "size": 8551555,
+      "sha256": "49f3e5e89f1ec0cfe8e7129df120a225ec09348f33192e4784997697bcb360a2",
+      "sha1": "e7616c92c90c1700090d86d6fb47ed4d36c7c8e0",
+      "slug": "kotlinlangforge",
+      "curseforge": {
+        "project": 1244682,
+        "file": 10560733
+      }
+    },
+    "mods/kubejs-neoforge-2101.7.2-build.381.jar": {
+      "size": 2295092,
+      "sha256": "e4539156a6e93badf140d050306d2b4d7975037541b3c51f746cf78bf6fe14a2",
+      "sha1": "c795402c73988ed0c03ce61767f9606aa1d606d8",
+      "slug": "kubejs",
+      "curseforge": {
+        "project": 238086,
+        "file": 9396059
+      }
+    },
+    "mods/kubejstweaks-1.0.7.jar": {
+      "size": 421343,
+      "sha256": "35e10495287dd34ff481e3b20aee722d4cac5dd1d32ba23f013d47756c778350",
+      "sha1": "c5d664b4c1e109c1e1c8c3a74c950acba14c059f",
+      "slug": "kubejs-tweaks",
+      "curseforge": {
+        "project": 1306367,
+        "file": 9360127
+      }
+    },
+    "mods/leaky-1.21-3.8.jar": {
+      "size": 40514,
+      "sha256": "7194fc2756d43e05b926e064ab1a382a650d16ece76e28beb2488cb37ac64627",
+      "sha1": "6585c141043a3420fce97da841179fe8faeed53d",
+      "slug": "leaky",
+      "curseforge": {
+        "project": 856906,
+        "file": 9408843
+      }
+    },
+    "mods/letmedespawn-neoforge-1.21.1-1.26.11.1.jar": {
+      "size": 29590,
+      "sha256": "94e5e9acd0092ae3decb95204df0b06054e68351358dce4b5ff38cfaa2b055d3",
+      "sha1": "59f0390eb44ccb90a7d188143125b4d64a96b7e5",
+      "slug": "let-me-despawn",
+      "curseforge": {
+        "project": 663477,
+        "file": 9415983
+      }
+    },
+    "mods/lithium-neoforge-0.15.4+mc1.21.1.jar": {
+      "size": 774220,
+      "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757",
+      "sha1": "97212e45c963730bbfc7c44780df99317814c21b",
+      "slug": "lithium",
+      "curseforge": {
+        "project": 360438,
+        "file": 8330365
+      }
+    },
+    "mods/lithostitched-1.8.1-neoforge-21.1.jar": {
+      "size": 1023751,
+      "sha256": "e0da669fa5facc61a09b9b7bae21b322993de1fcd1eb05787adffb7309598cca",
+      "sha1": "88cdded5b617e19b4d2676948b5550699de23578",
+      "slug": "lithostitched",
+      "curseforge": {
+        "project": 936015,
+        "file": 9170709
+      }
+    },
+    "mods/lmft-1.1.1+1.21.9-neoforge.jar": {
+      "size": 78624,
+      "sha256": "932765aae037197e8acfe7a90d9e473b143e3e785655c24c02b30c7013cd4458",
+      "sha1": "492d597ca216f9d099be112e77a9a5c7ed138770",
+      "slug": "lmft",
+      "curseforge": {
+        "project": 656346,
+        "file": 7084444
+      }
+    },
+    "mods/lodestone-1.21.1-1.8.2.jar": {
+      "size": 818829,
+      "sha256": "cc961af6a77391628378c1c838e521415fa895062b13def493d27234ca527f3e",
+      "sha1": "d1f7c638fac5192e01b1873f27e694a3c262ad11",
+      "slug": "lodestone",
+      "curseforge": {
+        "project": 616457,
+        "file": 7264731
+      }
+    },
+    "mods/logisticsnetworks-1.21.1-1.18.1.jar": {
+      "size": 2460749,
+      "sha256": "0f0dfcb9a569ccd5bff6809206f9ab4418d9d11be9362c61430c32069936699d",
+      "sha1": "1b1587be5b7f242e127cb9a0991a2aa69015db95",
+      "slug": "logistics-network",
+      "curseforge": {
+        "project": 1448257,
+        "file": 9806879
+      }
+    },
+    "mods/lootintegrations-1.21.1-4.9.jar": {
+      "size": 38186,
+      "sha256": "1414d44d0406c0b68861f76a7e4b36809bd1ee46643ca7d3e98b28170da01d89",
+      "sha1": "6adc473d1b762c6e2ce65b7d246519ceadbf1eb6",
+      "slug": "loot-integrations",
+      "curseforge": {
+        "project": 580689,
+        "file": 9600289
+      }
+    },
+    "mods/lootintegrations_moog-2.2.jar": {
+      "size": 7514,
+      "sha256": "1f5f25a8deaafbd82896dc0cd9f0de2d0ddddce06b7cb3f4f017635922b17ce2",
+      "sha1": "aee596339f4593de71dc0b42482dd670fd4d8b64",
+      "slug": "loot-integrations-moogs-voyager-soaring-end-nether",
+      "curseforge": {
+        "project": 1152715,
+        "file": 8920358
+      }
+    },
+    "mods/lootr-neoforge-1.21.1-1.11.38.128.jar": {
+      "size": 1177461,
+      "sha256": "88d46dc29d9f269ece5d1887113ae82bf5612200627adc80c7d504c64dcc404d",
+      "sha1": "29c6b2b42aa3e6b6fd5df8a9277871185c859fd6",
+      "slug": "lootr",
+      "curseforge": {
+        "project": 361276,
+        "file": 10428478
+      }
+    },
+    "mods/Lychee-1.21.1-NeoForge-6.7.4.jar": {
+      "size": 1039387,
+      "sha256": "249a46779857955e451076eeb4c4664e2095d61b3afbe44b926fe15115a32c84",
+      "sha1": "d24fd0f2b8a72a3bcaf6233cd600323e27a2fe66",
+      "slug": "lychee",
+      "curseforge": {
+        "project": 567403,
+        "file": 10023061
+      }
+    },
+    "mods/malum-1.21.1-1.8.2.jar": {
+      "size": 33585331,
+      "sha256": "38f4fa53e8da9e3d67aa5f54f98fd7c83cb342f0463ce5c63a6864229c88efa8",
+      "sha1": "7bea3f874f186a17ad3e271df145c179e81c2a1d",
+      "slug": "malum",
+      "curseforge": {
+        "project": 484064,
+        "file": 7307339
+      }
+    },
+    "mods/matteroverdrive-1.21.1-0.9.3.jar": {
+      "size": 18418967,
+      "sha256": "a8a7afa7e993b8f1104188f128cc2c2ade951582fc132f63870f9ce2f2d0dec6",
+      "sha1": "6806558fabfdcb1a2a9638211bb45750e424801e",
+      "slug": "matter-overdrive-community-edition",
+      "curseforge": {
+        "project": 557428,
+        "file": 10568861
+      }
+    },
+    "mods/mcjtylib-1.21-9.0.24.jar": {
+      "size": 700482,
+      "sha256": "dd2765816486fe60830c4d3ec795ba06ebd8c8481a412c3e6fee463508b861fc",
+      "sha1": "aa8e59be5710fad7b80567eb77dc0e40d81d5cb6",
+      "slug": "mcjtylib",
+      "curseforge": {
+        "project": 233105,
+        "file": 10644549
+      }
+    },
+    "mods/MCT-ImmersiveTechnology-1.21.1-3.0.0-b1528-alpha.jar": {
+      "size": 9720426,
+      "sha256": "955813830058d10410cb3afdd7b5196a71d8ac7b9b483f5210c295b12f160f7f",
+      "sha1": "40ff5c9814c92985fb16d57be675a81b0fae0641",
+      "slug": "mct-immersive-technology",
+      "curseforge": {
+        "project": 359407,
+        "file": 10580368
+      }
+    },
+    "mods/meinfinitycell-1.21.1-2.2.0.jar": {
+      "size": 57673,
+      "sha256": "795fc1e7d6f920b5b37dcef9da18e1d0e84ccddf0c00e10c040d79fe1d8a9d4c",
+      "sha1": "958706a24ed38fec2722b880fb1f2b6f39579768",
+      "slug": "me-infinity-cell",
+      "curseforge": {
+        "project": 1320551,
+        "file": 10156438
+      }
+    },
+    "mods/Measurements-neoforge-1.21.1-3.0.3.jar": {
+      "size": 47632,
+      "sha256": "3ee0f9888139687128ff07651202a188ac459ff22e26c47468f122307c1c0a75",
+      "sha1": "4c415df21ffe02b6619c204b84d20dbe94b5f3b1",
+      "slug": "measurements",
+      "curseforge": {
+        "project": 478559,
+        "file": 6956811
+      }
+    },
+    "mods/medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar": {
+      "size": 438618,
+      "sha256": "d11b62c633c739426c6b5812f6b1162265323e981a75ee2517b51ff78e7c20d4",
+      "sha1": "b5986544126a7600f70ea20709d28b11f28cd6ab",
+      "slug": "medieval-buildings-end-edition",
+      "curseforge": {
+        "project": 976817,
+        "file": 6986733
+      }
+    },
+    "mods/megacells-4.11.0.jar": {
+      "size": 1137276,
+      "sha256": "a386bbf12afb11729b0dcf77f64221893d250f22e6185a4d728b9799b230bc55",
+      "sha1": "f0b1a44bf30c8a9e14e2fa7fce37360191aa55e8",
+      "slug": "mega-cells",
+      "curseforge": {
+        "project": 622112,
+        "file": 7952621
+      }
+    },
+    "mods/mekajadeupgrade-1.5-21.1.jar": {
+      "size": 9111,
+      "sha256": "9976a2208ecf9142090f9ed935e4fb1fc974987140d684f2bb97ada00f33bbdd",
+      "sha1": "fe1429326c3335ff25cd625032de3b2ba43719c8",
+      "slug": "mekajadeupgrades",
+      "curseforge": {
+        "project": 1400118,
+        "file": 9809497
+      }
+    },
+    "mods/Mekanism-1.21.1-10.7.20.86.jar": {
+      "size": 12206554,
+      "sha256": "b0d02064d44af822a25df3c95a9bef976ce31594f1cbc030e8e923dbaf544af0",
+      "sha1": "31b576663b23fd42173eae2bb1a934d928d8adac",
+      "slug": "mekanism",
+      "curseforge": {
+        "project": 268560,
+        "file": 10477457
+      }
+    },
+    "mods/MekanismAdditions-1.21.1-10.7.20.86.jar": {
+      "size": 1173220,
+      "sha256": "22604f94dbb91f5f640e476216e0ae7dfe8806873e429f88dd978f356243cdc9",
+      "sha1": "6d4267f953f67c899c2f06e03eb17c65ae79d45e",
+      "slug": "mekanism-additions",
+      "curseforge": {
+        "project": 345425,
+        "file": 10477461
+      }
+    },
+    "mods/mekanismcurios-1.21.1-1.2.1.jar": {
+      "size": 99159,
+      "sha256": "6721e17cc4eef95fe987b5431de626c0fa51618037bf606a1a7eff5373e22514",
+      "sha1": "652371b8622d60d8d4d9528493095beb0c903aa8",
+      "slug": "mekanism-curios",
+      "curseforge": {
+        "project": 1251061,
+        "file": 6602973
+      }
+    },
+    "mods/MekanismGenerators-1.21.1-10.7.20.86.jar": {
+      "size": 1151100,
+      "sha256": "c9c7700e1ef413bd51748ef418c049133ad8de832e3524e84ca4bb7e077f05d0",
+      "sha1": "9ebbbbee7cba304cb50ab6f249ad173fc3ba8921",
+      "slug": "mekanism-generators",
+      "curseforge": {
+        "project": 268566,
+        "file": 10477463
+      }
+    },
+    "mods/mekanism_lasers-1.1.10.3-c.jar": {
+      "size": 196235,
+      "sha256": "c20cd648badbb4ab44e1eb3a4b0039e9a9677adfd0c371e9887628d9d12e4fc0",
+      "sha1": "bef83dbd088a8ef96f18a94166880c0f93c6a4db",
+      "slug": "mekanism-lasers",
+      "curseforge": {
+        "project": 1060096,
+        "file": 8383748
+      }
+    },
+    "mods/mekmm-1.21.1-1.4.3.jar": {
+      "size": 3677829,
+      "sha256": "a28615d848a84b41cc5a404e2a4c23ad8cc520443e5c441e01faf96055fab7fa",
+      "sha1": "ae1a2a65c5c844b28ac983ed16d4f8c3427d597a",
+      "slug": "mekanism-more-machine",
+      "curseforge": {
+        "project": 1275257,
+        "file": 10556821
+      }
+    },
+    "mods/MekanismTools-1.21.1-10.7.20.86.jar": {
+      "size": 567399,
+      "sha256": "aad98fe7350ca58e6c4e4a75e75b79fe1fb827a487e00716f014296be18b6594",
+      "sha1": "5e82df9f80d51e5513be5eb8738fbc58bf309e4b",
+      "slug": "mekanism-tools",
+      "curseforge": {
+        "project": 268567,
+        "file": 10477467
+      }
+    },
+    "mods/mekanism_unleashed-0.3.4.jar": {
+      "size": 20647,
+      "sha256": "e9186a3b8029abbe4447ba056e2f8d1bd09df65488c47c3d6cdce19aa5ff2886",
+      "sha1": "713c70fefebf78631dd39edbfa0f838928911c60",
+      "slug": "mekanism-unleashed",
+      "curseforge": {
+        "project": 1072209,
+        "file": 7801278
+      }
+    },
+    "mods/mekanisticrouters-1.2.0.jar": {
+      "size": 248261,
+      "sha256": "ec58c32b11937d283fd3617372c166652376c1e0fff0339f9405d31f02c06636",
+      "sha1": "a3506c0c37f92a390f021affa752cf55cc0a0b12",
+      "slug": "mekanistic-routers",
+      "curseforge": {
+        "project": 1148201,
+        "file": 7511369
+      }
+    },
+    "mods/merequester-neoforge-1.21.1-1.5.1.jar": {
+      "size": 187816,
+      "sha256": "6175b1b848a8f1a6d7ded62da224d183a5554eb4feedf366b1552eb969e3adc7",
+      "sha1": "e3a7fdb4c931afd4f132b99e349c2c619d7b68e5",
+      "slug": "merequester",
+      "curseforge": {
+        "project": 688367,
+        "file": 9714170
+      }
+    },
+    "mods/mezz_config-1.21.1-neoforge-0.7.6-standalone.jar": {
+      "size": 347841,
+      "sha256": "f84cc83e968e7b7afd024eff0d2281249a81c0d7940554f3499188648f92d5b5",
+      "sha1": "1253984011719f6b2f34836b68c0fd0bfbba96dd",
+      "slug": "mezzconfig",
+      "curseforge": {
+        "project": 1689768,
+        "file": 10459378
+      }
+    },
+    "mods/mezz_config_gui-1.21.1-neoforge-mc1.21.1-0.7.1.jar": {
+      "size": 852635,
+      "sha256": "1d01f5796b9ae5040ce59eee5908a6e1ef3ce84e0a77f95b2f8d3b66f5de6742",
+      "sha1": "4e830d13e6d605629e63a01f8ae1d8880796cba1",
+      "slug": "mezzconfiggui",
+      "curseforge": {
+        "project": 1700987,
+        "file": 9701162
+      }
+    },
+    "mods/dummmmmmy-1.21-2.1.2-neoforge.jar": {
+      "size": 215883,
+      "sha256": "eaece070b290e8399d97dfd01f8e4c0d8da5772efe50d97c99343e35b116cb67",
+      "sha1": "87fb529cbb220a33fedf45a4a6f2269b8e00fffe",
+      "slug": "mmmmmmmmmmmm",
+      "curseforge": {
+        "project": 225738,
+        "file": 8903254
+      }
+    },
+    "mods/MoogsMissingVillages-universal-1.21-2.3.1.jar": {
+      "size": 722901,
+      "sha256": "ddf0c3bb3638fa34c807d984887115e0ae68298ecf83f5413f8da9ff35dc5da4",
+      "sha1": "8dd9a8b66fadd4f35ffb1557b846233be302e21b",
+      "slug": "mmv-moogs-missing-villages",
+      "curseforge": {
+        "project": 1153951,
+        "file": 10171329
+      }
+    },
+    "mods/mob_grinding_utils-1.1.10+mc1.21.1.jar": {
+      "size": 1370085,
+      "sha256": "9781e7a5cffc53a9b2879160aef0d39a7e416d7f4b5805240ca03eaff5f4ed06",
+      "sha1": "3dffde016ec61eb3961453e7142c85d11a4f4127",
+      "slug": "mob-grinding-utils",
+      "curseforge": {
+        "project": 254241,
+        "file": 6804869
+      }
+    },
+    "mods/modernfix-neoforge-5.29.2-mc1.21.1.jar": {
+      "size": 633044,
+      "sha256": "6158bb73d1bd055d8266e577e8e8507cfcb345c2608fee82fab985b9fc69fb2d",
+      "sha1": "c67a981224ddb21df19b08a62e7c30352f1a87da",
+      "slug": "modernfix",
+      "curseforge": {
+        "project": 790626,
+        "file": 10637105
+      }
+    },
+    "mods/modonomicon-1.21.1-neoforge-1.124.1.jar": {
+      "size": 2442277,
+      "sha256": "024424c6744d811c822047763dcb216287c59024a8a0734e6a85cc6b1b9c07cf",
+      "sha1": "fa4375ae092b761e3bc3ea3e15886abcc1d80f26",
+      "slug": "modonomicon",
+      "curseforge": {
+        "project": 538392,
+        "file": 10570522
+      }
+    },
+    "mods/modular-routers-13.2.7+mc1.21.1.jar": {
+      "size": 1285765,
+      "sha256": "3bb8ff7096c87920ecda1bc9d81a3ca5df6e7830b9dcfe1836be4e205ea02049",
+      "sha1": "d67d3df00b08ea5135326cf1a063ae3032a53114",
+      "slug": "modular-routers",
+      "curseforge": {
+        "project": 250294,
+        "file": 9119568
+      }
+    },
+    "mods/monolib-neoforge-1.21.1-4.1.2.jar": {
+      "size": 190083,
+      "sha256": "6d9a639254cb2bc119eb640c0ad26a92f3a8ebf054852f8e80d3aceb3820bd77",
+      "sha1": "0bb1eb02b787cbf4a7caab91a8999cedc6ea4085",
+      "slug": "monolib",
+      "curseforge": {
+        "project": 968432,
+        "file": 9050710
+      }
+    },
+    "mods/MoogsEndStructures-universal-1.21-2.2.1.jar": {
+      "size": 3362389,
+      "sha256": "cd6c217a9fba06d417274dab549b7578b6ffba0bb92f0a929857b31f922f4ddf",
+      "sha1": "add5fd8b7d9ddcbf37b3cdc84c818b198843beb7",
+      "slug": "moogs-end-structures",
+      "curseforge": {
+        "project": 892382,
+        "file": 10171327
+      }
+    },
+    "mods/MoogsStructureLib-neoforge-1.21.1-4.1.1.jar": {
+      "size": 1185512,
+      "sha256": "d06ea87e128bd3654025a7caf3d83bd9e57b466d062da3f277ce12e1adcea44f",
+      "sha1": "63647892db85887118392db5490d36d7e8c43f51",
+      "slug": "moogs-structure-lib",
+      "curseforge": {
+        "project": 1337167,
+        "file": 10171678
+      }
+    },
+    "mods/morefunctionalstorage-1.2.3.jar": {
+      "size": 151287,
+      "sha256": "f1aacb6bb61709ef938881455fe4e00afc095792ab12ca880594ce2ed271c120",
+      "sha1": "b108911a3cbcba85b93d7afd58afb01da40b0303",
+      "slug": "more-functional-storage",
+      "curseforge": {
+        "project": 1166695,
+        "file": 7090881
+      }
+    },
+    "mods/more_functionalstorage_upgrade-1.4.0-mc1.21.1-neoforge.jar": {
+      "size": 595632,
+      "sha256": "11c7e0c51e4f26311e2d63f0192c3ffd2cc57fa6a278c6825551b0f6bda1e72d",
+      "sha1": "addfe3957ab802246b1353c0c55c06a1193507f0",
+      "slug": "more-functional-storage-upgrade",
+      "curseforge": {
+        "project": 1453682,
+        "file": 8936476
+      }
+    },
+    "mods/more-immersive-wires-1.21.1-1.1.9.jar": {
+      "size": 220918,
+      "sha256": "0ea0da6684ea00fa0e086c9fe234ca09b0e69c06f65d79b03593f67d202cf59c",
+      "sha1": "4f1a986222e5cc516d8d3ccc23371ae1c2a7d691",
+      "slug": "more-immersive-wires",
+      "curseforge": {
+        "project": 850891,
+        "file": 7658494
+      }
+    },
+    "mods/morered-1.21.1-6.0.0.3.jar": {
+      "size": 535669,
+      "sha256": "8075126184f540c6b35b92127088f6cc4c9544627acac9f2287c62a0dfbde74e",
+      "sha1": "a69f18365301470c0fc2b07125c9ba3c10f270f6",
+      "slug": "more-red",
+      "curseforge": {
+        "project": 387638,
+        "file": 5763286
+      }
+    },
+    "mods/MoogsOceanStructures-universal-1.21-1.2.1.jar": {
+      "size": 1791725,
+      "sha256": "4de4a693bbad5d9dabbd87978944f35303147a6bd989eab5f6e9c1c0046fbf24",
+      "sha1": "d2630900d95e8b5b09d3147afd49947ee476351d",
+      "slug": "mos-moogs-ocean-structures",
+      "curseforge": {
+        "project": 1628830,
+        "file": 10171321
+      }
+    },
+    "mods/MoogsTemplesReimagined-universal-1.21-2.1.1.jar": {
+      "size": 1785905,
+      "sha256": "2137b979839ea19403da2f6d56ff917dbb90179ace0097c4b3039d93929ccdac",
+      "sha1": "bad31ba1622a2ec1363152f304c3a52e63f335b8",
+      "slug": "mtr-moogs-temples-reimagined",
+      "curseforge": {
+        "project": 1339737,
+        "file": 10171323
+      }
+    },
+    "mods/NaturesCompass-1.21.1-3.4.0-neoforge.jar": {
+      "size": 224657,
+      "sha256": "0e249ac11b2f916c5570d9679e188da652fa5664ba9cdb7be5dc9ff69497539c",
+      "sha1": "e19721873bebc4dbc1674bb101af39d0ea406b95",
+      "slug": "natures-compass",
+      "curseforge": {
+        "project": 252848,
+        "file": 7892954
+      }
+    },
+    "mods/neiaddon-neoforge-1.21.1-1.4.9.jar": {
+      "size": 1239269,
+      "sha256": "4855c6b793f711f824eba312775d48c4e2974d58ab9712a586cc635bc6d04497",
+      "sha1": "154df1b4b48bc20f5534ad24cb6ff0d280561ec4",
+      "slug": "nei-features-for-jei",
+      "curseforge": {
+        "project": 1759425,
+        "file": 10732206
+      }
+    },
+    "mods/neovitae-1.21.1-1.1.62.jar": {
+      "size": 12675275,
+      "sha256": "8a8a91cc4db49b73a0bdbab246b838c633006fb74f81b489882399f3738dc290",
+      "sha1": "c2dc9f87f04625bafb0237cc2b821f7b3bfcdf66",
+      "slug": "neovitae",
+      "curseforge": {
+        "project": 1404763,
+        "file": 10730838
+      }
+    },
+    "mods/netherportalfix-neoforge-1.21.1-21.1.1.jar": {
+      "size": 211972,
+      "sha256": "c1077de0c7f1ff5289d1852e0674d9c477247d4318c9809b21c60e56a31ae31a",
+      "sha1": "7cf40ec774392823e709da7659a6d4a5a04c8c9d",
+      "slug": "netherportalfix",
+      "curseforge": {
+        "project": 241160,
+        "file": 5623547
+      }
+    },
+    "mods/nep-1.21.1-0.9.0.jar": {
+      "size": 2802783,
+      "sha256": "8cf60c0c6c13e8265afd7bd563088a69a2dbf19d977abc24a03b05de5852b7b3",
+      "sha1": "468488a5cf69bea497ef56944ac5148222a627ee",
+      "slug": "not-enough-patterns",
+      "curseforge": {
+        "project": 1624304,
+        "file": 10043153
+      }
+    },
+    "mods/nerb-neoforge-0.6.2.1-1.21.1.jar": {
+      "size": 50018,
+      "sha256": "a6678f2fb2edbc0bd7434d2dbe69710804ffbad5d6ad38edf1ec8845df0405f1",
+      "sha1": "4cbe7bc85a2dc12820c6e88355dd3eed7dfeaea8",
+      "slug": "notenoughrecipebook",
+      "curseforge": {
+        "project": 738663,
+        "file": 10118579
+      }
+    },
+    "mods/Nullscape_1.21.x_v1.2.14.jar": {
+      "size": 355748,
+      "sha256": "8749c6fdda659335e50116c18e012cdf8699b3789859c82559af2c6f425c93ae",
+      "sha1": "ae8e1cbd5de6cf6f450bb44cd69cd284dad690dd",
+      "slug": "nullscape",
+      "curseforge": {
+        "project": 570354,
+        "file": 7078265
+      }
+    },
+    "mods/observable-5.4.4.jar": {
+      "size": 388133,
+      "sha256": "f344b47b58f4fd48d1aa95ee4d5c16252b5e5bd39f829fabc96b27097202d2e5",
+      "sha1": "e17417eee213aac8291ff8bad1c6a5f710636b72",
+      "slug": "observable",
+      "curseforge": {
+        "project": 509575,
+        "file": 6697124
+      }
+    },
+    "mods/elevatorid-neoforge-1.21.1-1.11.4.jar": {
+      "size": 191190,
+      "sha256": "c3908b14549addaa18951c473d2d1f67a3df61bcf5599c6031e71ca5685bf14c",
+      "sha1": "87a5504efcd51de55cd4215a103cbfcf717fa022",
+      "slug": "openblocks-elevator",
+      "curseforge": {
+        "project": 250832,
+        "file": 6199696
+      }
+    },
+    "mods/oritech-neoforge-1.21.1-1.2.15.jar": {
+      "size": 11181553,
+      "sha256": "6feb1028ae7f24160a3d2f8e1f1cc56e565ea3eb042afb930afa5feb4ec0cdc6",
+      "sha1": "d5545f70e6db484b5fa5dd3d6eaea158df7b1e91",
+      "slug": "oritech",
+      "curseforge": {
+        "project": 1030830,
+        "file": 10620294
+      }
+    },
+    "mods/oritechthings-0.0.48.jar": {
+      "size": 400005,
+      "sha256": "c81c7fd7074da2a76aec21fbad3f36c1a6c94cb76c2e4c213a2bc7f8717c2aaf",
+      "sha1": "95c16f0dc932b87db679d390bc39f8adad75e183",
+      "slug": "oritech-things",
+      "curseforge": {
+        "project": 1166849,
+        "file": 9254766
+      }
+    },
+    "mods/Patchouli-1.21.1-93-NEOFORGE.jar": {
+      "size": 646777,
+      "sha256": "959af52ed6640c316c3a8469203420be4aeea11ad6603890ba83bf48f5d9f993",
+      "sha1": "5413bb9b8fc35ebe46b06b48bf9afafbd8471140",
+      "slug": "patchouli",
+      "curseforge": {
+        "project": 306770,
+        "file": 7730942
+      }
+    },
+    "mods/pipez-neoforge-1.21.1-1.2.31.jar": {
+      "size": 456599,
+      "sha256": "9b37e922443ea3452daeacbfba4bcf69de07692183c4ee09f1d1e82c9fc5cc5f",
+      "sha1": "a5671f7e8d38dfc092ace4091250e8f9e1245e1e",
+      "slug": "pipez",
+      "curseforge": {
+        "project": 443900,
+        "file": 8351631
+      }
+    },
+    "mods/pipezlagfix-1.21.1-1.1.0.jar": {
+      "size": 13834,
+      "sha256": "1d416bb28a6b6cba1489a2dd3beb77d329b1d797db8ec239d81885e2ef277051",
+      "sha1": "8e7cbec6bb5c4f31e6586a9c82b77f1ca6c4bf9d",
+      "slug": "pipez-lag-fix",
+      "curseforge": {
+        "project": 1446489,
+        "file": 8113984
+      }
+    },
+    "mods/Placebo-1.21.1-9.9.4.jar": {
+      "size": 326063,
+      "sha256": "d8952c019d6e54befe37155bc9876985ec57bf73dd33872115c7a65ac6bceba0",
+      "sha1": "007d52a42020a331d5272495f6d676e0ad1a2c13",
+      "slug": "placebo",
+      "curseforge": {
+        "project": 283644,
+        "file": 9153039
+      }
+    },
+    "mods/pneumaticcraft-repressurized-8.2.24-mc1.21.1.jar": {
+      "size": 11885688,
+      "sha256": "03fa26883002b4252ec669a277b6fecf3367284e333a2165178fd236056f0b15",
+      "sha1": "bced402c1224d948554b1e8fcca2aa002c00864f",
+      "slug": "pneumaticcraft-repressurized",
+      "curseforge": {
+        "project": 281849,
+        "file": 9363728
+      }
+    },
+    "mods/polylib-2100.1.0-build.183-neoforge.jar": {
+      "size": 1299974,
+      "sha256": "6861974b2300c899627374470b81cf4922378cd042363c383c36d758fb3808cb",
+      "sha1": "2e77cd8a795c3171d8327e6b1f1b6413565c8da1",
+      "slug": "polylib",
+      "curseforge": {
+        "project": 576589,
+        "file": 7140477
+      }
+    },
+    "mods/polymorph-neoforge-1.2.0+1.21.1.jar": {
+      "size": 172671,
+      "sha256": "4a09b7a3c8ea4f5b79acadb405a18140fe20d882e6930403c46cc7ad49c5ec06",
+      "sha1": "fa6c5fa8a21229c85d564b47c73df7160b3bd4df",
+      "slug": "polymorph",
+      "curseforge": {
+        "project": 388800,
+        "file": 8849478
+      }
+    },
+    "mods/polyeng-0.4.1.jar": {
+      "size": 20130,
+      "sha256": "69e565dc00abc5881ccff6801c8a0817f479eaf871d578aefd992b9b6614a2f9",
+      "sha1": "4add4d9e854807ed2b10c0cabf972244f862b21f",
+      "slug": "polymorphic-energistics",
+      "curseforge": {
+        "project": 941096,
+        "file": 5545923
+      }
+    },
+    "mods/polymorphic_extended_crafting-1.21.1-1.0.5.jar": {
+      "size": 17558,
+      "sha256": "145e17f5d48f4d35c05b1ac28aada803af96e5e3a9d5b5472abe8e46b69a1af2",
+      "sha1": "aa9f0e5eb7e88603d0c5ff7f4cc99a5ac1d6eb25",
+      "slug": "polymorphic-extended-crafting",
+      "curseforge": {
+        "project": 1520555,
+        "file": 9739693
+      }
+    },
+    "mods/Powah-6.2.10.jar": {
+      "size": 2737991,
+      "sha256": "0e604a7356111c1dd44a00ea42fc1aa960d9faeb978261349df1138fcee4d0b4",
+      "sha1": "f134ab3e0ace3793abf93129e318eb817898a4e1",
+      "slug": "powah-rearchitected",
+      "curseforge": {
+        "project": 633483,
+        "file": 8011715
+      }
+    },
+    "mods/preloading-tricks-4.0.1.jar": {
+      "size": 1790737,
+      "sha256": "f06bfcb4541a1caee8c0ebfa481ffdc201a1d010fbca14df64f25beeb8118f45",
+      "sha1": "5355da70aa011aa84300c2089c75d8f6943ab981",
+      "slug": "preloading-tricks",
+      "curseforge": {
+        "project": 1372086,
+        "file": 10497072
+      }
+    },
+    "mods/prickle-neoforge-1.21.1-21.1.11.jar": {
+      "size": 84812,
+      "sha256": "ccf46c442ed3c7fe41ad056f0940560829ec4dd88360985dfacd78f4614eb167",
+      "sha1": "5174059ecf97340a0de5ef211b938de26c4eaa36",
+      "slug": "prickle",
+      "curseforge": {
+        "project": 1023259,
+        "file": 6961457
+      }
+    },
+    "mods/ProbeJS-8.0.3.jar": {
+      "size": 3405057,
+      "sha256": "afb957ce00611cfc7de4bb33ac1ac8ea1d880c741ac14b9c67876b207b1377e7",
+      "sha1": "f0529482eff9596fa01de8a34abdce50529bdf55",
+      "slug": "probejs",
+      "curseforge": {
+        "project": 585406,
+        "file": 8304356
+      }
+    },
+    "mods/productivebees-1.21.1-13.14.0.jar": {
+      "size": 5377508,
+      "sha256": "2a7ecbcebb8bb91eca141261addfcdbc112f0be160b618ed47960c3b20ff0bf4",
+      "sha1": "55cd26599e128242da4863c7396116ae7eadbfaa",
+      "slug": "productivebees",
+      "curseforge": {
+        "project": 377897,
+        "file": 8987967
+      }
+    },
+    "mods/Psi-neoforge-1.21.1-111.jar": {
+      "size": 2566545,
+      "sha256": "a05aaf03eff27207cee643d5f6140f89e8704e451a800ff48f6cfdfdd299f3b1",
+      "sha1": "0e3d22a32831ce18e04bf66ed7115e06e4d6568c",
+      "slug": "psi",
+      "curseforge": {
+        "project": 241665,
+        "file": 10582852
+      }
+    },
+    "mods/puzzleslib-v21.1.66-mc1.21.1+neoforge.jar": {
+      "size": 1451120,
+      "sha256": "cb02de7e1d4a133746ec7b43a64eddc2cb621122cdc49e134a15272f456c31f2",
+      "sha1": "fd584167f1277aef5411a98a22390c65cabe6e07",
+      "slug": "puzzles-lib",
+      "curseforge": {
+        "project": 495476,
+        "file": 9331322
+      }
+    },
+    "mods/pylons-1.21.1-5.4.2.jar": {
+      "size": 217973,
+      "sha256": "aa650d4741dfc5506468d6472d30c2a98f91e38c4f5cde259eda471895d02ba7",
+      "sha1": "7a17b8fda2557c9466bc871403ba3b6ea5990e58",
+      "slug": "pylons",
+      "curseforge": {
+        "project": 518211,
+        "file": 7589396
+      }
+    },
+    "mods/quest_enhance-1.21.1-neoforge-3.21.jar": {
+      "size": 404520,
+      "sha256": "e05ef569c68128803593a97791d1caebb137c9d67a36e46abc6b83c018452eeb",
+      "sha1": "7c84eb1f13c7c3d73f8f0304b7fd49c8b9dcd6f0",
+      "slug": "quest-enhance",
+      "curseforge": {
+        "project": 1610171,
+        "file": 10184002
+      }
+    },
+    "mods/quick-pack-neoforge-1.5.2-1.21.1.jar": {
+      "size": 21473,
+      "sha256": "74b7373c6eea2fed5e8d9bd0a5f608baebe1c4f7779f1e4ef42f7ed9f11e7277",
+      "sha1": "f833d01c80bf8774e84026fb101792b4c382b3d3",
+      "slug": "quick-pack",
+      "curseforge": {
+        "project": 1380888,
+        "file": 9718813
+      }
+    },
+    "mods/relics-1.21.1-0.12.15.jar": {
+      "size": 5796010,
+      "sha256": "52babc061caa951f6e55d7e690482919e1c4fec77b9b6f0e20499e465eff27ea",
+      "sha1": "ac3789edb7ebb1e7415367992f555b0c0ccbaf3d",
+      "slug": "relics-mod",
+      "curseforge": {
+        "project": 445274,
+        "file": 10570476
+      }
+    },
+    "mods/reliquary-1.21.1-2.0.88.1619.jar": {
+      "size": 2253377,
+      "sha256": "1186b9524d11b7fd656cb5a5ebaf77a13e5ad79c3be83932c9859d5a5fe78b86",
+      "sha1": "fdd1302a538df14b2fae189b04fda5ceb7886062",
+      "slug": "reliquary-reincarnations",
+      "curseforge": {
+        "project": 241319,
+        "file": 10466921
+      }
+    },
+    "mods/reliquified_artifacts-1.21.1-1.0.13.jar": {
+      "size": 735913,
+      "sha256": "f3101e3238441efcecc124ed07e59822865a35669336e398ac06238769f43752",
+      "sha1": "6d274b92961be45fb389bd0379a654e50bb8754d",
+      "slug": "reliquified-artifacts",
+      "curseforge": {
+        "project": 1100379,
+        "file": 9961632
+      }
+    },
+    "mods/resourcefulconfig-neoforge-1.21-3.0.11.jar": {
+      "size": 341009,
+      "sha256": "25b4f3502d25c535004acd4a9420272fff01d2f1e2df352239fec93fdab005d4",
+      "sha1": "6bf2b6ea9c071c00a2abcdc552667fb6f7d21031",
+      "slug": "resourceful-config",
+      "curseforge": {
+        "project": 714059,
+        "file": 6467772
+      }
+    },
+    "mods/resourcefullib-neoforge-1.21-3.0.12.jar": {
+      "size": 484332,
+      "sha256": "5e36f2c69de008dc5795f730c84ab767688f15c810944b585485349a0c911261",
+      "sha1": "24389c8e48ff0e8594e4686b750c494c66a5f8df",
+      "slug": "resourceful-lib",
+      "curseforge": {
+        "project": 570073,
+        "file": 5973188
+      }
+    },
+    "mods/rftoolsbase-1.21-6.0.15.jar": {
+      "size": 463991,
+      "sha256": "f3b008752e6438e40db0646cfc0c338f5cb904655448f132ed3cf6909966dfd2",
+      "sha1": "bdfdbbe3aeb0c221fb1d8a75df3e24c7f42b52d0",
+      "slug": "rftools-base",
+      "curseforge": {
+        "project": 326041,
+        "file": 10625067
+      }
+    },
+    "mods/rftoolscontrol-1.21-8.0.5.jar": {
+      "size": 683655,
+      "sha256": "349b67123409d270304808c774ad9f4b9721918b5e82a7fb8e960a291b85a796",
+      "sha1": "387e9e61fb8c75d2f0f7c3d8822394075aacfb27",
+      "slug": "rftools-control",
+      "curseforge": {
+        "project": 250763,
+        "file": 10625183
+      }
+    },
+    "mods/rftoolspower-1.21-7.0.10.jar": {
+      "size": 583565,
+      "sha256": "c34540f2a2b352d97f862ffb559c67cc16b13f0e4a34d43b80e6c8b97d3585ee",
+      "sha1": "4f030fd2d5cb780442647a8342ef7c2b7ba194dc",
+      "slug": "rftools-power",
+      "curseforge": {
+        "project": 290209,
+        "file": 10645092
+      }
+    },
+    "mods/rftoolsutility-1.21-7.0.17.jar": {
+      "size": 1438512,
+      "sha256": "46ed22fe313d5e3463950718d4f74a628ecb49e9e019f0ff039b510d4935f7ac",
+      "sha1": "e5f1a5c2bb68e5d8ef24bd37d5b5a76c32e23d70",
+      "slug": "rftools-utility",
+      "curseforge": {
+        "project": 342466,
+        "file": 10644773
+      }
+    },
+    "mods/rhino-2101.2.8-build.91.jar": {
+      "size": 980936,
+      "sha256": "1d53d962aa4dac54bcbb4f998c1845980cf194318f1d6b1580ea6ac15cce5ef3",
+      "sha1": "56eab1d464ed0811c64040c64bd047df5cbc3aad",
+      "slug": "rhino",
+      "curseforge": {
+        "project": 416294,
+        "file": 8463898
+      }
+    },
+    "mods/rightclickharvest-neoforge-4.7.2-1.21.1.jar": {
+      "size": 288106,
+      "sha256": "73b7b6417458f486fb0930388fa1df2073f13d24fc4ce3b32a6398184142b026",
+      "sha1": "e3a13ebe2468dd0cfd8485a57287ee8b1db725eb",
+      "slug": "rightclickharvest",
+      "curseforge": {
+        "project": 452834,
+        "file": 9750983
+      }
+    },
+    "mods/sanguine_networks-1.21.1-2.0.1.jar": {
+      "size": 212683,
+      "sha256": "8d6de678b128acbfa1a8414f7bb7701ec894b699b2626bdcfd8620bb9b6f9ce0",
+      "sha1": "3ed5197ead9902189ea06a7c4508b3444d1a73a2",
+      "slug": "sanguine-neural-networks",
+      "curseforge": {
+        "project": 1111092,
+        "file": 9119621
+      }
+    },
+    "mods/dragonfight-1.21.1-5.1.jar": {
+      "size": 38631,
+      "sha256": "a38c0f95f91fccd8f125897a26fd5f5d291224568ca234d66a09f592aadabfc5",
+      "sha1": "cb97b8bf45391de9eccc4a90a36d16bfcaf67fc7",
+      "slug": "savage-ender-dragon",
+      "curseforge": {
+        "project": 523327,
+        "file": 9615234
+      }
+    },
+    "mods/ScalableLux-neoforge-0.3.0-alpha.0.8-all.jar": {
+      "size": 197423,
+      "sha256": "f2bbe8646a6b813e9af10a9a381550e71412c7df2ea9dbcdfd77bc66c669a92a",
+      "sha1": "27d602b2aa6b371ceeb6af9b967f95bafb7d51a9",
+      "slug": "scalablelux",
+      "curseforge": {
+        "project": 1055925,
+        "file": 8662561
+      }
+    },
+    "mods/moonlight-1.21.1-3.9.12-neoforge.jar": {
+      "size": 2397437,
+      "sha256": "2ed54ad3000165eab8910750f97ef7244da53eb0f80265447f404a2fe7defe26",
+      "sha1": "2460b0a85cd59d0e1c916c4864030b0b56b42747",
+      "slug": "selene",
+      "curseforge": {
+        "project": 499980,
+        "file": 10685599
+      }
+    },
+    "mods/servercore-neoforge-1.5.19+1.21.1.jar": {
+      "size": 1462674,
+      "sha256": "a5706aa0bb3a47c5f1adab44306685736688ec03414f60beb4fcbe05b99f5a82",
+      "sha1": "62ce692654e09271b5c55cbb3a1ef7606d067132",
+      "slug": "servercore",
+      "curseforge": {
+        "project": 550579,
+        "file": 8312220
+      }
+    },
+    "mods/OctoLib-NEOFORGE-0.6.3.3-1.21.jar": {
+      "size": 546125,
+      "sha256": "4fce90ffca127c9a591d487e82abbb0752cc0030caf60d7150100e8ba69325f9",
+      "sha1": "13f9804713b57daf4b1f3a519dabd3225c51ef67",
+      "slug": "shatterbyte-lib",
+      "curseforge": {
+        "project": 916747,
+        "file": 9809320
+      }
+    },
+    "mods/shetiphiancore-neoforge-1.21.1-1.1.jar": {
+      "size": 478719,
+      "sha256": "185cb5c5348c50aa9673f7863e932aa1fc54f58779eb5ccb40d9f71ac5dd377c",
+      "sha1": "0eb37edb7f54b0a1790ce0c40f92fd86e3adaa1b",
+      "slug": "shetiphiancore",
+      "curseforge": {
+        "project": 71738,
+        "file": 6978276
+      }
+    },
+    "mods/showcaseitem-1.21.1-1.1.1.jar": {
+      "size": 20661,
+      "sha256": "093ea5664d50dc68b30b32195223b00f61488ef5e289dd2c7e74caddf4901f5f",
+      "sha1": "3e91c5a16b87ae5bb92b72d72b6050f3de1dda9b",
+      "slug": "showcase-item",
+      "curseforge": {
+        "project": 627196,
+        "file": 10200566
+      }
+    },
+    "mods/shrink-2.0.1.47-neoforge.jar": {
+      "size": 46062,
+      "sha256": "5c1769dcb772f194a835cba3731ad2ad26155d9144124fc5b27c9a366cf1ad25",
+      "sha1": "17407b525c0c70a0f6f03a08024a14058f645d01",
+      "slug": "shrink_",
+      "curseforge": {
+        "project": 426386,
+        "file": 6194054
+      }
+    },
+    "mods/simplegens-neoforge-1.21.1-3.3.1.jar": {
+      "size": 264333,
+      "sha256": "9cf1a86dcc169952630c2c864a0cb164fd95fef27d78594ef8a8903f696f240d",
+      "sha1": "2723537459e7cdcf26a0497db19599e43f713f45",
+      "slug": "simple-generators",
+      "curseforge": {
+        "project": 246010,
+        "file": 9520729
+      }
+    },
+    "mods/simplemagnets-1.1.13.1-neoforge-mc1.21.jar": {
+      "size": 180812,
+      "sha256": "660b5368bf1a4b7a122ebab09bb169c0a55d059bd9ef8733699258b6c037b23a",
+      "sha1": "a254a57f5f136d0e88953f2e9b23591f8fb9f3b3",
+      "slug": "simple-magnets",
+      "curseforge": {
+        "project": 394140,
+        "file": 10715149
+      }
+    },
+    "mods/SkyVillages-1.0.6-1.21.x-neoforge-release.jar": {
+      "size": 246630,
+      "sha256": "5ef7b63c6f1999a632085975afa14f00146369c142fd72980d760cbb617dd52f",
+      "sha1": "645eb49d4019e5550afd4055f380c26edd126611",
+      "slug": "sky-villages-forge",
+      "curseforge": {
+        "project": 545467,
+        "file": 5647988
+      }
+    },
+    "mods/smoothchunk-1.21-4.4.jar": {
+      "size": 15747,
+      "sha256": "b12cb6c8de15e65f749ec6421786fe62e2125b9b55b3c1f707d0400493c0fbad",
+      "sha1": "b6c0da613301b9bfa4487bac9743f66c5a9e2711",
+      "slug": "smooth-chunk-save",
+      "curseforge": {
+        "project": 582327,
+        "file": 9255092
+      }
+    },
+    "mods/sophisticatedbackpacks-1.21.1-3.26.30.2324.jar": {
+      "size": 1376450,
+      "sha256": "e7b7a0a8815a09880d7a0f21c6f8a52fb3d414141de0a57d99ba9d4ffcf2e738",
+      "sha1": "2009aa088f7b800f3157367357ad01a0859f8d25",
+      "slug": "sophisticated-backpacks",
+      "curseforge": {
+        "project": 422301,
+        "file": 10718142
+      }
+    },
+    "mods/sophisticatedcore-1.21.1-1.5.56.2569.jar": {
+      "size": 1889793,
+      "sha256": "307dce30600114da1b931b08b4319176ba36d1487726228dd74ce043e2c6eded",
+      "sha1": "ed408af6a2450e8c26ec080eb8e0be52e467e5cc",
+      "slug": "sophisticated-core",
+      "curseforge": {
+        "project": 618298,
+        "file": 10717986
+      }
+    },
+    "mods/sophisticatedinventoryinteractions-1.21.1-0.1.17.241.jar": {
+      "size": 144180,
+      "sha256": "36566f02fae84e8800af916d921ddc7041052bc52f3fbceac2de211b1f2d0e6a",
+      "sha1": "d8362c1448f3b95c7046b4fdb95cba00082ab346",
+      "slug": "sophisticated-inventory-interactions",
+      "curseforge": {
+        "project": 1491239,
+        "file": 10093784
+      }
+    },
+    "mods/sophisticateditemactions-1.21.1-0.5.20.451.jar": {
+      "size": 424354,
+      "sha256": "1f68715dd42bc6c514fc2b2916cec4742d227575b75df61fc997c4c3856fa42d",
+      "sha1": "b004f14db3dba2a9401fe1f8ee7b10de482edf5a",
+      "slug": "sophisticated-item-actions",
+      "curseforge": {
+        "project": 1419142,
+        "file": 9692590
+      }
+    },
+    "mods/sophisticated_jei_index-1.2.5-1.21.1.jar": {
+      "size": 115103,
+      "sha256": "1b3cee441c6446999982db21b4b7549930612a85f669a8795209ae6bd08b6441",
+      "sha1": "db0d9ecf4346c49eec0cdd5b48e2ba5c558d20b6",
+      "slug": "sophisticated-jei-index",
+      "curseforge": {
+        "project": 1482785,
+        "file": 9926569
+      }
+    },
+    "mods/sophisticatedstorage-1.21.1-1.6.33.2306.jar": {
+      "size": 2135700,
+      "sha256": "f52e861683a7b205998dedec6aa2b0e63d1f310ff5048c52685c4fe022c66af6",
+      "sha1": "14c7c2842ff1b49060dc4bb0df2cd669c9ce61d8",
+      "slug": "sophisticated-storage",
+      "curseforge": {
+        "project": 619320,
+        "file": 10718308
+      }
+    },
+    "mods/spark-1.10.124-neoforge.jar": {
+      "size": 3642581,
+      "sha256": "647e8a81afbe414dba1df4ba15fd06c5d32d4cb544e68828405e8e074c2e16db",
+      "sha1": "9430cc2ab64ff89d698be593769fb9f9ee4efae6",
+      "slug": "spark",
+      "curseforge": {
+        "project": 361579,
+        "file": 6225208
+      }
+    },
+    "mods/solcarrot-1.21.1-1.16.6.jar": {
+      "size": 105355,
+      "sha256": "ae3e73a08c8373fbee639b2feaf21c2e08caf9e4a44f8dfa610f44a5143f2fd1",
+      "sha1": "32e9bbe18ae1f2f7f672ce08af51ec1928599182",
+      "slug": "spice-of-life-carrot-edition",
+      "curseforge": {
+        "project": 277616,
+        "file": 7374098
+      }
+    },
+    "mods/structureessentials-1.21.1-5.2.jar": {
+      "size": 62568,
+      "sha256": "3246009362a47784af047f0eaf28ef4c1aaee50e3058c0773f3933a972452e7f",
+      "sha1": "c258e69261a5f146bf0edea6cc53f14025ee8ef9",
+      "slug": "structure-essentials-forge-fabric",
+      "curseforge": {
+        "project": 832882,
+        "file": 10089600
+      }
+    },
+    "mods/structure_layout_optimizer-neoforge-1.0.14.jar": {
+      "size": 94978,
+      "sha256": "a7de24bae9bec6ba59e9f659c86a16ae997a481a9cbd0a3f8a5862b741862aa6",
+      "sha1": "b674b1e8828851e54a364eee542161448e4aa494",
+      "slug": "structure-layout-optimizer",
+      "curseforge": {
+        "project": 1087831,
+        "file": 10437656
+      }
+    },
+    "mods/summoningrituals-neoforge-1.21.1-3.14.4.jar": {
+      "size": 353993,
+      "sha256": "e4d55834500e5efc18750aac02779a36f1cc4bfc0110fa1a81aa60249f6dd96f",
+      "sha1": "8d9035fe7e95a201ac419c872b0a5f62dee04d95",
+      "slug": "summoningrituals",
+      "curseforge": {
+        "project": 671040,
+        "file": 10054185
+      }
+    },
+    "mods/Super Factory Manager (SFM)-MC1.21.1-4.34.0.jar": {
+      "size": 1597623,
+      "sha256": "4b589e0b310133998f26f0c12c3ee8d367360be1771e0e96c951322cea6c7ad0",
+      "sha1": "1c170062c486bd25a1161571b6c3cf9e6371611b",
+      "slug": "super-factory-manager",
+      "curseforge": {
+        "project": 306935,
+        "file": 8370241
+      }
+    },
+    "mods/papyrus-1.1.0-neoforge-mc1.21.jar": {
+      "size": 1187194,
+      "sha256": "9f523f7dbdee2e61eaf178bc1fe82a8e59eea2c5c674707592a30912dccd6bf4",
+      "sha1": "a779402c0bb3b0cc09cec320b01b10a8fc475550",
+      "slug": "supermartijn642s-config-lib",
+      "curseforge": {
+        "project": 438332,
+        "file": 10696098
+      }
+    },
+    "mods/supermartijn642corelib-1.1.30-neoforge-mc1.21.jar": {
+      "size": 595774,
+      "sha256": "930000a2b0781f45176d140484fdfc3c2eb4df36af7a5d633b56e3b3011e9742",
+      "sha1": "941f91ca66013b1d605b7968c455e1c76fe3e8ab",
+      "slug": "supermartijn642s-core-lib",
+      "curseforge": {
+        "project": 454372,
+        "file": 10612270
+      }
+    },
+    "mods/supplementaries-1.21.1-4.1.10-neoforge.jar": {
+      "size": 13949454,
+      "sha256": "34d84adafdde659487430f0911c4dd607c4fabe8bdc71fc352cfe0a941d60c70",
+      "sha1": "7bc1443114a509957e685eaddff7feef46961e29",
+      "slug": "supplementaries",
+      "curseforge": {
+        "project": 412082,
+        "file": 10686682
+      }
+    },
+    "mods/tectonic-3.0.28-neoforge-21.1.jar": {
+      "size": 451757,
+      "sha256": "cf188c70e7dd94f6e3a81cef9fe99f1151f13217809f7576aaedb0c3e6547ae1",
+      "sha1": "db15156eec4320c2997c4dd4948119472de01224",
+      "slug": "tectonic",
+      "curseforge": {
+        "project": 686836,
+        "file": 8855043
+      }
+    },
+    "mods/tempad-1.21.1-3.0.4-all.jar": {
+      "size": 1696464,
+      "sha256": "932dd8a1cbb86d7632330ee3b9da43211b7c7a2fb6246443fd8207f74a74eba3",
+      "sha1": "7a4d6837c6f7a4c9a8f4e7054952df25c148033e",
+      "slug": "tempad",
+      "curseforge": {
+        "project": 514923,
+        "file": 6517779
+      }
+    },
+    "mods/Terralith_1.21.x_v2.6.2.jar": {
+      "size": 2814865,
+      "sha256": "d38bd304897731b42f6c013cdc07e082e74411e80c74aabcee385251beb3b546",
+      "sha1": "d4a9fe71b841f70edfb4b280f9bf5c58e4a28224",
+      "slug": "terralith",
+      "curseforge": {
+        "project": 513688,
+        "file": 8222737
+      }
+    },
+    "mods/titanium-1.21-4.0.58.jar": {
+      "size": 613260,
+      "sha256": "100edcc93c8c0291efe4ebbdcd96708e22c7900507134b241c1ace6ab5f1b967",
+      "sha1": "52a282db30008e9ba1237e21daff26307525d411",
+      "slug": "titanium",
+      "curseforge": {
+        "project": 287342,
+        "file": 10678222
+      }
+    },
+    "mods/toms_storage-1.21-2.4.2.jar": {
+      "size": 856803,
+      "sha256": "a703e28391b914298223a515238c8729007606f2f967a83b65b8d5cb39e0789d",
+      "sha1": "592af3bc4768c804c4929af16961ca2a1a916942",
+      "slug": "toms-storage",
+      "curseforge": {
+        "project": 378609,
+        "file": 8769956
+      }
+    },
+    "mods/toofast-1.21.0-0.4.3.6.jar": {
+      "size": 3372,
+      "sha256": "54852c9d395b4dc870d1c8a587e4fade9fb05474540ae4d3dd196663dd6a6114",
+      "sha1": "4a1f4307fc8dea95667fe88c8d39f87e2b370643",
+      "slug": "too-fast",
+      "curseforge": {
+        "project": 550678,
+        "file": 6819714
+      }
+    },
+    "mods/ToolBelt-1.21.1-2.2.10.jar": {
+      "size": 217020,
+      "sha256": "918b35093dfaf8033115acd8dacd8978e325dcba36355f8d1a938ee92d5ab4ff",
+      "sha1": "96862e5d8df67d63b749fc15d18262f3736d1828",
+      "slug": "tool-belt",
+      "curseforge": {
+        "project": 260262,
+        "file": 8309722
+      }
+    },
+    "mods/torchmaster-neoforge-1.21.1-21.1.13.jar": {
+      "size": 161205,
+      "sha256": "661afe53647ef687d3d970e5df7b53107d94d080671e25317f67cb02b4349cba",
+      "sha1": "b139713195dc65bbe66dcdbde87a0d84aa407b5a",
+      "slug": "torchmaster",
+      "curseforge": {
+        "project": 254268,
+        "file": 8949981
+      }
+    },
+    "mods/trade-cycling-neoforge-1.21.1-1.0.23.jar": {
+      "size": 86678,
+      "sha256": "c2a407326ccfeaa06f1f6424a48e1bca391754edc77dc76a0ba2c8ace5158c93",
+      "sha1": "e72bceb0d118839658f3eda9a60301b50fcef01c",
+      "slug": "trade-cycling",
+      "curseforge": {
+        "project": 570431,
+        "file": 9155549
+      }
+    },
+    "mods/trashcans-1.1.3-neoforge-mc1.21.jar": {
+      "size": 173358,
+      "sha256": "abdb1b94ad49aa8fe835b5ee3da85d514b06243452a59ef813fcef4aae45d12b",
+      "sha1": "a44b9b609bf99025d2cd0060aab072ace8ba90e9",
+      "slug": "trash-cans",
+      "curseforge": {
+        "project": 394535,
+        "file": 10386988
+      }
+    },
+    "mods/trashslot-neoforge-1.21.1-21.1.11.jar": {
+      "size": 77535,
+      "sha256": "3289b5c84a79e63d83d4ce05d8e3e15b622b2e286e0770b86f00807974a77695",
+      "sha1": "7343e4b563feb79122c8373a0d5416182ca436a8",
+      "slug": "trashslot",
+      "curseforge": {
+        "project": 235577,
+        "file": 8163135
+      }
+    },
+    "mods/ultimatesolarpanels-3.0.3-neoforge-1.21.1.jar": {
+      "size": 511479,
+      "sha256": "495197b9b1ea1eab8f33c4787037fdae0737920b348c7f9d33f49f8d751fd245",
+      "sha1": "71d2deffcc3a89e9ed635831b0d24171e016b507",
+      "slug": "ultimate-solar-panels",
+      "curseforge": {
+        "project": 432251,
+        "file": 8837936
+      }
+    },
+    "mods/unusualend-2.3.1b.jar": {
+      "size": 19711032,
+      "sha256": "bb91ca0e15d09c8c6f513c219bf9767a1b0aea77a1bcaa9f3fdc8d27f68f5cdf",
+      "sha1": "b0f923272c3bbf8e9183aff92c8a43c7d0d9e65c",
+      "slug": "unusual-end",
+      "curseforge": {
+        "project": 617757,
+        "file": 8856390
+      }
+    },
+    "mods/valkyrielib-neoforge-1.21.1-3.2.2.jar": {
+      "size": 1394769,
+      "sha256": "475b03e5d0e8e3a833ff1a9601a41bc43e877b3e9821c9452754fb82b4186996",
+      "sha1": "5b9c18829ce932d70f7f1ce92dbbcfe3e68a959d",
+      "slug": "valkyrielib",
+      "curseforge": {
+        "project": 245480,
+        "file": 9638772
+      }
+    },
+    "mods/lootintegrations_vanilla-1.8.jar": {
+      "size": 6305,
+      "sha256": "610660b2be110fbcd27ee246660bda4154589c40daddf3b2033d57b889e9455e",
+      "sha1": "e9f37f959986b1fa7da9e3b98a7e0deeaaf8fa81",
+      "slug": "vanilla-loot-addon-for-loot-integrations",
+      "curseforge": {
+        "project": 1128055,
+        "file": 8913166
+      }
+    },
+    "mods/waystones-neoforge-1.21.1-21.1.48.jar": {
+      "size": 1254655,
+      "sha256": "55d35d06bc273a97324c0a24728d199dc9e42f43c57f62d3ec61969eb09bae06",
+      "sha1": "0ae4ae9ae6622e9dfca22cf611f995b0d5468919",
+      "slug": "waystones",
+      "curseforge": {
+        "project": 245755,
+        "file": 10031522
+      }
+    },
+    "mods/wirelesschargers-1.1.0-neoforge-mc1.21.jar": {
+      "size": 322173,
+      "sha256": "a3ed1849da8cdc2559ad577bd8b1734d8fcc350bc45938c83d912bdada36aa20",
+      "sha1": "4decea3c77c27609809340932b1fa5a6cf509505",
+      "slug": "wireless-chargers",
+      "curseforge": {
+        "project": 510656,
+        "file": 10513028
+      }
+    },
+    "mods/woot-revived-21.1.1.13-kjs.jar": {
+      "size": 1376780,
+      "sha256": "5a5b526879e6c2760d3d25cde8216eedc2a108294d9eecbb11fae1b2e94f2247",
+      "sha1": "e72606fea26fe62f6ad5e9868198300657196ce6",
+      "slug": "woot-revived",
+      "curseforge": {
+        "project": 1337238,
+        "file": 9435429
+      }
+    },
+    "mods/xmmp-1.3.0-1.21.1-neoforge.jar": {
+      "size": 7899050,
+      "sha256": "306f4debcf13c5392273dcf1267aaae09442a91db6224f36b483a55ecadf9e08",
+      "sha1": "208f84943314414e23adaf4593e26eb9a4a34b25",
+      "slug": "xaeros-maps-multiplayer-plus",
+      "curseforge": {
+        "project": 1525919,
+        "file": 10212016
+      }
+    },
+    "mods/xaerominimap-neoforge-1.21.1-26.6.0.jar": {
+      "size": 2186351,
+      "sha256": "d3398221b2262abfe2d394b588122e5b3fd2e4d8c4bf66a5fd357352fcf51b2e",
+      "sha1": "551e8e2aa3498b506cc949a74606cdc0380e5e00",
+      "slug": "xaeros-minimap",
+      "curseforge": {
+        "project": 263420,
+        "file": 9067173
+      }
+    },
+    "mods/xaeroworldmap-neoforge-1.21.1-1.47.0.jar": {
+      "size": 1427078,
+      "sha256": "6a42b6f01bd96b496e5fcc07d4541bad1a699d9ec8ad58ad40d5dcfe23a7d4c7",
+      "sha1": "2936c9cb9dfbdab145fe6f1e8ae2c68915246a5f",
+      "slug": "xaeros-world-map",
+      "curseforge": {
+        "project": 317780,
+        "file": 9067277
+      }
+    },
+    "mods/xnet-1.21-7.0.11.jar": {
+      "size": 639060,
+      "sha256": "a45ade5799c83c055e945720e45136ad37590ddc7519f5ced697c88bf61ce94f",
+      "sha1": "b12bc3e54be72807abec5b0ff83d5d2b8ef99d56",
+      "slug": "xnet",
+      "curseforge": {
+        "project": 260912,
+        "file": 10644711
+      }
+    },
+    "mods/xnetgases-1.21.1-6.0.2.jar": {
+      "size": 210042,
+      "sha256": "9722e7bd07bb67d67b857452a7e7312e29f709d677dead8093a813c9b9d2e91b",
+      "sha1": "fdc4099865551cb4a68e493dc5c933a8da819dfe",
+      "slug": "xnet-gases",
+      "curseforge": {
+        "project": 383182,
+        "file": 7561388
+      }
+    },
+    "mods/yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar": {
+      "size": 1118651,
+      "sha256": "b5c30321b46cfaa521645a04aff89d2804d8167a25bb23ad4b1ae8da73093a2f",
+      "sha1": "fe270c9f6e0a8142cf316944087f5109cef08bbb",
+      "slug": "yacl",
+      "curseforge": {
+        "project": 667299,
+        "file": 7437845
+      }
+    },
+    "mods/lootintegrations_yungs-1.6.jar": {
+      "size": 5991,
+      "sha256": "15e0b2b1a6e538e2e4f14c1fa9fd272e3ea45d74b0e95d50d3f707a7cef9b9be",
+      "sha1": "a0a2a57cb89435048819be14666c2a9f8d956828",
+      "slug": "yung-structures-addon-for-loot-integrations",
+      "curseforge": {
+        "project": 1012211,
+        "file": 8323152
+      }
+    },
+    "mods/YungsApi-1.21.1-NeoForge-5.1.9.jar": {
+      "size": 413763,
+      "sha256": "375e0b2f988ab4f5bde182166c0f0b102377adc8f823660c24ade08b0b3cde56",
+      "sha1": "2c4b740c8ad27bbcb2a21b85b64f011b809aed91",
+      "slug": "yungs-api-neoforge",
+      "curseforge": {
+        "project": 1015100,
+        "file": 8894736
+      }
+    },
+    "mods/YungsBetterEndIsland-1.21.1-NeoForge-3.1.2.jar": {
+      "size": 398130,
+      "sha256": "8005f1ea798d09fc05dad07a21ed1f393a523a718197cdbd37b1ce6d9a17e4a4",
+      "sha1": "832f2c17425debe74a9f267f4136f1a0f0221d19",
+      "slug": "yungs-better-end-island-neoforge",
+      "curseforge": {
+        "project": 1015127,
+        "file": 6300968
+      }
+    },
+    "mods/YungsBetterNetherFortresses-1.21.1-NeoForge-3.1.5.jar": {
+      "size": 609639,
+      "sha256": "5450a64a7036237f449496837e08f3e5b3aa1d7974a10df43944172def75d8ff",
+      "sha1": "4061ece2141475227646649046fc14c2da505922",
+      "slug": "yungs-better-nether-fortresses-neoforge",
+      "curseforge": {
+        "project": 1015118,
+        "file": 6606621
+      }
+    },
+    "mods/zfastnoise-1.0.13+1.21.1+neoforge.jar": {
+      "size": 39526,
+      "sha256": "36ee58475c46c56e76c199eebe48dc95aacaa1133512617dcc46053339c2fb5d",
+      "sha1": "7b9f0b4d62a6e30505f8e64ebb58dfd2dc46c81e",
+      "slug": "zfastnoise",
+      "curseforge": {
+        "project": 1460602,
+        "file": 8393202
+      }
+    },
+    "config/adv_rocketry-server.toml": {
+      "size": 5674,
+      "sha256": "03f3f7b9b4cbbb754ed8a8d998de9c65444822c8805c0526d0c0d3f5cab43d29"
+    },
+    "config/almostunified/debug.json": {
+      "size": 196,
+      "sha256": "435ad46870d033c8652097d64c6ec592907e5ab6f1877240532a6a1743d4fca5"
+    },
+    "config/almostunified/duplicates.json": {
+      "size": 724,
+      "sha256": "b70f57eadf6eec0ce43acd4c441f08feac1432826e04cb8e2736a73997c20c08"
+    },
+    "config/almostunified/placeholders.json": {
+      "size": 1291,
+      "sha256": "9ad2958b72d44a1deb9a1e72707ad078dfca69f935b6c4f4eb31583ba9c23a75"
+    },
+    "config/almostunified/startup.json": {
+      "size": 60,
+      "sha256": "37f013c49586db025c17f9fa6657c6f239e0169ebc97ef682ff114a2ede43c5e"
+    },
+    "config/almostunified/tags.json": {
+      "size": 192,
+      "sha256": "3f0d92c8abaf95a68ff79bb2ef9169fd598500070de7e5a616b755f9c5123e6f"
+    },
+    "config/almostunified/unification/materials.json": {
+      "size": 1545,
+      "sha256": "70b0ca9d8757e93d50aacdbbde66d5d8893d8b4d368dc5d403946970e2fc26d3"
+    },
+    "config/carryon-common.toml": {
+      "size": 9148,
+      "sha256": "06b54f9d8f0a8134f5ab67f2c85f8473b8e29d3d5df923e09d147dbdf5de481e"
+    },
+    "config/crust_to_cosmos-server.toml": {
+      "size": 6898,
+      "sha256": "639e1d0e30f014a60e4fef24018e46caedda9ae9ec81aa7b2ddfb46e822fb3cb"
+    },
+    "config/cyclic-loot.toml": {
+      "size": 8041,
+      "sha256": "d1b5a64d10a86218437c3e158b340894ae9ed74808b55d70051b69eed1621c5a"
+    },
+    "config/fml.toml": {
+      "size": 1551,
+      "sha256": "6a5801fd6c2da8b70a21cd0b10b9aaee806917e87d1fc31c67840e7ffe8fc08c"
+    },
+    "config/ftbchunks-world.snbt": {
+      "size": 9753,
+      "sha256": "d09dda1c2265124a4f33e161f68d490d0a6668ae0ee6439758c45ab261f49a84"
+    },
+    "config/ftbquests/quests/chapter_groups.snbt": {
+      "size": 142,
+      "sha256": "2f82d6bc83649f19f3c38d10981527fece13f78f78838468f607c0ca38c829b3"
+    },
+    "config/ftbquests/quests/chapters/ctc_01_minerals.snbt": {
+      "size": 47574,
+      "sha256": "3246bd27c98b03cbb86da0bf98f42d8e1e51c56fef9e068dbc8a857411c04ce0"
+    },
+    "config/ftbquests/quests/chapters/ctc_01_ritual.snbt": {
+      "size": 21385,
+      "sha256": "d559efd6ab9fe6e41fa890acf3afb0af259cef812f060afcd1a837e27d9820ca"
+    },
+    "config/ftbquests/quests/chapters/ctc_01_roots.snbt": {
+      "size": 39820,
+      "sha256": "022a9c39da8ca2f5dd6a5cee1ee06e2831e7cee2a7c1921ff4d07b8c300648fe"
+    },
+    "config/ftbquests/quests/chapters/ctc_01_steel.snbt": {
+      "size": 38091,
+      "sha256": "b2b42852a9ec286f2f7d8a698baab8387233b5448bf6bfbe316ec338d9a0c747"
+    },
+    "config/ftbquests/quests/chapters/ctc_01_stock.snbt": {
+      "size": 19987,
+      "sha256": "9d73c5a4f8805dd96b73b714fccd9b72d07f1c136838458cabb5fb935729f6f3"
+    },
+    "config/ftbquests/quests/chapters/ctc_01_works.snbt": {
+      "size": 60049,
+      "sha256": "f88041b3155d7bf922e0a923a8cf7d1ed27040c7427593f933f50c3e2faa3dc7"
+    },
+    "config/ftbquests/quests/chapters/ctc_01_workshop.snbt": {
+      "size": 14311,
+      "sha256": "b9aa0cf43611d76cfc491ff478f1311ef622ce015371e2723eb89cc3095636e0"
+    },
+    "config/ftbquests/quests/chapters/ctc_02_avionics.snbt": {
+      "size": 44567,
+      "sha256": "4aafea8111cd95c429584f61491dca78ee90f29db2ff70f248839fce4f33f5e9"
+    },
+    "config/ftbquests/quests/chapters/ctc_02_energy_map.snbt": {
+      "size": 16408,
+      "sha256": "18a0aca21f3fdd68d928e23037657c408a75142efad0b417a273074c630a8589"
+    },
+    "config/ftbquests/quests/chapters/ctc_02_heavy.snbt": {
+      "size": 32594,
+      "sha256": "71800f0835964e798b8447afa6c97838434874238e1c3cf0f66cdcf19ae57809"
+    },
+    "config/ftbquests/quests/chapters/ctc_02_launch.snbt": {
+      "size": 44122,
+      "sha256": "5f98f5485c3b52b3b3b46feb018be9bb8d9a5c9ff3fa7135589e84b29d4453cf"
+    },
+    "config/ftbquests/quests/chapters/ctc_02_logic.snbt": {
+      "size": 46808,
+      "sha256": "20a6232e4b92ae6f95cc1328f9a17f82e591e7277c9cd57a43139782e2c06c7c"
+    },
+    "config/ftbquests/quests/chapters/ctc_02_network.snbt": {
+      "size": 36307,
+      "sha256": "0aaf515e696a609ac822d570ad792ffa3b48224edd0d3149cc6080760d2bc7a7"
+    },
+    "config/ftbquests/quests/chapters/ctc_02_pneumatic.snbt": {
+      "size": 39868,
+      "sha256": "afe1d2dd9b6e16ede7fe5c79e482ad655bf8147456001fd7895952b5480ba82e"
+    },
+    "config/ftbquests/quests/chapters/ctc_02_solar.snbt": {
+      "size": 37400,
+      "sha256": "f0a968a707507ecc781b0322f9f90f03e525522caf17894f2281a23cac14fca1"
+    },
+    "config/ftbquests/quests/chapters/ctc_02_spirit.snbt": {
+      "size": 41057,
+      "sha256": "419570677dc08434b116104e3f78a7938c36047f9eeb64c5dd6fda44a2ba5e37"
+    },
+    "config/ftbquests/quests/chapters/ctc_03_astro.snbt": {
+      "size": 45019,
+      "sha256": "ce4fe11c3ce15d72ed53c99b2c6d1d09ffa04a46f5d92205928bc1ae8e89d88a"
+    },
+    "config/ftbquests/quests/chapters/ctc_03_atom.snbt": {
+      "size": 41183,
+      "sha256": "7c07e3e6a851c9bc54cd03f64d8f7618d18c5aa83641a48a81e48c4902a76a6e"
+    },
+    "config/ftbquests/quests/chapters/ctc_03_cosmos.snbt": {
+      "size": 29253,
+      "sha256": "a1c332879af57ab4d12b511da7ea19566f1a39e8c3fee83ef63dd1c977adb4fe"
+    },
+    "config/ftbquests/quests/chapters/ctc_03_deep.snbt": {
+      "size": 25778,
+      "sha256": "cc81a35e7006ddb44572b8bc780b5eb7090fe415b00a062cafd94477189d9e65"
+    },
+    "config/ftbquests/quests/chapters/ctc_03_matter.snbt": {
+      "size": 50006,
+      "sha256": "c867701866eea8a677e4b57c37b231ac0f82b8200e63257e84df0b025a721545"
+    },
+    "config/ftbquests/quests/chapters/ctc_03_mill.snbt": {
+      "size": 32239,
+      "sha256": "2d10316cc4f48f34133cadca6decfefceebfda5d576436c0462abd19888ded4a"
+    },
+    "config/ftbquests/quests/chapters/ctc_03_orbit.snbt": {
+      "size": 8305,
+      "sha256": "a0e22a381bd3c57c3870231ab9e1af1dd3f38fbcf49d0eb660ca84e61f67afc0"
+    },
+    "config/ftbquests/quests/chapters/ctc_03_power.snbt": {
+      "size": 55311,
+      "sha256": "a54462dd8f7d8e70cf410107bcb59cf7e466b3af505c5fbfc154db46694e1dca"
+    },
+    "config/ftbquests/quests/chapters/ctc_03_quantum.snbt": {
+      "size": 58527,
+      "sha256": "44b6a973ab50326c4fac775f64eb491f46df40ed6c4d8a018ae3bfd8f591a621"
+    },
+    "config/ftbquests/quests/chapters/ctc_03_reef.snbt": {
+      "size": 25011,
+      "sha256": "321b30c0040c64a62e52aeca3f0e9b1c708031ddd320d06ce576a0d6ca2ba2a8"
+    },
+    "config/ftbquests/quests/chapters/ctc_03_return.snbt": {
+      "size": 55052,
+      "sha256": "c9694082e4c2c8cf90b7181f54ed1792f7c2e3259519a0e5a071cbcf7bf793fd"
+    },
+    "config/ftbquests/quests/chapters/ctc_04_market.snbt": {
+      "size": 2703,
+      "sha256": "ade4cf717dfae2faec400e4e31db93a1f98795ea3b7e06d1e8ab2b35cabd9a81"
+    },
+    "config/ftbquests/quests/chapters/ctc_04_tools.snbt": {
+      "size": 29747,
+      "sha256": "e5cfb47d51f0b1f1f8b29cf4faae5347029f07f0290af67f300432b1a978f6fa"
+    },
+    "config/ftbquests/quests/chapters/ctc_welcome.snbt": {
+      "size": 10524,
+      "sha256": "c1b94f331ebae644f2a3e8e6fc5babca9be21a28bb9aab47604e051dd6433da1"
+    },
+    "config/ftbquests/quests/data.snbt": {
+      "size": 814,
+      "sha256": "650381b43ffd491a64e0c9a2e4ffa506c0ea580b048ae785e3a17680637208a2"
+    },
+    "config/ftbquests/quests/lang/zh_cn.snbt": {
+      "size": 210981,
+      "sha256": "fd51e0917eac14b3216ebb6ddc63a896f10324bf9c0f52a92be4fc00ec323d2f"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1.snbt": {
+      "size": 1286,
+      "sha256": "a0ba8344c50b806963ac131144a11f26c7a1a3f757a8fabce9f04e26eb82e105"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_001.snbt": {
+      "size": 1291,
+      "sha256": "8441112adb332e691cee2a0fcc8c92a8dc781cfadbfad461509c0a4be6200a63"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_002.snbt": {
+      "size": 1289,
+      "sha256": "7498cf872c90bf01b3ffd86c60876abcc21b527db568e571a4cc6f1d7ffdd203"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_003.snbt": {
+      "size": 1249,
+      "sha256": "e43dd07b6f099947601793369b26fe53d311e6b5a299396e4a545a128e226c69"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_004.snbt": {
+      "size": 1290,
+      "sha256": "fecbefc36f0aed8f0cfabbf999f6ef6e2c2d29fabf09192b3ec408a24eb4895c"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_005.snbt": {
+      "size": 1257,
+      "sha256": "80ef57bca3942ce90f90d623b607c1da6fa9e418abd5378ba51b2ff4fad19d48"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_006.snbt": {
+      "size": 1259,
+      "sha256": "e46b010e9cb1a7ca3a03f569fccab8f435a0eb7db57d3b9de8789521de6c43d0"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_007.snbt": {
+      "size": 1247,
+      "sha256": "09c14df8a0ee8ce2d1cf195c22d6c8fd65a91219969de27bdf8fff4e56b729c0"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_008.snbt": {
+      "size": 1109,
+      "sha256": "f9058b3fcba669feb5c1f7d818393c5e834d64c38ab4deada9a6c6726da7c431"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_009.snbt": {
+      "size": 1157,
+      "sha256": "47c26c337a1041c8879e9a4cd934c63483906793e51b809d3a2b1fab35520ac8"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_00a.snbt": {
+      "size": 1134,
+      "sha256": "b479e7c5f40e70ec0dd6f1a1a3f5b26351481ad1c17b88ca768cae911ff78edd"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_00b.snbt": {
+      "size": 1125,
+      "sha256": "c01630430346cb9978e50b4b21f5269e09ac661061e8a051e27e035d3c771c10"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_00c.snbt": {
+      "size": 1123,
+      "sha256": "33d6681ee4937820d9293c91bafe1557372fba3f2d937a2698c77a240c12d908"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_00d.snbt": {
+      "size": 999,
+      "sha256": "f1bb55feefdc97ef9a2df517ddf6a417e5726f22333433483c5decbc5169890a"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_00e.snbt": {
+      "size": 997,
+      "sha256": "20f656dc70a3f50746edee5d9e7c22680374de32f11511e6dd5c1f3d94e6fecb"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_00f.snbt": {
+      "size": 998,
+      "sha256": "80372f5997fe0f42e53c0f8e058a0678aeac2141e20473af158afc33c9e0b88a"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_010.snbt": {
+      "size": 1029,
+      "sha256": "7838d2e4ee503a5970892aa12233bf7362766f622133a42c0bb5da1a9d5b9724"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_011.snbt": {
+      "size": 1012,
+      "sha256": "0b7ec9b94c847f65b24786d257b23a94382667355b546a4f6da0caeb609914ea"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_012.snbt": {
+      "size": 936,
+      "sha256": "ea4fca5c4381f388d795c057124137bc2b2789929fefd63960f273f568c891bb"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_013.snbt": {
+      "size": 923,
+      "sha256": "51d8af80f825df2ba2971e259514b82bac66c556c8305a2dd0602fe55cbb8860"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_014.snbt": {
+      "size": 917,
+      "sha256": "de74adf7bfa7614ceef16d1683c14569a9fa1803a17bd3ee8f80488927f7d7c4"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_015.snbt": {
+      "size": 887,
+      "sha256": "39c6ebc58ad4f88407469136b78d6fd8e5901bea959b5146f608193be83fa6b3"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_016.snbt": {
+      "size": 774,
+      "sha256": "17590ff03235626548dd1843d2acbe67c3f8f054e8777756bc40d7400538c5fd"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_017.snbt": {
+      "size": 812,
+      "sha256": "bb2eda4debc9756ad8e75358383fe80e631235ac482208ee1ae649f2af232477"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_018.snbt": {
+      "size": 800,
+      "sha256": "a2dea530dc2891adb5e81c228d0fb42c03b548714072a99e759baeb288870103"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_019.snbt": {
+      "size": 779,
+      "sha256": "5817710d6d721e03d6b6611da294835abf5d1df0d65dcb5bdc4db72eaaa3b394"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_01a.snbt": {
+      "size": 779,
+      "sha256": "6c822bc077bf16829906777bcc45f553f8a5644b98a984654f0fa58c2a800909"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_01b.snbt": {
+      "size": 662,
+      "sha256": "ed07d8d3629762e5de855ecb6806e393269b2a615a91b4343ada026c78490a65"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_1_01c.snbt": {
+      "size": 653,
+      "sha256": "d27930e7fd2b3bbc812a4ba075ec2421cf891ce87fb71cd3fd5691b809eaf49a"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2.snbt": {
+      "size": 1274,
+      "sha256": "0ef0bbaf35bca7b95a6c263b785765daa0f22a882760687e06504bff869de6d2"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_001.snbt": {
+      "size": 1290,
+      "sha256": "f6a9167c637fbb86e28f6abeccf718ca64910d552b478858a6581566f1456f41"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_002.snbt": {
+      "size": 1292,
+      "sha256": "78a7d2a2b3d9ac3ffea61378f15530e7b4635992bb699a0bcba50fa56e2e7ef1"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_003.snbt": {
+      "size": 1289,
+      "sha256": "b56798e880854737d0b1c4493b39ee0a4ce64cf376151ea4ee4f6445a2ea27fb"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_004.snbt": {
+      "size": 1277,
+      "sha256": "70d4f6de1a8ed8035bc3538bf631caba570f9201dbbf6bc963e93ac0ba7f990e"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_005.snbt": {
+      "size": 1260,
+      "sha256": "8817defbfb1b1b8946de20fd0b50a98d2d51576f51c44812aa301774c7166c29"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_006.snbt": {
+      "size": 1277,
+      "sha256": "015378e173901e2bf8705dc19122d53515cbcaec03d4f9592c24c327f5ad36bf"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_007.snbt": {
+      "size": 1249,
+      "sha256": "a272363777fcbc9e5391869a2877d6667dac1c587119adae838ca09dcc830d27"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_008.snbt": {
+      "size": 1290,
+      "sha256": "2e59c0f4b583f1d1940e36b457979f102b2222b26e830c479ce3725d2322f459"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_009.snbt": {
+      "size": 1289,
+      "sha256": "3320f3d81d26cc9609d24dcb5b02c125667b8b771142e019cb40a8624e0c7516"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_00a.snbt": {
+      "size": 1258,
+      "sha256": "6054ded18f18eb3eb80daefc274bd2e31e56c92d54100e570494264ad3b975ee"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_00b.snbt": {
+      "size": 1248,
+      "sha256": "14d58c735fc86584d64ba4f42c98a36211d14a7c788e348e3b4429361883b540"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_00c.snbt": {
+      "size": 1237,
+      "sha256": "5f42b0b7eb071a586f3b46e561548302ff5551be8fd8d4f5e2dcf9b9a7a1946d"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_00d.snbt": {
+      "size": 1110,
+      "sha256": "b2f74a1d391b9e364aade6266fc2b1e65f7c431bfeb4f2f227f14f3eb46cd69e"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_00e.snbt": {
+      "size": 1164,
+      "sha256": "19a3841514586edff9cc23776e7880d4de2799754e20baadbb2a62ce55c49440"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_00f.snbt": {
+      "size": 1170,
+      "sha256": "f851d3deef289bcfe66a530fcb3a8951720b36fe0e081de140c9961253127545"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_010.snbt": {
+      "size": 1158,
+      "sha256": "3f6a507e5b53f0eaca8b46c1de0b5ab7002573d5e7e0adf9e912c86c982e9493"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_011.snbt": {
+      "size": 1135,
+      "sha256": "730fa7b55c55ae79090033e7182ea32eadf2c66ca110d73071bc0b0b28b6a356"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_012.snbt": {
+      "size": 1126,
+      "sha256": "9018b5db6e7cd245159e969dcdf6baeab993c277baaf1b01c62b1bc14c421f7b"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_013.snbt": {
+      "size": 1124,
+      "sha256": "083060a1704f60277a5792763a1f46f01ad14ce87a7f76c9a1c5c9b7fcedbcbb"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_014.snbt": {
+      "size": 998,
+      "sha256": "c40664ba63d29b3ab94bcf51e38c481ee27590fd28cd58e6400be72f7efd41ba"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_015.snbt": {
+      "size": 998,
+      "sha256": "040a3ecf0ad1e0d9a0d15343c1095d7af837403117e97c24556d1c4ca192c070"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_016.snbt": {
+      "size": 1050,
+      "sha256": "eb9380831377bb486927c8183af5b042071d60a0997a309125f786c961c68a9d"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_017.snbt": {
+      "size": 1029,
+      "sha256": "d3c6f0c06f7f0e0dd709eb1ae9f70b08f40cb2a9fffdc095dcb1b635c24a50bf"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_018.snbt": {
+      "size": 1012,
+      "sha256": "788fe6a93b1a86d192b9e27e74103315127086b7c5c5ea71f403ed8065c22883"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_019.snbt": {
+      "size": 936,
+      "sha256": "2f9768cc076b56d1da93330ad8ff03114d78b045cfc6b17e9446265b221a7aee"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_01a.snbt": {
+      "size": 926,
+      "sha256": "ab53854b120e892a80d08fcb5bf2fbf29e5da279824de90b20cf77356d0b1588"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_01b.snbt": {
+      "size": 923,
+      "sha256": "79f33f10adc27b046049b3877905364401ce4b86cac4086ce13154207d932399"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_01c.snbt": {
+      "size": 917,
+      "sha256": "0b42781d756fa8bff6ae0ff0b014ce9088adfff5f4d53ccd1ada7987136a666b"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_01d.snbt": {
+      "size": 917,
+      "sha256": "f678b3f3b4b30a8e5d0a28a14e4edc90a395d97d62912f18bf0323b537beb580"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_01e.snbt": {
+      "size": 887,
+      "sha256": "b4d9e039413f66c6d31ff7360d6db91aa98b96ae58ef1187fa841f38ff2ba6f2"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_01f.snbt": {
+      "size": 774,
+      "sha256": "cf52237c55fa39b1657d6b17bd58268e19346e423ab7615e01c98392097a1cd5"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_020.snbt": {
+      "size": 812,
+      "sha256": "8d18f8ff85c83caea74b03fd4829c1ea5635957791184f4898ab9703d4e5071c"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_021.snbt": {
+      "size": 800,
+      "sha256": "3ba228f502bfe540cfb57078e553a76477f6ba9112fe6dbad31621df3cd86c5a"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_022.snbt": {
+      "size": 795,
+      "sha256": "9926805ca7b3ac453399c16c178932f69f123ea368f9ecb1f5ee1d6d620a2efb"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_023.snbt": {
+      "size": 765,
+      "sha256": "766e886926e1d960265afb9ebec0a4e78a05344f88e2fc6814e24bec495a6e90"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_024.snbt": {
+      "size": 773,
+      "sha256": "9d6d9b3c5a806b5d1a69b4145b4bbc4abff613dbd8223da59c4024a9b7591860"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_2_025.snbt": {
+      "size": 662,
+      "sha256": "39c80b6d74c0623fd3ae15b5434808b7aa59fd520d9d82c3a0e7cde3e1ec6c87"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_1_3.snbt": {
+      "size": 1291,
+      "sha256": "5534257bf3e879bc889cf0ba13342935a71d8e7c4df85d8c10fe1828c7522e64"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1.snbt": {
+      "size": 1395,
+      "sha256": "81bc0994ec7456d857a1dac99a88e3b36c265b09ff44c527778b75beeed8581e"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_001.snbt": {
+      "size": 1407,
+      "sha256": "350d69530b008993695a87941e60e8e2fcb80ee986e9bd40c16792ae583cd6cc"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_002.snbt": {
+      "size": 1408,
+      "sha256": "2cc44405ad40572e98b7caa22ea614bd2930eac64c4ad85a11f145e7ec0a6edd"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_003.snbt": {
+      "size": 1407,
+      "sha256": "15716a52c49141f3d8f8602c41b03b4404485122f23992b530c6997edf1fc09f"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_004.snbt": {
+      "size": 1408,
+      "sha256": "6043f45a3ea35cac0269aaaea2f145c17e8bc7253c88bb8c1b591caa962f210b"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_005.snbt": {
+      "size": 1421,
+      "sha256": "93a57bd80beb71ec01725966593fe984e225fc9695ade65346c7786297155768"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_006.snbt": {
+      "size": 1418,
+      "sha256": "8906baae4a2d42d97e51bcb373baaf1dca7a002b8118fe1d9ab953308a7f0437"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_007.snbt": {
+      "size": 1416,
+      "sha256": "216dca93a3000d9a8b590facbec62fed40ede590ad590fbe3226bc055eefaf2d"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_008.snbt": {
+      "size": 1384,
+      "sha256": "b83328074659464bf6194c51bd21050d949789b4754dd0d65cdf6076edf3b6f6"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_009.snbt": {
+      "size": 1404,
+      "sha256": "30525bb5a0079832c1f6665179f5fe6729e25b6a802d2b610d3bce8c0e5fb73a"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_00a.snbt": {
+      "size": 1416,
+      "sha256": "2337c646d91ab649462d84509e569eba3ad33486549d4091449c18375a2d3ad7"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_00b.snbt": {
+      "size": 1408,
+      "sha256": "75ef22ed9c2ce9e27a49298aba4f436d1596384155bee398f27ef08c1e0efc2e"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_00c.snbt": {
+      "size": 1415,
+      "sha256": "d4a9694eb6d9d07e766bb385bc1bfe37aee831792be149cc07a26b2135d0993a"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_00d.snbt": {
+      "size": 1408,
+      "sha256": "da0f0e477b373448545750692e1d9eb8c0bb5fbf2222d09bf34cec29a9356aa1"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_00e.snbt": {
+      "size": 1414,
+      "sha256": "08094b04afdbdda04bd85ec8250cc506c5098594d31d41de29ce221fef21d0ed"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_00f.snbt": {
+      "size": 1408,
+      "sha256": "7b126cbdc669bca3d12215bffeddf829f8d663b99931a1c7f9429278f5fdf44f"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_010.snbt": {
+      "size": 1422,
+      "sha256": "483072145cbd778daea6353daaf5d736f503a27dc0bb89f962d58a3bfa76dc44"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_011.snbt": {
+      "size": 1414,
+      "sha256": "60514fe1bb79b0c05a735861343ac29911eb1e8fc33869a739962df5811dbf28"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_012.snbt": {
+      "size": 1414,
+      "sha256": "deff828f6714d97b7381b5bbc8768908129c8bf6e421ff2e12b8f5ff95aed2c0"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_013.snbt": {
+      "size": 1126,
+      "sha256": "32f25e82544d19f8f8f13773e9127e66cf18b835a8505d2662fd2351f2d51605"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_014.snbt": {
+      "size": 1124,
+      "sha256": "444699bf42e8f9006b2f6ab04f1a5563580a95f80b2440ef66ec4ab3e523f1a0"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_015.snbt": {
+      "size": 1012,
+      "sha256": "6cd8e7f67e680d9c483b1c6f57784f983100702577f95cb720f18e3dabaf0ae8"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_1_016.snbt": {
+      "size": 662,
+      "sha256": "ddd1fe7bc354574fada3b28c14375ed81d50718aff066be9d2ac007f2c7e33bf"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2.snbt": {
+      "size": 1398,
+      "sha256": "166a2fed76b13aaa9d3cd4355b483ad7a2e7ed3448240ae9d10a8a7599efa4e7"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_001.snbt": {
+      "size": 1409,
+      "sha256": "e2c5ee94aa880e6cefdf8fad7149977e98bf7ff1e450fc569cb4f4548be90c5b"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_002.snbt": {
+      "size": 1411,
+      "sha256": "f6b1d79bc314a273049f13e5b31f4c8c56997d24a1ec3ee0af9d00626656bf4d"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_003.snbt": {
+      "size": 1408,
+      "sha256": "94231cf3813c3ff123d85454e28fd9057b2b852d388911cd45b7d505d7138a0b"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_004.snbt": {
+      "size": 1399,
+      "sha256": "d28f2cbf5f4672c6c42e1718de8217fdf36e8e141380e0d7a517b3c7bcc123b0"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_005.snbt": {
+      "size": 1394,
+      "sha256": "e131376118a8421d13d82f94a684bff9bd440949eaee831e8b8582fa16ce28b4"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_006.snbt": {
+      "size": 1402,
+      "sha256": "1930084f37080f75af5822121dcb7cfcced5d9a932bfb7dcca870ac2e1358d2c"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_007.snbt": {
+      "size": 1408,
+      "sha256": "6cbc52a71573cf250e8e87f01e564a69c5b92eea6fbe9f6fde3c1d7beb02987c"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_008.snbt": {
+      "size": 1408,
+      "sha256": "5b25de7ada37388cc3ad14524566e4d9f5f04bfe717c88bc8b1baa11d0e941cd"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_009.snbt": {
+      "size": 1410,
+      "sha256": "03553e8c875f3de6c526c6739ec4fb39d4dc9e679e2f8483c7ed31e3bf63939e"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_00a.snbt": {
+      "size": 1408,
+      "sha256": "6466a088f9a24001f48ae7fc4eb81270d2013f779753be35447e71a3b97c8da8"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_00b.snbt": {
+      "size": 1409,
+      "sha256": "f5ff7dd54f86f652515032d0e4bc5dac4b5f4033a2bb9fa6cf910ba67a77f5ff"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_00c.snbt": {
+      "size": 1422,
+      "sha256": "d11a00d068b7e0ba39c720e719dd8bd45baafbaad5f998b9b3cff786c872c885"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_00d.snbt": {
+      "size": 1408,
+      "sha256": "1ca137a270dd602d726d0fc351b576f0d828c67fa637e2b2d91ee336c3e3ef7f"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_00e.snbt": {
+      "size": 1409,
+      "sha256": "6deb17a592a096eeb3606d24357c044f79abaf720ecc48725363eb4d5dcf68de"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_00f.snbt": {
+      "size": 1424,
+      "sha256": "59d2ea77a40d7e8eb9128525d7481058e8876f0258b8e5b1433ef039736cfad5"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_010.snbt": {
+      "size": 1423,
+      "sha256": "2c7e999077336a5b9a939bbebe8e440a5bc8d235717e37e276197af2b8bc86f5"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_011.snbt": {
+      "size": 1420,
+      "sha256": "018a8389901c9438aba62ac51d5be4e862687821a891eeedf491dc51147b3837"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_012.snbt": {
+      "size": 1419,
+      "sha256": "7da634ebd5540086eeec044a1a35fe7e1bfeb405614ef718745013b26a042c8d"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_013.snbt": {
+      "size": 1418,
+      "sha256": "6bd608508188dcc7b4dcd85bf5b82644988deea8a91318f28f4ca16d14891635"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_014.snbt": {
+      "size": 1386,
+      "sha256": "28554672bc51fd784178ff19462d21d3dc361224315206ec0fdd67e8bfd34a34"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_015.snbt": {
+      "size": 1405,
+      "sha256": "2193bf715756c70c624ed9395201301938fc9be97af1fa98a26594fe9a3a0c4d"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_016.snbt": {
+      "size": 1409,
+      "sha256": "a44342328b5aba95135a1bc6147e1e9c0dc76ac3f68dbe8d2fe157543d42414f"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_017.snbt": {
+      "size": 1408,
+      "sha256": "a8235127de687eec28049e006c32ad17f2b9c3870fffbe2e4a09521cead10c21"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_018.snbt": {
+      "size": 1417,
+      "sha256": "0af9d0b3451fa37984223d8ea223e9c56c512a9f8fedfd686825fb2b71f2430d"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_019.snbt": {
+      "size": 1409,
+      "sha256": "0ac52ec1866cfca846c1da8f4f2ec01afaf9d522c3df5fbcbe7399c98c86923c"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_01a.snbt": {
+      "size": 1416,
+      "sha256": "e0247226825e6a205ce8759c1471d9caf5d02769a86a27054e1af9553ca6192f"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_01b.snbt": {
+      "size": 1409,
+      "sha256": "fd34ee39c61b6855aa7a4344f6b194c63fceb188bd524bb03077e72d246bd7e1"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_01c.snbt": {
+      "size": 1415,
+      "sha256": "f69b8a61f90ca852e16e1dfec0cad85f8df9a67b8f04b915f5efa5c98dc039c5"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_01d.snbt": {
+      "size": 1401,
+      "sha256": "907585ec7bcfdf9869732f742ddbed1ac860256cb646578a761ebb99d866d090"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_01e.snbt": {
+      "size": 1408,
+      "sha256": "82f79e8df5f955e3fbb5d8e6e1879fac3975fbecf9813576e26660347ef90773"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_01f.snbt": {
+      "size": 1422,
+      "sha256": "e2cd7e863f7a038aaf7b3dc43913f4d9caa179fa9bb2beb73c86fc2a6609f665"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_020.snbt": {
+      "size": 1414,
+      "sha256": "a2a4f48807e865d893ef8fc9608283c0228d90f224f0e8da499f34e6bf2fc973"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_021.snbt": {
+      "size": 1414,
+      "sha256": "34b8d49feab1b9c91f2981013ec515cbc86e003dec205470fcc3a4db2c5f439d"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_022.snbt": {
+      "size": 1124,
+      "sha256": "1bab3dad1aad06c3395331be0289e3ff136c39aa5ffb1de5fdd3a020277abb5e"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_023.snbt": {
+      "size": 1012,
+      "sha256": "6da7e2b6ddf7ec53c4ac6fdd476d5d6a5d8556a35c7d5149644bde1c194627c8"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_2_024.snbt": {
+      "size": 662,
+      "sha256": "36730403e0466763647d723e1d54c630f477bbcfbe88692d7a54b339f4b51c15"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_2_3.snbt": {
+      "size": 1398,
+      "sha256": "6a752314dcc30cb4cb38e9d7f0696c8534c5e32c1988cd4dbb9d7b6b5ab2f498"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1.snbt": {
+      "size": 1396,
+      "sha256": "e86755870c7097706e99254088083736e3f8203e3186d841a3c743e3d2297dcb"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_001.snbt": {
+      "size": 1399,
+      "sha256": "f0fafa4595b863d108a603a0c3770e13929422f7d68d24e1f5c16c3416a1e5cb"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_002.snbt": {
+      "size": 1407,
+      "sha256": "ee276f5c05e06844d517415169b3c9e568d19ea9d3d2e109db6f02f3862b880e"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_003.snbt": {
+      "size": 1393,
+      "sha256": "922062eb1d6d13a3d62dbca54d13a1372c655ad0fa9232e69a973c022fade156"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_004.snbt": {
+      "size": 1407,
+      "sha256": "f08a4b7451ef8b8b8c882024738787b5ed353122b9db84a0ea24d9946754f60b"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_005.snbt": {
+      "size": 1430,
+      "sha256": "ca2d1e35dda8c7e9cd0d9053c8e3fa8fa15ab35d6ce7867ebf0eebefd39c1f85"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_006.snbt": {
+      "size": 1400,
+      "sha256": "b0aeb8c527d87fadf93b0e1d594d96d55ef66152c633cf784c1214869e9a05ca"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_007.snbt": {
+      "size": 1430,
+      "sha256": "4ce9c1eff24889ee8cc50de4472c5842af5e64685becf9a725b85dcbb98b9c25"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_008.snbt": {
+      "size": 1386,
+      "sha256": "7be088355ac5f3067ac5aa2942b4deb7f960bf7bd439a1915f0c776e5e6f73b3"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_009.snbt": {
+      "size": 1393,
+      "sha256": "10c9e16f4d7f014d5119c1590fa5357ec64b1851e62913f9d4408eeee48327b9"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_00a.snbt": {
+      "size": 1384,
+      "sha256": "e1d8844e79af94bf525a82e473b08bdf63fb3d3bc030053f18b8ca3a69f27b6d"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_00b.snbt": {
+      "size": 1413,
+      "sha256": "3eed72353f82a599fb42596cfa6b07b2c8ea4451aa0c155edcccc75cbe3fd9c9"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_00c.snbt": {
+      "size": 1395,
+      "sha256": "3b208829eceb6780bd7b394952db01306d32cb5e83902343d2653bfb5e09536b"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_00d.snbt": {
+      "size": 1387,
+      "sha256": "b4c313dc4329d59dae24e810dbab0f237e392d9bd38db4648fb0893d67ab7684"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_00e.snbt": {
+      "size": 1391,
+      "sha256": "9f5c853db462fc7b5ec782c153374467ba003e26c0d54cc39aa91d228f0a810e"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_00f.snbt": {
+      "size": 1384,
+      "sha256": "093243f7fe7a506cf6f7d10c8a3d27c89cdb169703b6fab594311a436a24ca2f"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_010.snbt": {
+      "size": 1423,
+      "sha256": "553c457a1ba100510d57efcd33b748f00e88c5e22507377dfc11fa0566eecafb"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_011.snbt": {
+      "size": 1425,
+      "sha256": "92ab05a5d6b40c9cbd9de2b00f18b902541bbbdf1b00783756c558d3749debc3"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_012.snbt": {
+      "size": 1425,
+      "sha256": "a4968ff435cc9081a339387baec0cac88ad8e11faaee7be6a27f77872422b8e7"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_013.snbt": {
+      "size": 1432,
+      "sha256": "595c578c6dd1f23fc287f5b5b7b4a6ed3e4dc7934f4d323d81124937ba3aa2b2"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_014.snbt": {
+      "size": 1388,
+      "sha256": "af547d51c11ac4414ecdfdcd463e37e957194085064718cbffed198854bef742"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_015.snbt": {
+      "size": 1422,
+      "sha256": "fad0b82c20ae473ccfa0bec36155aa6741022f16e59a2572e3fd14c93b5b238d"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_016.snbt": {
+      "size": 1399,
+      "sha256": "5d6b148e2835cf9950b68277da2bffa5374d5d0e812ed55b2ecc8e6c26a2160a"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_017.snbt": {
+      "size": 1422,
+      "sha256": "179a922780a17b28484a458fd8d5149cf2c1b323fda61f9e4c0e1eb39f66806b"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_018.snbt": {
+      "size": 1396,
+      "sha256": "8c96886bdbd29d80f583b188f8194e16938ac6b28950e160bbdf78f1498b6f6f"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_019.snbt": {
+      "size": 1383,
+      "sha256": "d90b4ff61e60c418ba960301838a57c35ebdd8571b5451a93593c710a2c9b2ea"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_01a.snbt": {
+      "size": 1411,
+      "sha256": "4151b4427fc31abc09c73b94bf1ed15f7a8452f30280fe9b21ba791d277b15c0"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_01b.snbt": {
+      "size": 1399,
+      "sha256": "f4743b321daf4d4f1f778bfb8cc76826b19e2da331593a57a7ea854b9e90815e"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_01c.snbt": {
+      "size": 1396,
+      "sha256": "593dbdd3b8464eb057cbe4c0775751289554d83049b09720d2847f183356c0be"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_01d.snbt": {
+      "size": 1427,
+      "sha256": "4f5d855f6ab02ceaee58761766ac4326a2115944ccc63a9d71aab41ed1d7d247"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_01e.snbt": {
+      "size": 1388,
+      "sha256": "2f408e5582c60488edbe89f07a3c21f84a7bcf82ab18348733f757fbd800a62a"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_1_01f.snbt": {
+      "size": 1396,
+      "sha256": "634f074adab46dd90ac1f1c7765001b036a54d9e7e45b6d5413192034cf98d88"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2.snbt": {
+      "size": 1396,
+      "sha256": "2147e2f295dfa0273b1c3321898795d55bd05036fb4345c8202abf2ba69264f5"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_001.snbt": {
+      "size": 1399,
+      "sha256": "a050ed02644643bd62c0889ec5ef93a0fd3bc8a4bce07781f0c171a47863efce"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_002.snbt": {
+      "size": 1418,
+      "sha256": "69cc8a1e1bc47be078e1e277c23591832f7e6b4a4b2fb0317d9a7819b659ef35"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_003.snbt": {
+      "size": 1409,
+      "sha256": "ba7eafc4eb4a29431f6f77205232b627f2777d8c12bbef769a1994ebe1b423f4"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_004.snbt": {
+      "size": 1407,
+      "sha256": "9c91c7701fa234be55047a9d302ccf4ce521c3aa41a63ffba6d74238fab4615f"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_005.snbt": {
+      "size": 1393,
+      "sha256": "927b937778f2b635a55401604b87098f3b8dbf2bd6b31b39d7ff3a7a434294d7"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_006.snbt": {
+      "size": 1407,
+      "sha256": "4923bdd6648d600e1d1dbc5c702eb5efd58b7ba40e24a1d342f0421b5f8b9dbc"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_007.snbt": {
+      "size": 1400,
+      "sha256": "456121fbf149f2b5e31a15eef6d8b1f8653d1bddc8acfc5d249a60519a866655"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_008.snbt": {
+      "size": 1430,
+      "sha256": "b1e94472b208828c5485ca678c05c9a1089af42371e760b425256a14dfabd66a"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_009.snbt": {
+      "size": 1407,
+      "sha256": "ae2be17637fc6173cf9b7af15a8ba04c55014ace841d59bb519035fa5e767051"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_00a.snbt": {
+      "size": 1407,
+      "sha256": "049b1e73057cfdcf28572f56912da1b5173272bb3bcf296129ad3c557d2492ae"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_00b.snbt": {
+      "size": 1401,
+      "sha256": "09a927ab7a0254a4fbdb6db98d5a7305beb012122ccbd9931bb45866b1002182"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_00c.snbt": {
+      "size": 1431,
+      "sha256": "076e599132795a1d4db65c4a1c33217486e044b4a480d129a0c9028c5c28fc00"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_00d.snbt": {
+      "size": 1387,
+      "sha256": "bc0928de34dd3b658d5ec05637054612b74939cacd6da4569734831884d7d3f3"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_00e.snbt": {
+      "size": 1394,
+      "sha256": "8b5c3de9fb3e1734adfe33478e84468b21646c838a9d14d3e8e34ff0bb6c7560"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_00f.snbt": {
+      "size": 1385,
+      "sha256": "0a5a1346812d6aa409deb3edde4b26a11b896b1eff07d7c049c27f8026386256"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_010.snbt": {
+      "size": 1414,
+      "sha256": "4f7bcdb86802a219e61cc6e7480ff894aab92cadbec9629a3f8503047d4d06bf"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_011.snbt": {
+      "size": 1396,
+      "sha256": "9caf250b0c0c6b5c961dc28c823d1e8a0b3b2b8238c1347fda53e9b38037f68a"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_012.snbt": {
+      "size": 1388,
+      "sha256": "1b63736fb5812d38935caf77daf34249dac55dd07ee599bb5a516a135f628d4a"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_013.snbt": {
+      "size": 1410,
+      "sha256": "0b9dcba84f0e6c8df73b95a02f11d3a8ba706da1daa05658078407ec371f0759"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_014.snbt": {
+      "size": 1396,
+      "sha256": "cbe51be71d7ae6f9374de5bfbd46debc913991491484a7459af1184d3916eb4d"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_015.snbt": {
+      "size": 1392,
+      "sha256": "9e750fcadd0c859a950bc9b1ce706a7cd9bff15ad63387f6d35126fc55ef4ce0"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_016.snbt": {
+      "size": 1425,
+      "sha256": "da0595704194faa7297bcca2a76ffc857e2b1f427e441bfaaaf63a262290e54b"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_017.snbt": {
+      "size": 1388,
+      "sha256": "8fb41b5d16c0c718b81ad0d7bc3233ee200e2c2f7e1806205ba2869904ee9060"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_018.snbt": {
+      "size": 1425,
+      "sha256": "21d94fcefd18f3a277e247ae2db28258f9fd9df48c05340c5e83819e0244504e"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_019.snbt": {
+      "size": 1432,
+      "sha256": "846698ff076d6a451cb88d11ea3108ecb53f0fa4f5d319f25fbec45256d8c77f"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_01a.snbt": {
+      "size": 1415,
+      "sha256": "81528d57eae33b29977c0859f8ce834f8d417fce9519ed82a199cf23cdb0e93c"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_01b.snbt": {
+      "size": 1395,
+      "sha256": "a6bfe37f031c94400d0bacd3a70615f5b0244ac102dc1c2b1e812b5e12457742"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_01c.snbt": {
+      "size": 1395,
+      "sha256": "ead2341055cc65e9e0fa5ad9bd9ea17f7016a7209b18c36005f4b2d4926f45d5"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_01d.snbt": {
+      "size": 1427,
+      "sha256": "896c2574bbdaf910efb93c61c0eb0c72a4f7e5f5c945c2cd2237ac60ad29da06"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_01e.snbt": {
+      "size": 1388,
+      "sha256": "428efe978c756d85a7f17f0fde206f68ea3331a795c96f8c9bc450112d4bf27a"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_01f.snbt": {
+      "size": 1422,
+      "sha256": "b89015a875870e3374e09569c3661dd0126381c916b72a93bb7ab50dd697dfd2"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_020.snbt": {
+      "size": 1416,
+      "sha256": "501bf40fed69cb800fa4f857fc7cbf8d427b1fe870558592f5d1f57484e6aabe"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_021.snbt": {
+      "size": 1399,
+      "sha256": "22fe2c2a8c204c636dce499b9de74896844c384c3a5fbc286cdc185be11a13fc"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_022.snbt": {
+      "size": 1422,
+      "sha256": "96a5ce8d23267d069bb33532d1561c679c0a919051fff345e58ff17f81ea2dff"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_023.snbt": {
+      "size": 1396,
+      "sha256": "f7ed5d44d44ea4f21e5ad2e9f5fdfdb57c3f58ca49c136f8320d8e290fb47147"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_024.snbt": {
+      "size": 1427,
+      "sha256": "b23d7f1d4f21048b706881d1a94d17bfb3cf1cfb5f8b6a1db488555b30dc766f"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_025.snbt": {
+      "size": 1411,
+      "sha256": "c243b9e2ff756e8583095da46402fec69e8bf9abc522c9392fa039873d539ad4"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_026.snbt": {
+      "size": 1399,
+      "sha256": "c2977b6eb6a26d9418660b40a0746fd5263e48106b7cdf6a3b963d85d1eb715b"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_027.snbt": {
+      "size": 1428,
+      "sha256": "4f9e2c34f3f2ceb60aa2a016b2b11ecff152cc470a1e05305a993eb8134d784e"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_028.snbt": {
+      "size": 1396,
+      "sha256": "d0f90cf453e889219fa906629a1f82937d7f92e2166b6a3b33fa658b90b5247c"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_029.snbt": {
+      "size": 1427,
+      "sha256": "9e6cf1371cb3b4afcf89b842d8352b2718116af4d7711036b861b25835dc3d0b"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_02a.snbt": {
+      "size": 1410,
+      "sha256": "65ee89ad10687aefe626fec27d9498f670b52ec91ebb3069df6813cf2daeed84"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_02b.snbt": {
+      "size": 1400,
+      "sha256": "d7215377427d30844ce965351cb1a9d89ad5122279fadcd1d7f9f3e1e26592c5"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_02c.snbt": {
+      "size": 1411,
+      "sha256": "6504c3d774d171b15cc19610a3077f53d1a2c95f889a94ee7b98d8940e034747"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_02d.snbt": {
+      "size": 1388,
+      "sha256": "360ff02e9d67d01474032f24b129fb6350be44c3da35a5ac12d9ab5cab0a5e65"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_02e.snbt": {
+      "size": 1431,
+      "sha256": "6abf78cc8ab0874edf3e2bb71956f2cb39640d9478ac356f208e285cbf98a8ba"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_02f.snbt": {
+      "size": 1411,
+      "sha256": "e7dbcd91ccf6dc2fba437d6a411bc8deebebc4b45a2ac29f88edaa030b3b9f68"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_030.snbt": {
+      "size": 1399,
+      "sha256": "1aa83cae082fc768e84d7d82df66a836c49ab196ede9dfa7b9a079192c14f0c5"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_2_031.snbt": {
+      "size": 1396,
+      "sha256": "1dc3cf050ddd26b045f6d94c4cf1f5a558ebbc7f6c401f3fc1d21bdf674dbf65"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_3.snbt": {
+      "size": 1399,
+      "sha256": "4b86f71b7dde6e342f82396f9da998b440ea96c1c9c5649043b7d2605db36d5d"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_3_001.snbt": {
+      "size": 1433,
+      "sha256": "6a3da0b43552a17ca149dc2bab3b43321c131bfbe45692c40a5804e112357a9a"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_3_002.snbt": {
+      "size": 1433,
+      "sha256": "0078ea6993de4dd0391c2d6df05e25e7fe857cdf945e049d3ae2ac0aaf27c12d"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_3_003.snbt": {
+      "size": 1426,
+      "sha256": "673d76d38791a1bcef7163339034d07f50f3cf3082c0ec999a4b8599d7df41e2"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_3_004.snbt": {
+      "size": 1428,
+      "sha256": "44603dcdfe833d4568f7fbeb36af1dbf7b50ca8f3cbc46a201f301f842d8fef3"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_3_005.snbt": {
+      "size": 1397,
+      "sha256": "c404808899b0f63c78ce6e192b01fcd3b76654811edbfcd7ca4bb5fddc47cac8"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_3_006.snbt": {
+      "size": 1432,
+      "sha256": "e23d0a8d2dec62f2bea6dd43386832b509b10b08bac080554149df548416e1c9"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_3_007.snbt": {
+      "size": 1397,
+      "sha256": "00d524a17aa92a1af68b865497675364134e306bd6b249db78c091fa27627fcb"
+    },
+    "config/ftbquests/quests/reward_tables/ctc_supply_3_3_008.snbt": {
+      "size": 1407,
+      "sha256": "babc5b123ddc66603d9616b3fca6d2576c74e22d1dc5b0d5278fc09f89261458"
+    },
+    "config/ftbranks-pack.snbt": {
+      "size": 1155,
+      "sha256": "291a6f7e72f6d908a17a2353bd11fa5876a82da81f85fead42f567896a49e5d3"
+    },
+    "config/immersiveengineering-startup.toml": {
+      "size": 1765,
+      "sha256": "df200d11db0adf7a489e211757c52790a6690853f5d5fea96f2a7af2ae55a6b7"
+    },
+    "config/immersivegeology-server.toml": {
+      "size": 101058,
+      "sha256": "7f804a2565e99e631561d0d52b68f892ebd71a39254bff9895973f5346a40bf3"
+    },
+    "config/matteroverdrive/matteroverdrive.common.toml": {
+      "size": 7555,
+      "sha256": "7603c080cce00dac273741768ebb71f5b3231d08990881128ee3f44026f7072c"
+    },
+    "config/Mekanism/additions.toml": {
+      "size": 6721,
+      "sha256": "9ad0f74e2227e43aaa723e6c9423b993a59f1e6026fdc21c10deaac0ba915d59"
+    },
+    "config/Mekanism/tools.toml": {
+      "size": 12759,
+      "sha256": "4f7100ec5e4fbc6656def394f774712006152f30dac681d9a3001d438e54fecd"
+    },
+    "config/mekanism_unleashed-startup.toml": {
+      "size": 336,
+      "sha256": "ec00efaa534072806e3b71c9862375acc1334ffa660e6b3037faa85836015281"
+    },
+    "config/oritech-common.toml": {
+      "size": 15655,
+      "sha256": "4a826f3a7b3591d92b418b9fb0c546ed058b14c7a743f2c8eeb0ee021139a59b"
+    },
+    "config/pneumaticcraft-common.toml": {
+      "size": 23798,
+      "sha256": "03f3a8ecbb624ec9991e50ae466c1f83a01d575e42c32de7fe2f357a2772727c"
+    },
+    "config/servercore/optimizations.yml": {
+      "size": 1391,
+      "sha256": "9c180e9183325985ecc65030b0dbc4681a14b45298e30282ab0b79d6412bff7c"
+    },
+    "config/toms_storage-server.toml": {
+      "size": 1938,
+      "sha256": "37635a4403e1e4a72644ee09790c131f8d666196d6d39d0e0dbf82abd535d263"
+    },
+    "kubejs/config/common.json": {
+      "size": 446,
+      "sha256": "e00a67922942660d77c213379b5128a46c5abc894178b0be04006d325ff5f6b3"
+    },
+    "kubejs/data/blueprint/tags/trim_material/generates_overrides.json": {
+      "size": 184,
+      "sha256": "1778f29fcede8b2c20e37da18f9e5eb1c244ee1ee8784d345539f2ad51a13a99"
+    },
+    "kubejs/data/crust_to_cosmos/adv_rocketry/asteroid/draconium_reef.json": {
+      "size": 399,
+      "sha256": "375066dbeab094d67146965b10d4aeb7f69b7ec5ead0f9d468bcdb361fe291e1"
+    },
+    "kubejs/data/crust_to_cosmos/adv_rocketry/asteroid/iron_reef.json": {
+      "size": 403,
+      "sha256": "8b78cda29e07fdf272fe44ee62bd09b4b891da91732bc80f17dc85e7ae7a9b90"
+    },
+    "kubejs/data/crust_to_cosmos/adv_rocketry/asteroid/prism_belt.json": {
+      "size": 405,
+      "sha256": "0a6b8fe6915e1d0dc3a96d9a9a3c79fc89dc6abc22972ee348a87f1b23f9d502"
+    },
+    "kubejs/data/crust_to_cosmos/adv_rocketry/asteroid/twin_vein.json": {
+      "size": 478,
+      "sha256": "05dd575491ed6c6f34f25d2e77b6eee2dfd12cb33028eb233112264a888e956d"
+    },
+    "kubejs/data/crust_to_cosmos/advancement/astro/expose.json": {
+      "size": 748,
+      "sha256": "a60bdd751964189815ba8b462102ebe0f42be08d73db0936b1c4be5bbe0ac5a1"
+    },
+    "kubejs/data/crust_to_cosmos/advancement/astro/home.json": {
+      "size": 393,
+      "sha256": "3781eaf2b1236308143d4a006842a14da59040db182d006a44ca15bb23ec20c7"
+    },
+    "kubejs/data/crust_to_cosmos/advancement/astro/laser.json": {
+      "size": 513,
+      "sha256": "39f569856e92f5538a6a14769fed8901adad2b186c4e1ff66f29b3e7217acf93"
+    },
+    "kubejs/data/crust_to_cosmos/advancement/astro/receiver.json": {
+      "size": 876,
+      "sha256": "49ea8235b8c8ce6e7994cc853ed3c82bdc54e54808146c6538334b95e41f8562"
+    },
+    "kubejs/data/crust_to_cosmos/advancement/astro/rime.json": {
+      "size": 381,
+      "sha256": "444b34a837ac55f544ee78957bfc50ed49c8071a1a99f3c8cd7543ffdaa68102"
+    },
+    "kubejs/data/crust_to_cosmos/advancement/astro/sunlight.json": {
+      "size": 860,
+      "sha256": "2e107cdbb4ea4b418fca45fbf7375bc6ab731aa82d101999aceca66fc12d1128"
+    },
+    "kubejs/data/crust_to_cosmos/advancement/astro/tether.json": {
+      "size": 525,
+      "sha256": "29ae9661c6aa5ae1f41b9fbb34318a1f26db5ad748718a82f758bc19b15b606d"
+    },
+    "kubejs/data/crust_to_cosmos/advancement/astro/tholin.json": {
+      "size": 399,
+      "sha256": "e6cd36df17ab024ae5379962d6b3e2d248293a64a7bf0cdca483a4ad8c339652"
+    },
+    "kubejs/data/crust_to_cosmos/advancement/astro/uplink.json": {
+      "size": 606,
+      "sha256": "5466c42010d82f80e18d588c8f20f5d7e81373f066cbb854a954ea984703a272"
+    },
+    "kubejs/data/crust_to_cosmos/advancement/launch/depart_luna.json": {
+      "size": 476,
+      "sha256": "7125d033b8f182c887a5b56804bd106c92dc35af0d2af9fd85db63c4abed6bbd"
+    },
+    "kubejs/data/crust_to_cosmos/advancement/launch/relaunch.json": {
+      "size": 483,
+      "sha256": "5f82858934e3da5486a1d12e2d693db6ce4ee76a25c53f700ed8a1f4e629ade9"
+    },
+    "kubejs/data/crust_to_cosmos/advancement/launch/return_sample.json": {
+      "size": 1701,
+      "sha256": "1a58b065d699533a8758d25c344e0c28085cbbb0281aa77069e381716cb48fae"
+    },
+    "kubejs/data/crust_to_cosmos/advancement/station/return_log.json": {
+      "size": 575,
+      "sha256": "12ab6ab63852de4b768404cf0d47d224b506c9a60aad2ffd73780528a616f8c6"
+    },
+    "kubejs/data/crust_to_cosmos/function/astro/expose.mcfunction": {
+      "size": 292,
+      "sha256": "8dd956ba1f3b3ca92355276c721e5aa0b82b9c7fba70e7127ff8c1976dcfab32"
+    },
+    "kubejs/data/crust_to_cosmos/function/astro/spend.mcfunction": {
+      "size": 125,
+      "sha256": "d224e15f237a4b80b0bfe836e95df44b52340a3aeca776af0c7ad3d954a93c73"
+    },
+    "kubejs/data/crust_to_cosmos/function/station/return_log.mcfunction": {
+      "size": 184,
+      "sha256": "8831198d59865df5a51e4dd040fc312441dbaed1a9fc022db8a08a0eee34f1df"
+    },
+    "kubejs/data/crust_to_cosmos/loot_table/ruined_factory/press_salvage.json": {
+      "size": 1446,
+      "sha256": "1ccc12e50020eeba8ba319d7f9fde22c1c60382b64ed9b62ee2561a341eb9c00"
+    },
+    "kubejs/data/crust_to_cosmos/loot_table/ruined_factory/salvage.json": {
+      "size": 2049,
+      "sha256": "9464697567871b6f7d5c147d0041799bf008b1d1a69d832e24b5d1a7890bf400"
+    },
+    "kubejs/data/crust_to_cosmos/neoforge/biome_modifier/remove_duplicate_end_ores.json": {
+      "size": 139,
+      "sha256": "54057f9cb40b95cab88a20f0f3d66ac60f9b79293c0b076d0f28502f980a804e"
+    },
+    "kubejs/data/crust_to_cosmos/neoforge/biome_modifier/remove_duplicate_overworld_ores.json": {
+      "size": 842,
+      "sha256": "775fa2fc24af42bba2e8c521f3c084a07e3371ebbc7f03a3a5a32998373efd3a"
+    },
+    "kubejs/data/crust_to_cosmos/neoforge/biome_modifier/remove_optional_ores.json": {
+      "size": 145,
+      "sha256": "eb899d05b4b8f2d3cb9c546c38d296066f40f2913bc0aebc540acb07c6865b45"
+    },
+    "kubejs/data/crust_to_cosmos/neoforge/biome_modifier/remove_scattered_ores.json": {
+      "size": 3044,
+      "sha256": "432353a5eeb55420a4316491edc0c7e06dae855abe0ad8be19efe95f6ae72329"
+    },
+    "kubejs/data/crust_to_cosmos/neoforge/biome_modifier/veins/otherside_underground_ores.json": {
+      "size": 293,
+      "sha256": "fe94b6f439a66601f0ee860cdbad742462f98228057aac6455f9a31b548ec4f9"
+    },
+    "kubejs/data/crust_to_cosmos/neoforge/biome_modifier/veins/overworld_top_layer_modification.json": {
+      "size": 280,
+      "sha256": "8fc0a5df51dda401e075c9c7751d9d7ddd5b166dcb17c782549f9e0203082b90"
+    },
+    "kubejs/data/crust_to_cosmos/neoforge/biome_modifier/veins/overworld_underground_ores.json": {
+      "size": 434,
+      "sha256": "33c9998e69a8c8086f261d530cd26c8b9c529a7c7929082bc9050a98b856ff02"
+    },
+    "kubejs/data/crust_to_cosmos/neoforge/biome_modifier/veins/the_end_underground_ores.json": {
+      "size": 168,
+      "sha256": "652f91edbd2a7d8fe9936e27e3afcc65ec912fb875a85f1b46ab0c110ff26f0b"
+    },
+    "kubejs/data/crust_to_cosmos/neoforge/biome_modifier/veins/the_nether_underground_ores.json": {
+      "size": 219,
+      "sha256": "49732703643ed29200e72617c0d991af711eeaca7c33c13380130375a14a4bd8"
+    },
+    "kubejs/data/crust_to_cosmos/recipe/economy/receiving_station.json": {
+      "size": 304,
+      "sha256": "1256ccb1d60af5bfc894e28cf5ec027dcbff12ddc5ba78b049faf91f9aadd2b5"
+    },
+    "kubejs/data/crust_to_cosmos/recipe/economy/shop.json": {
+      "size": 279,
+      "sha256": "d56444af24c020f774654d883241c7723df1b3a0d1d0fc3b36727422a30c0bab"
+    },
+    "kubejs/data/crust_to_cosmos/tags/worldgen/placed_feature/optional_scattered_ores.json": {
+      "size": 1033,
+      "sha256": "aa9fb285057735e5cc4bd12265fb7a6286ac866e8ba9e5bb87d0d9b2e8c5c64b"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/configured_feature/veins/astral_seam.json": {
+      "size": 400,
+      "sha256": "2438e920d868d6db3669f3d0be7e773da9391d8cd09ac23ea1a2193a0a18a635"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/configured_feature/veins/blazing_quartz.json": {
+      "size": 609,
+      "sha256": "80e38d9488379f1bd8d632208de6b42680fb4b311407944932c4b29c7b0e5c0c"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/configured_feature/veins/echoing_seam.json": {
+      "size": 1483,
+      "sha256": "9b500e1ae87f1105ad9f9864a93c5eff33528b0a5f352852acdd4277c84504a3"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/configured_feature/veins/graphitic_seam.json": {
+      "size": 495,
+      "sha256": "f62455fa79e66d812fc7a5e7bb72240df1549305d91e14c60da85a3a325b1ee6"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/configured_feature/veins/kimberlite.json": {
+      "size": 503,
+      "sha256": "c13b9eb4109be97cb3674d3c2eaaeae2c1ffa102aef2f10b9cb2d77ca26c1523"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/configured_feature/veins/lithium_pegmatite.json": {
+      "size": 699,
+      "sha256": "189eb77f98c13383c7552c0b3190b5cacd5707cfff3099d0b32524d7c147e5c6"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/configured_feature/veins/redstone_lapis.json": {
+      "size": 1002,
+      "sha256": "2264b53fc1a4ad1f9cdd6db45c63a57f48b817aa7dfab756eb7097e40561a057"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/configured_feature/veins/refractory_seam.json": {
+      "size": 602,
+      "sha256": "587c64211908aa4ad243e104ea63645c9e3ed4e10c355727391dbdb0d92213c1"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/configured_feature/veins/resource_node_common.json": {
+      "size": 634,
+      "sha256": "b3d5b7e1b11154eb46b5913b1b4d0b9a42bd4eee8e996aea080ec1aafcd9e348"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/configured_feature/veins/resource_node_other.json": {
+      "size": 568,
+      "sha256": "4eafe31d85bfe4dce94e2542370696104c18ab946c1467d31bedb2106afb870b"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/configured_feature/veins/resource_node_rare.json": {
+      "size": 533,
+      "sha256": "857b7058a13b3b4511bf76ffbb8619a12155e4fcf3571a24592e6334b15c237c"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/configured_feature/veins/sapphire.json": {
+      "size": 480,
+      "sha256": "1e12450a8ab150c4d8b71070145cddeac52bf0532e2cfca3864fd1bf7d893aaf"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/configured_feature/veins/soul_quartz.json": {
+      "size": 1066,
+      "sha256": "540a464e674aee824959b0da88bedc910146c497484f995631f8f428485475e5"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/configured_feature/veins/weathered_contact.json": {
+      "size": 1160,
+      "sha256": "def98dd91dfa34b7897f86a7fdd3fa0fc28ad9dcbb6440bafdab244a1de7607f"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/placed_feature/veins/astral_seam.json": {
+      "size": 482,
+      "sha256": "2dd11e874003f81acc8ad7958ab1ef10fe40d73c2170da9beb5202d639c4c3fc"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/placed_feature/veins/blazing_quartz.json": {
+      "size": 485,
+      "sha256": "6e1c5e54252317a7dc7199f5d818c3afdeda9e510bc3588b71752eb0ef487d11"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/placed_feature/veins/echoing_seam.json": {
+      "size": 482,
+      "sha256": "6dbb5652d656f663404c5ca7026f50977f7934921f604e482d5d1b7c88f3a124"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/placed_feature/veins/graphitic_seam.json": {
+      "size": 485,
+      "sha256": "7f52d88d93a8e343b5a93b531914b1fbb08d5972dc0bb3a00bd3a33c1bf18630"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/placed_feature/veins/kimberlite.json": {
+      "size": 483,
+      "sha256": "3e0c8407b6718528e34f1fb850a92037312d63b27865780e83aeff5b4cb09f83"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/placed_feature/veins/lithium_pegmatite.json": {
+      "size": 487,
+      "sha256": "3d1df94c20158b9cd70b0299dd96b3a8fbee85662bd61ed4474801ccbd482288"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/placed_feature/veins/redstone_lapis.json": {
+      "size": 486,
+      "sha256": "a97927f86e64544757dc3def54c4ee4cc1419166cdcf002cfa6517800d0e0d23"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/placed_feature/veins/refractory_seam.json": {
+      "size": 486,
+      "sha256": "dfaff8c0334f7a8b874877996b2832390f88a6a479c4b56c52c8450d3312fc1c"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/placed_feature/veins/resource_node_common.json": {
+      "size": 294,
+      "sha256": "67f75319a5133d3f85b1ed6a25a2bbffb324aa01077ba0cf9327cd3178334c9b"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/placed_feature/veins/resource_node_other.json": {
+      "size": 293,
+      "sha256": "07881d7efa2970ecfe8c5932f6687f985b78d3e88287b2b90db84c5d9356a3bd"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/placed_feature/veins/resource_node_rare.json": {
+      "size": 292,
+      "sha256": "7b2768e6d4d2592ad1d5c3d7e5c34dc577d732a25675f574b9193d143dbc4f41"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/placed_feature/veins/sapphire.json": {
+      "size": 478,
+      "sha256": "eaea250241fdad1616ab0d12f799a4700ae723aeb7e26ebb69af8bf5215a3a26"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/placed_feature/veins/soul_quartz.json": {
+      "size": 483,
+      "sha256": "c5b9bf9b78ffd17afa2b537d92a87cf4816f1e364722f0b5e0bbe74ac8dc8204"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/placed_feature/veins/weathered_contact.json": {
+      "size": 533,
+      "sha256": "7880c6ef447b03b4166c13fa075eb986912d4b0dad25c39cdb43e9c98a0ab2ed"
+    },
+    "kubejs/data/crust_to_cosmos/worldgen/processor_list/large_ruined_factory_salvage.json": {
+      "size": 8462,
+      "sha256": "6c89af04eec45fa3e4da3a841069bfdc414a30b1390c11e4ac03ed1a53362928"
+    },
+    "kubejs/data/cyclic/advancement/potions/triple_effects.json": {
+      "size": 642,
+      "sha256": "35f27a5b18eafa4a0dee310d441502bc38f9b626df0fb1e699bdf493f61791b5"
+    },
+    "kubejs/data/endersdelight/recipe/chorus_pie_slice.json": {
+      "size": 78,
+      "sha256": "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+    },
+    "kubejs/data/immersivegeology/worldgen/template_pool/large_ruined_factory/start_pool.json": {
+      "size": 416,
+      "sha256": "ef1182a3dd453c6b0602d57b7666973c948a4217ad0c5b1c08090453c1a13f98"
+    },
+    "kubejs/data/industrialforegoing/curios/entities/entities.json": {
+      "size": 188,
+      "sha256": "569c372af1d3881cdc8e049ce0298914516a428a16af625790aa975db7c3c731"
+    },
+    "kubejs/data/irons_jewelry/loot_table/generate_jewelry_test_materials.json": {
+      "size": 841,
+      "sha256": "847390c1dfc45524d3fd95dd3fde0df6bab336cd581f8f593b32dfb3a4283850"
+    },
+    "kubejs/data/justdynathings/recipe/celestigem_chisel_from_diamond_chisel_smithing.json": {
+      "size": 503,
+      "sha256": "16a8d35ddee7ff6e288e4ec8190240ee52ba391542c79c1d76c9dd8be732f6da"
+    },
+    "kubejs/data/justdynathings/recipe/celestigem_chisel_from_diamond_chisel_upgrade.json": {
+      "size": 593,
+      "sha256": "c266009c3b622aa732326f6531693f2e2abb540570fa0180f9f13a697f5d0639"
+    },
+    "kubejs/data/justdynathings/recipe/eclipse_alloy_chisel_from_hitech_chisel_smithing.json": {
+      "size": 514,
+      "sha256": "2647ab706d5a85ce96331c7419c789a72637501086f9d9abd33c10e41301f0f8"
+    },
+    "kubejs/data/justdynathings/recipe/eclipse_alloy_chisel_from_hitech_chisel_upgrade.json": {
+      "size": 602,
+      "sha256": "2059d7d51de21f10d3839142c17b5e717e7ef3aef7832b028fd1c719c83ad685"
+    },
+    "kubejs/data/justdynathings/recipe/ferricore_chisel_from_iron_chisel_smithing.json": {
+      "size": 500,
+      "sha256": "5f65c0491641cb5bbe4b5380504fa1cf9ab1ffaf32bdebb465085836fed1add6"
+    },
+    "kubejs/data/justdynathings/recipe/ferricore_chisel_from_iron_chisel_upgrade.json": {
+      "size": 591,
+      "sha256": "727fa0843184c939cc3df47cf0830aaa07a3a3e902e6b7783eafe03a90012ab4"
+    },
+    "kubejs/data/matteroverdrive/loot_table/chests/crashed_ship.json": {
+      "size": 3481,
+      "sha256": "fb86e58d9346d26f3a2513e7771da4c1da0d357006fb11d93faadc62fdfda7cb"
+    },
+    "kubejs/data/matteroverdrive/matter/values.json": {
+      "size": 443,
+      "sha256": "3dd4ab501bda19ebc6fd0032b6876a90bb10e57224cc9e06d25f77b177f1608d"
+    },
+    "kubejs/data/matteroverdrive/worldgen/processor_list/cargo_ship_crates.json": {
+      "size": 732,
+      "sha256": "3386deaebcbc526ecaf87c6cf1639fc82112fb84c1ad4af0e3cfb35030b3699f"
+    },
+    "kubejs/data/matteroverdrive/worldgen/processor_list/crash_landing_crates.json": {
+      "size": 1751,
+      "sha256": "595a6cb57d1f53573853018615e09403ff46a76e962d0ff568a9a0bff2533ccb"
+    },
+    "kubejs/data/unusualend/recipe/blob_stew_farmer_delight.json": {
+      "size": 463,
+      "sha256": "3b20a59c16595b25f5ea703bb77dba4ed155a7ce4962ba39f2bc36405e6afcdd"
+    },
+    "kubejs/data/unusualend/recipe/carved_squash_farmer_delight.json": {
+      "size": 502,
+      "sha256": "2dce84427add876ddfd934ce93067006df16f7c5ab1b71fc5496e67ee3cd96ec"
+    },
+    "kubejs/data/unusualend/recipe/chorus_juice_farming_delight.json": {
+      "size": 533,
+      "sha256": "9e0435f2de1188a2b73786a69503dcabbd835fc37b4da138cbc0a7f7a17fe7c2"
+    },
+    "kubejs/data/unusualend/recipe/chorus_petals_via_cutting.json": {
+      "size": 487,
+      "sha256": "5e97d9cd8cae8fa698769e80e49f82f2888f65c9e41ffe985a8181fd52f8d80b"
+    },
+    "kubejs/data/unusualend/recipe/chorus_planks_via_cutting.json": {
+      "size": 685,
+      "sha256": "bf284cf56ed071764bbe00e7afb8eb52dd64ce3045f62fe2fcb5524a2713653a"
+    },
+    "kubejs/data/unusualend/recipe/chorus_slab_via_cutting.json": {
+      "size": 681,
+      "sha256": "6ec5f20117e4fe2a3d587d7933380006101c9d4edf64aa585aea373f8f5bb337"
+    },
+    "kubejs/data/unusualend/recipe/chorus_stairs_via_cutting.json": {
+      "size": 685,
+      "sha256": "1b9887156f266849b921a332cf05165f83a10a4e0cd2dc2ae0029c6c1166226b"
+    },
+    "kubejs/data/unusualend/recipe/chorus_tea_farming_delight.json": {
+      "size": 584,
+      "sha256": "b63e237a02987529442241112202b5341f74b6fb12ebd2a6db3e6d647964cdcd"
+    },
+    "kubejs/data/unusualend/recipe/ender_stew_farming_delight.json": {
+      "size": 574,
+      "sha256": "41d1a1b69f8c1a1b458a2ca9456ec79e15248efb8281e237ad7ead2c89aa9b43"
+    },
+    "kubejs/data/unusualend/recipe/small_squash_farmer_delight.json": {
+      "size": 501,
+      "sha256": "6009d9611a80b95c3b3681dc21d288d5eb2ee473b11eea07917f2966a0cf9434"
+    },
+    "kubejs/data/unusualend/recipe/stripped_chorus_cane_block_compa.json": {
+      "size": 662,
+      "sha256": "ab2ab553f841f22862e25934a331fa4628639f2449dde70fce88a8c77d7bbb17"
+    },
+    "kubejs/data/unusualend/recipe/warped_squash_farmer_delight.json": {
+      "size": 495,
+      "sha256": "8fddbe67a1da3fe6be4ba5c2c7961f436b4d9ebd790bbcebd5d5bd84a77855a9"
+    },
+    "kubejs/data/unusualend/recipe/warped_stew_farming_delight.json": {
+      "size": 531,
+      "sha256": "718710890fff3e822ffb2aa3edaae87ad1107ffedc4634dc61473976ef5ab25f"
+    },
+    "kubejs/server_scripts/economy_store.js": {
+      "size": 11441,
+      "sha256": "51e0442e987b6699c93875d492ba1244215f9943d87b64eee2c26c4cd5bac94f"
+    },
+    "kubejs/server_scripts/field_events.js": {
+      "size": 14594,
+      "sha256": "aab23f3d6f06a0778814c37746389dc6564714f941042c4bb27c77204580b945"
+    },
+    "kubejs/server_scripts/fixes/ae2_researcher.js": {
+      "size": 1444,
+      "sha256": "27c25327fc2246c9bc469a0d326ff55091ab38fc7581cfe2f6cfc2577c40318a"
+    },
+    "kubejs/server_scripts/fixes/conditional_loot.js": {
+      "size": 1052,
+      "sha256": "8779d74ada53784cc554677057031e678c1204538ad849adf0ea59f5f4085f94"
+    },
+    "kubejs/server_scripts/fixes/draconium_drops.js": {
+      "size": 929,
+      "sha256": "a6c9020813507d3164b8122bdf81890751c1871d8957d2f4e560ae65f005606a"
+    },
+    "kubejs/server_scripts/fixes/draconium_ores.js": {
+      "size": 1909,
+      "sha256": "b12b3c4f46d38146550c46a4cacaebe6e443f37bfa38753891f0807ab83895d9"
+    },
+    "kubejs/server_scripts/fixes/tag_fixes.js": {
+      "size": 666,
+      "sha256": "65c094e36324b609921afae0de31cf8c6e2350dc544664994ade317170f6c13f"
+    },
+    "kubejs/server_scripts/recipe/_lib/00_helper.js": {
+      "size": 20315,
+      "sha256": "632667550fe52a7c2a9d6b5c4f85f0c702145ff522d86e084b15af028f6a6eaa"
+    },
+    "kubejs/server_scripts/recipe/cosmos/assembly.js": {
+      "size": 7434,
+      "sha256": "7682bfecdee625aea0e879c6a19627f5cb53b877c57bae76fe97ac22d3713c51"
+    },
+    "kubejs/server_scripts/recipe/cosmos/draconium.js": {
+      "size": 1379,
+      "sha256": "90953ccb4a38af35b7e509e48e6f370c95fd8a3bfeb0a5a0c33f5ede23c13c7d"
+    },
+    "kubejs/server_scripts/recipe/cosmos/void_miner.js": {
+      "size": 3938,
+      "sha256": "708adcb44650362a942b87ec53e44deebbafda9cf553e91505a77680267d79e9"
+    },
+    "kubejs/server_scripts/recipe/deep/draconic_evolution.js": {
+      "size": 3065,
+      "sha256": "0977d658c4fa1bf45c59b3e1e8ac3b6bb7e40147975e2bba657cbfb458a57c52"
+    },
+    "kubejs/server_scripts/recipe/deep/dragon_reef.js": {
+      "size": 1705,
+      "sha256": "433916f32558965bf710aaca56fc69399c8c72a4c42e0d3e68bfd0b5137029b9"
+    },
+    "kubejs/server_scripts/recipe/deep/expedition.js": {
+      "size": 6299,
+      "sha256": "5aa3b90b2f1332afb36b9f6f3bcff4a24596e3a593d87855c803e6748f6a95df"
+    },
+    "kubejs/server_scripts/recipe/ground/boundaries.js": {
+      "size": 3842,
+      "sha256": "d6400a9a359613225c415cddfa92d56bd9796fbf96b6488345cb75e01e3c2cf1"
+    },
+    "kubejs/server_scripts/recipe/ground/classic_tech.js": {
+      "size": 13708,
+      "sha256": "1efc6ffdac6c8ac8be5496d2b3c185e4d37dd14f3feea017925ccbd4bdf15e99"
+    },
+    "kubejs/server_scripts/recipe/ground/device_routes.js": {
+      "size": 41153,
+      "sha256": "b7f8c67bfae35c36d4f626e1f564b89cee0a0e65b06a6f891438b574919a6bac"
+    },
+    "kubejs/server_scripts/recipe/ground/flint_inputs.js": {
+      "size": 4570,
+      "sha256": "3c9bdc30c6f20f6c38c89229006b097780c764e6efbfdf2bfb5ad519c6d9e4e7"
+    },
+    "kubejs/server_scripts/recipe/ground/foundry.js": {
+      "size": 7707,
+      "sha256": "57d6c34dba4df6426fc4b90f7a4ff082e830bd80acb77652ad39d956bc423c57"
+    },
+    "kubejs/server_scripts/recipe/ground/ground_industry.js": {
+      "size": 6872,
+      "sha256": "35fa4c73423ba2c7abc3b5d659ae65460abf00e1321a70cc5ee34103cf5c9bcc"
+    },
+    "kubejs/server_scripts/recipe/ground/ie_extensions.js": {
+      "size": 8956,
+      "sha256": "e8d0831d23f911487c23ca88064e7d5bfe86cd2bb214c79e9f4cef224a8bf473"
+    },
+    "kubejs/server_scripts/recipe/ground/timber.js": {
+      "size": 3455,
+      "sha256": "4248148602e73c09c9d0a1662b791ad5f8dd5a5cabaf5ff528355ce67081a879"
+    },
+    "kubejs/server_scripts/recipe/industry/aether.js": {
+      "size": 169462,
+      "sha256": "602e2bfc88873b686b5dac71edd2076c080d8e5736c4dc6f4dcb489a921255de"
+    },
+    "kubejs/server_scripts/recipe/industry/arc.js": {
+      "size": 129780,
+      "sha256": "ff91fc8b0d9844e6b26d7e6fc6e775ee0844225ba0d7fd67de564e5ed400e3a2"
+    },
+    "kubejs/server_scripts/recipe/industry/astro.js": {
+      "size": 6157,
+      "sha256": "1cecd6e6faa3de177d92dcaf91775d3a5332cdac585381bcb9f093db9b8d85cd"
+    },
+    "kubejs/server_scripts/recipe/industry/atom.js": {
+      "size": 123576,
+      "sha256": "43cde25ef731b623dc643c842233fdff8a171fad211f68b0525147a34870e585"
+    },
+    "kubejs/server_scripts/recipe/industry/beam.js": {
+      "size": 3063,
+      "sha256": "79722ec8d81716d657b704f3b3b377e44557b8cdfa188620053434aeaa3fb1b9"
+    },
+    "kubejs/server_scripts/recipe/industry/cargo.js": {
+      "size": 99191,
+      "sha256": "72894dea30a6a5a0f34488b4b7a5289d8318c030ce235cdf752b275e598940e0"
+    },
+    "kubejs/server_scripts/recipe/industry/chemistry.js": {
+      "size": 11286,
+      "sha256": "9d1ef810534d594c5a2cd66892c7856410291096f130ee358866903eaa8a2022"
+    },
+    "kubejs/server_scripts/recipe/industry/circuitry.js": {
+      "size": 13720,
+      "sha256": "baf120a2af5acd7b1bc60d9c15b892b6522094f56e201d0c05dfb700418c8afd"
+    },
+    "kubejs/server_scripts/recipe/industry/evolution.js": {
+      "size": 6622,
+      "sha256": "c3de0f5cff875067986c6cb32eb97bf89398e0740f5b08888035680c41049203"
+    },
+    "kubejs/server_scripts/recipe/industry/forge.js": {
+      "size": 114772,
+      "sha256": "ccce2f2c5e629dbf7d5dcc737c7df646fb3e0b8347b5d7b9f39f892d96e1f132"
+    },
+    "kubejs/server_scripts/recipe/industry/gearing.js": {
+      "size": 17437,
+      "sha256": "26a5ff532e4e4255c336e4378bd26198caf0e2a45bf2c77fac776412b3fba42d"
+    },
+    "kubejs/server_scripts/recipe/industry/geo.js": {
+      "size": 113938,
+      "sha256": "5385459b80c3cbea8992bd569aa83db79a65151c0cefa5d8002f4977cdcde629"
+    },
+    "kubejs/server_scripts/recipe/industry/infinity.js": {
+      "size": 7334,
+      "sha256": "c85d31c75ed75be25a6794042b7b18fee1b06762f5f132a1bb38dff3a742b084"
+    },
+    "kubejs/server_scripts/recipe/industry/interlock.js": {
+      "size": 60587,
+      "sha256": "2b2e681591edfe9911358f8aea52ef9a45ac409345a91582e4e8b2b6923e2af2"
+    },
+    "kubejs/server_scripts/recipe/industry/logic.js": {
+      "size": 118751,
+      "sha256": "52773b50d3f49a77d7e9515a7dcb0134e30d785da7987f9cb7686073a9f12dd5"
+    },
+    "kubejs/server_scripts/recipe/industry/matter.js": {
+      "size": 33181,
+      "sha256": "32d8a393a38da9a2ed519a075144fd54c4181f30acdb8e736c2237495e23fe4b"
+    },
+    "kubejs/server_scripts/recipe/industry/metals.js": {
+      "size": 41293,
+      "sha256": "d0f20c0db1e77147002315ec05008f0f9db44336afdfc3eb76f99ed087799b18"
+    },
+    "kubejs/server_scripts/recipe/industry/mill.js": {
+      "size": 30747,
+      "sha256": "01d0a8c772f7fac8f9902dda3453ade569ceaefe8c2d0e2beaae28a21a3bf67c"
+    },
+    "kubejs/server_scripts/recipe/industry/orbital.js": {
+      "size": 1552,
+      "sha256": "9c7742ce69172d05244f0d42d15ff9c6dcca7a48eecd8a9a6fea5071a55181b4"
+    },
+    "kubejs/server_scripts/recipe/industry/press.js": {
+      "size": 147582,
+      "sha256": "14570606f04c838b8bcdbcfcb6fa03be1c1e2b04c5950e119104c781087d3e81"
+    },
+    "kubejs/server_scripts/recipe/industry/quantum.js": {
+      "size": 11298,
+      "sha256": "b734429c40bad926df4600796454224346c54c16a6b4a5ca639237ce41ccd1d2"
+    },
+    "kubejs/server_scripts/recipe/industry/refining.js": {
+      "size": 12760,
+      "sha256": "5af3cddbab6bfc5d78aed87ae85415c78565839b64faee6a4a022b3e2b9f35fc"
+    },
+    "kubejs/server_scripts/recipe/industry/ritual.js": {
+      "size": 11434,
+      "sha256": "72fb7ef6b978aee024782db20d65ba07015067229a2ae2cea914bdb7955ef0ee"
+    },
+    "kubejs/server_scripts/recipe/industry/roots.js": {
+      "size": 61450,
+      "sha256": "f17ce1a58841bd54aee186e8aaf8976cfd6c921c9607b8557f6fbd9829bb46be"
+    },
+    "kubejs/server_scripts/recipe/industry/solar.js": {
+      "size": 159091,
+      "sha256": "ce768a15b118aaa7481f291d8ae6ff033806560c8d2f091507ab7fd847c1ab73"
+    },
+    "kubejs/server_scripts/recipe/industry/spirit.js": {
+      "size": 131358,
+      "sha256": "c0a9465e4c02d6ff496dd3180b2192fd9904c67080b25772fe67acafa5a4b1d7"
+    },
+    "kubejs/server_scripts/recipe/industry/stellar_power.js": {
+      "size": 32342,
+      "sha256": "a0bedb26a74a7c7ea975fef6cf26f2526e089e404dc55d0284934c46d1d050de"
+    },
+    "kubejs/server_scripts/recipe/industry/workshop.js": {
+      "size": 30804,
+      "sha256": "a87d9d6ed6798ab94ea6b500c2e590eba0524effa4e9394a153a8c17a1785298"
+    },
+    "kubejs/server_scripts/recipe/launch/flight.js": {
+      "size": 8699,
+      "sha256": "72edc3f21060249e2a05095a432e58667e27f1195f306195e2a8e3e74a76bd54"
+    },
+    "kubejs/server_scripts/recipe/orbit/industry.js": {
+      "size": 7909,
+      "sha256": "51f7caa7467af6f1532274eec1a6f94ddb80039bed2a32f445cfa1a6dc6e2e17"
+    },
+    "kubejs/server_scripts/recipe/ore_balance/metal_routes.js": {
+      "size": 7985,
+      "sha256": "f5f54270b2d42a266309c2f481092aa934c87cd9c7f4357205ebb008aa7abece"
+    },
+    "kubejs/server_scripts/recipe/ore_balance/meteor_routes.js": {
+      "size": 5416,
+      "sha256": "3ba02e0f8f4d99fcd9ede966b516f18bccd23e383831b68410b6af600e750a23"
+    },
+    "kubejs/server_scripts/recipe/ore_balance/mineral_bees.js": {
+      "size": 3393,
+      "sha256": "c6079fb051129742a47fb20455bd5d773dc087a1b2992033540c3d39668f0ff9"
+    },
+    "kubejs/server_scripts/recipe/remove/mekmm_replicator.js": {
+      "size": 1789,
+      "sha256": "eddce18bde2f15cce0443a7167ebcfb837773fbb2ebc5753f9e8a66de9083aa3"
+    },
+    "kubejs/server_scripts/recipe/stellar/return_industry.js": {
+      "size": 19909,
+      "sha256": "280efd9feff1a447a97b5900dda8906afdcac46f912d2e1083088cef56abd4d5"
+    },
+    "kubejs/server_scripts/recipe/veins/excavator.js": {
+      "size": 15037,
+      "sha256": "6906bb782bd2c55eac923be29e02e91a40e95a10f23eb1f7c72baeda9edf6072"
+    },
+    "kubejs/startup_scripts/economy_cells.js": {
+      "size": 668,
+      "sha256": "7584cb68401f4941810ff7b4d8b555407bf4c8d0a21289623123de6f9e4c6363"
+    },
+    "kubejs/startup_scripts/main.js": {
+      "size": 1228,
+      "sha256": "39b6268b8cd67c0e352dd12423708b9bd3505f1184b872a84417a1040243b59d"
+    },
+    "mods/mc_dev_bridge_data-0.3.1.jar": {
+      "size": 51642,
+      "sha256": "5771e3f56a24265ccc5b6030dfd32cfa6279ee467eb2211012c5dead8c10156b",
+      "slug": "mc_dev_bridge_data",
+      "version": "0.3.1",
+      "archive": true,
+      "sha1": "aef0983f7012d6cc34473f9fdcf990f4499bf5bb"
+    },
+    "kubejs/server_scripts/mcdb_recipes.js": {
+      "size": 1829,
+      "sha256": "b21fd31ba0ffd207f2f4941fe486cbe27a0b2cfbd1bfbd680133716a8b4c7bcd"
+    }
+  },
+  "overrides": {
+    "size": 753761,
+    "sha256": "c89d4744787fa86eef04a2cea90118b080181d0211051658182af6ab4d5ad1d0"
+  }
+}
