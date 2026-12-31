@@ -30,7 +30,18 @@ func TestKeyCreationAndSignature(t *testing.T) {
 	if _, err := sign(path, raw, selfupdate.PublicKey); err == nil {
 		t.Fatal("accepted another key")
 	}
-	if err := verify(filepath.Dir(path), selfupdate.PublicKey); err == nil {
+	if err := verify(filepath.Dir(path), selfupdate.PublicKey, selfupdate.Stable); err == nil {
 		t.Fatal("wrong inventory")
+	}
+	ch, err := resolveChannel("stable")
+	if err != nil || ch != selfupdate.Stable {
+		t.Fatalf("resolve stable: %+v %v", ch, err)
+	}
+	ch, err = resolveChannel("bridge")
+	if err != nil || ch != selfupdate.Bridge || ch.ExpectedVersion("1.3.4") != "1.3.4-bridge" {
+		t.Fatalf("resolve bridge: %+v %v", ch, err)
+	}
+	if _, err := resolveChannel("nightly"); err == nil {
+		t.Fatal("accepted invalid channel")
 	}
 }

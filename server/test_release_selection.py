@@ -159,11 +159,26 @@ class ReleaseSelectionTest(unittest.TestCase):
         old = (self.root / ".ctc" / update.MANIFEST).read_bytes()
         other = self.local.parent / "new"
         release(other, {"config/a.json": b"new", name: b"new"}, "0.2.0-beta.2")
+        # Unmanaged takeover still blocks on conflicting generated YAML.
+        state = self.root / ".ctc" / update.MANIFEST
+        state.unlink()
         with self.assertRaisesRegex(SystemExit, "optimizations.yml"):
-            self.invoke("--source", str(other), "--apply")
-        self.assertEqual((self.root / ".ctc" / update.MANIFEST).read_bytes(), old)
+            self.invoke("--source", str(other), "--previous", str(self.local / update.MANIFEST), "--apply")
         self.assertEqual(existing.read_bytes(), b"owner")
         self.assertEqual((self.root / "config/a.json").read_bytes(), b"old")
+        # Managed upgrade with --keep-local keeps generated YAML while updating other files.
+        state.write_bytes(old)
+        self.invoke("--source", str(other), "--keep-local", "--apply")
+        self.assertEqual(json.loads(state.read_bytes())["version"], "0.2.0-beta.2")
+        self.assertEqual(existing.read_bytes(), b"owner")
+        self.assertEqual((self.root / "config/a.json").read_bytes(), b"new")
+        # Managed upgrade without --keep-local backs up and replaces local file.
+        state.write_bytes(old)
+        (self.root / "config/a.json").write_bytes(b"old")
+        self.invoke("--source", str(other), "--apply")
+        self.assertEqual(json.loads(state.read_bytes())["version"], "0.2.0-beta.2")
+        self.assertEqual(existing.read_bytes(), b"new")
+        self.assertEqual(next((self.root / ".ctc").glob("backup-*/" + name)).read_bytes(), b"owner")
 
     def test_explicit_sources_and_labels(self):
         self.assertEqual(self.parse("--tag", "v2+build").source, self.repo + "download/v2%2Bbuild")

@@ -345,9 +345,20 @@ func (u *terminal) preview(p plan, m manifest, o options) {
 			u.field("Embedded", "MC Dev Bridge Data 0.3.1 + adapter (included in this installer)")
 		}
 	}
-	u.row("Checks", count(p.checked, "matched", green)+"   "+count(len(p.kept), "local edits kept", peach)+"   "+count(len(p.conflicts), "conflicts", coral))
-	for _, detail := range p.generated {
-		u.note("Back up and update %s", detail)
+	checks := count(p.checked, "matched", green) + "   " + count(len(p.kept), "local edits kept", peach)
+	if len(p.overwrites) > 0 {
+		label := "local changes to back up & update"
+		if len(p.overwrites) == 1 {
+			label = "local change to back up & update"
+		}
+		checks += "   " + u.tint(peach, fmt.Sprintf("%d %s", len(p.overwrites), label))
+	}
+	if len(p.conflicts) > 0 || len(p.overwrites) == 0 {
+		checks += "   " + count(len(p.conflicts), "conflicts", coral)
+	}
+	u.row("Checks", checks)
+	for _, w := range p.warnings {
+		u.warning("%s", w)
 	}
 	if o.verbose {
 		for _, e := range p.edits {
@@ -362,6 +373,16 @@ func (u *terminal) preview(p plan, m manifest, o options) {
 		for _, s := range p.kept {
 			u.note("=  %s (local edit)", s)
 		}
+	}
+	if len(p.overwrites) > 0 {
+		for _, c := range p.overwrites {
+			label := "backup & " + c.Action
+			if c.Note != "" {
+				label += " - " + c.Note
+			}
+			u.line(u.tint(peach, "!  "+printable(c.Path)+" ("+label+")"))
+		}
+		u.note("Local files above will be backed up to .ctc/backup-* before updating. List config/kubejs paths in .ctc/keep.txt to skip them.")
 	}
 	for _, s := range p.conflicts {
 		u.line(u.tint(coral, "!  "+printable(s)))
@@ -434,13 +455,17 @@ func (u *terminal) progress() func(int, int, int, int64) {
 		}
 	}
 }
-func (u *terminal) finish(root string, m manifest) error {
+func (u *terminal) finish(root string, m manifest, backup string, overwritten int) error {
 	status, err := inspect(root, m.NeoForge)
 	if err != nil {
 		return err
 	}
 	u.heading("DONE")
 	u.field("Version", m.Version)
+	if overwritten > 0 && backup != "" {
+		u.field("Local backup", backup)
+		u.note("Backed up %d modified local file(s). Review the backup if you made custom edits.", overwritten)
+	}
 	if status == "installed" {
 		cmd := "sh run.sh"
 		if runtime.GOOS == "windows" {

@@ -14,21 +14,59 @@ import (
 	"ctc/installer/internal/txn"
 )
 
+const keepListName = ".ctc/keep.txt"
+
+type localChange struct {
+	Path, Action, Note string
+}
+
 type options struct {
-	pick                                                         packRelease
-	retryLoader                                                  bool
-	noColor                                                      bool
-	target, source, previous, expect, clientZIP                  string
-	threads                                                      int
-	interactive, apply, recover, filesOnly, adopt, save, verbose bool
+	pick                                                                    packRelease
+	retryLoader                                                             bool
+	noColor                                                                 bool
+	target, source, previous, expect, clientZIP                             string
+	threads                                                                 int
+	interactive, apply, recover, filesOnly, adopt, save, verbose, keepLocal bool
 }
 type plan struct {
 	before                           manifest
 	stateHash, loader, action        string
 	edits                            []txn.Change
-	kept, conflicts, generated       []string
+	kept, conflicts, warnings        []string
+	overwrites                       []localChange
 	adds, replaces, removes, checked int
 	newRecord, installLoader         bool
+}
+
+// Read an optional user-maintained list of config/ or kubejs/ paths to keep
+// untouched during managed upgrades.
+func readKeepList(root string) (map[string]bool, []string, error) {
+	path, err := txn.Safe(root, keepListName)
+	if err != nil {
+		return nil, nil, err
+	}
+	raw, err := readFile(path, maxJSON)
+	if os.IsNotExist(err) {
+		return nil, nil, nil
+	}
+	if err != nil {
+		return nil, nil, err
+	}
+	keep := map[string]bool{}
+	var warnings []string
+	for _, rawLine := range strings.Split(string(raw), "\n") {
+		line := strings.TrimSpace(rawLine)
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		line = strings.TrimPrefix(strings.ReplaceAll(line, "\\", "/"), "./")
+		if !validPath(line) || strings.HasPrefix(line, "mods/") {
+			warnings = append(warnings, fmt.Sprintf("Ignoring .ctc/keep.txt entry %q (only config/ and kubejs/ paths are supported)", line))
+			continue
+		}
+		keep[line] = true
+	}
+	return keep, warnings, nil
 }
 
 // Do not create the target or even a lock while previewing a release.
@@ -121,40 +159,14 @@ func inspect(root, version string) (string, error) {
 	return loader.Inspect(root, version)
 }
 
-// First boot writes these files before the owner has made any edits. Match
-// both published endpoints and the exact saved bytes. Never extend this to
-// adopted folders, arbitrary line endings, other targets or deletions.
-func (p *plan) betaWriteback(target, name, before, actual, after string) string {
-	if p.stateHash == "" {
-		return ""
-	}
-	fromFirst := p.before.Version == "0.2.0-beta.1"
-	toSecond := fromFirst && target == "0.2.0-beta.2"
-	to030 := (fromFirst || p.before.Version == "0.2.0-beta.2") && target == "0.3.0-beta"
-	switch name {
-	case "config/servercore/optimizations.yml":
-		if (toSecond || (fromFirst && to030)) && before == "" &&
-			actual == "63ba7034fdf1f45f1b40798d3212f8d838f7c299fbe5795075fbafe1e2265192" &&
-			after == "9c180e9183325985ecc65030b0dbc4681a14b45298e30282ab0b79d6412bff7c" {
-			return "ServerCore: optimize-command-blocks false -> true"
-		}
-	case "config/pneumaticcraft-common.toml":
-		// Only the observed, previously unmanaged CRLF and LF defaults.
-		if to030 && before == "" &&
-			(actual == "a95f8156d513a8f47720e87e081d7af5719d1c818f0424b818960c8c030ee73e" ||
-				actual == "59362ec7337aed6ed3188dcdfc3f1157a31ded799316350ac6e91eda87ceab76") &&
-			after == "03f3a8ecbb624ec9991e50ae466c1f83a01d575e42c32de7fe2f357a2772727c" {
-			return "PneumaticCraft: mechanic_trades ALL -> PCB_BLUEPRINT"
-		}
-	case "config/ftbquests/quests/chapters/ctc_welcome.snbt":
-		// Linux LF counterpart of the reviewed CRLF output in quest-writebacks.json.
-		if toSecond && before == "469364fb982dabdeadc2f140b272fbc26703adc2dc426ad91b4edbb3e089e01b" &&
-			actual == "f76bc59c8edf184d79b840bc36bde3eac41e1213557b34ec854ee5fa6184040e" &&
-			after == "777e8cebdbb2a36accbe8fb469e982e18ed8d1447fef92e5a1f14734592c56f9" {
-			return "FTB Quests: ctc_welcome.snbt"
+func (p plan) keepableOverwrites() int {
+	n := 0
+	for _, c := range p.overwrites {
+		if !strings.HasPrefix(c.Path, "mods/") {
+			n++
 		}
 	}
-	return ""
+	return n
 }
 
 func makePlan(root string, opt options, m manifest) (plan, error) {
@@ -227,10 +239,47 @@ func makePlan(root string, opt options, m manifest) (plan, error) {
 	if err != nil && !os.IsNotExist(err) {
 		return p, err
 	}
+	managed := p.stateHash != ""
+	var keepSet map[string]bool
+	if managed {
+		var keepWarnings []string
+		keepSet, keepWarnings, err = readKeepList(root)
+		if err != nil {
+			return p, err
+		}
+		p.warnings = append(p.warnings, keepWarnings...)
+	}
 	for _, entry := range entries {
+		if entry.IsDir() {
+			continue
+		}
 		key := strings.ToLower(entry.Name())
-		if strings.HasSuffix(key, ".jar") && (strings.HasPrefix(key, "crust_to_cosmos-") || strings.HasPrefix(key, "mc_dev_bridge")) && seen["mods/"+key] != "mods/"+entry.Name() {
-			p.conflicts = append(p.conflicts, "mods/"+entry.Name()+" (untracked CTC or Bridge mod)")
+		if !strings.HasSuffix(key, ".jar") || (!strings.HasPrefix(key, "crust_to_cosmos-") && !strings.HasPrefix(key, "mc_dev_bridge")) {
+			continue
+		}
+		rel := "mods/" + entry.Name()
+		if tracked, ok := seen["mods/"+key]; ok {
+			if tracked != rel {
+				return p, fmt.Errorf("case-only path conflict %q and %q", tracked, rel)
+			}
+			continue
+		}
+		if managed {
+			local, err := txn.Safe(root, rel)
+			if err != nil {
+				return p, err
+			}
+			actual, err := txn.Hash(local)
+			if err != nil {
+				return p, err
+			}
+			if actual != "" {
+				p.removes++
+				p.edits = append(p.edits, txn.Change{Path: rel, Before: actual, After: ""})
+				p.overwrites = append(p.overwrites, localChange{Path: rel, Action: "remove", Note: "untracked CTC or Bridge mod"})
+			}
+		} else {
+			p.conflicts = append(p.conflicts, rel+" (untracked CTC or Bridge mod)")
 		}
 	}
 	for _, n := range seen {
@@ -253,17 +302,31 @@ func makePlan(root string, opt options, m manifest) (plan, error) {
 			}
 			continue
 		}
+		if managed && keepSet[name] && actual != "" && !strings.HasPrefix(name, "mods/") {
+			p.kept = append(p.kept, name)
+			continue
+		}
 		if actual != "" && actual != before {
 			reviewed := approved[[3]string{name, before, actual}]
 			if before == after && !strings.HasPrefix(name, "mods/") {
 				p.kept = append(p.kept, name)
 				continue
 			}
-			if detail := p.betaWriteback(m.Version, name, before, actual, after); detail != "" {
-				p.generated = append(p.generated, detail)
-			} else if !reviewed {
-				p.conflicts = append(p.conflicts, name)
-				continue
+			if !reviewed {
+				if managed {
+					if opt.keepLocal && !strings.HasPrefix(name, "mods/") {
+						p.kept = append(p.kept, name)
+						continue
+					}
+					action := "replace"
+					if after == "" {
+						action = "remove"
+					}
+					p.overwrites = append(p.overwrites, localChange{Path: name, Action: action})
+				} else {
+					p.conflicts = append(p.conflicts, name)
+					continue
+				}
 			}
 		}
 		switch {

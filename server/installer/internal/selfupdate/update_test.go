@@ -172,3 +172,65 @@ func TestDownload(t *testing.T) {
 		t.Fatal(path, err)
 	}
 }
+
+func TestBridgeChannelIsolationAndSameVersionSwitch(t *testing.T) {
+	if Bridge.Filename() == "" {
+		t.Skip("unsupported platform")
+	}
+	pub, priv, err := ed25519.GenerateKey(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	key := hex.EncodeToString(pub)
+	asset := Asset{3, fmt.Sprintf("%x", sha256.Sum256([]byte("brg")))}
+	bm := Manifest{1, "1.3.4", []string{"Bridge update"}, map[string]Asset{bridgeWindowsName: asset, bridgeLinuxName: asset}}
+	bRaw, err := json.Marshal(bm)
+	if err != nil {
+		t.Fatal(err)
+	}
+	bSig := ed25519.Sign(priv, bRaw)
+	sm := Manifest{1, "1.3.4", []string{"Standard update"}, map[string]Asset{windowsName: asset, linuxName: asset}}
+	sRaw, err := json.Marshal(sm)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sSig := ed25519.Sign(priv, sRaw)
+
+	if _, err := VerifyChannel(bRaw, bSig, key, Bridge); err != nil {
+		t.Fatalf("bridge manifest rejected on bridge channel: %v", err)
+	}
+	if _, err := VerifyChannel(bRaw, bSig, key, Stable); err == nil {
+		t.Fatal("bridge manifest accepted on stable channel")
+	}
+	if _, err := VerifyChannel(sRaw, sSig, key, Bridge); err == nil {
+		t.Fatal("stable manifest accepted on bridge channel")
+	}
+
+	base := localTLS(t, func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/bridge/latest.json":
+			w.Write(bRaw)
+		case "/bridge/latest.json.sig":
+			w.Write(bSig)
+		case "/bridge/" + Bridge.Filename():
+			fmt.Fprint(w, "brg")
+		default:
+			http.NotFound(w, r)
+		}
+	})
+	m, err := CheckChannel(t.Context(), base+"/bridge", key, "1.3.4", Bridge)
+	if err != nil || m.Version != "1.3.4" {
+		t.Fatalf("same-version switch check failed: %v %+v", err, m)
+	}
+	if _, err := CheckChannel(t.Context(), base+"/bridge", key, "1.3.5", Bridge); err == nil {
+		t.Fatal("accepted downgrade on bridge channel")
+	}
+	path, err := DownloadChannel(t.Context(), base+"/bridge", m, t.TempDir(), Bridge)
+	if err != nil {
+		t.Fatalf("bridge download failed: %v", err)
+	}
+	got, err := os.ReadFile(path)
+	if err != nil || string(got) != "brg" {
+		t.Fatalf("bridge download content mismatch: %q %v", got, err)
+	}
+}

@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -205,6 +206,59 @@ func (u *terminal) reviewChoice(question string) (bool, error) {
 	}
 }
 
+func (u *terminal) reviewUpdateChoice(question string, keepable int) (string, error) {
+	if !u.menu {
+		u.note("Y = update & backup local  |  K = keep %d local differing config/kubejs file(s)  |  N = cancel", keepable)
+		for {
+			v, err := u.prompt(question+" [y/k/N]", "")
+			if err != nil {
+				return "", err
+			}
+			switch strings.ToLower(v) {
+			case "y", "yes":
+				return "Y", nil
+			case "k", "keep":
+				return "K", nil
+			case "", "n", "no", "q":
+				return "N", nil
+			default:
+				if !u.keyboard {
+					return "N", nil
+				}
+				u.warning("Type Y, K or N.")
+			}
+		}
+	}
+	u.gap()
+	u.line(u.tint(paper, question))
+	u.gap()
+	u.line(u.chip(green, "Y") + "  Confirm (update & backup local)")
+	u.line(u.chip(aqua, "K") + fmt.Sprintf("  Confirm & keep local differing configs (%d)", keepable))
+	u.line(u.chip(blue, "B") + "  Back    " + u.chip(secondary, "N") + "  Cancel")
+	for {
+		v, err := u.prompt("Select", "N")
+		if err != nil {
+			return "", err
+		}
+		switch strings.ToLower(v) {
+		case "y", "yes":
+			return "Y", nil
+		case "k", "keep":
+			return "K", nil
+		case "n", "no", "q":
+			return "N", nil
+		case "b":
+			u.page()
+			return "", errBack
+		default:
+			if !u.keyboard {
+				return "N", nil
+			}
+			u.warning("Choose Y, K, B or N.")
+		}
+	}
+}
+
 // Return to the menu on a preflight error only. Never retry a transaction or
 // a recovery after the user has authorized writing to the selected folder.
 func (u *terminal) preflight(err error) error {
@@ -311,10 +365,7 @@ func setup(ctx context.Context, u *terminal, o options, cwd, feed string) error 
 			u.warning("%v", sourceErr)
 		}
 		u.gap()
-		allowed := "RFQ"
-		if !bridgeBundled {
-			allowed += "U"
-		}
+		allowed := "RFQU"
 		recommended := "R"
 		if retry {
 			allowed += "N"

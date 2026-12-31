@@ -39,6 +39,7 @@ func parse(args []string) (options, error) {
 	f.BoolVar(&o.recover, "recover", false, "inspect an interrupted file update; add --apply to roll it back")
 	f.BoolVar(&o.retryLoader, "retry-neoforge", false, "retry only NeoForge for a saved pack, without contacting the pack source")
 	f.BoolVar(&o.filesOnly, "files-only", false, "sync pack files without installing NeoForge")
+	f.BoolVar(&o.keepLocal, "keep-local", false, "on managed upgrades, keep local differing config/kubejs files instead of replacing them")
 	f.StringVar(&o.previous, "previous", "", "path to the previous server-manifest.json for an untracked server")
 	f.BoolVar(&o.adopt, "adopt", false, "adopt a reviewed manual installation without removing unknown mods")
 	f.StringVar(&o.expect, "expect-version", "", "require this exact pack version")
@@ -70,11 +71,11 @@ func parse(args []string) (options, error) {
 	case o.adopt && o.previous != "":
 		return o, errors.New("use either --adopt or --previous")
 	case o.retryLoader && (o.target == "" || o.recover || o.filesOnly || o.previous != "" || o.adopt || o.clientZIP != "" ||
-		o.save || o.source != "" || o.pick.Version != ""):
+		o.save || o.source != "" || o.pick.Version != "" || o.keepLocal):
 		return o, errors.New("use --retry-neoforge with --target and optional --apply or --interactive, without a pack source or version")
 	case o.save && o.source == "":
 		return o, errors.New("use --save-source with --source DIRECTORY")
-	case o.recover && (o.source != "" || o.save || o.previous != "" || o.adopt || o.expect != "" || o.clientZIP != "" || o.pick.Version != ""):
+	case o.recover && (o.source != "" || o.save || o.previous != "" || o.adopt || o.expect != "" || o.clientZIP != "" || o.pick.Version != "" || o.keepLocal):
 		return o, errors.New("recovery is local; specify only --target and --recover with optional --apply")
 	}
 	return o, nil
@@ -237,7 +238,7 @@ func review(ctx context.Context, ui *terminal, o options) error {
 	}
 	if !p.needsSync() && !o.save {
 		ui.success("Already up to date. No changes needed.")
-		return ui.finish(root, m)
+		return ui.finish(root, m, "", 0)
 	}
 	if !o.apply && !o.interactive {
 		ui.note("Preview only. Use --interactive to confirm or --apply to proceed.")
@@ -257,13 +258,36 @@ func review(ctx context.Context, ui *terminal, o options) error {
 			ui.warning("Backups here cover changed managed files only, never worlds.")
 			prompt = "Server stopped and fully backed up. Proceed?"
 		}
-		yes, err := ui.reviewChoice(prompt)
-		if err != nil {
-			return err
-		}
-		if !yes {
-			ui.note("Cancelled. No changes made.")
-			return nil
+		if p.stateHash != "" && !o.keepLocal && p.keepableOverwrites() > 0 {
+			keepable := p.keepableOverwrites()
+			choice, err := ui.reviewUpdateChoice(prompt, keepable)
+			if err != nil {
+				return err
+			}
+			if choice == "N" {
+				ui.note("Cancelled. No changes made.")
+				return nil
+			}
+			if choice == "K" {
+				o.keepLocal = true
+				p, err = makePlan(root, o, m)
+				if err != nil {
+					return ui.preflight(err)
+				}
+				if len(p.conflicts) > 0 {
+					return ui.preflight(errors.New("target changed after preview; check the folder and retry"))
+				}
+				ui.note("Keeping %d local differing config/kubejs file(s); syncing remaining updates.", keepable)
+			}
+		} else {
+			yes, err := ui.reviewChoice(prompt)
+			if err != nil {
+				return err
+			}
+			if !yes {
+				ui.note("Cancelled. No changes made.")
+				return nil
+			}
 		}
 	}
 	if err := ctx.Err(); err != nil {
@@ -275,10 +299,11 @@ func review(ctx context.Context, ui *terminal, o options) error {
 		ui.field("Target", root)
 		ui.field("Version", m.Version)
 	}
-	if err = p.execute(ctx, ui, root, src, m, raw, o); err != nil {
+	backup, err := p.execute(ctx, ui, root, src, m, raw, o)
+	if err != nil {
 		return err
 	}
-	return ui.finish(root, m)
+	return ui.finish(root, m, backup, len(p.overwrites))
 }
 
 func entry() int {
@@ -291,17 +316,14 @@ func entry() int {
 		return 0
 	}
 	if len(args) == 1 && args[0] == "--check-installer" {
-		if bridgeBundled {
-			fmt.Println("CTC Server Installer " + version + "-bridge is distributed separately from installer-stable.")
-			return 0
-		}
+		ch := defaultChannel()
 		fetch.ConfigureNetwork()
-		m, err := checkInstaller(context.Background(), manualLimit)
+		m, err := checkInstaller(context.Background(), ch, manualLimit)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "Installer check:", err)
 			return 1
 		}
-		fmt.Printf("CTC Server Installer %s / Signed stable version %s\n", version, m.Version)
+		fmt.Printf("CTC Server Installer %s / Signed %s version %s\n", editionVersion, ch.Name, ch.ExpectedVersion(m.Version))
 		if version != m.Version {
 			fmt.Println("Open the installer and select U to review this update.")
 		}
@@ -322,7 +344,7 @@ func entry() int {
 	_, disabled := os.LookupEnv("NO_COLOR")
 	restore := configureConsole(ui, len(args) == 0, !disabled && !o.noColor && !strings.EqualFold(os.Getenv("TERM"), "dumb"))
 	defer restore()
-	if !bridgeBundled && o.interactive && ui.keyboard && !o.recover && !o.retryLoader && (o.target == "" || o.source == "") {
+	if o.interactive && ui.keyboard && !o.recover && !o.retryLoader && (o.target == "" || o.source == "") {
 		ui.startInstallerCheck(ctx, checkInstaller)
 	}
 	err = run(ctx, ui, o)

@@ -96,94 +96,105 @@ class ServerTest(unittest.TestCase):
         self.invoke(v)
         self.assertEqual((self.root / "config/ctc.toml").read_bytes(), b"v3")
 
-    def test_beta1_exact_writebacks(self):
-        self.assertEqual(len(update.BETA1_WRITEBACKS), 2)
-        for name, before, actual, after in update.BETA1_WRITEBACKS:
-            old = {name: {"sha256": before}} if before else {}
-            new = {name: {"sha256": after}}
-            snapshot = {}
-            with self.subTest(name=name), patch.object(update, "local_hash", return_value=actual) as local:
-                self.assertEqual(update.plan(self.root, old, new, snapshot, writebacks=update.BETA1_WRITEBACKS), ([name], []))
-                self.assertEqual(snapshot, {name: actual})
-                other = "config/other.toml"
-                changed = {name: {"sha256": "0" * 64}}
-                for prior, target in [(changed, new), (old, changed),
-                                      ({other: old[name]} if old else {}, {other: new[name]})]:
-                    with self.assertRaisesRegex(update.Error, "conflicts"):
-                        update.plan(self.root, prior, target, writebacks=update.BETA1_WRITEBACKS)
-                local.return_value = "1" * 64
-                with self.assertRaisesRegex(update.Error, "conflicts"):
-                    update.plan(self.root, old, new, writebacks=update.BETA1_WRITEBACKS)
-
-    def test_030_defaults_only_on_reviewed_upgrades(self):
-        for source, count in (("0.2.0-beta.1", 3), ("0.2.0-beta.2", 2)):
-            rules = update.managed_writebacks(source, "0.3.0-beta")
-            self.assertEqual(len(rules), count)
-            for name, before, actual, after in rules:
-                self.assertIsNone(before)
-                target = {name: {"sha256": after}}
-                with self.subTest(source=source, path=name), patch.object(update, "local_hash", return_value=actual) as local:
-                    self.assertEqual(update.plan(self.root, {}, target, writebacks=rules), ([name], []))
-                    with self.assertRaisesRegex(update.Error, "conflicts"):
-                        update.plan(self.root, {}, target)
-                    with self.assertRaisesRegex(update.Error, "conflicts"):
-                        update.plan(self.root, {}, {name: {"sha256": "1" * 64}}, writebacks=rules)
-                    local.return_value = "2" * 64
-                    with self.assertRaisesRegex(update.Error, "conflicts"):
-                        update.plan(self.root, {}, target, writebacks=rules)
-            self.assertFalse(update.managed_writebacks(source, "0.3.1-beta"))
-        self.assertFalse(update.managed_writebacks("0.2.0-beta.3", "0.3.0-beta"))
-
-    def test_beta1_requires_managed_upgrade_and_backs_up_generated_files(self):
+    def test_managed_upgrade_backs_up_local_changes_for_any_version_pair(self):
         a = "config/servercore/optimizations.yml"
-        b = update.QUEST_PREFIX + "chapters/ctc_welcome.snbt"
+        b = "config/pneumaticcraft-common.toml"
+        c = update.QUEST_PREFIX + "data.snbt"
+        keep_file = "config/local.toml"
+        for src_ver, dst_ver in (("0.2.0-beta.1", "0.3.1-beta"), ("0.4.0-beta", "0.5.0-beta")):
+            with self.subTest(src=src_ver, dst=dst_ver):
+                root = self.base / f"srv-{src_ver}"
+                first = self.base / f"rel-{src_ver}"
+                second = self.base / f"rel-{dst_ver}"
+                release(first, {c: b"old data", keep_file: b"same"}, src_ver)
+                release(second, {a: b"new sc", b: b"new pnc", c: b"new data", keep_file: b"same"}, dst_ver)
+                self.invoke(first, target=root)
+                for path, content in ((a, b"mod sc"), (b, b"mod pnc"), (c, b"ftbq data"), (keep_file, b"owner")):
+                    (root / path).parent.mkdir(parents=True, exist_ok=True)
+                    (root / path).write_bytes(content)
+                with contextlib.redirect_stdout(io.StringIO()) as preview:
+                    self.invoke(second, target=root, apply=False)
+                for path in (a, b, c):
+                    self.assertIn(f"{path} (backup & replace)", preview.getvalue())
+                self.assertIn(update.KEEP_LIST, preview.getvalue())
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    self.invoke(second, target=root)
+                self.assertIn("Backed up 3 modified local file(s)", out.getvalue())
+                self.assertEqual((root / keep_file).read_bytes(), b"owner")
+                for path, want in ((a, b"new sc"), (b, b"new pnc"), (c, b"new data")):
+                    self.assertEqual((root / path).read_bytes(), want)
+                for path, backed in ((a, b"mod sc"), (b, b"mod pnc"), (c, b"ftbq data")):
+                    self.assertEqual(next((root / ".ctc").glob("backup-*/" + path)).read_bytes(), backed)
+                with contextlib.redirect_stdout(io.StringIO()) as rerun:
+                    self.invoke(second, target=root, apply=False)
+                self.assertIn("Already at the target version", rerun.getvalue())
+
+    def test_keep_list_and_unmanaged_conflicts(self):
+        a = "config/servercore/optimizations.yml"
+        b = "config/pneumaticcraft-common.toml"
         first, second = self.base / "first", self.base / "second"
-        release(first, {b: b"original"}, "0.2.0-beta.1")
-        release(second, {a: b"enabled", b: b"updated"}, "0.2.0-beta.2")
+        release(first, {a: b"old sc", b: b"old pnc"}, "0.2.0-beta.1")
+        release(second, {a: b"new sc", b: b"new pnc"}, "0.3.1-beta")
         self.invoke(first)
-        (self.root / a).parent.mkdir()
-        for path in (a, b):
-            (self.root / path).write_bytes(b"saved")
-        digest = update.digest
-        fixtures = {(a, None, digest(b"saved"), digest(b"enabled")),
-                    (b, digest(b"original"), digest(b"saved"), digest(b"updated"))}
-        labels = {key[0]: label for key, label in update.BETA1_WRITEBACKS.items()}
-        with patch.object(update, "BETA1_WRITEBACKS", {key: labels[key[0]] for key in fixtures}):
-            with self.assertRaisesRegex(update.Error, "conflicts"):
-                self.invoke(second, adopt=True)
-            self.state.unlink()
-            with self.assertRaisesRegex(update.Error, "conflicts"):
-                self.invoke(second, previous=first / update.MANIFEST)
-            self.state.write_bytes((first / update.MANIFEST).read_bytes())
-            prior = json.loads(self.state.read_bytes())
-            prior["version"] = "0.2.0-beta.0"
-            self.state.write_text(json.dumps(prior))
-            with self.assertRaisesRegex(update.Error, "conflicts"):
-                self.invoke(second)
-            self.state.write_bytes((first / update.MANIFEST).read_bytes())
-            later = self.base / "later"
-            release(later, {a: b"enabled", b: b"updated"}, "0.2.0-beta.3")
-            with self.assertRaisesRegex(update.Error, "conflicts"):
-                self.invoke(later)
-            with contextlib.redirect_stdout(io.StringIO()) as preview:
-                self.invoke(second, apply=False)
-            self.assertIn("optimize-command-blocks: false -> true", preview.getvalue())
-            for path in (a, b):
-                self.assertIn("Will back up and replace " + path, preview.getvalue())
-            prepare = update.prepare
+        (self.root / a).write_bytes(b"custom sc")
+        (self.root / b).write_bytes(b"custom pnc")
+        (self.root / update.KEEP_LIST).write_text(
+            "# keep my servercore\n\n.\\config\\servercore\\optimizations.yml\nmods/foo.jar\n",
+            encoding="utf-8",
+        )
+        # Unmanaged adopt / previous must still reject conflicts.
+        with self.assertRaisesRegex(update.Error, "conflicts"):
+            self.invoke(second, adopt=True)
+        self.state.unlink()
+        with self.assertRaisesRegex(update.Error, "conflicts"):
+            self.invoke(second, previous=first / update.MANIFEST)
+        self.state.write_bytes((first / update.MANIFEST).read_bytes())
 
-            def edit_during_download(*args, **kwargs):
-                prepare(*args, **kwargs)
-                (self.root / b).write_bytes(b"original")  # Same fetch plan, different snapshot.
-
-            with patch.object(update, "prepare", side_effect=edit_during_download):
-                with self.assertRaisesRegex(update.Error, "Local file changed"):
-                    self.invoke(second)
-            self.assertEqual((self.root / b).read_bytes(), b"original")
-            (self.root / b).write_bytes(b"saved")
+        with contextlib.redirect_stdout(io.StringIO()) as out:
             self.invoke(second)
-            for path in (a, b):
-                self.assertEqual(next(self.state.parent.glob("backup-*/" + path)).read_bytes(), b"saved")
+        self.assertIn("Ignoring .ctc/keep.txt entry 'mods/foo.jar'", out.getvalue())
+        self.assertEqual((self.root / a).read_bytes(), b"custom sc")
+        self.assertEqual((self.root / b).read_bytes(), b"new pnc")
+        self.assertEqual(next(self.state.parent.glob("backup-*/" + b)).read_bytes(), b"custom pnc")
+
+        # Tampering with a file during preparation still aborts safely.
+        (self.root / b).write_bytes(b"custom pnc")
+        release(second := self.base / "third", {a: b"new sc 2", b: b"new pnc 2"}, "0.3.2-beta")
+        prepare = update.prepare
+
+        def edit_during_download(*args, **kwargs):
+            prepare(*args, **kwargs)
+            (self.root / b).write_bytes(b"changed mid-run")
+
+        with patch.object(update, "prepare", side_effect=edit_during_download):
+            with self.assertRaisesRegex(update.Error, "Local file changed"):
+                self.invoke(second)
+        self.assertEqual((self.root / b).read_bytes(), b"changed mid-run")
+
+    def test_keep_local_shortcut_and_flag(self):
+        a = "config/servercore/optimizations.yml"
+        b = "config/clean.toml"
+        first, second, third = self.base / "first", self.base / "second", self.base / "third"
+        release(first, {a: b"old sc", b: b"old clean"}, "0.2.0-beta.1")
+        release(second, {a: b"new sc", b: b"new clean"}, "0.3.1-beta")
+        release(third, {a: b"newer sc", b: b"newer clean"}, "0.3.2-beta")
+        self.invoke(first)
+        (self.root / a).write_bytes(b"custom sc")
+
+        with patch("builtins.input", return_value="k"):
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.invoke(second, apply=False, interactive=True)
+        self.assertIn("Keeping 1 local differing config/kubejs file(s)", out.getvalue())
+        self.assertEqual((self.root / a).read_bytes(), b"custom sc")
+        self.assertEqual((self.root / b).read_bytes(), b"new clean")
+
+        (self.root / b).write_bytes(b"custom clean")
+        self.invoke(third, keep_local=True)
+        self.assertEqual((self.root / a).read_bytes(), b"custom sc")
+        self.assertEqual((self.root / b).read_bytes(), b"custom clean")
+        with contextlib.redirect_stdout(io.StringIO()) as rerun:
+            self.invoke(third, apply=False)
+        self.assertIn("Already at the target version", rerun.getvalue())
 
     def test_reviewed_quests_unchanged_update_and_remove_with_backups(self):
         a = update.QUEST_PREFIX + "chapters/a.snbt"
@@ -269,13 +280,22 @@ class ServerTest(unittest.TestCase):
         self.install(self.v1, self.old)
         (self.root / "config/ctc.toml").write_bytes(b"mine")
         self.invoke(self.v1)
+        # Unmanaged takeover still blocks on local conflicts.
+        saved_state = self.state.read_bytes()
+        self.state.unlink()
         with self.assertRaisesRegex(update.Error, "conflicts"):
-            self.invoke(self.v2)
+            self.invoke(self.v2, previous=self.v1 / update.MANIFEST)
         self.assertEqual((self.root / "config/ctc.toml").read_bytes(), b"mine")
-        self.assertEqual(json.loads(self.state.read_bytes())["version"], "1")
         (self.root / "mods/gone.jar").write_bytes(b"mine")
         with self.assertRaisesRegex(update.Error, "gone.jar"):
-            self.invoke(self.v2)
+            self.invoke(self.v2, previous=self.v1 / update.MANIFEST)
+        # Managed upgrade backs up both modified local files and updates cleanly.
+        self.state.write_bytes(saved_state)
+        self.install(self.v2, self.new)
+        self.assertEqual((self.root / "config/ctc.toml").read_bytes(), b"v2")
+        self.assertFalse((self.root / "mods/gone.jar").exists())
+        self.assertEqual(next(self.state.parent.glob("backup-*/config/ctc.toml")).read_bytes(), b"mine")
+        self.assertEqual(next(self.state.parent.glob("backup-*/mods/gone.jar")).read_bytes(), b"mine")
 
     def test_takeover(self):
         self.install(self.v1, self.old)

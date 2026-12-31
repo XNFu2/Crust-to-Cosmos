@@ -66,7 +66,7 @@ func transfer(ctx context.Context, base, name string, w io.Writer, limit int64) 
 	return n, nil
 }
 
-func Check(ctx context.Context, base, keyHex, current string) (Manifest, error) {
+func CheckChannel(ctx context.Context, base, keyHex, current string, ch Channel) (Manifest, error) {
 	cur, err := version(current)
 	if err != nil {
 		return Manifest{}, err
@@ -93,7 +93,7 @@ func Check(ctx context.Context, base, keyHex, current string) (Manifest, error) 
 	if failure != nil {
 		return Manifest{}, failure
 	}
-	m, err := Verify(raw.Bytes(), sig.Bytes(), keyHex)
+	m, err := VerifyChannel(raw.Bytes(), sig.Bytes(), keyHex, ch)
 	if err != nil {
 		return Manifest{}, err
 	}
@@ -107,13 +107,17 @@ func Check(ctx context.Context, base, keyHex, current string) (Manifest, error) 
 	return m, nil
 }
 
-// Download requires a manifest authenticated by Check or Verify. On success
-// the caller owns the closed, non-executable staging file.
-func Download(ctx context.Context, base string, m Manifest, dir string) (path string, err error) {
-	if err = m.validate(); err != nil {
+func Check(ctx context.Context, base, keyHex, current string) (Manifest, error) {
+	return CheckChannel(ctx, base, keyHex, current, Stable)
+}
+
+// DownloadChannel requires a manifest authenticated by CheckChannel or VerifyChannel.
+// On success the caller owns the closed, non-executable staging file.
+func DownloadChannel(ctx context.Context, base string, m Manifest, dir string, ch Channel) (path string, err error) {
+	if err = m.validateFor(ch); err != nil {
 		return "", err
 	}
-	name := Filename()
+	name := ch.Filename()
 	if name == "" {
 		return "", errors.New("unsupported installer platform")
 	}
@@ -142,4 +146,8 @@ func Download(ctx context.Context, base string, m Manifest, dir string) (path st
 		return "", err
 	}
 	return f.Name(), nil
+}
+
+func Download(ctx context.Context, base string, m Manifest, dir string) (string, error) {
+	return DownloadChannel(ctx, base, m, dir, Stable)
 }

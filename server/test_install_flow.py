@@ -156,9 +156,18 @@ class InstallFlowTest(unittest.TestCase):
         self.assertEqual(next(self.root.glob(".ctc/backup-*/config/old.toml")).read_bytes(), b"1")
         self.source = self.base / "conflict"
         release(self.source, {"config/edit.toml": b"3"}, "3")
+        # Unmanaged directory still blocks on conflicting local file.
+        state = self.root / ".ctc" / update.MANIFEST
+        saved_state = state.read_bytes()
+        state.unlink()
         with self.assertRaisesRegex(update.Error, "config/edit.toml"):
-            self.invoke(apply=True)
+            self.invoke(apply=True, previous=self.base / "next" / update.MANIFEST)
         self.assertEqual(edited.read_bytes(), b"owner")
+        # Managed upgrade backs up local differing file and updates cleanly.
+        state.write_bytes(saved_state)
+        self.invoke(apply=True)
+        self.assertEqual(edited.read_bytes(), b"3")
+        self.assertEqual(next(self.root.glob(".ctc/backup-*/config/edit.toml")).read_bytes(), b"owner")
 
     def test_progress_only_counts_finished_mods_and_reuses_cache(self):
         files = {f"mods/m{i:02}.jar": str(i).encode() for i in range(40)}

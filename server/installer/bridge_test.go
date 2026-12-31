@@ -80,18 +80,45 @@ func TestEmbeddedBridgeInstallRepairAndGuard(t *testing.T) {
 		t.Fatal("repaired receiver differs from embedded bytes")
 	}
 
-	// Bridge edition refuses selfupdate from installer-stable.
+	// Bridge edition checks installer-bridge by default and can switch to Standard.
 	var out bytes.Buffer
 	u := terminal{ctx: t.Context(), out: &out, keyboard: true, input: bufio.NewReader(strings.NewReader("y\n"))}
-	err = u.updateInstaller(t.Context(), func(context.Context, time.Duration) (selfupdate.Manifest, error) {
-		t.Fatal("bridge edition must not check installer-stable")
-		return selfupdate.Manifest{}, nil
-	}, func(context.Context, selfupdate.Manifest) error {
-		t.Fatal("bridge edition must not apply installer-stable update")
+	var appliedCh selfupdate.Channel
+	err = u.updateInstaller(t.Context(), func(_ context.Context, ch selfupdate.Channel, _ time.Duration) (selfupdate.Manifest, error) {
+		if ch != selfupdate.Bridge {
+			t.Fatalf("bridge edition should check Bridge channel first, got %+v", ch)
+		}
+		return selfupdate.Manifest{Version: "9.9.9", Changes: []string{"Next bridge"}}, nil
+	}, func(_ context.Context, ch selfupdate.Channel, m selfupdate.Manifest) error {
+		appliedCh = ch
+		if m.Version != "9.9.9" {
+			t.Fatalf("unexpected version %s", m.Version)
+		}
 		return nil
 	})
 	must(t, err)
-	requireText(t, out.String(), "Bridge edition", "distributed separately")
+	if appliedCh != selfupdate.Bridge || !u.quit {
+		t.Fatalf("expected Bridge channel update, got %+v quit=%v", appliedCh, u.quit)
+	}
+	requireText(t, out.String(), "9.9.9-bridge", "Restarting")
+
+	out.Reset()
+	u2 := terminal{ctx: t.Context(), out: &out, keyboard: true, input: bufio.NewReader(strings.NewReader("s\ny\n"))}
+	appliedCh = selfupdate.Channel{}
+	err = u2.updateInstaller(t.Context(), func(_ context.Context, ch selfupdate.Channel, _ time.Duration) (selfupdate.Manifest, error) {
+		return selfupdate.Manifest{Version: version, Changes: []string{"Standard build"}}, nil
+	}, func(_ context.Context, ch selfupdate.Channel, m selfupdate.Manifest) error {
+		appliedCh = ch
+		if m.Version != version {
+			t.Fatalf("unexpected version %s", m.Version)
+		}
+		return nil
+	})
+	must(t, err)
+	if appliedCh != selfupdate.Stable || !u2.quit {
+		t.Fatalf("expected switch to Standard, got %+v quit=%v", appliedCh, u2.quit)
+	}
+	requireText(t, out.String(), "Switch to Standard edition", version+" (Standard)", "Restarting")
 	// Stable target is untouched by applyEmbeddedBridge.
 	stable, _ := onlineFixture(t, t.TempDir(), "0.3.0", false)
 	stableRaw, err := json.Marshal(stable)

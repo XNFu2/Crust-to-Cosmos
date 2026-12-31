@@ -35,25 +35,7 @@ RELEASE_NUMBER = r"(?:0|[1-9][0-9]{0,8})"
 PACK_RELEASE = re.compile(
     rf"{RELEASE_NUMBER}\.{RELEASE_NUMBER}\.{RELEASE_NUMBER}(?:-(?P<beta>beta)(?:\.{RELEASE_NUMBER})?)?"
 )
-# Exact (path, prior manifest, local writeback, target manifest) for managed Beta.1 servers.
-BETA1_WRITEBACKS = {
-    ("config/servercore/optimizations.yml", None,
-     "63ba7034fdf1f45f1b40798d3212f8d838f7c299fbe5795075fbafe1e2265192",
-     "9c180e9183325985ecc65030b0dbc4681a14b45298e30282ab0b79d6412bff7c"):
-        "ServerCore (optimize-command-blocks: false -> true)",
-    (QUEST_PREFIX + "chapters/ctc_welcome.snbt",
-     "469364fb982dabdeadc2f140b272fbc26703adc2dc426ad91b4edbb3e089e01b",
-     "f76bc59c8edf184d79b840bc36bde3eac41e1213557b34ec854ee5fa6184040e",
-     "777e8cebdbb2a36accbe8fb469e982e18ed8d1447fef92e5a1f14734592c56f9"):
-        "FTB Quests welcome chapter",
-}
-PNEUMATIC_030 = {
-    ("config/pneumaticcraft-common.toml", None, saved,
-     "03f3a8ecbb624ec9991e50ae466c1f83a01d575e42c32de7fe2f357a2772727c"):
-        "PneumaticCraft (mechanic_trades: ALL -> PCB_BLUEPRINT)"
-    for saved in ("a95f8156d513a8f47720e87e081d7af5719d1c818f0424b818960c8c030ee73e",
-                  "59362ec7337aed6ed3188dcdfc3f1157a31ded799316350ac6e91eda87ceab76")
-}
+KEEP_LIST = ".ctc/keep.txt"
 USER_AGENT = "XNFu2/CTC-Server/1.0"
 MAX_JSON = 8 * 1024 * 1024
 MAX_FILE = 512 * 1024 * 1024
@@ -325,21 +307,37 @@ def quest_reviews(path):
     return result
 
 
-def managed_writebacks(source, target):
-    """Match known first-boot defaults only on reviewed upgrade paths."""
-    if source == "0.2.0-beta.1" and target == "0.2.0-beta.2":
-        return BETA1_WRITEBACKS
-    if target == "0.3.0-beta" and source in ("0.2.0-beta.1", "0.2.0-beta.2"):
-        allowed = PNEUMATIC_030.copy()
-        if source == "0.2.0-beta.1":
-            allowed.update((key, label) for key, label in BETA1_WRITEBACKS.items()
-                           if key[0] == "config/servercore/optimizations.yml")
-        return allowed
-    return {}
+def read_keep_list(root):
+    """Read optional user-maintained config/ or kubejs/ paths to keep on managed upgrades."""
+    path = safe_path(root, KEEP_LIST)
+    if not path.exists():
+        return frozenset(), []
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_JSON:
+        raise Error(f"Invalid keep list: {KEEP_LIST}")
+    keep = set()
+    warnings = []
+    for raw in path.read_text("utf-8", errors="replace").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        line = line.replace("\\", "/")
+        if line.startswith("./"):
+            line = line[2:]
+        try:
+            check_path(line)
+        except Error:
+            warnings.append(f"Ignoring {KEEP_LIST} entry {line!r} (only config/ and kubejs/ paths are supported)")
+            continue
+        if line.startswith("mods/"):
+            warnings.append(f"Ignoring {KEEP_LIST} entry {line!r} (only config/ and kubejs/ paths are supported)")
+            continue
+        keep.add(line)
+    return frozenset(keep), warnings
 
 
-def plan(root, old, new, snapshot=None, reviewed=frozenset(), verbose=False, *, writebacks=None):
-    """Only delete files owned by the previous release, and only when unmodified."""
+def plan(root, old, new, snapshot=None, reviewed=frozenset(), verbose=False, *,
+         managed=False, keep_paths=frozenset(), keep_local=False, overwrites=None):
+    """Only delete files owned by the previous release; managed upgrades back up local differences."""
     if len({p.casefold() for p in old.keys() | new.keys()}) != len(old.keys() | new.keys()):
         raise Error("Paths differ only in case between releases. Use the same spelling in both.")
     fetch, remove, conflicts = [], [], []
@@ -351,11 +349,11 @@ def plan(root, old, new, snapshot=None, reviewed=frozenset(), verbose=False, *, 
         after = new.get(name, {}).get("sha256")
         if actual == after:
             continue
-        if writebacks and (name, before, actual, after) in writebacks:
-            if snapshot is not None:
-                label = writebacks[name, before, actual, after]
-                print(f"Will back up and replace {name} - {label}")
-        elif (name, before, actual) in reviewed:
+        if managed and name in keep_paths and actual is not None and not name.startswith("mods/"):
+            if verbose:
+                print(f"Keeping local file listed in {KEEP_LIST}: {name}")
+            continue
+        if (name, before, actual) in reviewed:
             if before == after:
                 continue
             if verbose:
@@ -365,8 +363,16 @@ def plan(root, old, new, snapshot=None, reviewed=frozenset(), verbose=False, *, 
                 if verbose:
                     print(f"Keeping local edits to {name}")
                 continue
-            conflicts.append(name)
-            continue
+            if managed:
+                if keep_local and not name.startswith("mods/"):
+                    if verbose:
+                        print(f"Keeping local differing file: {name}")
+                    continue
+                if overwrites is not None:
+                    overwrites.append((name, "remove" if after is None else "replace"))
+            else:
+                conflicts.append(name)
+                continue
         if after is None:
             remove.append(name)
         else:
@@ -632,6 +638,7 @@ def apply_files(root, stage, fetch, remove, snapshot, staged_hashes):
                 dest.unlink(missing_ok=True)
         raise
     print(f"Backup directory for replaced or removed files: {backup}")
+    return backup
 
 
 def java21():
@@ -856,7 +863,7 @@ def show_changes(previous, files, snapshot, reviewed, fetch, remove, verbose):
     repaired = [name for name in fetch if name in previous and snapshot[name] is None]
     kept = [name for name, spec in files.items()
             if snapshot[name] not in (None, spec["sha256"])
-            and previous.get(name, {}).get("sha256") == spec["sha256"]
+            and name not in fetch and name not in remove
             and (name, spec["sha256"], snapshot[name]) not in reviewed]
     groups = [("Add", added), ("Update", updated), ("Restore", repaired),
               ("Remove", remove), ("Keep local edits", kept)]
@@ -910,7 +917,11 @@ def run(args):
         raise Error("Found mods without an installation record. Supply the old manifest with --previous "
                     "or review the JARs and use --adopt to keep unknown files.")
     managed = initial_hash is not None and not args.previous and not args.adopt
-    writebacks = managed_writebacks(old.get("version"), manifest["version"]) if managed else {}
+    keep_local = getattr(args, "keep_local", False)
+    keep_paths, keep_warnings = read_keep_list(root) if managed else (frozenset(), [])
+    for warning in keep_warnings:
+        print(f"Warning       {warning}")
+    overwrites = []
     previous_files = old.get("files", {})
     snapshot = {".ctc/" + MANIFEST: initial_hash}
     review = safe_path(Path(__file__).resolve().parent, QUEST_REVIEW)
@@ -965,8 +976,14 @@ def run(args):
         print("              After a files-only install, you must install NeoForge manually in this directory.")
     else:
         print("NeoForge      Cannot verify this version and its launch scripts. Skipping automatic installation.")
-    fetch, remove = plan(root, previous_files, manifest["files"], snapshot, reviewed, verbose, writebacks=writebacks)
+    fetch, remove = plan(root, previous_files, manifest["files"], snapshot, reviewed, verbose,
+                         managed=managed, keep_paths=keep_paths, keep_local=keep_local, overwrites=overwrites)
     show_changes(previous_files, manifest["files"], snapshot, reviewed, fetch, remove, verbose)
+    if overwrites:
+        print("Local changes to back up & update:")
+        for name, kind in overwrites:
+            print(f"  !  {name} (backup & {kind})")
+        print(f"These files will be backed up to .ctc/backup-* before updating. List config/kubejs paths in {KEEP_LIST} to skip them.")
     if not fetch and not remove and state.exists() and manifest == old and not pending:
         print("Already at the target version. No changes needed.")
         show_next_steps(root, version, status == "installed")
@@ -987,7 +1004,20 @@ def run(args):
             prompt = "Install NeoForge and the modpack? Declining leaves this directory unchanged."
         else:
             prompt = "Server stopped and world fully backed up? Proceed with the update?"
-        if input(prompt + " [y/N] ").strip().lower() != "y":
+        keepable = [name for name, _ in overwrites if not name.startswith("mods/")]
+        if managed and not keep_local and keepable:
+            print(f"  Y = update & backup local  |  K = keep {len(keepable)} local differing config/kubejs file(s)  |  N = cancel")
+            answer = input(prompt + " [y/k/N] ").strip().lower()
+            if answer == "k":
+                keep_local = True
+                overwrites = []
+                fetch, remove = plan(root, previous_files, manifest["files"], snapshot, reviewed, verbose,
+                                     managed=managed, keep_paths=keep_paths, keep_local=True, overwrites=overwrites)
+                print(f"Keeping {len(keepable)} local differing config/kubejs file(s); syncing remaining updates.")
+            elif answer != "y":
+                print("Cancelled. No files written.")
+                return
+        elif input(prompt + " [y/N] ").strip().lower() != "y":
             print("Cancelled. No files written.")
             return
     if (root / "build.py").is_file() or (root / ".probe").is_dir() or (root / "saves").is_dir():
@@ -1006,6 +1036,7 @@ def run(args):
         if install and loader_status(root, version) != status:
             raise Error("NeoForge installation status changed after the preview. Run the installer again.")
         need_loader = install and fresh
+        backup_dir = None
         with tempfile.TemporaryDirectory(dir=state.parent, prefix="stage-") as temp:
             stage = Path(temp)
             if not resume:
@@ -1013,7 +1044,8 @@ def run(args):
                         getattr(args, "threads", DEFAULT_THREADS))
                 if local_hash(state) != initial_hash:
                     raise Error("The installation record changed during preparation. Try again.")
-                if plan(root, previous_files, manifest["files"], reviewed=reviewed, writebacks=writebacks) != (fetch, remove):
+                if plan(root, previous_files, manifest["files"], reviewed=reviewed,
+                        managed=managed, keep_paths=keep_paths, keep_local=keep_local) != (fetch, remove):
                     raise Error("Local files changed during preparation. Run the installer again.")
                 (stage / ".ctc").mkdir()
                 record = json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8")
@@ -1028,7 +1060,7 @@ def run(args):
                     staged_hashes[LOADER_PENDING] = digest(marker)
                     snapshot[LOADER_PENDING] = None
                     fetch = [LOADER_PENDING, *fetch]
-                apply_files(root, stage, fetch, remove, snapshot, staged_hashes)
+                backup_dir = apply_files(root, stage, fetch, remove, snapshot, staged_hashes)
                 for name in fetch:
                     if name.startswith("mods/"):
                         cached = safe_path(root, ".ctc/downloads/" + manifest["files"][name]["sha256"])
@@ -1058,6 +1090,8 @@ def run(args):
     finally:
         lock.rmdir()
     print(f"\nFinished syncing files for Crust to Cosmos {manifest['version']}.")
+    if overwrites and backup_dir is not None:
+        print(f"Backed up {len(overwrites)} modified local file(s) to {backup_dir}. Review the backup if you made custom edits.")
     show_next_steps(root, version, status != "manual" and loader_installed(root, version))
 
 
@@ -1175,6 +1209,8 @@ def main():
                         help="install or resume NeoForge with Java 21 or newer in the original directory "
                              "(HTTP_PROXY and HTTPS_PROXY support http://host:port)")
     parser.add_argument("--verbose", action="store_true", help="show all file changes and details for each mod")
+    parser.add_argument("--keep-local", action="store_true",
+                        help="on managed upgrades, keep local differing config/kubejs files instead of replacing them")
     parser.add_argument("--threads", type=int, default=DEFAULT_THREADS, metavar="N",
                         help="maximum concurrent mod downloads (1-32, default: 8)")
     mode = parser.add_mutually_exclusive_group()

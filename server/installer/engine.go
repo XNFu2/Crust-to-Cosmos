@@ -83,29 +83,29 @@ func recoverFiles(root string) (err error) {
 	return lock.Recover()
 }
 
-func (p plan) execute(ctx context.Context, ui *terminal, root string, src source, m manifest, raw []byte, o options) (err error) {
+func (p plan) execute(ctx context.Context, ui *terminal, root string, src source, m manifest, raw []byte, o options) (backup string, err error) {
 	if err = os.MkdirAll(root, 0755); err != nil {
-		return err
+		return "", err
 	}
 	lock, err := txn.Acquire(root)
 	if err != nil {
-		return err
+		return "", err
 	}
 	defer func() { err = errors.Join(err, lock.Close()) }()
 	if active, e := txn.Pending(root); e != nil {
-		return e
+		return "", e
 	} else if active {
-		return errors.New("interrupted update detected; run --recover")
+		return "", errors.New("interrupted update detected; run --recover")
 	}
 	if err = p.recheck(root, o, m); err != nil {
-		return err
+		return "", err
 	}
 	var stage string
 	if p.needsSync() {
 		// Create a private stage on the same volume. Only verified files enter the transaction.
 		stage, err = os.MkdirTemp(filepath.Join(root, ".ctc"), "stage-")
 		if err != nil {
-			return err
+			return "", err
 		}
 		defer os.RemoveAll(stage)
 	}
@@ -114,31 +114,31 @@ func (p plan) execute(ctx context.Context, ui *terminal, root string, src source
 		ui.note("Preparing verified files...")
 		mods, e := p.stage(ctx, ui, root, stage, src, m, o)
 		if e != nil {
-			return e
+			return "", e
 		}
 		if e = put(stage, stateName, raw); e != nil {
-			return e
+			return "", e
 		}
 		changes := p.edits
 		if p.installLoader && p.loader == "new" {
 			marker := loader.PendingRecord(root, m.NeoForge)
 			if e = put(stage, loader.Pending, marker); e != nil {
-				return e
+				return "", e
 			}
 			changes = append(changes, txn.Change{Path: loader.Pending, After: digest(marker)})
 		}
 		if err = p.recheck(root, o, m); err != nil {
-			return err
+			return "", err
 		}
 		if err = ctx.Err(); err != nil {
-			return err
+			return "", err
 		}
 		stateHash = digest(raw)
 		changes = append(changes, txn.Change{Path: stateName, Before: p.stateHash, After: stateHash})
 		ui.note("Applying changes. Keep this window open.")
-		backup, e := lock.Apply(stage, changes)
+		backup, e = lock.Apply(stage, changes)
 		if e != nil {
-			return e
+			return backup, e
 		}
 		if p.stateHash != "" || p.replaces+p.removes > 0 {
 			ui.field("File backup", backup)
@@ -155,7 +155,7 @@ func (p plan) execute(ctx context.Context, ui *terminal, root string, src source
 	}
 	if o.save {
 		if e := saveSource(root, src); e != nil {
-			return fmt.Errorf("files are in sync but the source could not be saved: %w", e)
+			return backup, fmt.Errorf("files are in sync but the source could not be saved: %w", e)
 		}
 		ui.note("Saved update directory in .ctc/source.txt.")
 	}
@@ -172,8 +172,8 @@ func (p plan) execute(ctx context.Context, ui *terminal, root string, src source
 			ui.field("Folder", root)
 			ui.note("Fix the cause, then reopen this folder and choose N to retry NeoForge only.")
 			ui.note("Command line: --target <server-folder> --retry-neoforge --apply")
-			return fmt.Errorf("NeoForge %s: %w", m.NeoForge, e)
+			return backup, fmt.Errorf("NeoForge %s: %w", m.NeoForge, e)
 		}
 	}
-	return nil
+	return backup, nil
 }

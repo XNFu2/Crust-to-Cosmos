@@ -12,6 +12,7 @@
 | `CTC-Server-Installer-Bridge-Windows-x64.exe` 或 `CTC-Server-Installer-Bridge-Linux-x64` | Beta 专用 Bridge 版安装器（`1.3.3-bridge`）。程序内嵌 `mc_dev_bridge_data-0.3.1.jar` 与 `mcdb_recipes.js`，其余模组从同一个无 JAR 的 `server-beta` 源在线下载；独立分发，不走 `installer-stable` 自动覆盖 |
 | `Crust-to-Cosmos-<版本>-Server-Installer.zip` | 服务端轻量安装包，首次安装可下载 NeoForge 和第三方模组，已有服务端可增量更新 |
 | `Crust-to-Cosmos-<版本>-Server.zip` | 同一服务端的完整游戏文件，解压后直接得到 `mods/`、`config/`、`kubejs/` |
+| `CTC-Server-Installer-<安装器版本>-Windows-Linux.zip` | 标准无 Bridge 双平台安装器合集包（通过 GitHub Releases 分发，Linux 项保留 `0755`） |
 | `SHA256SUMS.txt` | 核对同一目录的交付文件。独立程序与更新文件另有一份清单 |
 
 Prism 首次安装可选普通包或 Prism-Full。后续用「编辑 → CurseForge → 从文件更新」选新版普通包。旧 Client-Full 用户升级前先完整备份，关闭游戏及 Prism，按[一次性迁移说明](PRISM_CLIENTS.md)转换记录。各客户端都需要匹配的游戏、加载器和 Java 环境。专属中文资源包由作者单独提供。
@@ -154,6 +155,31 @@ python -B "$project/server/build_version_feed.py" --installer "$beta1" --install
 ```
 
 以后每次构建都要为保留的每个版本各传一次 `--installer`，同一渠道按数字排序。最高版本的三份文件同时位于根目录，归档在 `versions/<完整版本号>/`。先核对授权、目标分支和现有归档摘要。保留历史版本的原字节，有内容变化时另升版本。用一个提交同步新增归档、清单和默认版三文件，分支根目录不套 `feed/`。匿名回读核对摘要，分别测试 `R` 和 `V`。群内按系统发单个程序即可。安装器程序自身改版时另发新程序。更新源公开可读，独立于 `main` 和 GitHub Releases。第三方模组仍按清单获取。
+
+#### GitHub Release 发布（CurseForge 服务端下载入口）
+
+由于 CurseForge 审核禁止在服务端压缩包中包含 `.exe` / `.bat` 可执行文件，公开服务端安装器统一通过 GitHub Releases（`https://github.com/XNFu2/Crust-to-Cosmos/releases/latest`）分发。
+
+- **标签与目标**：使用 `server-installer-v<安装器版本>`，指向 `installer-stable` 分支并标记 `--latest`（不使用 `--prerelease`，确保 `/releases/latest` 始终指向最新标准版）。
+- **附件范围（仅限标准无 Bridge 版）**：`CTC-Server-Installer-Windows-x64.exe`、`CTC-Server-Installer-Linux-x64`、`CTC-Server-Installer-<版本>-Windows-Linux.zip`（Linux 项保留 `0755` 权限）与 `SHA256SUMS.txt`。**严禁**将 Bridge 版程序放入公开 Release。
+- **发布与核验**：
+
+```powershell
+gh release create "server-installer-v<安装器版本>" -R XNFu2/Crust-to-Cosmos `
+  --target installer-stable `
+  --title "Server Installer <安装器版本> (Windows & Linux x64)" `
+  --notes-file "<notes.md>" `
+  --latest `
+  "<staging>\CTC-Server-Installer-Windows-x64.exe" `
+  "<staging>\CTC-Server-Installer-Linux-x64" `
+  "<staging>\CTC-Server-Installer-<安装器版本>-Windows-Linux.zip" `
+  "<staging>\SHA256SUMS.txt"
+
+gh release view "server-installer-v<安装器版本>" -R XNFu2/Crust-to-Cosmos `
+  --json url,tagName,isLatest,isDraft,isPrerelease,assets
+```
+
+发布完成后，在 CurseForge 整合包主页描述第一行与当前版本更新公告第一行均保留指向 `releases/latest`（或对应 `releases/tag/server-installer-v<版本>`）的服务端下载链接。
 
 ### 4. 隔离核对安装和升级
 

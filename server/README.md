@@ -24,16 +24,20 @@ python -B build_installer.py --installer <轻量安装包.zip> --write <新目�
 
 ### 作者制作安装器更新源
 
-发布新版本时只提升 `installer/internal/selfupdate/manifest.go` 的 `Current`，使用三段递增版本号。保留原 `PublicKey`。先运行上方测试和构建命令，确认两端 `--version`。从本目录使用已存在的签名密钥和新的输出目录。下列三个变量分别指向仓库外的密钥文件、上述构建目录、尚不存在的更新源目录，均使用绝对路径。
+发布新版本时只提升 `installer/internal/selfupdate/manifest.go` 的 `Current`，使用三段递增版本号。保留原 `PublicKey`。标准版走 `installer-stable`（默认 `-channel stable`），Bridge 版走 `installer-bridge`（`-channel bridge`）。先运行上方测试和构建命令，确认两端 `--version`。从本目录使用已存在的签名密钥和新的输出目录。下列三个变量分别指向仓库外的密钥文件、上述构建目录、尚不存在的更新源目录，均使用绝对路径。
 
 ```powershell
-go -C installer run ./cmd/installerfeed -key "$signingKey" -input "$buildDir" -write "$feedDir" -note "Summarize the change here."
-go -C installer run ./cmd/installerfeed -verify "$feedDir"
+go -C installer run ./cmd/installerfeed -channel stable -key "$signingKey" -input "$buildDir" -write "$feedDir" -note "Summarize the change here."
+go -C installer run ./cmd/installerfeed -channel stable -verify "$feedDir"
+go -C installer run ./cmd/installerfeed -channel bridge -key "$signingKey" -input "$bridgeBuildDir" -write "$bridgeFeedDir" -note "Summarize the change here."
+go -C installer run ./cmd/installerfeed -channel bridge -verify "$bridgeFeedDir"
 ```
 
 `-note` 可重复。密钥参数只传文件路径。`-init-key` 仅用于创建全新独立渠道的首把密钥，会在预先限制访问的私有目录中独占写入新文件，并输出要固定到程序的公钥。现有渠道须复用原密钥并离线备份。若丢失，已发程序无法直接信任新密钥。
 
 验收通过并获得发布授权后，只将新目录里的两个程序、`latest.json` 和二进制 `latest.json.sig` 原样提交至 `installer-stable`。保留原分支历史，禁用换行转换。`build_installer.py` 的 `feed/` 属于整合包。匿名下载公开四文件到干净目录，再用 `-verify` 检查签名、程序身份、架构、大小及 SHA-256。分别在 Windows 和 Linux 运行 `--check-installer`。若发布期间出现不同步，保留现有程序并等缓存更新后重试。
+
+**同步发布 GitHub Release（CurseForge 服务端下载入口）**。因 CurseForge 禁止在服务端 ZIP 中包含 `.exe`/`.bat` 文件，公开服务端安装器统一经 GitHub Releases 分发。标签使用 `server-installer-v<安装器版本>`，指向 `installer-stable` 并标记为 `--latest`（不使用 `--prerelease`，确保 `/releases/latest` 始终可用）。附件仅含标准无 Bridge 版的 `CTC-Server-Installer-Windows-x64.exe`、`CTC-Server-Installer-Linux-x64`、`CTC-Server-Installer-<版本>-Windows-Linux.zip`（Linux 项保留 `0755`）与 `SHA256SUMS.txt`，严禁混入 Bridge 版程序。发布后用 `gh release view` 核对 `isLatest=true` 及全部附件大小。
 
 默认在线源是 `XNFu2/Crust-to-Cosmos` 的 [server-beta 分支](https://github.com/XNFu2/Crust-to-Cosmos/tree/server-beta)根目录，地址由 `installer/source.go` 定义。根目录三份文件供 `R` 和旧程序读取。1.2.0 起，`V` 和 `--pack-version` 使用 `server-versions.json`，按条目核对 `versions/<版本号>/server-manifest.json` 的 SHA-256 和实际版本号。选版仅本次生效。服主只需领取符合系统的独立程序。在线读取受限时可用 `--source <本地目录>` 或轻量 ZIP。
 
