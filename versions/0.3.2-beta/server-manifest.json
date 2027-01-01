@@ -803,12 +803,6 @@
         "file": 8201775
       }
     },
-    "mods/default-server-properties-neoforge-21.0.1.jar": {
-      "size": 7720,
-      "sha256": "199c492eea9caf8684bcde9cfc0e66589192cdc193fe554bd7139f855965c1a9",
-      "sha1": "2237e6b8b5f9acba0e39c89c6f4c5df3f415aab7",
-      "slug": "default-server-properties"
-    },
     "mods/disenchanting_table-merged-1.21.1-5.0.2.jar": {
       "size": 306197,
       "sha256": "bdb4f294f968b0e5bb75fe4b9bfe65563add01da2e34df81ba6c65fb7e77dc9c",
@@ -4441,7 +4435,7 @@
       "size": 1938,
       "sha256": "37635a4403e1e4a72644ee09790c131f8d666196d6d39d0e0dbf82abd535d263"
     },
-    "default-server.properties": {
+    "configureddefaults/server.properties": {
       "size": 74,
       "sha256": "5b5b250b822fd04b8b4e87d099bfd572436ae8e165a3505842d8cc657571aa9e"
     },
@@ -5103,7 +5097,7 @@
     }
   },
   "overrides": {
-    "size": 781229,
-    "sha256": "3963464cd4a62e455f319a54ee79b7ea4f42a74cb85ddda4e78b7ed75b45fcb9"
+    "size": 781251,
+    "sha256": "3cf981d8cd3fa7c06316d2de2522cdc952753814e955ece83df06148991a09a2"
   }
 }
