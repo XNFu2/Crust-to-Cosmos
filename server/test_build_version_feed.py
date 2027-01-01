@@ -2,13 +2,14 @@
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
-from zipfile import ZipFile
 
 import build_version_feed as feed
-from build_installer import FEED, update
+from build_installer import FEED
+import ctc_manifest as ctc
 from test_build_installer import fixture
 
 
@@ -18,19 +19,14 @@ class VersionFeed(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         self.out = self.root / "result"
-        self.source = self.root / "input.zip"
-        fixture(self.source)
+        self.source = fixture(self.root / "source")
 
     def make(self, version, **changes):
-        with ZipFile(self.source) as archive:
-            items = {name: archive.read(name) for name in archive.namelist()}
-        manifest = json.loads(items[update.MANIFEST])
+        path = self.root / f"feed-{len(list(self.root.iterdir()))}"
+        shutil.copytree(self.source, path)
+        manifest = json.loads((path / ctc.MANIFEST).read_bytes())
         manifest.update(version=version, **changes)
-        items[update.MANIFEST] = json.dumps(manifest, indent=3).encode() + b"\n"
-        path = self.root / f"{len(list(self.root.iterdir()))}.zip"
-        with ZipFile(path, "w") as archive:
-            for name, body in items.items():
-                archive.writestr(name, body)
+        (path / ctc.MANIFEST).write_bytes(json.dumps(manifest, indent=3).encode() + b"\n")
         return path
 
     def test_feed(self):
@@ -38,33 +34,31 @@ class VersionFeed(unittest.TestCase):
                           "0.2.0-beta.10", "0.2.0-beta.2", "0.2.0-beta.1"],
                          ["0.10.0", "0.9.999999999"]):
             with self.subTest(suffixes=suffixes):
-                out = self.root / suffixes[0]
+                out = self.root / f"out-{suffixes[0]}"
                 paths = [self.make(v) for v in suffixes]
                 feed.build(out, paths[::-1])
                 rows = []
                 self.assertEqual({p.name for p in out.iterdir()}, {*FEED, "versions", feed.INDEX})
                 for version, path in zip(suffixes, paths):
                     folder = out / "versions" / version
-                    with ZipFile(path) as z:
-                        rows.append({"version": version, "sha256":
-                                     hashlib.sha256(z.read(update.MANIFEST)).hexdigest()})
-                        for name in FEED:
-                            self.assertEqual((folder / name).read_bytes(), z.read(name))
-                            if version == suffixes[0]:
-                                self.assertEqual((out / name).read_bytes(), z.read(name))
+                    rows.append({"version": version, "sha256":
+                                 hashlib.sha256((path / ctc.MANIFEST).read_bytes()).hexdigest()})
+                    for name in FEED:
+                        self.assertEqual((folder / name).read_bytes(), (path / name).read_bytes())
+                        if version == suffixes[0]:
+                            self.assertEqual((out / name).read_bytes(), (path / name).read_bytes())
                 self.assertEqual(json.loads((out / feed.INDEX).read_bytes()),
                                  {"format": 1, "versions": rows})
 
     def test_reject(self):
-        bad = self.root / "bad.zip"
-        fixture(bad, "nested")
-        for paths in ([], [self.source] * 513, [self.source] * 2, [self.source, bad],
+        bad = fixture(self.root / "bad", "nested")
+        for feeds in ([], [self.source] * 513, [self.source] * 2, [self.source, bad],
                       [self.source, self.make("1.2.3")],
                       [self.make("0.3.0-beta"), self.make("0.3.0")],
                       [self.source, self.make("0.2.0-beta.1", minecraft="1.21")],
                       [self.source, self.make("0.2.0-beta.1", pack="other")]):
-            with self.assertRaises((ValueError, update.Error)):
-                feed.build(self.out, paths)
+            with self.assertRaises((ValueError, ctc.Error)):
+                feed.build(self.out, feeds)
             self.assertFalse(self.out.exists())
             self.assertFalse(list(self.root.glob(".ctc-feed-*")))
 
@@ -84,27 +78,22 @@ class VersionFeed(unittest.TestCase):
             feed.build(self.out, [self.source])
         self.assertEqual(list(self.out.iterdir()), [])
 
-    def test_mixed_legacy_and_online_feed(self):
-        online_path = self.root / "online-030.zip"
-        fixture(online_path, online=True)
-        with ZipFile(online_path) as archive:
-            items = {name: archive.read(name) for name in archive.namelist()}
-        manifest = json.loads(items[update.MANIFEST])
+    def test_mixed_bundled_and_online_feed(self):
+        online_feed = fixture(self.root / "online-feed", online=True)
+        online_030 = self.root / "online-030"
+        shutil.copytree(online_feed, online_030)
+        manifest = json.loads((online_030 / ctc.MANIFEST).read_bytes())
         manifest["version"] = "0.3.0-beta"
-        items[update.MANIFEST] = json.dumps(manifest).encode() + b"\n"
-        with ZipFile(online_path, "w") as archive:
-            for name, body in items.items():
-                archive.writestr(name, body)
+        (online_030 / ctc.MANIFEST).write_bytes(json.dumps(manifest).encode() + b"\n")
         out = self.root / "mixed"
-        feed.build(out, [self.source, online_path])
+        feed.build(out, [self.source, online_030])
         # Root holds the latest (2-file online) feed; legacy archive keeps 3 files.
         self.assertEqual({p.name for p in out.iterdir()},
-                         {update.MANIFEST, update.OVERRIDES, "versions", feed.INDEX})
+                         {ctc.MANIFEST, ctc.OVERRIDES, "versions", feed.INDEX})
         self.assertEqual({p.name for p in (out / "versions/0.2.0-beta.2").iterdir()}, set(FEED))
         self.assertEqual({p.name for p in (out / "versions/0.3.0-beta").iterdir()},
-                         {update.MANIFEST, update.OVERRIDES})
-        # Also accept pure feed directories via feeds=.
+                         {ctc.MANIFEST, ctc.OVERRIDES})
         out2 = self.root / "mixed-from-dir"
-        feed.build(out2, [self.source], feeds=[out / "versions/0.3.0-beta"])
+        feed.build(out2, [self.source, out / "versions/0.3.0-beta"])
         self.assertEqual({p.name for p in out2.iterdir()},
-                         {update.MANIFEST, update.OVERRIDES, "versions", feed.INDEX})
+                         {ctc.MANIFEST, ctc.OVERRIDES, "versions", feed.INDEX})

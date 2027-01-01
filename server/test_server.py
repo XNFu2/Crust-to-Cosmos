@@ -9,6 +9,15 @@ import build
 
 
 class PlainServer(unittest.TestCase):
+    def test_default_server_properties_version_sync(self):
+        data = (b"motd=Crust-to-Cosmos-0.3.1-beta-Server\r\n"
+                b"online-mode=true\r\nallow-flight=true\r\n")
+        self.assertEqual(
+            build.server_default_properties(data, "0.3.2-beta"),
+            b"motd=Crust-to-Cosmos-0.3.2-beta-Server\r\nonline-mode=true\r\nallow-flight=true\r\n")
+        custom = b"motd=My Server\nonline-mode=true\n"
+        self.assertEqual(build.server_default_properties(custom, "0.3.2-beta"), custom)
+
     def test_beta(self):
         self.assertEqual(build.beta_files("1.0.0", None), {})
         with self.assertRaises(ValueError):

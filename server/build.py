@@ -12,15 +12,18 @@ import tomllib
 import zipfile
 
 import check_dependencies as dependencies
-import update
+import ctc_manifest as ctc
 
 HERE = Path(__file__).resolve().parent
-RECEIVER, ADAPTER = update.RECEIVER, update.ADAPTER
+RECEIVER, ADAPTER = ctc.RECEIVER, ctc.ADAPTER
 COMPANION_PROJECT = 1918850
+SERVER_DEFAULT_PROPERTIES = "configureddefaults/server.properties"
+CTC_MOTD = re.compile(r"^Crust-to-Cosmos-[A-Za-z0-9][A-Za-z0-9._+-]*-Server$")
+_MOTD_LINE = re.compile(r"(?m)^([ \t]*motd[ \t]*=[ \t]*)([^\r\n]*)(\r?)$")
 
 
 def describe(data):
-    return {"size": len(data), "sha256": update.digest(data)}
+    return {"size": len(data), "sha256": ctc.digest(data)}
 
 
 def archive(items):
@@ -128,6 +131,20 @@ def server_config(name, data):
     return filtered
 
 
+def server_default_properties(data, version):
+    """Keep the default-server.properties MOTD in sync with the pack version."""
+    text = data.decode("utf-8")
+    matches = list(_MOTD_LINE.finditer(text))
+    if not matches:
+        return data
+    match = matches[-1]
+    current = match.group(2)
+    target = f"Crust-to-Cosmos-{version}-Server"
+    if not CTC_MOTD.fullmatch(current) or current == target:
+        return data
+    return (text[:match.start(2)] + target + text[match.end(2):]).encode("utf-8")
+
+
 def load_companion_meta(path):
     """Load and validate a Packwiz .pw.toml referencing crust_to_cosmos on CurseForge."""
     meta = tomllib.loads(path.read_text(encoding="utf-8-sig"))
@@ -149,7 +166,7 @@ def load_companion_meta(path):
 
 def beta_files(version, kit):
     """Only beta builds may include the reviewed receiver and KubeJS adapter."""
-    if not update.is_beta(version):
+    if not ctc.is_beta(version):
         if kit is not None:
             raise ValueError("--bridge-kit is only valid for beta builds")
         return {}
@@ -201,7 +218,7 @@ def prepare(instance, kit, companion_meta=None):
     pack = instance / "pack"
     settings = tomllib.loads((pack / "pack.toml").read_text(encoding="utf-8-sig"))
     version = settings["version"]
-    if not (update.PACK_RELEASE.fullmatch(version)
+    if not (ctc.PACK_RELEASE.fullmatch(version)
             or re.fullmatch(r"\d+\.\d+\.\d+-(?:alpha|rc)\.\d+", version)):
         raise ValueError(f"Unexpected pack version {version}")
     extras = beta_files(version, kit)
@@ -211,6 +228,10 @@ def prepare(instance, kit, companion_meta=None):
     mods = inventory(mc / "mods", rules, sync["excludeMods"] + sync.get("disabledContent", []))
     companion_info = load_companion_meta(companion_meta) if companion_meta is not None else None
     paths = sorted(set(override_paths(mc, sync)))
+    default_properties = mc / SERVER_DEFAULT_PROPERTIES
+    if not default_properties.is_file():
+        raise ValueError(f"Missing required file {SERVER_DEFAULT_PROPERTIES}")
+    paths = sorted(set(paths) | {default_properties})
     files = {}
 
     def add(path):
@@ -219,7 +240,9 @@ def prepare(instance, kit, companion_meta=None):
             raise ValueError(f"Linked or unsafe input {path}")
         if name in extras or name == ADAPTER or name.lower().startswith("mods/mc_dev_bridge"):
             raise ValueError(f"Unexpected Bridge input {name}")
-        files[name] = server_config(name, path.read_bytes())
+        data = path.read_bytes()
+        files[name] = (server_default_properties(data, version)
+                       if name == SERVER_DEFAULT_PROPERTIES else server_config(name, data))
         return files[name]
 
     for path in paths:
@@ -266,29 +289,12 @@ def release_assets(metadata, files, specs):
     if len(companions) > 1:
         raise ValueError("Unexpected multiple bundled companion mods")
     overrides = archive(content)
-    manifest = update.validate(dict(metadata, format=1, files=specs | records, overrides=describe(overrides)))
-    assets = {update.MANIFEST: (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode(),
-              update.OVERRIDES: overrides}
+    manifest = ctc.validate(dict(metadata, format=1, files=specs | records, overrides=describe(overrides)))
+    assets = {ctc.MANIFEST: (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode(),
+              ctc.OVERRIDES: overrides}
     if companions:
-        assets[update.COMPANION] = files[companions[0]]
+        assets[ctc.COMPANION] = files[companions[0]]
     return assets
-
-
-def scripts(version, repository=None, tag=None):
-    if tag is not None and (not repository or not re.fullmatch(update.LABEL_RE, tag)):
-        raise ValueError("--release-tag requires --repository and a valid GitHub release tag")
-    update.quest_reviews(HERE / update.QUEST_REVIEW)
-    names = ("install.bat", "install.sh", "update.py", update.QUEST_REVIEW)
-    result = {n: (HERE / n).read_text("utf-8").encode() for n in names}
-    result["README.md"] = (HERE / "INSTALL.md").read_text("utf-8").encode()
-    result["install.bat"] = result["install.bat"].replace(b"\n", b"\r\n")
-    if repository is not None:
-        if not re.fullmatch(r"[\w-]+/[\w-][\w.-]*", repository, re.ASCII):
-            raise ValueError("Use OWNER/REPO for --repository")
-        result["source.txt"] = f"https://github.com/{repository}/releases/latest/download\n".encode()
-    if tag is not None:
-        result[update.RELEASE_PIN] = json.dumps({"tag": tag, "version": version}).encode()
-    return result
 
 
 def write_assets(target, assets):
@@ -328,43 +334,27 @@ def main():
     parser.add_argument("--companion-meta", type=Path,
                         help="Packwiz .pw.toml with CurseForge IDs for crust_to_cosmos so no companion JAR is bundled")
     parser.add_argument("--write", type=Path, help="new full server ZIP")
-    parser.add_argument("--installer", type=Path, help="new ZIP with install scripts and local update assets")
-    parser.add_argument("--assets", type=Path, help="new local directory for an optional update feed")
     parser.add_argument("--feed", type=Path, help="new local directory for pure feed assets (no scripts or ZIPs)")
-    parser.add_argument("--repository", help="OWNER/REPO for the optional feed bootstrap only")
-    parser.add_argument("--release-tag", help="pin the bootstrap's first installation to this tag")
     args = parser.parse_args()
     try:
         instance = args.instance.resolve(strict=True)
-        targets = [p for p in (args.write, args.installer, args.assets, args.feed) if p is not None]
+        targets = [p for p in (args.write, args.feed) if p is not None]
         if len({p.resolve() for p in targets}) != len(targets):
             parser.error("Use a distinct destination for each output")
         for p in targets:
             if p.exists() or p.is_symlink() or not p.parent.is_dir() or p.resolve().is_relative_to(instance / "minecraft"):
                 parser.error(f"Choose a new path outside minecraft/ with an existing parent: {p}")
-            if p not in (args.assets, args.feed) and p.suffix.lower() != ".zip":
+            if p != args.feed and p.suffix.lower() != ".zip":
                 parser.error("ZIP output names must end with .zip")
-        if (args.repository is not None or args.release_tag is not None) and args.assets is None:
-            parser.error("--repository and --release-tag only configure --assets")
         metadata, files, specs = prepare(instance, args.bridge_kit, args.companion_meta)
         assets = release_assets(metadata, files, specs)
-        local = scripts(metadata["version"])
-        if args.assets:
-            bootstrap = archive(scripts(metadata["version"], args.repository, args.release_tag))
         if args.write:
             write_zip(args.write, files, metadata)
-        if args.installer:
-            data = archive(local | assets)
-            with args.installer.open("xb") as f:
-                f.write(data)
-            print(f"{args.installer} SHA256 {update.digest(data)}")
-        if args.assets:
-            write_assets(args.assets, assets | {"ctc-server.zip": bootstrap})
         if args.feed:
             write_assets(args.feed, assets)
         if not targets:
             print("Preflight passed. No output written.")
-    except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile, RuntimeError, update.Error) as exc:
+    except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile, RuntimeError, ctc.Error) as exc:
         sys.exit(f"Server build aborted: {exc}")
 
 

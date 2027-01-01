@@ -1,14 +1,12 @@
-// Package selfupdate checks and stages signed installer releases.
+// Package selfupdate verifies signed installer releases and performs simple in-place updates.
 package selfupdate
 
 import (
-	"bytes"
 	"crypto/ed25519"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"runtime"
-	"slices"
 	"strconv"
 	"strings"
 	"unicode"
@@ -16,7 +14,7 @@ import (
 )
 
 const (
-	Current           = "1.3.4"
+	Current           = "2.0.1"
 	PublicKey         = "0856356e7c529f986fc9efd0e031564fb9191fcbc2ad9735422a9dc539bbfd6c"
 	Source            = "https://raw.githubusercontent.com/XNFu2/Crust-to-Cosmos/installer-stable"
 	BridgeSource      = "https://raw.githubusercontent.com/XNFu2/Crust-to-Cosmos/installer-bridge"
@@ -50,7 +48,6 @@ var (
 	}
 )
 
-// Filenames returns the complete release set for this channel, independent of host.
 func (c Channel) Filenames() [2]string { return [2]string{c.WindowsName, c.LinuxName} }
 
 func (c Channel) Filename() string {
@@ -67,15 +64,11 @@ func (c Channel) Filename() string {
 
 func (c Channel) ExpectedVersion(v string) string { return v + c.VersionSuffix }
 
-// Filenames returns the complete release set, independent of the build host.
-func Filenames() [2]string { return Stable.Filenames() }
-
-func Filename() string { return Stable.Filename() }
-
 type Asset struct {
 	Size   int64  `json:"size"`
 	SHA256 string `json:"sha256"`
 }
+
 type Manifest struct {
 	Format  int              `json:"format"`
 	Version string           `json:"version"`
@@ -83,7 +76,7 @@ type Manifest struct {
 	Files   map[string]Asset `json:"files"`
 }
 
-func version(s string) ([3]uint64, error) {
+func parseVersion(s string) ([3]uint64, error) {
 	var v [3]uint64
 	parts := strings.Split(s, ".")
 	if len(parts) != 3 {
@@ -99,7 +92,7 @@ func version(s string) ([3]uint64, error) {
 	return v, nil
 }
 
-func hex32(s string) bool {
+func isHex64(s string) bool {
 	if len(s) != 64 || strings.ToLower(s) != s {
 		return false
 	}
@@ -111,7 +104,7 @@ func (m Manifest) validateFor(ch Channel) error {
 	if m.Format != 1 || len(m.Files) != 2 {
 		return errors.New("invalid release format or file list")
 	}
-	if _, err := version(m.Version); err != nil {
+	if _, err := parseVersion(m.Version); err != nil {
 		return err
 	}
 	if len(m.Changes) < 1 || len(m.Changes) > 64 {
@@ -125,56 +118,27 @@ func (m Manifest) validateFor(ch Channel) error {
 		}
 	}
 	for _, name := range ch.Filenames() {
-		a := m.Files[name]
-		if a.Size <= 0 || a.Size > maxAsset || !hex32(a.SHA256) {
-			return errors.New("invalid installer asset")
+		a, ok := m.Files[name]
+		if !ok || a.Size <= 0 || a.Size > maxAsset || !isHex64(a.SHA256) {
+			return errors.New("invalid installer asset metadata")
 		}
 	}
 	return nil
 }
 
-// Reject duplicate and case-aliased keys that encoding/json normally merges.
-// The only nested objects are files and the two asset descriptions.
-func uniqueKeysFor(d *json.Decoder, depth int, ch Channel) bool {
-	fields := [][]string{{"format", "version", "changes", "files"}, {ch.WindowsName, ch.LinuxName}, {"size", "sha256"}}
-	t, err := d.Token()
-	if err != nil || t != json.Delim('{') || depth >= len(fields) {
-		return false
-	}
-	seen := map[string]bool{}
-	for d.More() {
-		t, err = d.Token()
-		key, ok := t.(string)
-		if err != nil || !ok || seen[key] || !slices.Contains(fields[depth], key) {
-			return false
-		}
-		seen[key] = true
-		if key == "files" || depth == 1 {
-			if !uniqueKeysFor(d, depth+1, ch) {
-				return false
-			}
-		} else {
-			var value json.RawMessage
-			if d.Decode(&value) != nil {
-				return false
-			}
-		}
-	}
-	t, err = d.Token()
-	return err == nil && t == json.Delim('}') && len(seen) == len(fields[depth])
-}
-
 func VerifyChannel(raw, sig []byte, keyHex string, ch Channel) (Manifest, error) {
-	if len(raw) > maxManifest || len(sig) != ed25519.SignatureSize || !hex32(keyHex) {
+	if len(raw) > maxManifest || len(sig) != ed25519.SignatureSize || !isHex64(keyHex) {
 		return Manifest{}, errors.New("invalid release metadata size or public key")
 	}
 	key, _ := hex.DecodeString(keyHex)
 	if !ed25519.Verify(key, raw, sig) {
 		return Manifest{}, errors.New("release signature verification failed")
 	}
+	if !utf8.Valid(raw) {
+		return Manifest{}, errors.New("invalid release UTF-8")
+	}
 	var m Manifest
-	d := json.NewDecoder(bytes.NewReader(raw))
-	if !utf8.Valid(raw) || !uniqueKeysFor(d, 0, ch) || json.Unmarshal(raw, &m) != nil {
+	if err := json.Unmarshal(raw, &m); err != nil {
 		return Manifest{}, errors.New("invalid release JSON")
 	}
 	if err := m.validateFor(ch); err != nil {

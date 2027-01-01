@@ -261,13 +261,17 @@ def _verify(root, client, server, bridge_kit, rules, installer, feed=None):
     _require(len([n for n in mods if n.startswith("mods/crust_to_cosmos-")]) == 1,
              "Missing or duplicate companion")
     with ZipFile(client) as cf, ZipFile(server) as srv:
-        _same(_entries(srv), shared | base | extra.keys(), "Server ZIP")
-        _require(len(srv.infolist()) == len(shared | base | extra.keys()), "Unexpected server directories")
+        root_file = "configureddefaults/server.properties"
+        root_data = (mc / root_file).read_bytes()
+        server_expected = shared | base | extra.keys() | {root_file}
+        _same(_entries(srv), server_expected, "Server ZIP")
+        _require(len(srv.infolist()) == len(server_expected), "Unexpected server directories")
         for name, data in extra.items():
             _require(srv.read(name) == data, f"Incorrect server-only payload: {name}")
         for name in sorted(base):
             _require(srv.read(name) == jars[name.removeprefix("mods/")].read_bytes(),
                      f"Server JAR differs from source: {name}")
+        _require(srv.read(root_file) == root_data, "Server configureddefaults/server.properties differs from source")
         _same(_entries(cf) - {"modlist.html"}, {"manifest.json", "icon.png"} | {"overrides/" + n for n in expected},
               "CurseForge ZIP")
         _require(cf.read("icon.png") == (root / "branding/ctc-icon-1024.png").read_bytes(),

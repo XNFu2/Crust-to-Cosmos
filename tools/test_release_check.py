@@ -41,7 +41,8 @@ class ReleaseCheck(unittest.TestCase):
         self.sync = dict(exportFilePrefix="CTC", instanceMinecraftDir="../minecraft",
                          configInclude=["fancymenu/**", "servercore/optimizations.yml"],
                          excludeMods=[], configExclude=[], syncDirectories=[
-                             dict(name=d, exclude=[]) for d in ("kubejs", "configureddefaults")])
+                             dict(name="kubejs", exclude=[]),
+                             dict(name="configureddefaults", exclude=["server.properties"])])
         self.put("pack/sync-manifest.json", json.dumps(self.sync))
         self.rules = self.put("server/mods.json", json.dumps(dict(
             server=["crust_to_cosmos"], client=["ui"], local={"crust_to_cosmos": "crust_to_cosmos-*.jar"})))
@@ -52,6 +53,9 @@ class ReleaseCheck(unittest.TestCase):
                  '[update.curseforge]\nproject-id=1\nfile-id=2\n')
         self.put("branding/ctc-icon-1024.png", b"icon")
         self.put("minecraft/config/servercore/private.yml", b"excluded")
+        self.default_server = (b"motd=Crust-to-Cosmos-1.0.0-Server\n"
+                               b"online-mode=true\nallow-flight=true\n")
+        self.put("minecraft/configureddefaults/server.properties", self.default_server)
         self.prepare("1.0.0")
 
     def prepare(self, version):
@@ -63,11 +67,13 @@ class ReleaseCheck(unittest.TestCase):
         self.manifest = dict(version=version, overrides="overrides",
                              minecraft=dict(version="1.21.1", modLoaders=[dict(id="neoforge-21.1.268")]),
                              files=[dict(projectID=1, fileID=2, required=True)])
-        self.server = {CORE: b"core", CONFIG: b"enabled: true"}
+        self.server = {CORE: b"core", CONFIG: b"enabled: true",
+                       "configureddefaults/server.properties": self.default_server}
         self.client = {"icon.png": b"icon", "manifest.json": json.dumps(self.manifest)}
         title = ("element {\ninstance_identifier = ctc-pack-version\n"
                  f"source = ^^^%n%CTC v{version}%n%^^^\n}}\n")
-        for name, data in {**self.server, TITLE: title}.items():
+        for name, data in {**{k: v for k, v in self.server.items() if k != "configureddefaults/server.properties"},
+                           TITLE: title}.items():
             self.put("minecraft/" + name, data)
             self.client["overrides/" + name] = data
         self.kit = None

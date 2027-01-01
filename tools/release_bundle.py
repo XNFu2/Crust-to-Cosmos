@@ -36,7 +36,8 @@ def stage(dest, sync):
         shutil.copyfile(src, target)
 
     for item in ("pack/.packwizignore", "pack/sync-manifest.json", "pack/pack.toml",
-                 "pack/sync-and-export.ps1", "tools/pack_version.py", "branding/ctc-icon-1024.png"):
+                 "pack/sync-and-export.ps1", "tools/pack_version.py", "branding/ctc-icon-1024.png",
+                 "minecraft/configureddefaults/server.properties"):
         copy(item)
     # This fresh Packwiz mirror has no index.toml. Forget only the previous mirror's
     # index digest so sync-and-export can initialize its own matching index.

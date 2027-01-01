@@ -1,6 +1,6 @@
-"""Build an offline version feed from 1 to 512 validated installers (Python 3.11+).
+"""Build an offline version feed from 1 to 512 validated feed directories (Python 3.11+).
 
-python -B build_version_feed.py --installer A.zip --installer B.zip --write NEW_DIRECTORY
+python -B build_version_feed.py --feed versions/<old> --feed versions/<new> --write NEW_DIRECTORY
 The parent directory must exist. Exits nonzero on failure. Does not publish.
 """
 import argparse
@@ -10,39 +10,36 @@ import os
 from pathlib import Path
 import shutil
 import tempfile
-from zipfile import BadZipFile
 
 import build_installer
-import update
+import ctc_manifest as ctc
 
 INDEX = "server-versions.json"
 
 
 def version_key(version):
-    if not isinstance(version, str) or not update.PACK_RELEASE.fullmatch(version):
+    if not isinstance(version, str) or not ctc.PACK_RELEASE.fullmatch(version):
         raise ValueError(f"Invalid version: {version!r}")
-    return update.release_order(version)
+    return ctc.release_order(version)
 
 
-def build(output, installers, feeds=()):
+def build(output, feeds):
     output = Path(output).absolute()
     if os.path.lexists(output):
         raise FileExistsError(f"Output already exists: {output}")
-    sources = [*(("installer", p) for p in installers), *(("feed", p) for p in feeds)]
-    if not 1 <= len(sources) <= 512:
-        raise ValueError("Expected 1 to 512 installers/feeds")
+    if not 1 <= len(feeds) <= 512:
+        raise ValueError("Expected 1 to 512 feed directories")
     with tempfile.TemporaryDirectory(dir=output.parent, prefix=".ctc-feed-") as temp:
         stage = Path(temp) / "feed"
         versions = stage / "versions"
         versions.mkdir(parents=True)
         entries = {}
         family = None
-        for kind, path in sources:
-            manifest, data = (build_installer.assets_from_feed(path)
-                              if kind == "feed" else build_installer.assets(path))
+        for path in feeds:
+            manifest, data = build_installer.assets_from_feed(path)
             version = manifest["version"]
             key = version_key(version)
-            current = (manifest["pack"], manifest["minecraft"], update.is_beta(version))
+            current = (manifest["pack"], manifest["minecraft"], ctc.is_beta(version))
             if family is not None and family != current:
                 raise ValueError("Cannot mix packs, Minecraft versions or beta and stable releases")
             family = current
@@ -52,7 +49,7 @@ def build(output, installers, feeds=()):
             folder.mkdir()
             for name, body in data.items():
                 (folder / name).write_bytes(body)
-            digest = hashlib.sha256(data[build_installer.update.MANIFEST]).hexdigest()
+            digest = hashlib.sha256(data[ctc.MANIFEST]).hexdigest()
             entries[key] = {"version": version, "sha256": digest, "files": tuple(data)}
             del data
 
@@ -73,15 +70,14 @@ def build(output, installers, feeds=()):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--installer", type=Path, action="append", default=[])
     parser.add_argument("--feed", type=Path, action="append", default=[])
     parser.add_argument("--write", type=Path, required=True, metavar="NEW_DIRECTORY")
     args = parser.parse_args()
-    if not args.installer and not args.feed:
-        parser.error("Specify at least one --installer or --feed")
+    if not args.feed:
+        parser.error("Specify at least one --feed directory")
     try:
-        index = build(args.write, args.installer, args.feed)
-    except (ValueError, OSError, BadZipFile, build_installer.update.Error) as exc:
+        index = build(args.write, args.feed)
+    except (ValueError, OSError, ctc.Error) as exc:
         parser.exit(1, f"Build failed: {exc}\n")
     versions = index["versions"]
     print(f"Built {len(versions)} version(s) in {args.write}, latest {versions[0]['version']}")

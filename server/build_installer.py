@@ -1,11 +1,10 @@
-"""Python 3.11+, Go 1.25. Build offline from a pre-checked lightweight ZIP or feed directory.
+"""Python 3.11+, Go 1.25. Build offline from a pre-checked feed directory.
 
-python -B build_installer.py (--installer FILE.zip | --feed DIR) --write NEW_DIRECTORY [--source HTTPS_DIRECTORY]
-python -B build_installer.py (--installer FILE.zip | --feed DIR) --bridge-kit KIT.zip --write-bridge NEW_DIRECTORY [--source HTTPS_DIRECTORY]
+python -B build_installer.py --feed DIR --write NEW_DIRECTORY [--source HTTPS_DIRECTORY]
+python -B build_installer.py --feed DIR --bridge-kit KIT.zip --write-bridge NEW_DIRECTORY [--source HTTPS_DIRECTORY]
 Exits nonzero on error. Does not publish. Only feed/ contents go to the branch root.
 """
 import argparse
-import base64
 import hashlib
 import io
 import json
@@ -19,7 +18,7 @@ import tempfile
 from urllib.parse import urlsplit
 from zipfile import BadZipFile, ZipFile
 
-from rehearse_update import check, feed_files, installer as validate_zip, update
+import ctc_manifest as ctc
 
 HERE = Path(__file__).resolve().parent
 WINDOWS = "CTC-Server-Installer-Windows-x64.exe"
@@ -27,16 +26,21 @@ LINUX = "CTC-Server-Installer-Linux-x64"
 BRIDGE_WINDOWS = "CTC-Server-Installer-Bridge-Windows-x64.exe"
 BRIDGE_LINUX = "CTC-Server-Installer-Bridge-Linux-x64"
 SUMS = "SHA256SUMS.txt"
-FEED = (update.MANIFEST, update.OVERRIDES, update.COMPANION)
+FEED = (ctc.MANIFEST, ctc.OVERRIDES, ctc.COMPANION)
 FILES = sorted([WINDOWS, LINUX, *("feed/" + name for name in FEED)])
 BRIDGE_PINS = {
-    update.RECEIVER: "5771e3f56a24265ccc5b6030dfd32cfa6279ee467eb2211012c5dead8c10156b",
-    update.ADAPTER: "b21fd31ba0ffd207f2f4941fe486cbe27a0b2cfbd1bfbd680133716a8b4c7bcd",
+    ctc.RECEIVER: "5771e3f56a24265ccc5b6030dfd32cfa6279ee467eb2211012c5dead8c10156b",
+    ctc.ADAPTER: "b21fd31ba0ffd207f2f4941fe486cbe27a0b2cfbd1bfbd680133716a8b4c7bcd",
 }
 
 
+def check(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
 def feed_names(manifest):
-    return feed_files(manifest)
+    return ctc.feed_files(manifest)
 
 
 def output_files(manifest):
@@ -44,7 +48,7 @@ def output_files(manifest):
 
 
 def _validate_feed_assets(manifest, data):
-    body = update.verified(data[update.OVERRIDES], manifest["overrides"])
+    body = ctc.verified(data[ctc.OVERRIDES], manifest["overrides"])
     files = manifest["files"]
     expected = {n for n, s in files.items() if not n.startswith("mods/") or s.get("archive")}
     with ZipFile(io.BytesIO(body)) as overrides:
@@ -52,7 +56,7 @@ def _validate_feed_assets(manifest, data):
         check(len(names) == len({n.casefold() for n in names}), "Duplicate overrides entries")
         check(set(names) == expected, "Overrides do not match manifest paths")
         for name in expected:
-            update.verified(overrides.read(name), files[name])
+            ctc.verified(overrides.read(name), files[name])
     ctc_mods = []
     for name, spec in files.items():
         if name.startswith("mods/crust_to_cosmos-"):
@@ -60,13 +64,13 @@ def _validate_feed_assets(manifest, data):
         if spec.get("companion"):
             check(spec["companion"] is True and name.startswith("mods/crust_to_cosmos-")
                   and "curseforge" not in spec, "Invalid companion source")
-            check(update.COMPANION in data, "Missing bundled companion JAR")
-            check(hashlib.sha1(data[update.COMPANION]).hexdigest() == spec["sha1"],
+            check(ctc.COMPANION in data, "Missing bundled companion JAR")
+            check(hashlib.sha1(data[ctc.COMPANION]).hexdigest() == spec["sha1"],
                   "Companion SHA-1 mismatch")
     check(len(ctc_mods) == 1, "Expected one crust_to_cosmos entry")
     _, ctc_spec = ctc_mods[0]
     if not ctc_spec.get("companion"):
-        check("curseforge" in ctc_spec and update.COMPANION not in data,
+        check("curseforge" in ctc_spec and ctc.COMPANION not in data,
               "Online companion must use CurseForge without bundling ctc-companion.jar")
     return manifest, data
 
@@ -75,9 +79,9 @@ def assets_from_feed(feed_dir):
     root = Path(feed_dir).absolute()
     check(root.is_dir() and not root.is_symlink() and root.resolve() == root,
           f"Missing or redirected feed directory: {root}")
-    manifest_path = root / update.MANIFEST
-    check(manifest_path.is_file() and not manifest_path.is_symlink(), f"Missing {update.MANIFEST}")
-    manifest = update.validate(json.loads(manifest_path.read_bytes()))
+    manifest_path = root / ctc.MANIFEST
+    check(manifest_path.is_file() and not manifest_path.is_symlink(), f"Missing {ctc.MANIFEST}")
+    manifest = ctc.validate(json.loads(manifest_path.read_bytes()))
     names = feed_names(manifest)
     check({p.name for p in root.iterdir()} == set(names), f"Unexpected feed inventory: {root}")
     data = {}
@@ -87,18 +91,6 @@ def assets_from_feed(feed_dir):
         check(stat.S_ISREG(info.st_mode) and info.st_nlink == 1, f"Expected regular file: {name}")
         data[name] = path.read_bytes()
     return _validate_feed_assets(manifest, data)
-
-
-def assets(installer):
-    with ZipFile(installer) as bundle:
-        manifest = validate_zip(bundle, None)
-        names = feed_names(manifest)
-        data = {name: bundle.read(name) for name in names}
-    return _validate_feed_assets(manifest, data)
-
-
-def load_assets(source_path, *, is_feed=False):
-    return assets_from_feed(source_path) if is_feed else assets(source_path)
 
 
 def read_bridge_kit(kit):
@@ -114,7 +106,7 @@ def read_bridge_kit(kit):
 
 
 def checksums(root, files=FILES):
-    return "".join(f"{update.local_hash(root / name)}  {name}\n" for name in files).encode("ascii")
+    return "".join(f"{ctc.local_hash(root / name)}  {name}\n" for name in files).encode("ascii")
 
 
 def directory(path, expected):
@@ -140,12 +132,12 @@ def _check_elf(path):
               and elf[16:20] == b"\x02\0\x3e\0", "Expected ELF64 x86-64 executable")
 
 
-def verify_output(output, installer, *, is_feed=False):
+def verify_output(output, feed_dir):
     """Return the matching manifest after offline structural and byte checks.
 
     Checksums detect changes, not the provenance or behavior of either executable.
     """
-    manifest, data = load_assets(installer, is_feed=is_feed)
+    manifest, data = assets_from_feed(feed_dir)
     names = feed_names(manifest)
     files = output_files(manifest)
     root = Path(output).absolute()
@@ -175,24 +167,22 @@ def verify_bridge_output(output):
 
 
 def linker_flags(source):
-    reviews = HERE / update.QUEST_REVIEW
-    update.quest_reviews(reviews)
-    flags = "-s -w -X main.reviewData=" + base64.b64encode(reviews.read_bytes()).decode("ascii")
+    flags = "-s -w"
     if source is not None:
         url = urlsplit(source)
         check(re.fullmatch(r"https://[A-Za-z0-9._~:/%+\[\]-]{1,4087}", source)
               and url.hostname and url.port != 0 and not url.netloc.endswith(":")
               and not re.search(r"%(?![0-9a-fA-F]{2})", source),
               "Expected public HTTPS directory without credentials, query or fragment")
-        flags += " -X main.defaultSource=" + source.rstrip("/")
+        flags += " -X ctc/installer/internal/syncer.DefaultSource=" + source.rstrip("/")
     return flags
 
 
-def build(output, installer, source=None, *, is_feed=False):
+def build(output, feed_dir, source=None):
     output = Path(output).absolute()
     check(not os.path.lexists(output), f"Output already exists: {output}")
     flags = linker_flags(source)
-    manifest, data = load_assets(installer, is_feed=is_feed)
+    manifest, data = assets_from_feed(feed_dir)
     files = output_files(manifest)
     with tempfile.TemporaryDirectory(dir=output.parent, prefix=".ctc-build-") as temp:
         stage = Path(temp) / "output"
@@ -205,7 +195,7 @@ def build(output, installer, source=None, *, is_feed=False):
             subprocess.run(["go", "build", "-trimpath", "-buildvcs=false", "-ldflags", flags,
                             "-o", str(stage / name), "."], cwd=HERE / "installer", env=env, check=True)
         (stage / SUMS).write_bytes(checksums(stage, files))
-        manifest = verify_output(stage, installer, is_feed=is_feed)
+        manifest = verify_output(stage, feed_dir)
         check(not os.path.lexists(output), f"Output already exists: {output}")
         stage.rename(output)
     return manifest
@@ -239,9 +229,7 @@ def build_bridge(output, bridge_kit, source=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    src_group = parser.add_mutually_exclusive_group(required=True)
-    src_group.add_argument("--installer", type=Path)
-    src_group.add_argument("--feed", type=Path)
+    parser.add_argument("--feed", type=Path, required=True)
     parser.add_argument("--write", type=Path, metavar="NEW_DIRECTORY")
     parser.add_argument("--bridge-kit", type=Path)
     parser.add_argument("--write-bridge", type=Path, metavar="NEW_DIRECTORY")
@@ -252,10 +240,8 @@ def main():
     if bool(args.bridge_kit) != bool(args.write_bridge):
         parser.error("--bridge-kit and --write-bridge must be used together")
     try:
-        src = args.feed if args.feed else args.installer
-        is_feed = args.feed is not None
         if args.write:
-            manifest = build(args.write, src, args.source, is_feed=is_feed)
+            manifest = build(args.write, args.feed, args.source)
             count = len(output_files(manifest))
             print(f"Verified {manifest['version']} in {args.write} ({count} SHA-256 checks). Nothing published.")
             print(f"Linux: chmod +x {LINUX}")
@@ -263,7 +249,7 @@ def main():
             build_bridge(args.write_bridge, args.bridge_kit, args.source)
             print(f"Verified Bridge edition in {args.write_bridge} (2 SHA-256 checks). Nothing published.")
             print(f"Linux: chmod +x {BRIDGE_LINUX}")
-    except (ValueError, OSError, BadZipFile, update.Error, subprocess.CalledProcessError) as exc:
+    except (ValueError, OSError, BadZipFile, ctc.Error, subprocess.CalledProcessError) as exc:
         parser.exit(1, f"Build failed: {exc}\n")
 
 

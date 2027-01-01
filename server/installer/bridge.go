@@ -5,61 +5,59 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+
+	"ctc/installer/internal/manifest"
 )
 
 const (
+	bridgeReceiverPath   = "mods/mc_dev_bridge_data-0.3.1.jar"
+	bridgeAdapterPath    = "kubejs/server_scripts/mcdb_recipes.js"
 	bridgeReceiverSHA256 = "5771e3f56a24265ccc5b6030dfd32cfa6279ee467eb2211012c5dead8c10156b"
 	bridgeAdapterSHA256  = "b21fd31ba0ffd207f2f4941fe486cbe27a0b2cfbd1bfbd680133716a8b4c7bcd"
 )
 
-func embeddedBridgeFile(name string) ([]byte, bool) {
+func embeddedBridgeFile(rel string) ([]byte, bool) {
 	if !bridgeBundled {
 		return nil, false
 	}
 	rx, ad := embeddedBridge()
-	switch name {
-	case receiver:
-		if digest(rx) != bridgeReceiverSHA256 {
-			return nil, false
+	switch rel {
+	case bridgeReceiverPath:
+		if manifest.SHA256Hex(rx) == bridgeReceiverSHA256 {
+			return rx, true
 		}
-		return rx, true
-	case adapter:
-		if digest(ad) != bridgeAdapterSHA256 {
-			return nil, false
+	case bridgeAdapterPath:
+		if manifest.SHA256Hex(ad) == bridgeAdapterSHA256 {
+			return ad, true
 		}
-		return ad, true
-	default:
-		return nil, false
 	}
+	return nil, false
 }
 
-func applyEmbeddedBridge(m manifest, raw []byte) (manifest, []byte, error) {
-	if !bridgeBundled || !isBeta(m.Version) {
-		return m, raw, nil
+func applyEmbeddedBridge(m manifest.Manifest, raw []byte) (manifest.Manifest, error) {
+	if !bridgeBundled || !manifest.IsBeta(m.Version) {
+		return m, nil
 	}
-	if _, hasR := m.Files[receiver]; hasR {
-		return m, raw, nil
+	if _, hasR := m.Files[bridgeReceiverPath]; hasR {
+		return m, nil
 	}
 	rx, ad := embeddedBridge()
-	if len(rx) == 0 || digest(rx) != bridgeReceiverSHA256 {
-		return m, nil, errors.New("embedded MC Dev Bridge Data checksum mismatch")
+	if len(rx) == 0 || manifest.SHA256Hex(rx) != bridgeReceiverSHA256 {
+		return m, errors.New("embedded MC Dev Bridge Data checksum mismatch")
 	}
-	if len(ad) == 0 || digest(ad) != bridgeAdapterSHA256 {
-		return m, nil, errors.New("embedded MC Dev Bridge adapter checksum mismatch")
+	if len(ad) == 0 || manifest.SHA256Hex(ad) != bridgeAdapterSHA256 {
+		return m, errors.New("embedded MC Dev Bridge adapter checksum mismatch")
 	}
 	var doc map[string]any
 	if err := json.Unmarshal(raw, &doc); err != nil {
-		return m, nil, err
+		return m, err
 	}
 	files, ok := doc["files"].(map[string]any)
 	if !ok {
-		return m, nil, errors.New("manifest missing files map")
-	}
-	if _, exists := files[adapter]; exists {
-		return m, nil, errors.New("manifest contains Bridge adapter without Data receiver")
+		return m, errors.New("manifest missing files map")
 	}
 	sha1Hex := fmt.Sprintf("%x", sha1.Sum(rx))
-	files[receiver] = map[string]any{
+	files[bridgeReceiverPath] = map[string]any{
 		"size":    int64(len(rx)),
 		"sha256":  bridgeReceiverSHA256,
 		"sha1":    sha1Hex,
@@ -67,18 +65,13 @@ func applyEmbeddedBridge(m manifest, raw []byte) (manifest, []byte, error) {
 		"version": "0.3.1",
 		"archive": true,
 	}
-	files[adapter] = map[string]any{
+	files[bridgeAdapterPath] = map[string]any{
 		"size":   int64(len(ad)),
 		"sha256": bridgeAdapterSHA256,
 	}
-	augmentedRaw, err := json.MarshalIndent(doc, "", "  ")
+	updated, err := json.Marshal(doc)
 	if err != nil {
-		return m, nil, err
+		return m, err
 	}
-	augmentedRaw = append(augmentedRaw, '\n')
-	augmentedM, err := parseManifest(augmentedRaw, true)
-	if err != nil {
-		return m, nil, err
-	}
-	return augmentedM, augmentedRaw, nil
+	return manifest.ParseManifest(updated)
 }
