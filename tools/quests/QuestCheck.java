@@ -29,6 +29,15 @@ class QuestCheck {
     static final String WARP_FLIGHT = "adv_rocketry:normal/givingitallshesgot";
     static final Set<String> advancementRefs = new HashSet<>(), formationFiles = new HashSet<>();
     static final Set<String> tables = new TreeSet<>(), usedTables = new TreeSet<>(), prizes = new HashSet<>();
+    static final Set<String> foodPrizes = new HashSet<>();
+    static final String FOOD_TABLE = "47C1F00D00000001", FOOD_ENTRIES = "47C1F00D000001", FOOD_FILE = "ctc_food_early.snbt";
+    static final Set<String> FOOD_ITEMS = Set.of(
+        "minecraft:bread", "minecraft:baked_potato", "minecraft:apple", "minecraft:carrot",
+        "minecraft:cooked_beef", "minecraft:cooked_porkchop", "minecraft:cooked_chicken",
+        "minecraft:cooked_mutton", "minecraft:cooked_rabbit", "minecraft:cooked_salmon",
+        "farmersdelight:egg_sandwich", "farmersdelight:chicken_sandwich",
+        "farmersdelight:bacon_sandwich", "farmersdelight:stuffed_potato",
+        "farmersdelight:beef_stew", "minecraft:golden_carrot", "minecraft:golden_apple");
     static final Map<String, Integer> tableOrder = new TreeMap<>();
     static final Map<String, Set<String>> tableItems = new HashMap<>();
     static final String ZOOM = "47C101AECD421800";
@@ -65,7 +74,7 @@ class QuestCheck {
     static final Pattern FILTER = Pattern.compile("(item|item_tag)\\((" + RESOURCE_ID + ")\\)");
     static CompoundTag locale, enLocale;
     static JsonObject zhKjsLang, enKjsLang;
-    static int objectives, files, rewards, milestones;
+    static int objectives, files, rewards, milestones, supplyDraws, foodDraws;
     static void checkFtbqFormatting(String key, String raw) {
         String trimmed = raw.trim();
         require(!(trimmed.startsWith("[") && trimmed.endsWith("]"))
@@ -158,7 +167,8 @@ class QuestCheck {
     }
     static String id(CompoundTag entry) {
         String code = entry.getString("id");
-        require(code.matches("47C10[1234][0-9A-F]{10}") && ids.add(code), "Invalid or duplicate CTC ID " + code);
+        boolean shape = code.matches("47C10[1234][0-9A-F]{10}") || code.matches("47C1F00D[0-9A-F]{8}");
+        require(shape && ids.add(code), "Invalid or duplicate CTC ID " + code);
         return code;
     }
     static String file(String dir, String sub, String id) {
@@ -229,8 +239,65 @@ class QuestCheck {
         require(hasResource(file("assets", "blockstates", block)), "Missing blockstate " + block + " in " + n);
         observations++;
     }
+    static void foodRewardTable(Path path, CompoundTag table) {
+        require(path.getFileName().toString().equals(FOOD_FILE) && table.contains("order_index", Tag.TAG_INT),
+            "Wrong food table filename or order " + path);
+        tableOrder.put("FFFFF", table.getInt("order_index"));
+        require(table.getAllKeys().equals(Set.of("id", "order_index", "icon", "use_title", "loot_size", "rewards"))
+            && table.contains("loot_size", Tag.TAG_INT) && table.getInt("loot_size") == 1
+            && table.contains("use_title", Tag.TAG_BYTE) && table.getBoolean("use_title"),
+            "Expected one visible food draw with no empty weight in " + FOOD_TABLE);
+        String name = title("reward_table." + FOOD_TABLE);
+        String enName = enLocale.getString("reward_table." + FOOD_TABLE + ".title");
+        require(name.equals("前期干粮（随机一份）") && enName.equals("Early Rations (Random 1)"),
+            "Food table title mismatch zh=" + name + " en=" + enName);
+        var icon = table.getCompound("icon");
+        item(icon);
+        var components = icon.getCompound("components");
+        var lore = components.getList("minecraft:lore", Tag.TAG_STRING);
+        require((!icon.contains("count") || (icon.contains("count", Tag.TAG_INT) && icon.getInt("count") == 1))
+            && FOOD_ITEMS.contains(icon.getString("id"))
+            && components.getAllKeys().equals(Set.of("minecraft:custom_name", "minecraft:lore", "minecraft:hide_additional_tooltip"))
+            && components.contains("minecraft:hide_additional_tooltip", Tag.TAG_COMPOUND)
+            && lore.size() == 1, "Expected a named food icon in " + FOOD_TABLE);
+        var marker = JsonParser.parseString(components.getString("minecraft:custom_name")).getAsJsonObject();
+        var description = JsonParser.parseString(lore.getString(0)).getAsJsonObject();
+        var plain = new JsonPrimitive(false);
+        require(plain.equals(marker.get("italic")) && plain.equals(description.get("italic"))
+            && new JsonPrimitive("gray").equals(description.get("color"))
+            && marker.has("text") && !marker.get("text").getAsString().isBlank()
+            && description.has("text") && !description.get("text").getAsString().isBlank(),
+            "Unexpected food icon style in " + FOOD_TABLE);
+        var entries = table.getList("rewards", Tag.TAG_COMPOUND);
+        require(!entries.isEmpty() && entries.size() <= 254, "Invalid food prize pool size in " + FOOD_TABLE);
+        var stacks = new HashSet<String>();
+        for (int slot = 0; slot < entries.size(); slot++) {
+            var entry = entries.getCompound(slot);
+            String reward = id(entry);
+            require(reward.equals(FOOD_ENTRIES + "%02X".formatted(slot + 1))
+                && entry.getString("type").equals("item")
+                && entry.getAllKeys().equals(Set.of("id", "type", "item", "count", "weight")),
+                "Invalid food pool entry or extra reward behavior " + reward);
+            var stack = entry.getCompound("item");
+            item(stack);
+            String it = stack.getString("id");
+            int count = entry.getInt("count");
+            require(stack.getAllKeys().equals(Set.of("id", "count")) && stack.contains("count", Tag.TAG_INT)
+                && stack.getInt("count") == 1 && FOOD_ITEMS.contains(it)
+                && entry.contains("count", Tag.TAG_INT) && count >= 1 && count <= 3
+                && entry.contains("weight", Tag.TAG_INT) && entry.getInt("weight") > 0
+                && stacks.add(it + "/" + count), "Unexpected or duplicate food " + stack + " / " + reward);
+            foodPrizes.add(it);
+            tableItems.computeIfAbsent(FOOD_TABLE, ignored -> new HashSet<>()).add(it);
+        }
+        require(foodPrizes.equals(FOOD_ITEMS) && tables.add(FOOD_TABLE), "Food table entries changed " + FOOD_TABLE);
+    }
     static void rewardTable(Path path, CompoundTag table) {
         String key = id(table);
+        if (key.equals(FOOD_TABLE)) {
+            foodRewardTable(path, table);
+            return;
+        }
         require(key.matches("47C10[123]FFFF[0-9A-F]{3}[123]F0"), "Unexpected reward table " + key);
         int stage = key.charAt(5) - '0', tier = key.charAt(13) - '0';
         String variant = key.substring(10, 13);
@@ -332,8 +399,12 @@ class QuestCheck {
                 && !task.getBoolean("optional_task") && !task.getBoolean("consume_items")
                 && (!task.contains("count") || task.getLong("count") == 1), "Invalid shop objective " + n);
         }
+        int stage = (group.equals(GUIDES) ? n : group).charAt(5) - '0';
+        require(stage >= 1 && stage <= 3, "Unexpected reward stage " + n);
         var list = q.getList("rewards", Tag.TAG_COMPOUND);
-        require(list.size() == 2 && !q.getBoolean("can_repeat"), "Expected two non-repeatable rewards for " + n);
+        int expectedRewards = stage == 1 ? 3 : 2;
+        require(list.size() == expectedRewards && !q.getBoolean("can_repeat"),
+            "Expected " + expectedRewards + " non-repeatable rewards for " + n);
         var money = list.getCompound(0);
         var draw = list.getCompound(1);
         // Allow only the generated fields. A claim-all exclusion, team/auto override,
@@ -347,8 +418,16 @@ class QuestCheck {
             && draw.getAllKeys().equals(Set.of("id", "type", "table_id"))
             && draw.getString("type").equals("random") && draw.contains("table_id", Tag.TAG_LONG),
             "Expected Claim All-compatible random reward with numeric table_id " + n);
-        int stage = (group.equals(GUIDES) ? n : group).charAt(5) - '0';
-        require(stage >= 1 && stage <= 3, "Unexpected reward stage " + n);
+        if (stage == 1) {
+            var ration = list.getCompound(2);
+            require(id(ration).equals(n.substring(0, 14) + "93")
+                && ration.getAllKeys().equals(Set.of("id", "type", "table_id"))
+                && ration.getString("type").equals("random") && ration.contains("table_id", Tag.TAG_LONG)
+                && "%016X".formatted(ration.getLong("table_id")).equals(FOOD_TABLE),
+                "Expected Claim All-compatible ground food reward " + n);
+            usedTables.add(FOOD_TABLE);
+            foodDraws++;
+        }
         long needed = q.contains("quest_enhance_minimum_tasks") ? q.getInt("quest_enhance_minimum_tasks")
             : tasks.stream().filter(t -> !((CompoundTag)t).getBoolean("optional_task")).count();
         // The two new ordering constraints must not increase the previous payout or draw tier.
@@ -372,6 +451,7 @@ class QuestCheck {
         long amount = n.equals(FINAL_EXIT) ? 500 : base << (stage - 1);
         require(money.getLong("amount") == amount, "Expected " + amount + " coins for " + n);
         coins += amount;
+        supplyDraws++;
         rewards += list.size();
     }
     static void quest(CompoundTag q, String group, boolean market) {
@@ -840,6 +920,13 @@ class QuestCheck {
         }
         System.out.printf("Supply gates: %d prerequisites checked against %d quests%n", gates.size(), edges.size());
     }
+    static CompoundTag foodReward(String n) {
+        var ration = new CompoundTag();
+        ration.putString("id", n.substring(0, 14) + "93");
+        ration.putString("type", "random");
+        ration.putLong("table_id", Long.parseUnsignedLong(FOOD_TABLE, 16));
+        return ration;
+    }
     static void checkMigration(Path previous, boolean flow) throws IOException {
         var prior = new TreeMap<String, List<String>>();
         var originalEdges = new TreeMap<String, List<String>>();
@@ -869,7 +956,8 @@ class QuestCheck {
                     taskIds += previousTasks.size();
                     var paid = old.getList("rewards", Tag.TAG_COMPOUND);
                     var now = current.getList("rewards", Tag.TAG_COMPOUND);
-                    if (paid.size() == 2 && now.size() == 2) {
+                    require(now.size() == 0 || now.size() == 2 || now.size() == 3, "Unexpected current reward slots " + n);
+                    if ((paid.size() == 2 || paid.size() == 3) && paid.size() <= now.size()) {
                         var draw = paid.getCompound(1);
                         String table = "%016X".formatted(draw.getLong("table_id"));
                         String next = "%016X".formatted(now.getCompound(1).getLong("table_id"));
@@ -877,8 +965,13 @@ class QuestCheck {
                             && table.regionMatches(0, next, 0, 10) && table.substring(13).equals(next.substring(13)))
                             draw.putLong("table_id", now.getCompound(1).getLong("table_id"));
                     }
-                    require(paid.equals(now), "Changed reward slots " + n);
-                    rewardIds += paid.size();
+                    if (paid.size() == 2 && now.size() == 3) {
+                        // Previous books predate the ground-only food draw: keep both old slots intact.
+                        require(paid.getCompound(0).equals(now.getCompound(0))
+                            && paid.getCompound(1).equals(now.getCompound(1))
+                            && now.getCompound(2).equals(foodReward(n)), "Changed reward slots " + n);
+                    } else require(paid.equals(now), "Changed reward slots " + n);
+                    rewardIds += now.size();
                     count++;
                 }
             }
@@ -926,7 +1019,7 @@ class QuestCheck {
         }
         int order = 0;
         for (var entry : tableOrder.entrySet())
-            require(entry.getValue() == order++, "Wrong supply order for variant/stage/tier " + entry.getKey());
+            require(entry.getValue() == order++, "Wrong table order for " + entry.getKey());
         item(data.getCompound("icon"));
         var groups = new ArrayList<String>();
         for (Tag g : read(dir.resolve("chapter_groups.snbt")).getList("chapter_groups", Tag.TAG_COMPOUND)) {
@@ -940,10 +1033,14 @@ class QuestCheck {
             for (Path file : pages) chapter(game, file);
         }
         require(quests.containsKey(ZOOM), "Missing zoom guide");
-        require(usedTables.equals(tables), "Unused supply table(s), referenced: " + usedTables);
+        require(usedTables.equals(tables), "Unused reward table(s), referenced: " + usedTables);
         checkNavigation();
         int ground = checkRoutes();
         checkSupplyGates(graph);
+        require(coins == 21124 && supplyDraws == 1665 && foodDraws == 419 && rewards == 3749
+            && tables.size() == 221 && prizes.size() == 56 && foodPrizes.equals(FOOD_ITEMS),
+            "Unexpected reward totals: coins=" + coins + " supplyDraws=" + supplyDraws + " foodDraws=" + foodDraws
+                + " rewards=" + rewards + " tables=" + tables.size() + " supplies=" + prizes.size());
         for (String a : LAUNCH_OBJECTIVES) require(advancementRefs.contains(a), "Missing launch objective " + a);
         require(requiresWarpFlight, "Final route does not require station warp flight " + WARP_FLIGHT);
         var unused = new TreeSet<>(locale.getAllKeys());
@@ -959,7 +1056,7 @@ class QuestCheck {
             groups.size()-1, groups.size(), ground, FINAL_EXIT, graph.size() - mandatory.size(), standaloneGround, observations, modelHints, checkmarks, arrivals);
         System.out.printf("Pages=%d images=%d links=%d curves=%d hoverEdges=%d choices=%d%n",
             chapters.size(), images, links.size(), curves, hidden, choices);
-        System.out.printf("FTB Economy coins=%d draws=%d tables=%d uniqueSupplies=%d%n",
-            coins, rewards/2, tables.size(), prizes.size());
+        System.out.printf("FTB Economy coins=%d rewards=%d supplyDraws=%d foodDraws=%d tables=%d uniqueSupplies=%d uniqueFoods=%d%n",
+            coins, rewards, supplyDraws, foodDraws, tables.size(), prizes.size(), foodPrizes.size());
     }
 }

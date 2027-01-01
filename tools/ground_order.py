@@ -176,7 +176,7 @@ def altar_cost(needs, recipes, *, setup=False):
             expand(needs, recipes[item], item)
         slab, wood = M + "runewood_planks_slab", M + "runewood_planks"
         needs[slab] += needs.pop("#malum:runewood_slabs")
-        expand(needs, recipes[slab], slab)
+        expand(needs, recipes[CTC + "chopping/runewood_planks_slab"], slab)
         needs[wood] += needs.pop("#malum:runewood_planks")
         expand(needs, recipes[CTC + "chopping/runewood"], wood)
     if needs[PLATING] > 0:
@@ -393,8 +393,8 @@ def check_metals(recipes, first):
            "Review cold start, power distribution, bench or plate budget")
     expect(early["#c:strings"] == early["#c:rods/wooden"] == 4 and early[IE + "stick_treated"] == 0
            and early[IE + "wirecoil_copper"] == -1, "Review hand winding and treated sticks")
-    expect(early["#malum:runewood_logs"] == 4 and early[M + "runewood_planks"] == -2
-           and early[M + "runewood_planks_slab"] == -3 and early["#c:ingots/gold"] == 3
+    expect(early["#malum:runewood_logs"] == 4 and early[M + "runewood_planks"] == -3
+           and early[M + "runewood_planks_slab"] == -1 and early["#c:ingots/gold"] == 3
            and early["#c:gems/quartz"] == 5 and early[IG + "refractory_brick"] == 2
            and early[M + "raw_soulstone"] == 2 and late[M + "raw_soulstone"] == 3
            and late["#c:slag"] == 3 and late[LASER] == 40 and late["#c:gems/quartz"] == 1
@@ -497,7 +497,7 @@ def check(recipes, first):
     press = power | {IE + "heavy_engineering", IE + "rs_engineering", IE + "mold_plate"}
     stock.update(power - {IE + "dynamo"})
     stock.add(IE + "mold_plate")
-    path = [CTC + "chopping/runewood", M + "runewood_planks_slab", STAND,
+    path = [CTC + "chopping/runewood", CTC + "chopping/runewood_planks_slab", STAND,
             M + "soulstone_from_raw_smelting", M + "arcane_charcoal_from_runewood", FRAGMENT, ALTAR,
             *(RITUAL + "crafting/" + aspect for aspect in ASPECTS),
             INFUSION + "hallowed_gold_ingot", GOLD, INFUSION + "soul_stained_steel_ingot", STEEL_NUGGET,

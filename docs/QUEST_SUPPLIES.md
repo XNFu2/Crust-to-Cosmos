@@ -1,6 +1,6 @@
 # 随机补给核对表
 
-用 `python -X utf8 -B tools/quests/rewards.py --write-report` 生成。每个任务只抽一次。数量是单次命中的发放数，表内相对权重除以合计即为命中概率。
+用 `python -X utf8 -B tools/quests/rewards.py --write-report` 生成。每项发奖任务抽一次补给；地面时代 419 项发奖任务另抽一次食物，单独列于下文。数量是单次命中的发放数，表内相对权重除以合计即为命中概率。
 
 ## 作者奖池
 
@@ -65,7 +65,7 @@
 | 小麦 | minecraft:wheat | 4 / 8 / 8 | 1 | 通用 |
 | 矿工餐 | farmersdelight:egg_sandwich | 2 / 3 / 4 | 1 | 通用 |
 
-合并后共 220 张表。
+合并后共 220 张补给表；另有 1 张前期食物表，见下文。
 
 ## 九个代表任务
 
@@ -83,11 +83,11 @@
 
 ## 各阶段每百抽期望产量
 
-假定该阶段每个发奖任务都领一次。每百抽按该阶段任务数折算。实际结果随领取顺序和随机抽取变化。
+假定该阶段每个发奖任务都领一次。每百抽按该阶段任务数折算。实际结果随领取顺序和随机抽取变化。本表只统计补给表；地面时代另有一次食物抽取，见「地面时代前期干粮表」。
 
 | 阶段 | 任务数 | 必经币 | 选修币 | 1 或 2 件的命中概率 |
 |---|---:|---:|---:|---:|
-| 地面 | 418 | 918 | 848 | 70.02% |
+| 地面 | 419 | 918 | 850 | 70.09% |
 | 发射 | 599 | 2808 | 2112 | 91.40% |
 | 深空 | 647 | 8180 | 6256 | 92.35% |
 
@@ -114,20 +114,20 @@
 | extendedcrafting:black_iron_ingot | 0.00 | 0.00 | 5.33 |
 | extendedcrafting:crystaltine_ingot | 0.00 | 0.00 | 1.87 |
 | farmersdelight:canvas | 0.37 | 0.00 | 0.00 |
-| farmersdelight:egg_sandwich | 10.41 | 0.67 | 0.00 |
-| farmersdelight:rope | 1.77 | 0.00 | 0.00 |
-| immersiveengineering:component_iron | 12.20 | 6.33 | 0.00 |
-| immersiveengineering:ingot_electrum | 5.47 | 14.69 | 0.10 |
-| immersiveengineering:ingot_steel | 15.53 | 26.92 | 0.00 |
-| immersiveengineering:plate_iron | 23.97 | 0.00 | 0.00 |
-| immersiveengineering:sheetmetal_steel | 5.22 | 14.69 | 0.10 |
-| immersiveengineering:stick_treated | 6.25 | 0.00 | 0.00 |
+| farmersdelight:egg_sandwich | 10.38 | 0.67 | 0.00 |
+| farmersdelight:rope | 1.76 | 0.00 | 0.00 |
+| immersiveengineering:component_iron | 12.17 | 6.33 | 0.00 |
+| immersiveengineering:ingot_electrum | 5.46 | 14.69 | 0.10 |
+| immersiveengineering:ingot_steel | 15.49 | 26.92 | 0.00 |
+| immersiveengineering:plate_iron | 23.92 | 0.00 | 0.00 |
+| immersiveengineering:sheetmetal_steel | 5.21 | 14.69 | 0.10 |
+| immersiveengineering:stick_treated | 6.24 | 0.00 | 0.00 |
 | immersivegeology:ingot_chromium | 1.26 | 0.00 | 0.00 |
 | immersivegeology:ingot_hastelloy | 0.54 | 0.00 | 0.00 |
-| immersivegeology:raw_fire_clay | 20.04 | 1.39 | 0.00 |
-| immersivegeology:refractory_brick | 14.28 | 1.39 | 0.00 |
+| immersivegeology:raw_fire_clay | 20.09 | 1.39 | 0.00 |
+| immersivegeology:refractory_brick | 14.34 | 1.39 | 0.00 |
 | industrialforegoing:plastic | 0.00 | 8.88 | 0.04 |
-| malum:hallowed_gold_ingot | 2.96 | 10.29 | 0.00 |
+| malum:hallowed_gold_ingot | 2.95 | 10.29 | 0.00 |
 | malum:soul_stained_steel_ingot | 3.20 | 9.94 | 0.00 |
 | matteroverdrive:isolinear_circuit_tier1 | 0.00 | 0.00 | 6.81 |
 | matteroverdrive:isolinear_circuit_tier2 | 0.00 | 0.00 | 3.93 |
@@ -137,18 +137,45 @@
 | mekanism:alloy_reinforced | 0.00 | 0.00 | 9.84 |
 | mekanism:basic_control_circuit | 0.00 | 0.00 | 7.43 |
 | mekanism:elite_control_circuit | 0.00 | 0.00 | 6.21 |
-| minecraft:clay_ball | 20.84 | 1.39 | 0.00 |
-| minecraft:copper_ingot | 21.10 | 10.42 | 0.00 |
-| minecraft:gold_ingot | 8.50 | 14.42 | 0.04 |
+| minecraft:clay_ball | 20.89 | 1.39 | 0.00 |
+| minecraft:copper_ingot | 21.05 | 10.42 | 0.00 |
+| minecraft:gold_ingot | 8.48 | 14.42 | 0.04 |
 | minecraft:iron_axe | 0.08 | 0.00 | 0.00 |
 | minecraft:iron_pickaxe | 0.08 | 0.00 | 0.00 |
 | minecraft:iron_shovel | 0.08 | 0.00 | 0.00 |
-| minecraft:oak_planks | 29.93 | 1.39 | 0.00 |
-| minecraft:sand | 20.84 | 1.39 | 0.00 |
-| minecraft:wheat | 22.01 | 1.67 | 0.00 |
+| minecraft:oak_planks | 29.96 | 1.39 | 0.00 |
+| minecraft:sand | 20.89 | 1.39 | 0.00 |
+| minecraft:wheat | 21.96 | 1.67 | 0.00 |
 | oritech:adamant_ingot | 0.00 | 0.04 | 2.69 |
 | oritech:silicon_wafer | 0.00 | 0.00 | 7.08 |
 | pneumaticcraft:ingot_iron_compressed | 0.00 | 9.04 | 0.04 |
+
+## 地面时代前期干粮表（额外第三项奖励）
+
+地面时代 419 项发奖任务（含奖励阶段为地面的实用指南任务）在原有「钱币 + 随机补给」两项后，各抽一次食物，共 419 抽。表根 ID `47C1F00D00000001`，文件 `reward_tables/ctc_food_early.snbt`，与 220 张补给表分开。全部条目均为可直接食用的食物，单次发放 1 至 3 件；权重为表内相对权重，除以合计 126 即为命中概率。
+
+| 物品 | 中文名 | 单次数量 | 权重 | 命中概率 | 每百抽期望 |
+|---|---|---:|---:|---:|---:|
+| minecraft:bread | 面包 | 1 | 20 | 15.87% | 15.87 |
+| minecraft:baked_potato | 烤马铃薯 | 2 | 16 | 12.70% | 25.40 |
+| minecraft:apple | 苹果 | 2 | 12 | 9.52% | 19.05 |
+| minecraft:carrot | 胡萝卜 | 3 | 12 | 9.52% | 28.57 |
+| minecraft:cooked_beef | 牛排 | 1 | 8 | 6.35% | 6.35 |
+| minecraft:cooked_porkchop | 熟猪排 | 1 | 8 | 6.35% | 6.35 |
+| minecraft:cooked_chicken | 熟鸡肉 | 1 | 8 | 6.35% | 6.35 |
+| minecraft:cooked_mutton | 熟羊肉 | 1 | 6 | 4.76% | 4.76 |
+| minecraft:cooked_rabbit | 熟兔肉 | 1 | 5 | 3.97% | 3.97 |
+| minecraft:cooked_salmon | 熟鲑鱼 | 1 | 4 | 3.17% | 3.17 |
+| farmersdelight:egg_sandwich | 夹蛋三明治 | 1 | 8 | 6.35% | 6.35 |
+| farmersdelight:chicken_sandwich | 鸡肉三明治 | 1 | 5 | 3.97% | 3.97 |
+| farmersdelight:bacon_sandwich | 培根三明治 | 1 | 4 | 3.17% | 3.17 |
+| farmersdelight:stuffed_potato | 填馅马铃薯 | 1 | 4 | 3.17% | 3.17 |
+| farmersdelight:beef_stew | 牛肉炖 | 1 | 3 | 2.38% | 2.38 |
+| minecraft:golden_carrot | 金胡萝卜 | 1 | 2 | 1.59% | 1.59 |
+| minecraft:golden_apple | 金苹果 | 1 | 1 | 0.79% | 0.79 |
+| 合计 | | | 126 | 100.00% | 141.27 |
+
+按地面 419 项任务各领一次计，每 100 抽平均得到 141.27 件食物。前期食物表不参与九个代表任务和补给品的每百抽期望统计。
 
 ## 等效表与完整任务分配
 
@@ -567,7 +594,7 @@
 `g_0321`、`g_0410`、`g_1014`、`ground_crystal`、`ritual_sack`、`ritual_void`、`solar_breaker`、`solar_coil`、`solar_drill_core`、`solar_item`、
 `solar_placer`
 
-### 47C101FFFF0111F0 · 地面日常 · 18 抽
+### 47C101FFFF0111F0 · 地面日常 · 19 抽
 
 - immersivegeology:raw_fire_clay × 2（1/5，20.00%）
 - immersivegeology:refractory_brick × 2（1/5，20.00%）
@@ -576,7 +603,7 @@
 - minecraft:sand × 2（1/5，20.00%）
 
 `g_0124`、`g_0209`、`g_0224`、`g_0226`、`g_0227`、`g_0228`、`g_0325`、`g_0411`、`g_0438`、`g_0451`、
-`g_1006`、`g_1007`、`geo_molyslag`、`geo_nickel`、`matter_crate`、`matter_glass`、`matter_vent`、`matter_wrench`
+`g_0620`、`g_1006`、`g_1007`、`geo_molyslag`、`geo_nickel`、`matter_crate`、`matter_glass`、`matter_vent`、`matter_wrench`
 
 ### 47C101FFFF0112F0 · 地面进阶 · 9 抽
 

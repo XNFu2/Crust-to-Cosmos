@@ -1,0 +1,26 @@
+{
+	id: "47C1F00D00000001"
+	order_index: 220
+	icon: { id: "minecraft:bread", count: 1, components: {"minecraft:custom_name": "{\"text\": \"前期干粮\", \"italic\": false}", "minecraft:lore": ["{\"text\": \"随机一份食物，补充早期探索所需的体力。\", \"color\": \"gray\", \"italic\": false}"], "minecraft:hide_additional_tooltip": {}} }
+	use_title: true
+	loot_size: 1
+	rewards: [
+		{ id: "47C1F00D00000101", type: "item", item: { id: "minecraft:bread", count: 1 }, count: 1, weight: 20 }
+		{ id: "47C1F00D00000102", type: "item", item: { id: "minecraft:baked_potato", count: 1 }, count: 2, weight: 16 }
+		{ id: "47C1F00D00000103", type: "item", item: { id: "minecraft:apple", count: 1 }, count: 2, weight: 12 }
+		{ id: "47C1F00D00000104", type: "item", item: { id: "minecraft:carrot", count: 1 }, count: 3, weight: 12 }
+		{ id: "47C1F00D00000105", type: "item", item: { id: "minecraft:cooked_beef", count: 1 }, count: 1, weight: 8 }
+		{ id: "47C1F00D00000106", type: "item", item: { id: "minecraft:cooked_porkchop", count: 1 }, count: 1, weight: 8 }
+		{ id: "47C1F00D00000107", type: "item", item: { id: "minecraft:cooked_chicken", count: 1 }, count: 1, weight: 8 }
+		{ id: "47C1F00D00000108", type: "item", item: { id: "minecraft:cooked_mutton", count: 1 }, count: 1, weight: 6 }
+		{ id: "47C1F00D00000109", type: "item", item: { id: "minecraft:cooked_rabbit", count: 1 }, count: 1, weight: 5 }
+		{ id: "47C1F00D0000010A", type: "item", item: { id: "minecraft:cooked_salmon", count: 1 }, count: 1, weight: 4 }
+		{ id: "47C1F00D0000010B", type: "item", item: { id: "farmersdelight:egg_sandwich", count: 1 }, count: 1, weight: 8 }
+		{ id: "47C1F00D0000010C", type: "item", item: { id: "farmersdelight:chicken_sandwich", count: 1 }, count: 1, weight: 5 }
+		{ id: "47C1F00D0000010D", type: "item", item: { id: "farmersdelight:bacon_sandwich", count: 1 }, count: 1, weight: 4 }
+		{ id: "47C1F00D0000010E", type: "item", item: { id: "farmersdelight:stuffed_potato", count: 1 }, count: 1, weight: 4 }
+		{ id: "47C1F00D0000010F", type: "item", item: { id: "farmersdelight:beef_stew", count: 1 }, count: 1, weight: 3 }
+		{ id: "47C1F00D00000110", type: "item", item: { id: "minecraft:golden_carrot", count: 1 }, count: 1, weight: 2 }
+		{ id: "47C1F00D00000111", type: "item", item: { id: "minecraft:golden_apple", count: 1 }, count: 1, weight: 1 }
+	]
+}

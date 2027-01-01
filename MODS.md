@@ -214,7 +214,6 @@ justdynathings-1.20.8-hotfix1.jar
 justenoughbreeding-neoforge-1.21.1-3.3.1.jar
 JustEnoughMekanismMultiblocks-1.21.1-7.23.jar
 JustEnoughProfessions-neoforge-1.21.1-4.0.5.jar
-JustEnoughResources-NeoForge-1.21.1-1.6.0.66.jar
 justtieredgens-1.6.2-21.1.jar
 Kiwi-1.21.1-NeoForge-15.8.9.jar
 konkrete_neoforge_1.9.9_MC_1.21.jar
@@ -327,6 +326,7 @@ rhino-2101.2.8-build.91.jar
 rightclickharvest-neoforge-4.7.2-1.21.1.jar
 sanguine_networks-1.21.1-2.0.1.jar
 ScalableLux-neoforge-0.3.0-alpha.0.8-all.jar
+scannable-MC1.21.1-neoforge-1.8.1+a7f6831.jar
 Searchables-neoforge-1.21.1-1.0.2.jar
 servercore-neoforge-1.5.19+1.21.1.jar
 shetiphiancore-neoforge-1.21.1-1.1.jar
@@ -386,7 +386,7 @@ zfastnoise-1.0.13+1.21.1+neoforge.jar
 ## 整合包配套模组 · 1
 
 ```text
-crust_to_cosmos-0.6.6.jar
+crust_to_cosmos-0.6.9.jar
 ```
 
 ## 开发与本地工具（不随包分发） · 5

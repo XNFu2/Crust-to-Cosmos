@@ -19,6 +19,22 @@ ServerEvents.generateData('after_mods', event => {
         }
     }
 
+    // 3 片燧石碎片无序合成 1 个完整燧石（可在背包 2×2 合成栏制作）。
+    let shard = {item:'crust_to_cosmos:flint_shard'}
+    event.json('crust_to_cosmos:recipe/flint_from_shards', {
+        type:'minecraft:crafting_shapeless', category:'misc',
+        ingredients:[shard, shard, shard],
+        result:{id:'minecraft:flint', count:1}
+    })
+
+    // 1 块完整燧石可拆成 3 片燧石碎片，方便把多余的燧石转成修复材料。
+    let flint = {item:'minecraft:flint'}
+    event.json('crust_to_cosmos:recipe/flint_to_shards', {
+        type:'minecraft:crafting_shapeless', category:'misc',
+        ingredients:[flint],
+        result:{id:'crust_to_cosmos:flint_shard', count:3}
+    })
+
     let sword = {item:'crust_to_cosmos:flint_sword'}
     let axe = {item:'crust_to_cosmos:flint_axe'}
     let pick = {item:'crust_to_cosmos:flint_pickaxe'}

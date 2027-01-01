@@ -123,19 +123,20 @@ def main():
         result.mkdir()
         client = result / (sync["exportFilePrefix"] + "-" + version + ".zip")
         dedicated = result / (client.stem + "-Server.zip")
-        installer = result / (client.stem + "-Server-Installer.zip")
+        feed = result / "feed"
         run("pwsh", "-NoProfile", "-File", instance / "pack/sync-and-export.ps1", "-Export")
         shutil.copyfile(instance / "pack/dist" / client.name, client)
         run(sys.executable, "-B", builder, "--instance", instance, "--write", dedicated,
-            "--installer", installer, *extras)
-        verify(instance, client, dedicated, kit, server / "mods.json", installer=installer)
+            "--feed", feed, *extras)
+        verify(instance, client, dedicated, kit, server / "mods.json", feed=feed)
         if args.native:
-            run(sys.executable, "-B", server / "build_installer.py", "--installer", installer,
+            run(sys.executable, "-B", server / "build_installer.py", "--feed", feed,
                 "--write", result / "server-installer")
         hashes = []
-        for f in sorted((client, dedicated, installer)):
+        for f in sorted([client, dedicated, *feed.iterdir()]):
             with f.open("rb") as stream:
-                hashes.append(hashlib.file_digest(stream, "sha256").hexdigest() + "  " + f.name)
+                rel = f.relative_to(result).as_posix()
+                hashes.append(hashlib.file_digest(stream, "sha256").hexdigest() + "  " + rel)
         (result / "SHA256SUMS.txt").write_text("\n".join(hashes) + "\n", "utf-8", newline="\n")
         if output.exists():
             raise ValueError("Output appeared during build, refusing overwrite")

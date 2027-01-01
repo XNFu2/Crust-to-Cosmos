@@ -218,6 +218,27 @@ class ReleaseCheck(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "清单版本"):
             self.check_installer(files | {"server-manifest.json": json.dumps(manifest)})
 
+    def test_feed_and_full_agree(self):
+        for index, version in enumerate(("1.0.0", "1.0.1-beta.1", "0.3.0-beta")):
+            with self.subTest(version=version):
+                self.prepare(version)
+                files = self.installer()
+                feed = self.root / f"feed-{index}"
+                feed.mkdir()
+                for name in ("server-manifest.json", "server-overrides.zip", "ctc-companion.jar"):
+                    data = files[name]
+                    (feed / name).write_bytes(data.encode() if isinstance(data, str) else data)
+                release_check.verify(self.root, *self.archives(), self.kit, self.rules, feed=feed)
+                (feed / "extra").write_bytes(b"unexpected")
+                with self.assertRaisesRegex(ValueError, "Server feed"):
+                    release_check.verify(self.root, *self.archives(), self.kit, self.rules, feed=feed)
+                (feed / "extra").unlink()
+                manifest = json.loads(files["server-manifest.json"])
+                manifest["files"][CORE]["sha256"] = "a" * 64
+                (feed / "server-manifest.json").write_bytes(json.dumps(manifest).encode())
+                with self.assertRaisesRegex(ValueError, "file metadata"):
+                    release_check.verify(self.root, *self.archives(), self.kit, self.rules, feed=feed)
+
 
 if __name__ == "__main__":
     unittest.main(buffer=True)

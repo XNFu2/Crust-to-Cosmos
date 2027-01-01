@@ -45,6 +45,7 @@
     "mekanism_unleashed-startup.toml",
     "matteroverdrive/matteroverdrive.common.toml",
     "crust_to_cosmos-server.toml",
+    "scannable-server.toml",
     "adv_rocketry-server.toml",
     "servercore/optimizations.yml",
     "almostunified/**",

@@ -171,6 +171,48 @@ def _installer(installer, srv, source, origins, receiver):
         print(f"Installer verified: {len(contents)} managed files, {len(bundled)} bundled overrides")
 
 
+def _feed(feed_dir, srv, origins, receiver):
+    """Independently check a pure update feed directory against the server ZIP."""
+    def description(data):
+        return dict(size=len(data), sha256=hashlib.sha256(data).hexdigest())
+
+    feed_dir = Path(feed_dir)
+    _require(feed_dir.is_dir() and feed_dir.resolve() == feed_dir.absolute(),
+             "Unexpected feed directory redirection")
+    manifest_path = feed_dir / "server-manifest.json"
+    _require(manifest_path.is_file() and not manifest_path.is_symlink(), "Missing feed manifest")
+    manifest = json.loads(manifest_path.read_bytes())
+    contents = _entries(srv)
+    names = {p.name for p in feed_dir.iterdir()}
+    expected_names = {"server-manifest.json", "server-overrides.zip"}
+    if any(s.get("companion") for s in manifest["files"].values()):
+        expected_names.add("ctc-companion.jar")
+    _same(names, expected_names, "Server feed")
+    _same(set(manifest["files"]), contents, "Server feed manifest")
+    body = (feed_dir / "server-overrides.zip").read_bytes()
+    _require(manifest["overrides"] == description(body), "Server feed override archive hash mismatch")
+    with ZipFile(io.BytesIO(body)) as overrides:
+        bundled = contents - origins.keys()
+        _same(_entries(overrides), bundled, "Server feed overrides")
+        _require(len(overrides.infolist()) == len(bundled), "Unexpected server feed overrides directory")
+        for name in sorted(contents):
+            data = srv.read(name)
+            spec = description(data)
+            if name in bundled:
+                _require(overrides.read(name) == data, f"Server feed override differs: {name}")
+            if name.startswith("mods/"):
+                spec.update(sha1=hashlib.sha1(data).hexdigest())
+                if name == receiver:
+                    spec.update(archive=True, slug="mc_dev_bridge_data", version="0.3.1")
+                else:
+                    spec.update(origins[name])
+                if spec.get("companion"):
+                    _require((feed_dir / "ctc-companion.jar").read_bytes() == data,
+                             "Server feed companion differs")
+            _require(manifest["files"][name] == spec, f"Server feed file metadata differs: {name}")
+    print(f"Server feed verified: {len(contents)} managed files, {len(bundled)} bundled overrides")
+
+
 def _motion(client):
     for layout, stem in (("title", "main"), ("resources", "loading")):
         asset = f"/config/fancymenu/assets/ctc/{stem}"
@@ -189,7 +231,7 @@ def _motion(client):
              "Invalid Drippy animation reference")
 
 
-def _verify(root, client, server, bridge_kit, rules, installer):
+def _verify(root, client, server, bridge_kit, rules, installer, feed=None):
     version = pack_version.read_version(root)
     pack_version.verify(client, root, version)
     pack_version.verify(server, root, version)
@@ -251,42 +293,44 @@ def _verify(root, client, server, bridge_kit, rules, installer):
         if installer is not None:
             pack_version.verify(installer, root, version)
             _installer(installer, srv, rules.parent, origins, receiver)
+        if feed is not None:
+            _feed(feed, srv, origins, receiver)
     print(f"Verified: {len(indexed)} CurseForge, {len(raw)} local, {len(mods)} server mods, "
           f"{len(expected) - len(raw)} client overrides, {len(shared)} shared, 2 APNG")
 
 
 def verify(root: Path, client: Path, server: Path, bridge_kit: Path | None = None,
-           rules: Path | None = None, *, installer: Path | None = None) -> None:
+           rules: Path | None = None, *, installer: Path | None = None, feed: Path | None = None) -> None:
     """Raise ValueError on mismatch without exposing local paths."""
     try:
-        _verify(root, client, server, bridge_kit, rules or project(root) / "server/mods.json", installer)
+        _verify(root, client, server, bridge_kit, rules or project(root) / "server/mods.json", installer, feed)
     except (OSError, BadZipFile, KeyError, TypeError, AttributeError, RuntimeError, struct.error) as exc:
         raise ValueError(f"Missing or malformed release input ({type(exc).__name__})") from None
 
 
-def verify_native(folder: Path, installer: Path):
-    """Check a local, unexecuted pair of binaries and their feed against the checked ZIP."""
+def verify_native(folder: Path, feed_dir: Path):
+    """Check a local, unexecuted pair of binaries and their feed against the checked feed."""
     files = {"CTC-Server-Installer-Windows-x64.exe": b"MZ", "CTC-Server-Installer-Linux-x64": b"\x7fELF"}
-    feed = {"server-manifest.json", "server-overrides.zip", "ctc-companion.jar"}
+    feed_dir = Path(feed_dir)
     _require(folder.resolve() == folder.absolute(), "Unexpected native folder redirection")
     _same({p.name for p in folder.iterdir()}, set(files) | {"feed", "SHA256SUMS.txt"}, "Native output")
     _require((folder / "feed").resolve() == (folder / "feed").absolute(), "Unexpected feed redirection")
-    _same({p.name for p in (folder / "feed").iterdir()}, feed, "Server update folder")
+    _same({p.name for p in (folder / "feed").iterdir()}, {p.name for p in feed_dir.iterdir()},
+          "Server update folder")
     def read(name):
         path = folder / name
         _require(path.resolve() == path.absolute() and path.is_file(), "Unexpected native output path")
         return path.read_bytes()
     sums = []
-    with ZipFile(installer) as z:
-        for name in sorted(set(files) | {"feed/" + n for n in feed}):
-            data = read(name)
-            if name in files:
-                _require(data.startswith(files[name]), f"Wrong binary format: {name}")
-            else:
-                _require(data == z.read(name[5:]), f"Update file differs: {name}")
-            sums.append(hashlib.sha256(data).hexdigest() + "  " + name)
+    for name in sorted(set(files) | {"feed/" + p.name for p in feed_dir.iterdir()}):
+        data = read(name)
+        if name in files:
+            _require(data.startswith(files[name]), f"Wrong binary format: {name}")
+        else:
+            _require(data == (feed_dir / name[5:]).read_bytes(), f"Update file differs: {name}")
+        sums.append(hashlib.sha256(data).hexdigest() + "  " + name)
     _require(read("SHA256SUMS.txt").decode("ascii").splitlines() == sums, "Native SHA256SUMS mismatch")
-    print("Verified: Windows/Linux file signatures and hashes, 3 update assets match the installer ZIP")
+    print("Verified: Windows/Linux file signatures and hashes, update assets match the feed")
 
 
 def main():
@@ -300,20 +344,21 @@ def main():
     prefix = json.loads((root / "pack/sync-manifest.json").read_text("utf-8-sig"))["exportFilePrefix"]
     client = args.bundle / f"{prefix}-{version}.zip"
     dedicated = args.bundle / f"{prefix}-{version}-Server.zip"
-    installer = args.bundle / f"{prefix}-{version}-Server-Installer.zip"
+    feed = args.bundle / "feed"
     kit = data_kit(root, version, args.bridge_kit)
     verify(root, client, dedicated, kit, (args.server or project(root) / "server") / "mods.json",
-           installer=installer)
+           feed=feed)
     sums = []
-    for f in sorted((client, dedicated, installer)):
+    paths = [client, dedicated, *sorted(p for p in feed.iterdir() if p.is_file())]
+    for f in sorted(paths):
         with f.open("rb") as stream:
-            sums.append(hashlib.file_digest(stream, "sha256").hexdigest() + "  " + f.name)
+            sums.append(hashlib.file_digest(stream, "sha256").hexdigest() + "  " + f.relative_to(args.bundle).as_posix())
     recorded = (args.bundle / "SHA256SUMS.txt").read_text("utf-8-sig").splitlines()
     _same(set(recorded), set(sums), "SHA256SUMS")
     _require(len(recorded) == len(sums), "Duplicate checksums")
     native = args.bundle / "server-installer"
     if native.exists() or native.is_symlink():
-        verify_native(native, installer)
+        verify_native(native, feed)
 
 
 if __name__ == "__main__":

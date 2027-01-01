@@ -93,6 +93,9 @@ class EnglishBundle:
         return self.meta["model_hint_fmt"].format(name=self.machine_name(quest_id))
 
     def reward_table_title(self, code: str) -> str:
+        fixed = self.meta.get("reward_tables", {})
+        if code in fixed:
+            return fixed[code]
         stage, tier, variant = int(code[5]), int(code[13]), int(code[10:13], 16)
         suffix = f" #{variant + 1}" if variant else ""
         return self.meta["reward_table_fmt"].format(

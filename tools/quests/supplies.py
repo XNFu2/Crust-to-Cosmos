@@ -6,6 +6,11 @@ from math import gcd, lcm
 from pathlib import Path
 import re
 
+if __package__:
+    from . import food
+else:
+    import food
+
 # (item, mandatory prior quest, daily / advanced / milestone quantities).
 # Order within each stage is newest first. Only unlocked materials compete.
 STOCK = {
@@ -234,9 +239,11 @@ def flatten(mix, pools, ancestors, required, tier=1):
 
 def report(payouts, tables, stages, tiers):
     """All calculations are exact up to display rounding. Every paid quest is listed once."""
+    ground_tasks = sum(1 for payout in payouts.values() if payout.stage == 1)
     rows = ["# 随机补给核对表", "",
             "用 `python -X utf8 -B tools/quests/rewards.py --write-report` 生成。"
-            "每个任务只抽一次。数量是单次命中的发放数，表内相对权重除以合计即为命中概率。", "",
+            f"每项发奖任务抽一次补给；地面时代 {ground_tasks} 项发奖任务另抽一次食物，单独列于下文。"
+            "数量是单次命中的发放数，表内相对权重除以合计即为命中概率。", "",
             "## 作者奖池", "",
             "每行依次列出日常、进阶、里程碑的单次件数。只有通过前置的奖品才会入表。"
             "g_0122 必得一件随机铁工具，各占三分之一。", "",
@@ -246,7 +253,7 @@ def report(payouts, tables, stages, tiers):
             count = "1" if item in TOOLS else " / ".join(map(str, counts))
             gate = GATES.get(item, "通用")
             rows.append(f"| {pool} | {item} | {count} | {weight} | {gate} |")
-    rows += ["", f"合并后共 {len(tables)} 张表。", "", "## 九个代表任务", "",
+    rows += ["", f"合并后共 {len(tables)} 张补给表；另有 1 张前期食物表，见下文。", "", "## 九个代表任务", "",
              "| 阶段 | 档位 | 任务 | 钱币 | 来源及相对权重 | 等效表 |",
              "|---|---|---|---:|---|---|"]
     for stage, label in stages.items():
@@ -256,7 +263,8 @@ def report(payouts, tables, stages, tiers):
             mix = "、".join(f"{name} {w}" for name, w in p.mix)
             rows.append(f"| {label} | {kind} | {key} | {p.amount} | {mix} | {p.table} |")
     rows += ["", "## 各阶段每百抽期望产量", "",
-             "假定该阶段每个发奖任务都领一次。每百抽按该阶段任务数折算。实际结果随领取顺序和随机抽取变化。", "",
+             "假定该阶段每个发奖任务都领一次。每百抽按该阶段任务数折算。实际结果随领取顺序和随机抽取变化。"
+             "本表只统计补给表；地面时代另有一次食物抽取，见「地面时代前期干粮表」。", "",
              "| 阶段 | 任务数 | 必经币 | 选修币 | 1 或 2 件的命中概率 |",
              "|---|---:|---:|---:|---:|"]
     yields = defaultdict(Counter)
@@ -279,6 +287,7 @@ def report(payouts, tables, stages, tiers):
     rows += ["", "| 物品 | 地面 | 发射 | 深空 |", "|---|---:|---:|---:|"]
     for item in sorted(yields):
         rows.append(f"| {item} | " + " | ".join(f"{float(yields[item][s]):.2f}" for s in stages) + " |")
+    rows += food.report_lines(ground_tasks, len(tables))
     rows += ["", "## 等效表与完整任务分配", "",
              "任务按作者源键列出。括号内为相对权重及命中概率。骰子只用作补给图标。"]
     for table in sorted(tables):

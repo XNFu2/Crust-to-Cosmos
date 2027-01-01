@@ -22,6 +22,9 @@
     "3": "Milestone"
   },
   "reward_table_fmt": "{stage} {tier}{suffix} Supply (Random 1)",
+  "reward_tables": {
+    "47C1F00D00000001": "Early Rations (Random 1)"
+  },
   "observe_fmt": "Observe {name}",
   "model_hint_fmt": "Click to view {name} build guide (no item needed)",
   "observe_strip_prefixes": [

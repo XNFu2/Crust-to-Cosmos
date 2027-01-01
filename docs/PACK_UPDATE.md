@@ -10,7 +10,7 @@
 | `CTC-Prism-Migrate-Windows-x64.exe` 或 `CTC-Prism-Migrate-Linux-x64` | 旧 Beta.1、Beta.2 Client-Full 实例切换至普通包更新方式，各运行一次即可 |
 | `CTC-Server-Installer-Windows-x64.exe` 或 `CTC-Server-Installer-Linux-x64` | 标准版永久安装器（已上线 `1.3.3`）。零内置模组，全部模组（含配套模组）均在线下载，无 Bridge 文件 |
 | `CTC-Server-Installer-Bridge-Windows-x64.exe` 或 `CTC-Server-Installer-Bridge-Linux-x64` | Beta 专用 Bridge 版安装器（`1.3.3-bridge`）。程序内嵌 `mc_dev_bridge_data-0.3.1.jar` 与 `mcdb_recipes.js`，其余模组从同一个无 JAR 的 `server-beta` 源在线下载；独立分发，不走 `installer-stable` 自动覆盖 |
-| `Crust-to-Cosmos-<版本>-Server-Installer.zip` | 服务端轻量安装包，首次安装可下载 NeoForge 和第三方模组，已有服务端可增量更新 |
+| `Crust-to-Cosmos-<版本>-Server-Installer.zip` | 旧版 Python 轻量安装包（2027-01-01 已归档，停止构建与分发，仅保留历史归档） |
 | `Crust-to-Cosmos-<版本>-Server.zip` | 同一服务端的完整游戏文件，解压后直接得到 `mods/`、`config/`、`kubejs/` |
 | `CTC-Server-Installer-<安装器版本>-Windows-Linux.zip` | 标准无 Bridge 双平台安装器合集包（通过 GitHub Releases 分发，Linux 项保留 `0755`） |
 | `SHA256SUMS.txt` | 核对同一目录的交付文件。独立程序与更新文件另有一份清单 |
@@ -19,7 +19,7 @@ Prism 首次安装可选普通包或 Prism-Full。后续用「编辑 → CurseFo
 
 ## 服务端安装和更新
 
-所有入口使用同一份服务端内容。核对来源、版本和 SHA-256。服主在 PATH 中提供 64 位 `java`，建议使用 Java 21。修正版轻量脚本也允许 64 位 Java 25 等更高版本。能通过安装检查不保证所有模组都兼容。需要时安装器调用它安装 NeoForge 21.1.268，供 Minecraft 1.21.1 使用。程序不会安装 Java、修改系统环境、同意 EULA 或启动服务端。
+所有入口使用同一份服务端内容。核对来源、版本和 SHA-256。服主在 PATH 中提供 64 位 `java`，建议使用 Java 21；独立安装器也允许 64 位 Java 25 等更高版本。能通过安装检查不保证所有模组都兼容。需要时安装器调用它安装 NeoForge 21.1.268，供 Minecraft 1.21.1 使用。程序不会安装 Java、修改系统环境、同意 EULA 或启动服务端。原 Python 轻量脚本已归档，服主统一使用独立安装程序（`CTC-Server-Installer-*`）。
 
 ### 首选方式 · 长期使用同一个程序
 
@@ -61,34 +61,14 @@ Windows 双击在独立的经典控制台中运行时，会尝试临时调整标
 ```
 
 - `--pack-version` 从清单选择目标版本，`--expect-version` 只校验解析出的版本。找不到指定项、版本不一致或归档清单摘要不符都会停止。预览通过后可加 `--interactive` 确认，或在已停服并完整备份的前提下加 `--apply`。
-- `--source` 指定可信的 HTTPS 目录、本地目录或轻量安装 ZIP。要记住固定目录，配合 `--save-source` 确认后写入目标的 `.ctc/source.txt`。指定 ZIP 只对当次有效。切换已保存的地址时人工核对后编辑这一行。
+- `--source` 指定可信的 HTTPS 目录或本地 feed 目录（旧轻量 ZIP 仅作兼容读取）。要记住固定目录，配合 `--save-source` 确认后写入目标的 `.ctc/source.txt`。切换已保存的地址时人工核对后编辑这一行。
 - `--client-zip <Client-Full.zip>` 可按服务端清单复用完整客户端中的同名同大小、SHA-256 匹配的第三方模组。其他文件跳过，缺失项继续按正常来源补齐。`--files-only` 只同步整合包文件，留给自行管理 NeoForge 的服主。
 - `--target <原服务端目录> --retry-neoforge` 预览待补装的 NeoForge，加 `--apply` 才写入。仅适用于存在匹配安装记录和补装标记的目录。第一次下载尚未完成时仍用原入口和版本续装。主动选择 `--files-only` 不会留下补装标记。
 - 中断后先停服并确认没有安装进程。`--recover` 只检查恢复状态，`--recover --apply` 校验并回退未提交的受管文件操作，恢复后再正常运行。不要手动删除来源不明的锁。无法识别的旧服、加载器变更或切换正式版需要人工核对。
 
-### 备用方式 · 轻量脚本或完整 ZIP
+### 已归档 · 旧 Python 轻量脚本
 
-准备 Python 3.11+，将轻量安装包解压到空目录，双击 `install.bat` 或执行 `sh install.sh`。核对目录及版本并确认。修正版脚本先校验并保存整合包文件，再装 NeoForge。成功后用 `run.bat` 或 `sh run.sh` 开服。已有对应版本的空白 NeoForge 服务端时，也可直接将完整 ZIP 的三个目录解压到其根目录。
-
-旧 Beta.2 轻量 ZIP 的脚本仍限制 Java 21。遇到下载完成后 NeoForge 安装失败，先保留原目录、`.ctc/downloads/` 和其他文件。备份旧 `update.py` 后，只换同名修复脚本，再运行 `sh install.sh` 或 `install.bat`。之前另选过目标时仍指定原 `--target` 并带 `--interactive`。若旧版尚未提交文件，按摘要复用缓存并补齐缺项。修复版有补装记录时默认从本机继续。不会从线上自动替换已发出的脚本。
-
-### 使用旧版兼容脚本从 Beta.1 更新
-
-先停服，完整备份旧服及世界，保留 `.ctc/server-manifest.json`。把新版轻量安装包解压到单独目录，在该目录打开终端并将下方示例路径换成旧服根目录。删除 `--interactive` 参数可只预览。
-
-```powershell
-.\install.bat --target "D:\CTC-Server" --interactive
-```
-
-```sh
-sh install.sh --target "/srv/ctc" --interactive
-```
-
-确认目标版本和差异后输入 `y`。未变化的模组直接复用。1.2.2 同批的 `legacy/update.py` 也支持上述两处已核验的首启回写。已发出的旧 ZIP 内脚本保持原状。其他内容冲突仍需备份后逐项核对。脚本的自动备份只覆盖被替换或删除的文件和原清单。回滚需停服并恢复同一时间点的完整备份。
-
-### 兼容脚本的更新来源
-
-群包默认读取随附清单。Beta.1 原脚本可用 `--source` 指向新版轻量包的解压目录，直接双击旧脚本仍会读旧清单。升级后请用新版脚本。Beta.2 起也可把 `--source` 指向新版轻量 ZIP。需要在每次运行时自动检查固定来源，可在脚本旁的 `source.txt` 写入受信任的绝对路径或 HTTPS 更新目录。仅推送源码不会改变更新源。详见轻量包里的 `README.md`。
+最早的 Python 轻量安装/更新流程（`update.py`、`install.sh`、`install.bat`、`INSTALL.md` 及专属测试/演练脚本）已于 2027-01-01 移至 `history/legacy-python-installer-20270101/server/`，不再随当前流程构建、测试或分发。旧测试服升级统一使用独立安装器；已有对应版本的空白 NeoForge 服务端也可直接将完整 ZIP 的 `mods/`、`config/`、`kubejs/` 解压到其根目录。Go 安装器仍可从 `C` 菜单管理旧 Beta.1/Beta.2 轻量 ZIP 缓存。
 
 ### QQ 群 Beta 和正式版
 
@@ -139,22 +119,20 @@ python -B tools/check_prism_clients.py "$pair/Crust-to-Cosmos-$v.zip" "$full/Cru
 
 上一步失败时先停止并核查。默认生成 Prism-Full。额外需要旧 Client-Full 时，在生成命令加 `--format both`，使用新输出目录。只需旧格式时用 `--format curseforge`。两种 Full 都只用于受控群测。制作、回滚及验证见 [Prism 分发说明](PRISM_CLIENTS.md)。
 
-双端构建从主实例复制白名单输入到临时目录，在那里生成任务书、导出客户端并制作服务端。完整服务端和轻量安装包来自同一组内存中的文件。独立复核会比对主实例、客户端和服务端的实际文件，检查模组分类、版本、摘要、更新清单、下载标识、内嵌文件、任务书、ServerCore YAML 和菜单资源。服务端 `config/fml.toml` 使用 FML 自带的早期窗口。全模组客户端另从已校验的普通客户端和主实例 JAR 生成。工具不启动游戏、不上传或发布。
+双端构建从主实例复制白名单输入到临时目录，在那里生成任务书、导出客户端并制作服务端。完整服务端与纯 `feed` 更新源来自同一组内存中的文件；`feed/` 目录含 `server-manifest.json`、`server-overrides.zip`（需要时加 `ctc-companion.jar`）。独立复核会比对主实例、客户端和服务端的实际文件，检查模组分类、版本、摘要、更新清单、下载标识、内嵌文件、任务书、ServerCore YAML 和菜单资源。服务端 `config/fml.toml` 使用 FML 自带的早期窗口。全模组客户端另从已校验的普通客户端和主实例 JAR 生成。工具不启动游戏、不上传或发布。
 
-`--native` 需要 Go 1.25+，输出额外的 `server-installer/`。省略此参数仍可按旧方式生成三份 ZIP。作者也可以直接使用已复核的轻量 ZIP 执行 `python -B "$project/server/build_installer.py" --installer "$pair/Crust-to-Cosmos-$v-Server-Installer.zip" --write <新目录>`。两个可执行文件的版本独立于整合包版本。通常仅在安装程序自身变化时才需要服主重新领取。
+`--native` 需要 Go 1.25+，用 `build_installer.py --feed <bundle>/feed` 输出额外的 `server-installer/`（内含双平台程序与 `feed/`）。不再生成旧 Python 轻量安装包；省略 `--native` 时仍生成客户端、完整服务端与 `feed/`。作者也可以直接使用已复核的 feed 执行 `python -B "$project/server/build_installer.py" --feed <feed目录> --write <新目录>`。两个可执行文件的版本独立于整合包版本。通常仅在安装程序自身变化时才需要服主重新领取。
 
 **普通 GitHub 仓库更新**。默认地址为 `https://raw.githubusercontent.com/XNFu2/Crust-to-Cosmos/server-beta`。[首次提交](https://github.com/XNFu2/Crust-to-Cosmos/commit/735b9679b5532145e3ea4c9ce4faf630d27e5cec)提供 Beta.2。[选版提交](https://github.com/XNFu2/Crust-to-Cosmos/commit/095373ec51d475f03fd576d9e42bdd6817862560)增加 Beta.1、Beta.2 归档和 `server-versions.json`。根目录的 `server-manifest.json`、`server-overrides.zip`、`ctc-companion.jar` 继续供 `R` 和旧程序读取。
 
-用各版已核对过的轻量 ZIP 生成一个全新的本地目录。Beta.1 的历史文件名虽为 `Server.zip`，内容为轻量包。以下示例保留 Beta.1 和 Beta.2，`$channel` 指向新的输出目录。
+用各版已核对过的 `feed` 目录生成一个全新的本地目录。以下示例保留旧版与新版两个 feed，`$channel` 指向新的输出目录。
 
 ```powershell
 $channel = "$project/outputs/server-beta-$v"
-$beta1 = "$project/history/dist/0.2.0-beta.1/Crust-to-Cosmos-0.2.0-beta.1-Server.zip"
-$beta2 = "$project/dist/archive/packs/0.2.0-beta.2/bundle/Crust-to-Cosmos-0.2.0-beta.2-Server-Installer.zip"
-python -B "$project/server/build_version_feed.py" --installer "$beta1" --installer "$beta2" --installer "$pair/Crust-to-Cosmos-$v-Server-Installer.zip" --write "$channel"
+python -B "$project/server/build_version_feed.py" --feed "$oldFeed" --feed "$pair/feed" --write "$channel"
 ```
 
-以后每次构建都要为保留的每个版本各传一次 `--installer`，同一渠道按数字排序。最高版本的三份文件同时位于根目录，归档在 `versions/<完整版本号>/`。先核对授权、目标分支和现有归档摘要。保留历史版本的原字节，有内容变化时另升版本。用一个提交同步新增归档、清单和默认版三文件，分支根目录不套 `feed/`。匿名回读核对摘要，分别测试 `R` 和 `V`。群内按系统发单个程序即可。安装器程序自身改版时另发新程序。更新源公开可读，独立于 `main` 和 GitHub Releases。第三方模组仍按清单获取。
+以后每次构建都要为保留的每个版本各传一次 `--feed`，同一渠道按数字排序。最高版本的文件（两份或含配套的 `ctc-companion.jar` 共三份）同时位于根目录，归档在 `versions/<完整版本号>/`。先核对授权、目标分支和现有归档摘要。保留历史版本的原字节，有内容变化时另升版本。用一个提交同步新增归档、清单和默认版文件，分支根目录不套 `feed/`。匿名回读核对摘要，分别测试 `R` 和 `V`。群内按系统发单个程序即可。安装器程序自身改版时另发新程序。更新源公开可读，独立于 `main` 和 GitHub Releases。第三方模组仍按清单获取。
 
 #### GitHub Release 发布（CurseForge 服务端下载入口）
 
@@ -195,9 +173,7 @@ go -C "$project/server/installer" test ./...
 
 **旧世界先在完整备份的副本上试升。** 0.3.0-beta 移除了 Survivalist Essentials 和 Flint Tools - Reworked，旧物品没有自动映射，请先在旧版清点物品栏、容器及已放置方块。Beta.1 临时世界升级后首次加载旧区块时出现 `survivalistessentials:stone_loose_rock -> using default`，旧碎石可能消失。安装器的文件备份不含世界或玩家数据。正式迁移前停服，完整备份世界、配置、模组和 `.ctc`，保留匹配版本的恢复环境。
 
-现有 `rehearse_update.py` 假设旧第三方 JAR 均可从新包按摘要取回。`rehearse_native.py` 固定核对 Beta.1 → Beta.2 的版本与变更数。两者不能直接验证本次换包。先准备上述双版本素材和隔离步骤，避免把缺少旧 JAR 误判为安装失败。
-
-另可在服务端工具目录用 `python -B rehearse_loader.py --installer <轻量包> --full <同版完整服务端ZIP> --temp <临时目录> --exe <对应系统的独立程序>` 验证加载器下载失败。将 `--exe <程序>` 改为 `--script` 验证修复脚本。使用本地临时目录和拒绝请求的回环代理，检查两次预期失败后受管文件、安装记录和备份未变，且没有请求整合包源或模组站。
+旧 Python 演练脚本 `rehearse_update.py` / `rehearse_native.py` / `rehearse_loader.py` 已随轻量流程归档，服务端离线验证改为直接使用 Go 安装器的 `--target <隔离目录> --source <feed目录> --files-only` 预览/`--apply` 与 server 目录单测。
 
 ## 客户端更新与回滚
 

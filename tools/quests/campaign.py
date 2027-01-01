@@ -3,9 +3,9 @@ Default: report stale files and exit 1. All chapters are generated. Edit foundat
 """
 import argparse
 if __package__:
-    from . import atlas, i18n, observe_models, rewards
+    from . import atlas, food, i18n, observe_models, rewards
 else:
-    import atlas, i18n, observe_models, rewards
+    import atlas, food, i18n, observe_models, rewards
 import json
 from pathlib import Path
 import re
@@ -156,10 +156,12 @@ def read_pages():
     return result
 
 
-def pictures(key,page,pages,prefix,text,en_text=None,en_bundle=None):
+def pictures(key,page,pages,prefix,text,en_text=None,en_bundle=None,claim=None):
     lines = ["\timages: ["]
     for i,(asset,x,y,w,h,title,dest) in enumerate(atlas.decorations(key,page,pages), start=1):
         ident = uid(prefix,f"{key}/image/{i}")
+        if claim is not None:
+            claim(ident, "image")
         texture = "crust_to_cosmos:textures/quests/orbit/"+asset+".png"
         fields = [f'id: "{ident}"',f'image: "{texture}"',"position_locked: 1b",
                   f"x: {x}d",f"y: {y}d",f"width: {w}d",f"height: {h}d"]
@@ -185,10 +187,28 @@ def render():
     book = {k:p for k,_,p in pages}
     ids = {q["id"]:q["_uid"] for _,_,p in pages for q in p["quests"]}
     needs = {q["id"]:q["needs"] for _,_,p in pages for q in p["quests"]}
+    seen_ids = {}
+    def claim(code, kind):
+        if not re.fullmatch(r"[0-9A-F]{16}", code) or int(code, 16) >= 2**63:
+            raise ValueError(f"Invalid {kind} ID {code}")
+        if code in seen_ids:
+            raise ValueError(f"Duplicate book ID {code}: {seen_ids[code]} and {kind}")
+        seen_ids[code] = kind
+    for group in atlas.GROUP_ORDER:
+        claim(f"47C10{group}0000000000", "chapter group")
+    for code, rows in tables.items():
+        claim(code, "supply table")
+        for slot in range(1, len(rows) + 1):
+            claim(rewards.slot_code(code, slot), "supply entry")
+    food.validate()
+    claim(food.TABLE_ID, "food table")
+    for slot in range(1, len(food.FOODS) + 1):
+        claim(food.slot_code(slot), "food entry")
     for key,prefix,page in pages:
         home = key=="welcome"
         filename = atlas.filename(key,page["stage"])
         chapter = page["chapter"]
+        claim(chapter, "chapter")
         group_prefix = "47C10"+str(page["stage"] or 1)
         group = "" if home else group_prefix+"0000000000"
         text[f"chapter.{chapter}.title"] = page["title"]
@@ -207,8 +227,10 @@ def render():
                 '\tdefault_min_width: 360', '\tautofocus_id: ' + encode("" if home else ids[focus])]
         orders[group_prefix] += int(not home)
         local = {q["id"] for q in page["quests"]}
-        rows.extend(pictures(key,page,book,prefix,text,en_text,en_bundle))
+        rows.extend(pictures(key,page,book,prefix,text,en_text,en_bundle,claim))
         refids = {dep:uid(prefix, key + "/link/" + dep) for dep in links}
+        for ref in refids.values():
+            claim(ref, "quest link")
         # FTBQ also draws the linked quest's *own* incoming edges if their
         # endpoints are on this page. Keep those on hover, never alter the DAG.
         hidden = list(hidden) + [(d,n) for n in links for d in needs[n] if d in links or d in local]
@@ -227,6 +249,7 @@ def render():
         for q in page["quests"]:
             name = q["id"]
             code = ids[name]
+            claim(code, f"quest {name}")
             if q.get("title"):
                 text[f"quest.{code}.title"] = q["title"]
                 en_text[f"quest.{code}.title"] = en_bundle.quest_title(name)
@@ -238,7 +261,7 @@ def render():
             deps = [ids[dep] for dep in q["needs"]]
             opt = q.get("optional", False)
             milestone = name.endswith("_exit")
-            shape = "diamond" if milestone else "rsquare" if opt else "gear" if len(deps) > 1 else "circle"
+            shape = q.get("shape") or ("diamond" if milestone else "rsquare" if opt else "gear" if len(deps) > 1 else "circle")
             owner = code[:6]
             reward = code[:-2]+"91" if q.get("code") and not q["_source"].endswith("/beam.json") else uid(owner, name + "/xp")
             display = "{ id: " + encode(icon) + " }"
@@ -249,11 +272,15 @@ def render():
             fields = [f'id: "{code}"', 'icon: ' + display, f'shape: "{shape}"',
                       "dependencies: " + encode(deps), f'x: {q["x"]:.2f}d', f'y: {q["y"]:.2f}d']
             if name in payouts:
+                for rid in rewards.reward_ids(q, payouts[name], reward):
+                    claim(rid, f"reward {name}")
                 fields.append(rewards.quest_rewards(q, payouts[name], reward))
             if opt:
                 fields.append("optional: true")
             if milestone or name=="g_0600":
                 fields.append("size: 1.35d")
+            elif q.get("size"):
+                fields.append(f"size: {float(q['size']):.2f}d")
             if q.get("min"):
                 fields.append("quest_enhance_minimum_tasks: "+str(q["min"]))
             rows.append("\t\t{")
@@ -262,6 +289,7 @@ def render():
             for i, (_,data) in enumerate(tasks):
                 old = q.get("taskcodes",[])
                 ident = old[i] if i < len(old) else uid(owner,f"{name}/task/{i}")
+                claim(ident, f"task {name}/{i}")
                 if isinstance(q["items"][i],dict) and "observe" in q["items"][i]:
                     text[f"task.{ident}.title"] = "观察"+re.sub(r'^(组装|观察|搭建|建造)',"",q["title"])
                     en_text[f"task.{ident}.title"] = en_bundle.observe_title(name)

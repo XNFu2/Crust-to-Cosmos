@@ -161,7 +161,7 @@ element {
   base_opacity = 1.0
   element_loading_requirement_container_identifier = ctc-req-ctc-pack-version
   [loading_requirement_container_meta:ctc-req-ctc-pack-version] = [groups:][instances:]
-  source = ^^^%n%CTC v0.3.1-beta%n%^^^
+  source = ^^^%n%CTC v0.3.2-beta%n%^^^
   source_mode = direct
   shadow = true
   scale = 1.0

@@ -38,7 +38,7 @@
 
     "ftbultimine.max_blocks": 64,
     "ftbultimine.ultimine_cooldown": 0L,
-    "ftbultimine.exhaustion_per_block": 20.0d,
+    "ftbultimine.exhaustion_per_block": 10.0d,
     "ftbultimine.experience_per_block": 0.0d
   }
 }

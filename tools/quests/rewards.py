@@ -1,5 +1,7 @@
-"""Personal FTB Economy payments and one Claim All-compatible supply draw.
+"""Personal FTB Economy payments and Claim All-compatible draws.
 
+Every payout quest has a supply draw; ground-era payouts append one shared
+early-food draw as the third reward. food.py owns that table.
 campaign.py owns writing the book. Run python -B tools/quests/rewards.py
 to audit the source objectives and print the budget without writing files.
 """
@@ -11,9 +13,9 @@ from pathlib import Path
 import re
 
 if __package__:
-    from . import supplies
+    from . import food, supplies
 else:
-    import supplies
+    import food, supplies
 
 STAGES = {1: "地面", 2: "发射", 3: "深空"}
 TIERS = {1: ("日常", (2, 6)), 2: ("进阶", (4, 10)), 3: ("里程碑", (50, 50))}
@@ -83,6 +85,7 @@ class Payout:
 def audit(pages):
     """Compile every assignment and reuse identical distributions within each stage/tier."""
     nodes = {q["id"]: q for _, _, page in pages for q in page["quests"]}
+    food.validate()
     required = supplies.validate(nodes, supplies.POOLS)
     before = supplies.eligible_before(nodes)
     groups = defaultdict(set)
@@ -113,24 +116,41 @@ def audit(pages):
             codes[stage, tier, rows] = code
     payouts = {k: Payout(s, t, n, opt, mix, codes[s, t, rows])
                for k, (s, t, n, opt, mix, rows) in plans.items()}
-    if len(payouts) != 1664 or sum(p.amount for p in payouts.values()) != 21122:
+    if len(payouts) != 1665 or sum(p.amount for p in payouts.values()) != 21124:
         raise ValueError("Campaign reward count or coin budget changed")
+    if sum(1 for payout in payouts.values() if payout.stage == 1) != 419:
+        raise ValueError("Ground-era payout count changed")
     return payouts, tables
+
+
+def reward_ids(q, payout, legacy_id):
+    """Return the reward IDs in slot order, including the ground-only food draw."""
+    code = q["_uid"]
+    if not re.fullmatch(r"47C10[123][0-9A-F]{8}00", code):
+        raise ValueError(f"Unknown quest ID layout {code}")
+    draw_id = code[:-2] + "92"
+    if not re.fullmatch(r"47C10[123][0-9A-F]{10}", legacy_id):
+        raise ValueError(f"Invalid prior reward {legacy_id} on {code}")
+    ids = [legacy_id, draw_id]
+    if payout.stage == 1:
+        ids.append(food.reward_id(code))
+    if len(set(ids)) != len(ids) or code in ids:
+        raise ValueError(f"Reward ID collision on {code}")
+    return tuple(ids)
 
 
 def quest_rewards(q, payout, legacy_id):
     """Return one SNBT field. Preserve the previous XP slot's claim history."""
     code = q["_uid"]
-    if not re.fullmatch(r"47C10[123][0-9A-F]{8}00", code):
-        raise ValueError(f"Unknown quest ID layout {code}")
-    draw_id = code[:-2] + "92"
-    if not re.fullmatch(r"47C10[123][0-9A-F]{10}", legacy_id) or legacy_id in (code, draw_id):
-        raise ValueError(f"Invalid prior reward {legacy_id} on {code}")
+    ids = reward_ids(q, payout, legacy_id)
     amount = payout.amount
     # RandomReward.readData calls CompoundTag.getLong, not parseCodeString.
     table_id = int(payout.table, 16)
-    return (f'rewards: [{{ id: "{legacy_id}", type: "currency", amount: {amount}L }}, '
-            f'{{ id: "{draw_id}", type: "random", table_id: {table_id}L }}]')
+    entries = [f'{{ id: "{ids[0]}", type: "currency", amount: {amount}L }}',
+               f'{{ id: "{ids[1]}", type: "random", table_id: {table_id}L }}']
+    if payout.stage == 1:
+        entries.append(f'{{ id: "{ids[2]}", type: "random", table_id: {int(food.TABLE_ID, 16)}L }}')
+    return "rewards: [" + ", ".join(entries) + "]"
 
 
 def supply_icon(stage: int, tier: int, variant: int) -> str:
@@ -178,6 +198,12 @@ def reward_files(book: Path, text: dict, tables: dict) -> dict[Path, str]:
             )
         path = book / "reward_tables" / f"ctc_supply_{stage}_{tier}{suffix}.snbt"
         files[path] = "\n".join(lines + ["\t]", "}", ""])
+    food.validate()
+    code = food.TABLE_ID
+    if code in tables or any(path.name == food.FILE_NAME for path in files):
+        raise ValueError(f"Food table conflicts with supply tables: {code}")
+    text[f"reward_table.{code}.title"] = food.TITLE_ZH
+    files[book / "reward_tables" / food.FILE_NAME] = food.snbt(len(files))
     return files
 
 
@@ -198,7 +224,10 @@ if __name__ == "__main__":
         print(f"Stage {stage}: draws by tier {[tiers[t] for t in TIERS]}, "
               f"coins required={sum(p.amount for p in tasks if not p.optional)} "
               f"optional={sum(p.amount for p in tasks if p.optional)}")
+    ground = sum(1 for payout in payouts.values() if payout.stage == 1)
     print(f"Total: tables={len(tables)} draws={len(payouts)} coins={sum(p.amount for p in payouts.values())}")
+    print(f"Food: table={food.TABLE_ID} entries={len(food.FOODS)} draws={ground} "
+          f"total_rewards={2 * len(payouts) + ground}")
     if args.write_report or args.check_report:
         path = Path(__file__).resolve().parents[2] / "docs/QUEST_SUPPLIES.md"
         body = supplies.report(payouts, tables, STAGES, TIERS)

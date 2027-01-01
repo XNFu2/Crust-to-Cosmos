@@ -35,6 +35,15 @@ def opening(recipes):
         require(not any(mod in key or mod in str(row) for mod in ("survivalistessentials:", "flint_tools_reworked:")),
                 "Obsolete opening item or recipe: " + key)
 
+    require(recipes["crust_to_cosmos:flint_from_shards"] == {
+        "type": "minecraft:crafting_shapeless", "category": "misc",
+        "ingredients": [{"item": shard}, {"item": shard}, {"item": shard}],
+        "result": {"id": "minecraft:flint", "count": 1}}, "Changed shard-to-flint recipe")
+    require(recipes["crust_to_cosmos:flint_to_shards"] == {
+        "type": "minecraft:crafting_shapeless", "category": "misc",
+        "ingredients": [{"item": "minecraft:flint"}],
+        "result": {"id": shard, "count": 3}}, "Changed flint-to-shard recipe")
+
     enabled = {"horsepowered:crafting/chopping_block": "horsepowered:chopping_block",
                "farmersdelight:flint_knife": "farmersdelight:flint_knife",
                "farmersdelight:rope": "farmersdelight:rope"}
@@ -43,6 +52,35 @@ def opening(recipes):
         enabled[f"horsepowered:chopping/{wood}_{kind}_to_planks"] = f"minecraft:{wood}_planks"
         key = "minecraft:" + wood + "_planks"
         require(recipes.get(key, {}).get("neoforge:conditions") == FALSE, "Unblocked planks: " + key)
+
+    # Wood slabs follow the same rule: one plank on the chopping block yields two
+    # slabs, and the crafting-table recipe is disabled. Decorative derivatives
+    # (tiles, rustic and vertical Malum variants) keep their own recipes.
+    slab_chops = {}
+    for wood in "acacia bamboo birch cherry crimson dark_oak jungle mangrove oak spruce warped".split():
+        slab_chops[f"crust_to_cosmos:chopping/{wood}_slab"] = (
+            f"minecraft:{wood}_planks", f"minecraft:{wood}_slab", f"minecraft:{wood}_slab")
+    for wood in "pine plum willow wisteria".split():
+        slab_chops[f"crust_to_cosmos:chopping/{wood}_slab"] = (
+            f"environmental:{wood}_planks", f"environmental:{wood}_slab", f"environmental:{wood}_slab")
+    for wood in "runewood soulwood".split():
+        for kind in ("planks", "boards"):
+            slab = f"malum:{wood}_{kind}"
+            slab_chops[f"crust_to_cosmos:chopping/{wood}_{kind}_slab"] = (slab, slab + "_slab", slab + "_slab")
+    slab_chops["crust_to_cosmos:chopping/menril_slab"] = (
+        "integrateddynamics:menril_planks", "integrateddynamics:menril_slab", "integrateddynamics:crafting/menril_slab")
+    for wood in "echo bloom".split():
+        slab_chops[f"crust_to_cosmos:chopping/{wood}_slab"] = (
+            f"deeperdarker:{wood}_planks", f"deeperdarker:{wood}_slab", f"deeperdarker:{wood}_slab")
+    for item, recipe in (("chorus_nest_slab", "chorusnestslabrecipe"),
+                         ("stripped_chorus_nest_slab", "strippedchorusnestslabrecipe")):
+        slab_chops[f"crust_to_cosmos:chopping/{item}"] = (
+            f"unusualend:{item[:item.rindex('_slab')]}_planks", f"unusualend:{item}", f"unusualend:{recipe}")
+    for key, (planks, slab, recipe) in slab_chops.items():
+        require(recipes.get(key) == {
+            "type": "horsepowered:chopping", "ingredient": {"item": planks},
+            "result": {"id": slab, "count": 2}, "time": 1}, "Changed slab chopping: " + key)
+        require(recipes.get(recipe, {}).get("neoforge:conditions") == FALSE, "Unblocked slab recipe: " + recipe)
 
     for namespace, pattern in (("farmersdelight", "FarmersDelight-*.jar"),
                                ("horsepowered", "horsepowered-*.jar")):
@@ -80,7 +118,7 @@ def opening(recipes):
             tag = json.loads(jar.read(f"data/minecraft/tags/item/{tool}s.json"))
             require("crust_to_cosmos:flint_" + tool in tag["values"], "Missing tool tag: " + tool)
     print("Opening static", "tools blocked:", 2 * len(patterns), "flint tools:", len(patterns),
-          "knife, rope and chopping recipes:", len(enabled))
+          "knife, rope and chopping recipes:", len(enabled), "slab chopping recipes:", len(slab_chops))
 
 
 def generated(include_industry=True):
