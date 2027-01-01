@@ -1,18 +1,19 @@
 {
   "format": 1,
-  "version": "1.3.4",
+  "version": "2.0.1",
   "changes": [
-    "Managed upgrades automatically back up and update locally modified or generated files; add K / --keep-local shortcut and .ctc/keep.txt.",
-    "Signed Bridge edition (MC Dev Bridge Data 0.3.1 + adapter on Beta) with installer-bridge updates and U -\u003e S switching to Standard."
+    "Refactored v2 Bridge edition embedding MC Dev Bridge Data 0.3.1 for Beta servers with automatic v1-to-v2 migration and upgraded terminal UI.",
+    "Syncs server.properties MOTD from configureddefaults/server.properties and supports Configured Defaults server config.",
+    "Forwards HTTP/HTTPS proxy to NeoForge JVM, archives NeoForge logs, and supports Prism-Full ZIPs in --client-zip."
   ],
   "files": {
     "CTC-Server-Installer-Bridge-Linux-x64": {
-      "size": 7868576,
-      "sha256": "7f97caf362b18610aa22a42256559bb14ad82713db5360d45052fe499b4ce9b7"
+      "size": 7651488,
+      "sha256": "7e296e6295775eae33c94182dae1fdde6e20659c3826302623d301bddd2f8f2a"
     },
     "CTC-Server-Installer-Bridge-Windows-x64.exe": {
-      "size": 8152064,
-      "sha256": "5f02ec3f80045449c5b7f28b374623a3570222fba1e5a763a28c68f91c981323"
+      "size": 7899648,
+      "sha256": "6d4f68bc97cd263b9c541ed89d7df45b61fb8b0efb9f99481a0d1229ca922512"
     }
   }
 }
